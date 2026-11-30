@@ -246,7 +246,7 @@
 
   // ------------------------------------------------------------------------------------------------ pages
   function countUp(el, to) { const t0 = performance.now(); const d = 900; const step = (t) => { const k = Math.min(1, (t - t0) / d); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
-  const footer = () => `<div class="foot"><span>Generated ${esc(new Date(IDX.meta.generated).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }))} from commit ${esc(IDX.meta.commit || "?")} (${esc(IDX.meta.branch || "")})</span><span>Everything here is read from the code, its comments and its self-tests: <span class="mono">npm run docs:api</span> builds it again.</span></div>`;
+  const footer = () => `<div class="foot"><span>Generated ${esc(new Date(IDX.meta.generated).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }))} from commit ${esc(IDX.meta.commit || "?")} (${esc(IDX.meta.branch || "")})</span>${IDX.meta.stamps ? `<span data-stamps>Code last modified ${esc(IDX.meta.stamps.codebase)} · user manual last updated ${esc(IDX.meta.stamps.userManual)}</span>` : ""}<span>Everything here is read from the code, its comments and its self-tests: <span class="mono">npm run docs:api</span> builds it again.</span></div>`;
 
   function pageHome() {
     const m = IDX.meta;

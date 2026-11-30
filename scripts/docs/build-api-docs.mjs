@@ -15,6 +15,11 @@ const OUT = join(ROOT, "developer-docs");
 const SKIP = new Set(["node_modules", ".next", ".git", "public", "developer-docs", ".comment-work", "reread-gemini-cache", "reread-backups", "coverage", ".vercel"]);
 const slug = (s) => createHash("sha1").update(s).digest("hex").slice(0, 10);
 
+/** The stamps of the code and of the user manual (LAST_MODIFIED.json, written by scripts/stamp.mjs just before this build), kept in the index so that the reference can say how fresh the code and the guide were when it was built. */
+function readStamps() {
+  try { const j = JSON.parse(readFileSync(join(ROOT, "LAST_MODIFIED.json"), "utf8")); return { codebase: j.codebase?.text ?? "", userManual: j.userManual?.text ?? "" }; } catch { return null; }
+}
+
 // ------------------------------------------------------------------------------------------------ the files
 function walk(dir, exts, out = []) {
   if (!existsSync(dir)) return out;
@@ -506,7 +511,7 @@ const groups = {};
 for (const f of fileList) { const g = groupOf(f.id); groups[g] ??= { id: g, files: 0, lines: 0 }; groups[g].files++; groups[g].lines += f.lines; }
 
 const index = {
-  meta: { generated: new Date().toISOString(), ...gitInfo, files: fileList.length, symbols: totalSyms, lines: totalLines, commentLines: totalComments, routes: routes.length, pages: pages.length, entities: entities.length, switches: switches.length, behaviours: totalBehaviours, tests: [...testsOf.values()].reduce((a, t) => a + t.length, 0), kinds: kindCount, sql: sqls.length },
+  meta: { generated: new Date().toISOString(), stamps: readStamps(), ...gitInfo, files: fileList.length, symbols: totalSyms, lines: totalLines, commentLines: totalComments, routes: routes.length, pages: pages.length, entities: entities.length, switches: switches.length, behaviours: totalBehaviours, tests: [...testsOf.values()].reduce((a, t) => a + t.length, 0), kinds: kindCount, sql: sqls.length },
   packages, files: fileList, routes, pages, entities, switches, sqls, graph: { groups: Object.values(groups), edges }, search: searchIndex,
 };
 writeFileSync(join(OUT, "data", "index.json"), JSON.stringify(index));

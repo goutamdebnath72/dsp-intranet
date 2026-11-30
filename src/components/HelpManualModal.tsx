@@ -2,6 +2,7 @@
 "use client";
 
 import { lockPageScroll } from "@/lib/ui/scrollLock";
+import STAMPS from "../../LAST_MODIFIED.json"; // the stamps of scripts/stamp.mjs: the guide says when it was last changed
 import React, { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -692,8 +693,8 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
                 </p>
                 <ul className="list-disc space-y-1 pl-5">
                   <li>
-                    <strong>Tabs inside a card</strong> (News: Business, English,
-                    Hindi, Bengali; Durgapur areas: PIN codes, DMC Wards,
+                    <strong>Tabs inside a card</strong> (News: Business, Steel, English,
+                    Hindi, Bengali; Trains: Durgapur, Asansol, Kolkata (with a picker for Howrah, Sealdah, Santragachi and Kolkata); Durgapur areas: PIN codes, DMC Wards,
                     Assembly seats, Police stations; Steel: Prices, DSP products, Companies, SAIL & CPSEs, India & world; DSP story: The story, Who made it, First products, Heads of DSP, SAIL & units; AICPI: Dearness allowance and CPI and
                     inflation; CPI: Combined, Urban, Rural, and the State; Inflation: 1, 3, 5 and 10 years) change the view without a new search.
                   </li>
@@ -703,9 +704,10 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
                     date a year back.
                   </li>
                   <li>
-                    <strong>Saved figures:</strong> train fares and the
+                    <strong>Saved figures:</strong> train fares, the trains of
+                    the Kolkata tab (their times and days) and the
                     consumer price index are kept in the intranet&rsquo;s own
-                    database and show the date they were received; the PIN
+                    database and show the date they were received or saved; the PIN
                     codes, wards, areas and police stations of Durgapur, and
                     the steel figures (the Ministry of Steel&rsquo;s monthly
                     reports, the makers&rsquo; own results and the plant&rsquo;s
@@ -888,6 +890,10 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
               <div id="what-to-type" data-what-to-type>
                 <QuickReferenceTab onTry={onTry} />
               </div>
+              {/* When this guide was last changed: read from LAST_MODIFIED.json (npm run stamp), so it is the date of the last edit of the guide's own files */}
+              <p data-guide-stamp className="mt-4 border-t border-slate-200 pt-3 text-xs text-slate-500">
+                This guide was last updated on <strong className="text-slate-700">{STAMPS.userManual.text}</strong>.
+              </p>
               </>
               )}
             </div>
