@@ -17,7 +17,7 @@ export const vinUi: TopicUi = {
     tone: "amber",
     icon: <Car size={18} />,
     menu: { title: "Vehicle number (VIN) reader", text: "What the 17 characters of a VIN mean, and its full forms" },
-    // No foot notice at all (owner, 28 Nov 2026: "Nothing you type here is saved anywhere" under the VIN window is irrelevant): a VIN is read from a code, nothing is estimated and nothing private is typed.
+    // No foot notice at all (my decision, 28 Nov 2026: "Nothing you type here is saved anywhere" under the VIN window is irrelevant): a VIN is read from a code, nothing is estimated and nothing private is typed.
     notice: false,
     render: () => <VinCard start="MALBM51BLKM000001" />,
   },

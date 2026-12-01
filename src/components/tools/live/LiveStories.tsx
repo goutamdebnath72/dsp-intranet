@@ -10,7 +10,7 @@
 //   - While you are READING (the pointer is over the list, a link has the keyboard focus, or you have scrolled down) I HOLD arrivals and developments, so that nothing turns under your hand: a small
 //     pill, "2 new · 1 updated", floats at the top (taking no room in the list); click it, or take the pointer away at the top, and the cards roll.
 //   - Priority news (a death of a renowned person, a big accident, a diplomatic visit, a record of the market: src/lib/live/priority.ts) stands first and has a chip saying which, and where (West Bengal, India, the world; a visit: to India, or the PM abroad).
-//   - Every card has a picture at its left, 180 x 120 (3:2, the shape the owner measured on a news page; 126 x 84 on a phone; the picture is cropped to it, never stretched): the paper's own, made small and kept by the intranet's route (src/app/api/live/thumb). A story with no picture is not shown at all, in any tab, priority news and Steel included (news.ts applyFacts; a card whose picture fails to load goes too).
+//   - Every card has a picture at its left, 180 x 120 (3:2, the shape I measured on a news page; 126 x 84 on a phone; the picture is cropped to it, never stretched): the paper's own, made small and kept by the intranet's route (src/app/api/live/thumb). A story with no picture is not shown at all, in any tab, priority news and Steel included (news.ts applyFacts; a card whose picture fails to load goes too).
 //   - A headline in Hindi is marked as Hindi for the screen reader and the font (the Steel tab and the Business tab carry Hindi headlines among English ones).
 //   - Times ("12 min ago") tick on their own every 15 seconds. Reduced-motion users get the same cards with a plain fade and no turning.
 // The data and their refresh belong to the card (NewsCard.tsx, useLive); this component only shows them. Nothing typed is sent anywhere.
@@ -48,7 +48,7 @@ export const SCOPE_LABEL = { wb: "West Bengal", india: "India", world: "World" }
 /** A visit says where it is by who goes where: a foreign visitor comes TO India (scope india), the Prime Minister goes ABROAD (scope world). */
 export const VISIT_SCOPE_LABEL = { wb: "In West Bengal", india: "To India", world: "PM abroad" } as const;
 
-/** The size of the picture box of a card, in pixels: 180 x 120 (3:2, as the owner measured on a news page: more height than 16:9 at the same width, and never stretched); on a phone 126 x 84. The same for every card. The route makes the picture twice this, for sharp screens (src/lib/live/thumb.ts). */
+/** The size of the picture box of a card, in pixels: 180 x 120 (3:2, as I measured on a news page: more height than 16:9 at the same width, and never stretched); on a phone 126 x 84. The same for every card. The route makes the picture twice this, for sharp screens (src/lib/live/thumb.ts). */
 export const THUMB_BOX = { w: 180, h: 120 } as const;
 export const THUMB_BOX_PHONE = { w: 126, h: 84 } as const;
 
@@ -138,7 +138,7 @@ export function LiveStories({ items, lang, empty, pictureRequired = true }: { it
   const [said, setSaid] = useState("");
   const top = useRef<HTMLDivElement>(null);
   const settled = useRef(false);
-  // the owner's rule: a story with no picture is not shown, so a card whose picture could not be loaded goes (priority news keeps its tile)
+  // my rule: a story with no picture is not shown, so a card whose picture could not be loaded goes (priority news keeps its tile)
   const [broken, setBroken] = useState<Set<string>>(() => new Set());
 
   // The clock of the page: I re-read times and chips every 15 seconds.

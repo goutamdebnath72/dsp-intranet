@@ -1,8 +1,8 @@
 // src/lib/live/kolkataSet.ts
 //
 // THE THIRD SET OF TRAINS OF THE PAID RAILRADAR MONTH: THE TRAINS THAT START AT HOWRAH, SEALDAH, SANTRAGACHI OR KOLKATA AND GO OVER NEITHER DURGAPUR NOR ASANSOL.
-// The first two sets are in the database already (trains that stop at Durgapur or pass it without stopping; trains that go over Asansol but not Durgapur). The owner asked for the rest of the trains of the Kolkata terminals,
-// "mutually exclusive": a train that touches two of the four stations is taken once, from its STARTING station. What I take, in the owner's words made exact:
+// The first two sets are in the database already (trains that stop at Durgapur or pass it without stopping; trains that go over Asansol but not Durgapur). I asked for the rest of the trains of the Kolkata terminals,
+// "mutually exclusive": a train that touches two of the four stations is taken once, from its STARTING station. What I take, in my own words made exact:
 //   * A train is IN the set when (1) it STARTS at one of the four (HWH Howrah Jn, SDAH Sealdah, SRC Santragachi Jn, KOAA Kolkata) and (2) its route does not go over Durgapur (DGR) or Asansol (ASN), whether it stops there or not.
 //   * It is taken ONCE, whichever boards it is on, under its starting station (a Howrah train that stops at Santragachi is on both boards and counts as a Howrah train).
 //   * A train that merely ENDS at one of the four, or passes it, starts elsewhere and is not "from" these stations: it is not in the set (its fare would be from another station).
@@ -20,7 +20,7 @@ export const TERMINALS = [
 ] as const;
 export type TerminalCode = (typeof TERMINALS)[number]["code"];
 export const TERMINAL_CODES: string[] = TERMINALS.map((t) => t.code);
-/** The two stations whose trains the owner already has: a train that goes over either is not in this set. */
+/** The two stations whose trains I already have: a train that goes over either is not in this set. */
 export const EXCLUDED_STATIONS = ["DGR", "ASN"] as const;
 
 export const boardUrl = (code: string): string => `https://api.railradar.in/v1/stations/${encodeURIComponent(code)}/trains?includeIntermediate=true`;

@@ -1,6 +1,6 @@
 // src/components/useResultRoom.ts
 //
-// DOES THE RESULT HAVE ROOM WITH THE BUTTON PANEL ON TOP OF IT? (my rule, 27 Nov 2026, from the owner's own idea)
+// DOES THE RESULT HAVE ROOM WITH THE BUTTON PANEL ON TOP OF IT? (my rule, 27 Nov 2026, from my own idea)
 // The two rows of choices under the search box (Search in, More tools) take two or three lines of the window. Taking them away for EVERY result was too much: a small answer (a calculator's, a one-line reply) fits
 // with the panel and no scroll bar, and there the choices are useful. So the panel leaves only when the result would NEED A SCROLL BAR with it there.
 //   room  =  the most the window may be tall (its max-height) - everything in it except the scroll area (the box, the panel, any notice)

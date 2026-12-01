@@ -759,7 +759,7 @@ export function OmnibarModal({
   })();
   // (a search whose box text has been edited since is stale: the choices come back so that the line can be sent again somewhere else, as they did for the deep answer)
   const resultsShown = (mode !== null && !isStale) || (employeeResults.length > 0 && (!isStale || isIdQuery(query.trim()))) || toolForm !== null || !!routed || typedResult;
-  // The choices leave only when the result would NEED A SCROLL BAR with them there (useResultRoom.ts: my rule of 27 Nov 2026, from the owner's own idea): a small answer fits with them and keeps them (no Back is wanted then);
+  // The choices leave only when the result would NEED A SCROLL BAR with them there (useResultRoom.ts: my rule of 27 Nov 2026, from my own idea): a small answer fits with them and keeps them (no Back is wanted then);
   // a tall one takes their room and the row of the answer gets its Back.
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);

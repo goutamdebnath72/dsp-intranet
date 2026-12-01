@@ -422,7 +422,11 @@ const sqls = sqlFiles.map((fid) => {
 
 // ------------------------------------------------------------------------------------------------ the output model
 let gitInfo = {};
-try { gitInfo = { commit: execSync("git rev-parse --short HEAD", { cwd: ROOT }).toString().trim(), branch: execSync("git rev-parse --abbrev-ref HEAD", { cwd: ROOT }).toString().trim() }; } catch {}
+try {
+  const git = (c) => execSync(`git ${c}`, { cwd: ROOT }).toString().trim();
+  // what this build describes: the commit the code stood at, its title (the first 140 characters), the branch, and whether files had been edited after that commit (the reference itself does not count)
+  gitInfo = { commit: git("rev-parse --short HEAD"), branch: git("rev-parse --abbrev-ref HEAD"), subject: git("log -1 --format=%s").slice(0, 140), dirty: git("status --porcelain").split("\n").some((l) => l.trim() && !/ developer-docs\//.test(l)) };
+} catch {}
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(join(OUT, "data", "f"), { recursive: true });
 
@@ -468,7 +472,7 @@ const PACKAGE_INFO = {
   "src/hooks": ["React hooks", "Hooks for search results, live data, breakpoints and the status of circulars."],
   "src/lib": ["Library root", "Cross-cutting library files: the login configuration, API authentication, the scroll configuration and the AI service facade."],
   "src/lib/accessLog": ["Contact Access Log", "The facility that records who revealed a contact number, with its admin API and the question it answers in the search box."],
-  "src/lib/ai": ["AI calls", "Every call to a language or embedding model: Gemini text and JSON generation (with timeouts, hedging and the no-Pro guard), Claude, embeddings."],
+  "src/lib/ai": ["AI calls", "Every call to a language or embedding model: Gemini text and JSON generation (with timeouts, hedging and the no-Pro guard), embeddings."],
   "src/lib/announcements": ["Announcements", "Announcement storage, access rules, file serving, search index and intent detection."],
   "src/lib/circulars": ["Circulars", "Circular access rules, admin API, intent detection and the omnibar answers about circulars."],
   "src/lib/concurrency": ["Concurrency", "Version checks for edits made by two people at once."],

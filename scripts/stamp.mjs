@@ -1,6 +1,6 @@
 // scripts/stamp.mjs
 //
-// THE THREE "LAST MODIFIED" STAMPS, IN ONE PLACE: LAST_MODIFIED.json at the root of the project. It says, to the minute and in Indian time, when the three things the owner follows were last changed:
+// THE THREE "LAST MODIFIED" STAMPS, IN ONE PLACE: LAST_MODIFIED.json at the root of the project. It says, to the minute and in Indian time, when the three things I follow were last changed:
 //   codebase    the whole project (everything git knows, except the developer reference and the stamp file itself);
 //   userManual  the guide of the search bar (src/components/HelpManualModal.tsx, src/components/help, src/lib/help; their self-tests are not the guide);
 //   apiDoc      the developer reference (developer-docs/), which is the time `npm run docs:api` built it.

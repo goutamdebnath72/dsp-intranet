@@ -1,7 +1,7 @@
 // src/lib/errorLog/scrub.ts
 //
 // WHAT AN ERROR RECORD MAY CONTAIN (22 Nov 2026). An error message is written by code, but it can carry what the code was holding: an e-mail address, a ticket number, a phone number, a database's "Key (name)=(...) already exists",
-// a token in a link. Nothing like that is kept or sent anywhere: I mask it HERE, before the record is stored, grouped, shown to the developer or put in a notice. The text for the AI model is masked further (maskForModel):
+// a token in a link. Nothing like that is kept or sent anywhere: I mask it HERE, before the record is stored, grouped, shown to me or put in a notice. The text for the AI model is masked further (maskForModel):
 // the manual promises that names never go to the model, so quoted words that could be a name are hidden too, and only code locations of the stack are sent.
 // Pure functions.
 

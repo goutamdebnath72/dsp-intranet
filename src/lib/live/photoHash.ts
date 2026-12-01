@@ -39,7 +39,7 @@ export async function inspect(image: string, timeoutMs = 3500): Promise<{ hash: 
   }
 }
 
-/** Has this picture been looked at (and read) already? Only such a picture may be shown: the owner's rule is no logo, ever, so a picture that could not be looked at in time is not shown until it has been. */
+/** Has this picture been looked at (and read) already? Only such a picture may be shown: my rule is no logo, ever, so a picture that could not be looked at in time is not shown until it has been. */
 export const isInspected = (image: string | undefined): boolean => !!image && !!KEPT.get(pictureKey(image));
 
 /** The fingerprint of a picture (null when it cannot be read). */
@@ -54,7 +54,7 @@ export async function looksLikeLogo(bytes: Buffer): Promise<boolean> {
 }
 
 /**
- * THE OWNER'S RULE, NO RELEVANT PICTURE, NO STORY: looks at the pictures of a list and rejects the ones that are logos (rejectPicture, so that usableImage says no from now on and the next build drops those stories). A paper's logo is what an image search gives for a
+ * MY RULE, NO RELEVANT PICTURE, NO STORY: looks at the pictures of a list and rejects the ones that are logos (rejectPicture, so that usableImage says no from now on and the next build drops those stories). A paper's logo is what an image search gives for a
  * story it has no picture of (Dainik Bhaskar's, on a Steel story). Within `ms`; a picture that cannot be read is left as it is. Returns how many were newly rejected.
  */
 export async function rejectLogos(images: Array<string | undefined>, ms = 2500): Promise<number> {

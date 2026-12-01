@@ -1,7 +1,7 @@
 // src/tools/railway/KolkataPanel.tsx
 //
 // THE THIRD TAB OF THE RAILWAY CARD: THE TRAINS OF THE KOLKATA STATIONS. They start at Howrah (HWH), Sealdah (SDAH), Santragachi (SRC) or Kolkata (KOAA), go over neither Durgapur nor Asansol, and touch none of the OTHER three
-// of the four (the owner's rule; src/lib/live/kolkataView.ts applies it and keeps the trains it left out, which this tab lists so that nothing is hidden unseen). A picker of the four stations is on top, each with its count; the
+// of the four (my rule; src/lib/live/kolkataView.ts applies it and keeps the trains it left out, which this tab lists so that nothing is hidden unseen). A picker of the four stations is on top, each with its count; the
 // station chosen shows its mail, express and special trains in the order of the clock AT THE STATION (the departure large, as on the other tabs), and its local and suburban trains below in violet, as on the other tabs.
 // Each express train has its saved FARES from the station (to the end of its run, and to every stop), and the card has the same "find a fare to a station" box, limited to the trains of the station. The local trains have no fare here,
 // and the tab says why. All of it is read from the database (src/app/api/live/railway-kol): the trains and fares were saved while the plant's paid RailRadar month lasted and are NOT refreshed, so the tab says when they were saved.

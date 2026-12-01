@@ -5,7 +5,7 @@
 //   ACCIDENT  a big accident, in a steel plant or anywhere else, in West Bengal first, then India (an accident outside India is not covered);
 //   MASSACRE  a mass killing, anywhere in the world: a terror attack, a mass shooting, a bombing or air strike, a communal massacre, with at least MASSACRE_DEAD dead (see massacreOf);
 //   VISIT     a diplomatic visit: the Prime Minister of India abroad (talks, a summit, a state visit), or a foreign head of state or government, minister or delegation visiting India (see visitOf).
-// A story stands first in the ENGLISH, the HINDI or the BENGALI tab according to the language it arrived in, and ONCE: the same news in another language is left out of that language's tab, as the owner asked (only the first
+// A story stands first in the ENGLISH, the HINDI or the BENGALI tab according to the language it arrived in, and ONCE: the same news in another language is left out of that language's tab, as I asked (only the first
 // to arrive is shown; see assignDesk). The Business tab has a third kind, RECORD: a record high or low of the share market, of gold or silver, or of the dollar against the rupee (see recordMove).
 //
 // HOW I TELL. By the words of the headline, in the three languages; this is a heuristic, not understanding, and I said so wherever it shows. The words are in ONE place below. What each rule needs:
@@ -156,7 +156,7 @@ export function accidentOf(title: string): PriorityFlag | null {
 
 /* ------------------------------------------------ a massacre ------------------------------------------------ */
 
-/** The words of a mass killing (an attack on people, not an accident): the accident rule leaves these out as crime, and the owner wants the huge ones first, wherever in the world they are. */
+/** The words of a mass killing (an attack on people, not an accident): the accident rule leaves these out as crime, and I want the huge ones first, wherever in the world they are. */
 const KILLING = re([
   alone("massacres?|massacred|mass shooting|mass killing|mass murder|genocide|ethnic cleansing|terror(?:ist)? attacks?|suicide (?:attack|bombing|bomber|blast)|bombing|bomb blast|car bomb|air ?strikes?|shelling|missile strikes?|drone strikes?|militants? (?:attack|kill)|gunmen|opened fire|open(?:s|ed)? fire|shot dead|mowed down|killed in (?:an? )?(?:attack|shooting|strike|bombing|blast|firing|violence|clashes|riots?|raid|offensive)|communal violence|ethnic violence|sectarian violence|riots?|death toll"),
   "नरसंहार", "हत्याकांड", "आत्मघाती हमला", "आत्मघाती धमाका", "आतंकी हमला", "आतंकवादी हमला", "हमले में", "गोलीबारी", "बमबारी", "हवाई हमला", "धमाके में", "सामूहिक हत्या", "दंगे", "मिसाइल हमला", "ड्रोन हमला",
@@ -164,10 +164,10 @@ const KILLING = re([
 ]);
 /** Not a killing of people: a film, a game, a match. */
 const NOT_MASSACRE = re([alone("film|movie|series|episode|trailer|game|video game|cricket|ipl|football|match|album|novel|book|documentary"), "फिल्म", "सीरीज", "क्रिकेट", "খেলা", "সিনেমা", "ক্রিকেট"]);
-/** How many dead make a mass killing worth the first place (the owner: "huge"). */
+/** How many dead make a mass killing worth the first place (my word: "huge"). */
 export const MASSACRE_DEAD = 10;
 
-/** Is this a mass killing (a massacre, an attack, a bombing) with at least MASSACRE_DEAD dead, and where? Anywhere in the world: the owner wants the huge ones whatever the place. */
+/** Is this a mass killing (a massacre, an attack, a bombing) with at least MASSACRE_DEAD dead, and where? Anywhere in the world: I want the huge ones whatever the place. */
 export function massacreOf(title: string): PriorityFlag | null {
   if (!KILLING.test(title) || NOT_MASSACRE.test(title) || deadCount(title) < MASSACRE_DEAD) return null;
   return { kind: "massacre", scope: scopeOf(title) };
@@ -328,7 +328,7 @@ export function sameEvent(a: DeskItem, b: DeskItem, df: Map<string, number>): bo
 }
 
 /**
- * MAJOR NEWS: the exception to "a story stands in one tab only" (the owner: the death of an eminent person and any huge massacre may stand in more than one tab at once, by their gravity; and the same for any super important news). A story is MAJOR by one of these signs:
+ * MAJOR NEWS: the exception to "a story stands in one tab only" (my rule: the death of an eminent person and any huge massacre may stand in more than one tab at once, by their gravity; and the same for any super important news). A story is MAJOR by one of these signs:
  *   - THE DEATH OF AN EMINENT PERSON: a demise (priority.ts has already required a renowned person) that is carried by at least MAJOR_DEMISE_PAPERS different papers in at least two languages (an eminent person's death is told everywhere), or is that of a FORMER or sitting
  *     President, Prime Minister, Chief Minister, Governor, Chief Justice or Speaker, a Nobel or Bharat Ratna laureate, a pope (a bare "Prime Minister" in the headline is usually the one who condoles, so it is not enough);
  *   - A HUGE LOSS OF LIFE: an accident or a massacre with at least MAJOR_DEAD dead;

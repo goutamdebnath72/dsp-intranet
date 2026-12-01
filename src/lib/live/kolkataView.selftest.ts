@@ -1,5 +1,5 @@
 // Run (from the project root): npx tsx --tsconfig tsconfig.selftest.json src/lib/live/kolkataView.selftest.ts
-// This tests what the Kolkata tab shows: the owner's rule (a train of one of Howrah, Sealdah, Santragachi and Kolkata must not touch any OTHER of the four, whether it stops or only passes, and the trains the rule removes are kept
+// This tests what the Kolkata tab shows: my rule (a train of one of Howrah, Sealdah, Santragachi and Kolkata must not touch any OTHER of the four, whether it stops or only passes, and the trains the rule removes are kept
 // with the reason), the times and days at the starting station, the kind of each train, the reason a train has no fare, the counts of the four stations, and the checks that keep a bad answer from being drawn.
 // The rows are made by hand in the shape the database gives; the real set was counted on 28 Nov 2026 (HWH 317 trains, 201 of them touch no other of the four; SDAH 357; SRC 30; KOAA 14).
 import { alsoTouches, buildKolkata, durationText, fareStateOf, isStartCode, looksLikeKolkata, STARTS, START_CODES, startsHere, stationTrains, toTrain, type FareSummary, type KolRow } from "./kolkataView";
@@ -40,10 +40,10 @@ const fares = new Map<string, FareSummary>([
 ]);
 
 // ---- the four stations
-ok("the four stations are Howrah, Sealdah, Santragachi and Kolkata, in the owner's order, and are the same codes the harvest uses", STARTS.map((s) => s.code).join() === "HWH,SDAH,SRC,KOAA" && START_CODES.join() === TERMINAL_CODES.join());
+ok("the four stations are Howrah, Sealdah, Santragachi and Kolkata, in my order, and are the same codes the harvest uses", STARTS.map((s) => s.code).join() === "HWH,SDAH,SRC,KOAA" && START_CODES.join() === TERMINAL_CODES.join());
 ok("only the four codes are a station (anything else, a number, nothing, is not)", isStartCode("HWH") && isStartCode("KOAA") && !isStartCode("DGR") && !isStartCode("hwh") && !isStartCode(undefined) && !isStartCode(7));
 
-// ---- the owner's rule
+// ---- my rule
 ok("a train touches another of the four when its board list or its halts say so: Santragachi on the boards (13023, and 12839 which only PASSES it), Kolkata among the halts (12000)", alsoTouches(rows[1]).join() === "SRC" && alsoTouches(rows[3]).join() === "SRC" && alsoTouches(rows[4]).join() === "KOAA");
 ok("a train that touches no other is its own station's alone (12347 at Howrah: touches only HWH, halts at HWH and BWN)", alsoTouches(rows[0]).length === 0 && alsoTouches(rows[9]).length === 0);
 ok("its own station is never 'another': a Howrah train that stops at Howrah again is not out for that", alsoTouches(row({ number: "10001", from: "HWH", halts: [{ code: "HWH", departure: "10:00" }, { code: "HWH", departure: "20:00" }] })).length === 0);

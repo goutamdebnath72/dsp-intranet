@@ -2,7 +2,7 @@
 //
 // The top headlines: business (The Economic Times, Mint, BusinessLine, WSJ), steel (hunted in many papers through news searches) or general news in English, Hindi or Bengali, from the publishers' own free feeds (src/lib/live/news.ts). The only thing I read
 // from the caller is the tab, and only from a fixed list (biz, steel, en, hi, bn); anything else is English. Feeds that do not answer are left out and named.
-// WHAT A CARD MAY SHOW (the owner's rules, news.ts applyFacts): a story with no picture is not shown, and a story that needs a subscription is not shown. Both are read from the story's own page (pageFacts.ts), for the stories at the top of the tab first,
+// WHAT A CARD MAY SHOW (my rules, news.ts applyFacts): a story with no picture is not shown, and a story that needs a subscription is not shown. Both are read from the story's own page (pageFacts.ts), for the stories at the top of the tab first,
 // and further down the list only when too few stories are left.
 // HOW IT STAYS QUICK:
 //   * all feeds are asked AT THE SAME TIME, and one that has not answered in 3 seconds does not hold the others up: its last good answer is used (or it is left out and named) and it goes on loading in the background;
@@ -96,7 +96,7 @@ function tabOptions(lang: NewsTab) {
       /** the stories whose headline has been searched for in this build */
       const searched = new Set<string>();
       // Looks at the stories' pages, 30 at a time, as many rounds as the tab needs to fill itself (the pages already read are kept, so a rebuild looks only at what is new). A story that is still without a picture after its page has been
-      // looked at gets a second source: Bing News searched for its headline, a picture taken only from an item of the SAME headline (the owner's rule: a relevant picture or no story).
+      // looked at gets a second source: Bing News searched for its headline, a picture taken only from an item of the SAME headline (my rule: a relevant picture or no story).
       const fill = async (more: () => string[], lacking: () => Array<{ title: string; link: string; same: string[] }>, make: () => NewsData): Promise<NewsData> => {
         const until = Date.now() + 4000;
         let data: NewsData | null = null;

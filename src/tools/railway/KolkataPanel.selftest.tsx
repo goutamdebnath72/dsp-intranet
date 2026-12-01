@@ -1,6 +1,6 @@
 // Run (from the project root): npx tsx --tsconfig tsconfig.selftest.json src/tools/railway/KolkataPanel.selftest.tsx
 // Checks the third tab of the railway card, the Kolkata stations: the picker of the four stations with their counts, the express list and the violet list of local trains of the station chosen (times at the station, days, the reason a
-// train has no fare, the ₹ Fares button only where a fare is saved), the list of trains the owner's rule left out, the honest line about when the records were saved, the fare finder from the station, the search words that open the tab,
+// train has no fare, the ₹ Fares button only where a fare is saved), the list of trains my rule left out, the honest line about when the records were saved, the fare finder from the station, the search words that open the tab,
 // and that the routes read the Kolkata tables only for the four station codes. The sizes are checked too: nothing in the tab has a pixel width or a pixel text size, so it follows the reader's text size.
 import { readFileSync } from "node:fs";
 import React from "react";
@@ -46,7 +46,7 @@ const html = draw();
 const text = strip(html);
 
 // ---- the picker
-ok("the picker has four tabs in the owner's order, each with its code, its own name and its two counts", (html.match(/role="tab"/g) ?? []).length === 4 && /Howrah[\s\S]*Sealdah[\s\S]*Santragachi[\s\S]*Kolkata/.test(strip(html.slice(html.indexOf("data-kolkata-picker"), html.indexOf("data-station-panel")))) && /Howrah Junction/.test(text) && /Kolkata Chitpur/.test(text));
+ok("the picker has four tabs in my order, each with its code, its own name and its two counts", (html.match(/role="tab"/g) ?? []).length === 4 && /Howrah[\s\S]*Sealdah[\s\S]*Santragachi[\s\S]*Kolkata/.test(strip(html.slice(html.indexOf("data-kolkata-picker"), html.indexOf("data-station-panel")))) && /Howrah Junction/.test(text) && /Kolkata Chitpur/.test(text));
 ok("the station chosen is the selected tab (Howrah), the others are not, and only the selected one is in the tab order", /id="kolkata-station-HWH"[^>]*aria-selected="true"[^>]*tabindex="0"|aria-selected="true"[^>]*id="kolkata-station-HWH"/.test(html) && (html.match(/aria-selected="false"/g) ?? []).length === 3 && (html.match(/tabindex="-1"/g) ?? []).length >= 3);
 ok("each station's counts are on its card: Howrah 4 express and 2 local, Sealdah 1 express, Santragachi 1 express and no local", /data-station="HWH"[\s\S]*?<span class="tabular-nums">4<\/span> express[\s\S]*?<span class="tabular-nums">2<\/span> local/.test(html) && /data-station="SDAH"[\s\S]*?<span class="tabular-nums">1<\/span> express/.test(html) && /data-station="SRC"[\s\S]*?<span class="tabular-nums">1<\/span> express[\s\S]*?<span class="tabular-nums">0<\/span> local/.test(html), strip(html.slice(html.indexOf("data-kolkata-picker"), html.indexOf("data-station-panel"))));
 ok("the cards share the width and wrap by themselves (an auto-fit grid in rem), so a long name or a larger text size makes more rows and breaks nothing", /auto-fit,minmax\(min\(100%,9.5rem\),1fr\)/.test(html));

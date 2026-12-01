@@ -1,6 +1,6 @@
 // src/lib/live/pageFacts.ts
 //
-// WHAT A STORY'S OWN PAGE SAYS: ITS PICTURE, AND WHETHER IT IS FREE TO READ. The owner's rules: a story with no picture is not shown, and a story that needs a subscription is not shown. Both are read from the story's page while a tab is being built.
+// WHAT A STORY'S OWN PAGE SAYS: ITS PICTURE, AND WHETHER IT IS FREE TO READ. My rules: a story with no picture is not shown, and a story that needs a subscription is not shown. Both are read from the story's page while a tab is being built.
 //   THE PICTURE is the one the paper attaches (its og:image, what a link preview shows), taken from the page's <meta> tags.
 //   PAID is what the paper itself says, in the way papers tell search engines about a paywall: the page's structured data (JSON-LD) says `"isAccessibleForFree": false` (or "False"). Seen on 28 Nov 2026: The Hindu says it of every story I read, Mint and The Hindu
 //   BusinessLine of their premium ones only, Hindustan Times, Indian Express, NDTV and Times of India say true or nothing. A page that answers 401 or 402 (The Wall Street Journal's does) wants a login, so it is paid; an address that says it is a premium section

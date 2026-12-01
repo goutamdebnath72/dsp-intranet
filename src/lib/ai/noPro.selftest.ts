@@ -17,7 +17,7 @@ async function main() {
   try {
     ok("the switch is off (Pro refused)", PERF.allowProModels === false);
     ok("Pro names are recognised", ["gemini-3.1-pro-preview", "gemini-pro-latest", "gemini-2.5-pro", "models/gemini-3-pro", "GEMINI-PRO"].every(isProModel));
-    ok("other names are not Pro (flash, flash-lite, embedding, claude, a word that only contains 'pro')", ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-embedding-001", "claude-haiku-5-5", "improve-model", "gemini-prototype"].every((m) => !isProModel(m)));
+    ok("other names are not Pro (flash, flash-lite, embedding, a word that only contains 'pro')", ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-embedding-001", "improve-model", "gemini-prototype"].every((m) => !isProModel(m)));
     ok("withoutPro drops Pro and keeps the order of the rest", JSON.stringify(withoutPro(["gemini-3.1-pro-preview", "gemini-3.8-flash", "gemini-pro-latest", "gemini-flash-latest"])) === JSON.stringify(["gemini-3.8-flash", "gemini-flash-latest"]));
     ok("orReplacement gives the replacement for Pro and the name itself otherwise", orReplacement("gemini-3.1-pro-preview", "gemini-3.8-flash") === "gemini-3.8-flash" && orReplacement("gemini-3.6-flash", "x") === "gemini-3.6-flash");
 

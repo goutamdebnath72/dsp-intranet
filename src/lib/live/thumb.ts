@@ -1,8 +1,8 @@
 // src/lib/live/thumb.ts
 //
 // THE SMALL PICTURE OF A NEWS CARD. The feeds give a picture for most English and Hindi stories (and the business papers'), but at the size of the papers' own pages: 1200 to 1600 pixels wide, 100 to 400 KB each, for a box
-// that is 96 pixels wide on the card. Showing them as they are would put several megabytes on a screen of fifteen cards, which is the slowness the owner feared. So the browser never asks the paper for the picture: it asks THIS
-// intranet's route /api/live/thumb, which fetches the picture once, makes it 360 x 240 pixels (3:2, the shape of the pictures of the Bengali news page the owner pointed to; twice the 180 x 120 box, for sharp screens; the picture is cropped to the shape, never stretched) as a WebP of 8 to 20 KB, and says that it may be kept for a day by the browser and a week by the host's
+// that is 96 pixels wide on the card. Showing them as they are would put several megabytes on a screen of fifteen cards, which is the slowness I feared. So the browser never asks the paper for the picture: it asks THIS
+// intranet's route /api/live/thumb, which fetches the picture once, makes it 360 x 240 pixels (3:2, the shape of the pictures of the Bengali news page I pointed to; twice the 180 x 120 box, for sharp screens; the picture is cropped to the shape, never stretched) as a WebP of 8 to 20 KB, and says that it may be kept for a day by the browser and a week by the host's
 // shared cache: the first person to open a story's picture pays for the making (a fraction of a second, and the card's text is already on the screen), every later one gets 5 KB from the cache. The feed itself carries only the
 // picture's address, so the news answer is no slower for it.
 // This route fetches an address it was given, so it fetches ONLY from the hosts below (the image servers of the papers whose feeds I read), only over https, and nothing else: it cannot be used to reach an address inside a network
@@ -130,7 +130,7 @@ const REJECTED_MAX = 500;
 const STOCK_ADDRESS = /(?:^|[\/_.-])(?:generic|placeholder|dummy|no-?image|fallback|default-?image|default)(?:[\/_.-]|$)/i;
 const pathOf = (raw: string): string => { try { return new URL(raw).pathname; } catch { return ""; } };
 
-/** The owner's rule: no relevant picture, no story. A picture found to be a logo or a flat graphic (photoHash.ts looksLikeLogo: a paper's own logo that an image search gave for its story) is no picture: from now on usableImage says no to it. */
+/** My rule: no relevant picture, no story. A picture found to be a logo or a flat graphic (photoHash.ts looksLikeLogo: a paper's own logo that an image search gave for its story) is no picture: from now on usableImage says no to it. */
 export function rejectPicture(image: string): void {
   if (REJECTED.size >= REJECTED_MAX) REJECTED.delete(REJECTED.keys().next().value as string);
   REJECTED.add(pictureKey(image));

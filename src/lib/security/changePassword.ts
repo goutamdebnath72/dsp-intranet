@@ -3,7 +3,7 @@
 // A person changes his own password (pure: the database, bcrypt, the lock, the clock and the one-time code are given by the caller, so I can test every rule without any of them).
 //   who:        the SIGN-IN's ticket only (the route reads it from the session; nothing the browser says about who it is counts)
 //   proof:      the current password, checked with bcrypt; wrong ones are counted and, after 5 in 15 minutes, refused outright (so a borrowed, unlocked screen cannot be used to learn the password)
-//   the HOD:    during the DEVELOPMENT phase the password of the HOD of C&IT is known to two people, the HOD and the developer, and is NOT changed here (set with scripts/set-user-password.ts). When the app goes
+//   the HOD:    during the DEVELOPMENT phase the password of the HOD of C&IT is known to two people, the HOD and me, and is NOT changed here (set with scripts/set-user-password.ts). When the app goes
 //               into production (APP_PHASE=production on the host) the HOD changes his own like everybody else, to what he chooses, and nobody else need know it.
 //   the new one: at least 8 characters, not the current or any of the last 5, not the ticket number, not the SAIL P.No. (the first password of everybody, which many people know), not one character repeated.
 //   the life:   valid 180 days; when it has run out the window comes up by itself after sign-in, with the days in the message (src/lib/security/passwordPolicy.ts).

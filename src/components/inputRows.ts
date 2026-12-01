@@ -1,6 +1,6 @@
 // src/components/inputRows.ts
 //
-// HOW TALL THE SEARCH BOX IS (my rule, 27 Nov 2026, from the owner). The box has a default height of THREE lines, whatever is typed in it. The room of a window is the room of its result, though: when a result is so long that it
+// HOW TALL THE SEARCH BOX IS (my rule, 27 Nov 2026). The box has a default height of THREE lines, whatever is typed in it. The room of a window is the room of its result, though: when a result is so long that it
 // needs a scroll bar and the choices under the box have gone to make room (useResultRoom.ts), the box is no use at three lines when the question is one line, so it gives the empty lines back: it takes exactly the lines the question
 // has (one, two, three ...), up to SIX, after which it scrolls inside. With no such result (the empty window, a prompt, a small answer that fits) it stays at its default, three lines, or the question's own lines when there are more.
 // The line count is the number of lines the question really takes in the box, wrapped lines included, so it follows the width of the window and the size of the text.

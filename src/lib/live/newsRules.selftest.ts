@@ -1,5 +1,5 @@
 // Run (from the project root): npx tsx --tsconfig tsconfig.selftest.json src/lib/live/newsRules.selftest.ts
-// This tests the owner's rules for what a card may show, as the tab builders apply them (news.ts applyFacts): a story with no picture is not shown; a story its paper marks as paid is not shown; with two exceptions (priority news, and the Steel tab's pictures).
+// This tests my rules for what a card may show, as the tab builders apply them (news.ts applyFacts): a story with no picture is not shown; a story its paper marks as paid is not shown; with two exceptions (priority news, and the Steel tab's pictures).
 // Also the new sources (the news sitemaps of Bartaman and Ei Samay, saved as they were on 28 Nov 2026), Bing's pictures for the papers that refuse to be read, and which stories' pages are looked at next.
 import { readFileSync } from "node:fs";
 import { DateTime } from "luxon";

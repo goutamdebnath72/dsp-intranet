@@ -122,14 +122,14 @@ export const READ_OF = (tab: NewsTab): Array<{ name: string; url: string; home?:
 const hintsOf = (lang: NewsLang, texts: Array<string | null> | undefined): PictureHint[] => (texts ?? []).slice(NEWS_SOURCES[lang].length).flatMap((t) => (t ? parseBingPictures(t) : []));
 
 /**
- * THE OWNER'S TWO RULES FOR WHAT A CARD MAY SHOW, WITHOUT EXCEPTION, IN EVERY TAB (the Steel tab and the priority news too). (1) A story with no picture is not shown. (2) A story that needs a subscription is not shown.
+ * MY TWO RULES FOR WHAT A CARD MAY SHOW, WITHOUT EXCEPTION, IN EVERY TAB (the Steel tab and the priority news too). (1) A story with no picture is not shown. (2) A story that needs a subscription is not shown.
  * Both are decided from the story's own page (src/lib/live/pageFacts.ts). The picture is looked for in this order: the feed's own; the paper's own page; a story of the same headline in the picture helpers' feeds; and, for a story still without one, Bing News searched
  * for that very headline (pictureByHeadline), accepted only when an item has the SAME headline, so that the picture is relevant or there is none. No picture after all of that: the story is discarded.
  */
 export const PICTURE_REQUIRED = true;
 export const PAID_STORIES_SHOWN = false;
 
-/** What the owner's rules leave of a list: a story the paper marks as paid goes; a story with no picture goes (a priority story too); a story that has not been looked at keeps what its feed gave. */
+/** What my rules leave of a list: a story the paper marks as paid goes; a story with no picture goes (a priority story too); a story that has not been looked at keeps what its feed gave. */
 export function applyFacts<T extends FeedItem>(items: T[], facts: ReadonlyMap<string, PageFacts> | undefined, opts: { requirePicture: boolean } = { requirePicture: PICTURE_REQUIRED }): T[] {
   // no facts at all (the pages were not asked: a test, or a caller that wants the plain list): the list as it is
   if (!facts) return items;
@@ -229,7 +229,7 @@ function languagePool(lang: NewsLang, texts: Array<string | null>, now: DateTime
   // A paper read in several sections is named once, and I call it "not answering" only when none of its sections answered.
   for (const s of sources) if (!used.includes(s.name) && !failed.includes(s.name)) failed.push(s.name);
   if (!feeds.length) return { merged: [], used, failed };
-  // the picture of a story the feed gave none: Bing's, where Bing has the same story; then the owner's rules (no picture, or paid: not shown)
+  // the picture of a story the feed gave none: Bing's, where Bing has the same story; then my rules (no picture, or paid: not shown)
   const merged = mergeFeeds(feeds, 400, now, 36, weights);
   return { merged: facts ? onePerPicture(applyFacts(attachPictures(merged, hintsOf(lang, texts)), facts)) : merged, used, failed };
 }
@@ -293,7 +293,7 @@ function buildBusiness(texts: Array<string | null>, now: DateTime, limit: number
   // A real record is told by many papers: a story is taken when two or more papers carry it, or when one of the four business papers does (a single other paper's claim is not enough: a news search brings in much that is old or wrong).
   const business = new Set(BUSINESS_SOURCES.map((s) => s.name));
   const block = newestFirst(mergeFeeds([dated], 400, now, 36).filter((i) => (i.also?.length ?? 0) >= 1 || business.has(i.source)), (i) => i.publishedAt).slice(0, PRIORITY_CAP).map((i) => ({ ...i, flag: { kind: "record" as const, scope: "india" as const } }));
-  // (a paper's own premium or subscriber stories, and a story with no picture, are left out: the owner's rules)
+  // (a paper's own premium or subscriber stories, and a story with no picture, are left out: my rules)
   const general = feeds.some((f) => f.length) ? newestFirst(onePerPicture(applyFacts(mergeFeeds(feeds.filter((f) => f.length), 400, now, 36), facts)).slice(0, limit), (i) => i.publishedAt) : [];
   if (!used.length && !block.length) throw new Error("None of the news feeds answered.");
   return { lang: "biz", items: [...block, ...general], used, failed };
@@ -367,7 +367,7 @@ export function needPictures(tab: NewsTab, textsByLang: Partial<Record<NewsLang,
 }
 
 /**
- * Is this a news answer that may be taken from the database and shown? It must be the shape written AND honour the owner's rule that every story has a picture (a copy saved by an older build, with stories that have none, is not taken: the tab is
+ * Is this a news answer that may be taken from the database and shown? It must be the shape written AND honour my rule that every story has a picture (a copy saved by an older build, with stories that have none, is not taken: the tab is
  * made again instead). Used when a server starts empty and seeds a tab from its saved copy (envelope.ts seedFromSaved).
  */
 export function looksLikeNewsAnswer(x: unknown): x is NewsData {

@@ -8,7 +8,7 @@
  * fails when a size has no rule (an unlisted size would simply not grow).
  */
 .omni-scale {
-  /* step 66b (owner, 1 Nov 2026: "reduce the font size of all kind of texts in the omnibar modal by 1 point, all texts are looking a bit awkwardly larger"): every size below, and the line height that goes with it,
+  /* step 66b (my words, 1 Nov 2026: "reduce the font size of all kind of texts in the omnibar modal by 1 point, all texts are looking a bit awkwardly larger"): every size below, and the line height that goes with it,
    * is ONE POINT smaller. This is the only place the amount is written: change it here. */
   --omni-shrink: 1pt;
   font-size: calc(1rem * var(--omni-k, 1) - var(--omni-shrink, 1pt));

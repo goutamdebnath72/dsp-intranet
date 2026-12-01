@@ -82,7 +82,7 @@ const hit = (id: number) => ({ id });
     await hybridWithFallback(async () => { throw timeoutErr(); }, async () => { throw new Error("title search failed too"); }, quiet).catch((e) => { err = e; });
     check("if the title fallback itself throws, that error comes out (never a silent empty answer)", (err as Error)?.message === "title search failed too");
   }
-  // 10. The failure is logged for the developer
+  // 10. The failure is logged for me
   {
     const logged: string[] = [];
     await hybridWithFallback(async () => { throw timeoutErr(); }, async () => [hit(1)], { delayMs: 1, log: (m) => logged.push(m) });

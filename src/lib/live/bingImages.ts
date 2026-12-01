@@ -44,7 +44,7 @@ export function parseBingPictures(xml: string): PictureHint[] {
 const bare = (t: string) => titleKey(t.replace(/[.\u2026]+\s*$/, ""));
 
 /**
- * Is the hint the SAME headline: the picture of one story must never be put on another (the owner wants a picture that is 100% relevant or none). So this is strict: the same words (one headline the beginning of the other, because Bing cuts a long headline with "..."),
+ * Is the hint the SAME headline: the picture of one story must never be put on another (I want a picture that is 100% relevant or none). So this is strict: the same words (one headline the beginning of the other, because Bing cuts a long headline with "..."),
  * or at least four words in which 85% of the shorter headline's words are shared and the figures do not disagree. Two stories of one company or one sector ("SAIL vs Jindal Steel: stocks compared", "Tata Steel, JSW, SAIL: fresh targets") are NOT the same.
  */
 export function sameHeadline(a: string, b: string): boolean {

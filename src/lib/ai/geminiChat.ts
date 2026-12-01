@@ -18,8 +18,7 @@
 // The details go to the server log, and the caller gets a short safe sentence.
 
 import { PERF } from "@/lib/perf/switches";
-import { claudeCall, isClaudeModel } from "./claudeChat";
-import { withoutPro, modelAllowed } from "./noPro"; // my rule, no Pro models (23 Nov 2026) // models named "claude-..." go to Anthropic // which models write and check an Executive Deep Search briefing
+import { withoutPro, modelAllowed } from "./noPro"; // my rule, no Pro models (23 Nov 2026) // which models write and check an Executive Deep Search briefing
 import { traceModelCall } from "../search/frontPathTrace";
 
 export type ThinkingLevel = "minimal" | "low" | "medium" | "high";
@@ -163,7 +162,7 @@ export async function geminiGenerate(prompt: string, req: GeminiRequest): Promis
 
 async function geminiGenerateOnce(prompt: string, req: GeminiRequest): Promise<GeminiReply> {
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey && !req.models.some(isClaudeModel)) throw new GeminiError("The AI service is not configured (GEMINI_API_KEY missing).", { retryable: false });
+  if (!apiKey) throw new GeminiError("The AI service is not configured (GEMINI_API_KEY missing).", { retryable: false });
 
   const models = withoutPro(req.models.filter((m, i, a) => m && a.indexOf(m) === i), `geminiGenerate ${req.label || ""}`.trim());
   if (models.length === 0) throw new GeminiError("The AI service has no allowed model for this request (Pro models are refused).", { retryable: false });
@@ -173,25 +172,7 @@ async function geminiGenerateOnce(prompt: string, req: GeminiRequest): Promise<G
   let last: GeminiError | null = null;
 
   for (const model of models) {
-    // I call a Claude model (name starts with "claude") through src/lib/ai/claudeChat.ts; a failure that another model might survive moves on to the next one in the chain.
-    if (isClaudeModel(model)) {
-      const remainingC = deadline - Date.now();
-      if (remainingC < 1500) throw last ?? new GeminiError("The AI service took too long to answer. Please try again.", { retryable: true });
-      const startedC = Date.now();
-      try {
-        const r = await claudeCall(model, prompt, req, Math.min(attemptMs, remainingC));
-        traceModelCall({ model, ...r.usage, ms: Date.now() - startedC });
-        if (req.onUsage) req.onUsage(r.usage);
-        return r;
-      } catch (e: any) {
-        if (!(e instanceof GeminiError)) throw e;
-        console.warn(`[${label}] ${e.detail || e.message}`);
-        if (!e.retryable) throw e;
-        last = e;
-        continue;
-      }
-    }
-    if (!apiKey) { last ??= new GeminiError("The AI service is not configured (GEMINI_API_KEY missing).", { retryable: false }); continue; } // Only a Gemini model needs the key; a Claude one before it did not.
+    if (!apiKey) { last ??= new GeminiError("The AI service is not configured (GEMINI_API_KEY missing).", { retryable: false }); continue; }
     for (const withThinking of [true, false]) {
       const remaining = deadline - Date.now();
       if (remaining < 1500) {

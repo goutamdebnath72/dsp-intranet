@@ -93,7 +93,7 @@
       <a class="brand" href="#/"><span class="mark">DSP</span><span>Developer Reference<small>Durgapur Steel Plant · C&amp;IT intranet</small></span></a>
       <span class="grow"></span>
       <button class="searchbtn" id="open-search" aria-label="Search the reference">${icon("search")}<span class="t">Search files, functions, routes, tables…</span><kbd>⌘K</kbd></button>
-      <span class="pill" id="buildpill"></span>
+      <button type="button" class="pill" id="buildpill"></button>
       <button class="iconbtn" id="theme" aria-label="Switch theme"></button>
     </header>
     <div class="shell"><nav class="side" id="side"></nav><main class="main" id="main"></main></div>
@@ -246,7 +246,7 @@
 
   // ------------------------------------------------------------------------------------------------ pages
   function countUp(el, to) { const t0 = performance.now(); const d = 900; const step = (t) => { const k = Math.min(1, (t - t0) / d); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
-  const footer = () => `<div class="foot"><span>Generated ${esc(new Date(IDX.meta.generated).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }))} from commit ${esc(IDX.meta.commit || "?")} (${esc(IDX.meta.branch || "")})</span>${IDX.meta.stamps ? `<span data-stamps>Code last modified ${esc(IDX.meta.stamps.codebase)} · user manual last updated ${esc(IDX.meta.stamps.userManual)}</span>` : ""}<span>Everything here is read from the code, its comments and its self-tests: <span class="mono">npm run docs:api</span> builds it again.</span></div>`;
+  const footer = () => `<div class="foot"><span>Built ${esc(new Date(IDX.meta.generated).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Kolkata" }))} IST from the code of git commit <span class="mono">${esc(IDX.meta.commit || "?")}</span> on ${esc(IDX.meta.branch || "")}${IDX.meta.subject ? ` (\u201c${esc(IDX.meta.subject)}\u201d)` : ""}${IDX.meta.dirty ? ", plus files edited after that commit" : ""}</span>${IDX.meta.stamps ? `<span data-stamps>Code last modified ${esc(IDX.meta.stamps.codebase)} · user manual last updated ${esc(IDX.meta.stamps.userManual)}</span>` : ""}<span>Everything here is read from the code, its comments and its self-tests: <span class="mono">npm run docs:api</span> builds it again.</span></div>`;
 
   function pageHome() {
     const m = IDX.meta;
@@ -461,7 +461,13 @@
     for (const p of IDX.packages) PKGS.set(p.id, p);
     SEARCH = IDX.search;
     for (const e of SEARCH) if (e[5] && e[1] !== "file" && e[1] !== "route" && e[1] !== "entity" && e[1] !== "switch") { if (!SYMS.has(e[0])) SYMS.set(e[0], []); SYMS.get(e[0]).push(e); }
-    $("#buildpill").textContent = `${IDX.meta.commit || "build"} · ${new Date(IDX.meta.generated).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`;
+    { // the build pill: WHICH VERSION OF THE CODE this reference describes, in words, with the commit to check out
+      const mt = IDX.meta, when = new Date(mt.generated).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST";
+      const pill = $("#buildpill");
+      pill.textContent = mt.commit ? `Code version ${mt.commit}${mt.dirty ? " + edits" : ""} · built ${new Date(mt.generated).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" })}` : `Built ${when}`;
+      pill.title = `This reference was built on ${when}.${mt.commit ? ` It describes the code of git commit ${mt.commit}${mt.subject ? ` ("${mt.subject}")` : ""} on the branch ${mt.branch || "?"}. To see exactly that code: git checkout ${mt.commit}.${mt.dirty ? " Some files had been edited after that commit, so the reference can show a little more than the commit holds." : ""}` : ""} Code changed after the build is not in it until npm run docs:api is run again. Click to copy the commit.`;
+      if (mt.commit) pill.dataset.copy = mt.commit;
+    }
     sidebar();
     paletteEvents();
     document.addEventListener("click", (e) => { const j = e.target.closest("[data-jump]"); if (j) { e.preventDefault(); jumpTo(j.dataset.jump); history.replaceState(null, "", location.hash.split("/").slice(0, 3).join("/")); } });

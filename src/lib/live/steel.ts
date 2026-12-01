@@ -1,7 +1,7 @@
 // src/lib/live/steel.ts
 //
-// STEEL NEWS, ON A TAB OF ITS OWN. The owner's rule: any news of SAIL or any of its units, or of any other steel plant, is hunted for in every paper of India, well known or little known, English or Hindi. (It was first the top block of the Business tab; it
-// was 64 stories in 48 hours, far more than ten or fifteen a day, so on 27 Nov the owner had it moved to a tab of its own, and the Business tab went back to the business papers' own stories, share-price news included.)
+// STEEL NEWS, ON A TAB OF ITS OWN. My rule: any news of SAIL or any of its units, or of any other steel plant, is hunted for in every paper of India, well known or little known, English or Hindi. (It was first the top block of the Business tab; it
+// was 64 stories in 48 hours, far more than ten or fifteen a day, so on 27 Nov I had it moved to a tab of its own, and the Business tab went back to the business papers' own stories, share-price news included.)
 // No one paper's feed can do that, so I ask two public news SEARCHES instead (Google News and Bing News each gather the stories of thousands of publishers) with a fixed set of steel questions, in English and in Hindi, and I keep a story
 // only when its own headline is about steel (isSteelStory). I take headline, paper, time and link only, as everywhere else; the reader goes to the paper's page.
 // A steel story stays for 48 hours after it was reported; the newest is at the top, and as it gets older it sinks, until it leaves. Share-price news of a steel company is steel news: many professionals follow it, so I do not filter it out. Pure: the feeds' texts in, the stories out (tested on saved slices of the real searches).

@@ -1,15 +1,15 @@
 // src/lib/live/kolkataView.ts
 //
 // WHAT THE KOLKATA TAB SHOWS (pure: the catalogue rows and the saved fares are handed in; no request, no database). The tab is the third set of the paid RailRadar month (kolkataSet.ts, kolkataStore.ts): the trains that
-// START at Howrah (HWH), Sealdah (SDAH), Santragachi (SRC) or Kolkata (KOAA) and go over neither Durgapur nor Asansol. The owner added one more rule when he asked for this screen, and I apply it here, to what is saved:
+// START at Howrah (HWH), Sealdah (SDAH), Santragachi (SRC) or Kolkata (KOAA) and go over neither Durgapur nor Asansol. I added one more rule when I asked for this screen, and I apply it here, to what is saved:
 //   * a train of one of the four must NOT touch any OTHER of the four, whether it stops there or only passes: a Howrah train that goes through Santragachi is not a Howrah train for this tab.
 // I know what a train touches from two things that are saved: `touches` (the boards of the four stations it is on, halts and pass-throughs alike: RailRadar's boards with includeIntermediate) and its halts. The trains that are
-// left out are kept in a list with the reason (the other station it touches), so that the owner can see what the rule removed, and nothing is hidden without being counted.
+// left out are kept in a list with the reason (the other station it touches), so that I can see what the rule removed, and nothing is hidden without being counted.
 // The times are the times AT THE STARTING STATION, and the days are the days it leaves there (the train starts here, so nothing is moved on by a day). Nothing is guessed: a train whose first halt has no readable departure is not
 // drawn, and a train with no fare says why (the reservation system does not sell it, or it sold none, or it was not collected).
 import { DAYS, labelOf, type Day, type Train } from "./railway";
 
-/** The four starting stations, in the order the owner named them. `name` is the short name used in words, `full` the station's own name. */
+/** The four starting stations, in the order I named them. `name` is the short name used in words, `full` the station's own name. */
 export const STARTS = [
   { code: "HWH", name: "Howrah", full: "Howrah Junction" },
   { code: "SDAH", name: "Sealdah", full: "Sealdah" },
@@ -80,7 +80,7 @@ export function alsoTouches(r: Pick<KolRow, "from" | "touches" | "halts">): Star
   return STARTS.map((s) => s.code).filter((c) => c !== r.from && (r.touches.includes(c) || r.halts.some((h) => h.code === c)));
 }
 
-/** Is the row a train of the set that starts at one of the four (the set's own rule, kolkataSet.ts; the owner's new rule is `alsoTouches`)? */
+/** Is the row a train of the set that starts at one of the four (the set's own rule, kolkataSet.ts; my new rule is `alsoTouches`)? */
 export const startsHere = (r: Pick<KolRow, "inSet" | "from"> & { halts: Array<{ code: string }> }): boolean => r.inSet && isStartCode(r.from) && r.halts.length > 0 && r.halts[0].code === r.from;
 
 /** The row as a train of the card: its departure at its starting station, its days, its kind. Null when it cannot be drawn (no readable departure, no readable day). */
