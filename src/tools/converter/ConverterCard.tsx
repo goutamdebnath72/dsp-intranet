@@ -13,6 +13,7 @@ import type { Rates } from "./currency";
 import { CONV_KINDS, ENGINE_UNITS, KIND_NAMES, boxNumber, compute, defaultPair, engineRows, optionsFor, plainNumber, type ConvKind } from "./converterModel";
 import { num } from "@/lib/tools/money";
 import { CopyButton } from "@/components/tools/toolAtoms";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 import { ToolSelect, fitSize, type Tone } from "@/components/tools/toolKit";
 import { UsdInrTrendCard, isUsdInr } from "./UsdInrTrend";
 import { RatesSource } from "./RatesSource";
@@ -162,7 +163,7 @@ export function ConverterCard({ start, rates, ratesState, tone = "sky" }: { star
                   {rightText && !waiting && <CopyButton dark text={rightText} />}
                 </div>
                 {waiting ? (
-                  <div className="py-1 text-3xl font-extrabold leading-tight text-white/50" aria-live="polite">{ratesState === "error" ? "—" : <span className="inline-block animate-pulse">…</span>}</div>
+                  <div className="py-1 text-3xl font-extrabold leading-tight text-white/50" aria-live="polite">{ratesState === "error" ? "—" : <LoadingMessage compact label="Fetching today's exchange rates" className="justify-start py-0 text-2xl text-white/60" />}</div>
                 ) : (
                   <BigInput dark label="Result" value={rightText} onChange={(x) => { setTyped(x); setSide("right"); }} />
                 )}
@@ -173,7 +174,7 @@ export function ConverterCard({ start, rates, ratesState, tone = "sky" }: { star
             </div>
           </div>
 
-          {!info && kind === "currency" && <p className="mt-3 text-sm text-slate-600">{ratesState === "error" ? "Exchange rates cannot be fetched right now. Please try again in a little while." : "Fetching today's exchange rates…"}</p>}
+          {!info && kind === "currency" && <p className="mt-3 text-sm text-slate-600">{ratesState === "error" ? "Exchange rates cannot be fetched right now. Please try again in a little while." : <LoadingMessage compact label="Fetching today's exchange rates" className="justify-start" />}</p>}
           {info?.notes.map((n) => (
             <p key={n} className="mt-2 flex items-start gap-2 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 px-3 py-2 text-xs leading-snug text-amber-900"><Info size={14} className="mt-0.5 shrink-0" />{kind === "currency" ? `${info.formula}. ` : "Note: "}{n}{n.endsWith(".") ? "" : "."}</p>
           ))}

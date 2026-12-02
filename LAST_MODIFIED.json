@@ -1,18 +1,18 @@
 {
   "note": "When the code, the user manual and the developer reference (API doc) were last changed. Written by scripts/stamp.mjs (npm run stamp); read it with npm run stamp:show. Times are Indian time.",
   "codebase": {
-    "modified": "2026-12-01T14:38:42.891Z",
-    "text": "1 Dec 2026, 8:08 PM IST",
+    "modified": "2026-12-02T07:20:04.512Z",
+    "text": "2 Dec 2026, 12:50 PM IST",
     "latest": "STATUS.md"
   },
   "userManual": {
-    "modified": "2026-11-30T12:57:24.593Z",
-    "text": "30 Nov 2026, 6:27 PM IST",
+    "modified": "2026-12-02T07:19:45.480Z",
+    "text": "2 Dec 2026, 12:49 PM IST",
     "latest": "src/components/HelpManualModal.tsx"
   },
   "apiDoc": {
-    "modified": "2026-12-01T14:38:57.253Z",
-    "text": "1 Dec 2026, 8:08 PM IST",
+    "modified": "2026-12-02T07:20:06.409Z",
+    "text": "2 Dec 2026, 12:50 PM IST",
     "latest": "developer-docs/ (built by npm run docs:api)"
   }
 }

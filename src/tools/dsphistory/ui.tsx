@@ -8,11 +8,12 @@ import dynamic from "next/dynamic";
 import React from "react";
 import { Landmark } from "lucide-react";
 import { type TopicUi } from "@/tools/uiTypes";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 import type { DspHistoryTab } from "@/tools/dsphistory/DspHistoryCard";
 
 const DspHistoryCard = dynamic(() => import("@/tools/dsphistory/DspHistoryCard").then((m) => m.DspHistoryCard), {
   ssr: false,
-  loading: () => <div className="h-40 animate-pulse rounded-2xl bg-gradient-to-r from-slate-100 via-slate-50 to-slate-100" aria-busy="true" aria-label="Loading the story of the Durgapur Steel Plant" />,
+  loading: () => <LoadingMessage label="Loading the story of the Durgapur Steel Plant" />,
 });
 
 /** "heads|" gives the tab (the part before the bar); anything else is the story tab. */

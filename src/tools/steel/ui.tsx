@@ -8,11 +8,12 @@ import dynamic from "next/dynamic";
 import React from "react";
 import { Factory } from "lucide-react";
 import { type TopicUi } from "@/tools/uiTypes";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 import type { SteelTab } from "@/tools/steel/SteelCard";
 
 const SteelCard = dynamic(() => import("@/tools/steel/SteelCard").then((m) => m.SteelCard), {
   ssr: false,
-  loading: () => <div className="h-40 animate-pulse rounded-2xl bg-gradient-to-r from-slate-100 via-slate-50 to-slate-100" aria-busy="true" aria-label="Loading the steel card" />,
+  loading: () => <LoadingMessage label="Loading the steel card" />,
 });
 
 /** Reads the tab from `lang`: "companies|" gives the tab named by the part before the bar, and anything else opens the prices tab */

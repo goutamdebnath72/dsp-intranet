@@ -699,6 +699,13 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
                     inflation; CPI: Combined, Urban, Rural, and the State; Inflation: 1, 3, 5 and 10 years) change the view without a new search.
                   </li>
                   <li>
+                    <strong>While a card is loading</strong> it shows{" "}
+                    <strong>Loading . . .</strong> in the middle of the empty
+                    space, the three dots hopping up and down. Some cards take
+                    a few seconds (the news, for one); the figures appear in
+                    its place as soon as they arrive.
+                  </li>
+                  <li>
                     <strong>Charts:</strong> hover (or touch) a column for its
                     exact value. A one-year chart starts on today&rsquo;s
                     date a year back.

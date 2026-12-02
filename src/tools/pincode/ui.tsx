@@ -8,11 +8,12 @@ import React from "react";
 import dynamic from "next/dynamic";
 import { MapPinned } from "lucide-react";
 import { type TopicUi } from "@/tools/uiTypes";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 import type { PincodeTab } from "@/tools/pincode/PincodeCard";
 
 const PincodeCard = dynamic(() => import("@/tools/pincode/PincodeCard").then((m) => m.PincodeCard), {
   ssr: false,
-  loading: () => <div className="h-40 animate-pulse rounded-2xl bg-gradient-to-r from-slate-100 via-slate-50 to-slate-100" aria-busy="true" aria-label="Loading the Durgapur areas" />,
+  loading: () => <LoadingMessage label="Loading the Durgapur areas" />,
 });
 
 /** Reads a lang such as "wards|ward 22" into the tab and what to look for */

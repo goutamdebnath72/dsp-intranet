@@ -7,8 +7,9 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Loader2, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useLive } from "@/hooks/useLive";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 import { ToolSelect, type SelectOption } from "@/components/tools/toolKit";
 import { cheapest, type FindAnswer, type FindTrain, type StopsAnswer } from "@/lib/live/fareFind";
 import { daysChip, type Moment } from "@/lib/live/railway";
@@ -91,7 +92,7 @@ function FinderOpen({ now, onlyToday, specials, from }: { now: Moment; onlyToday
   const options: SelectOption[] = useMemo(() => (stops.env?.data.stops ?? []).map((s) => ({ id: s.code, label: stationLabel(s.code, s.name).name, hint: `${s.code} · ${s.trains} train${s.trains === 1 ? "" : "s"}` })), [stops.env]);
   return (
     <div className="mt-3 min-w-0 max-w-full">
-      {stops.state === "loading" && <p className="flex items-center gap-2 text-xs text-slate-600" aria-busy="true"><Loader2 size={14} className="animate-spin" aria-hidden="true" /> Loading the stations…</p>}
+      {stops.state === "loading" && <LoadingMessage compact label="Loading the stations" />}
       {stops.state === "error" && <p className="rounded-lg border border-dashed border-slate-300 bg-white/70 px-3 py-2 text-xs text-slate-700">{stops.error || "The stations could not be listed."} <button type="button" onClick={stops.reload} className="ml-1 font-bold text-slate-800 underline">Try again</button></p>}
       {options.length > 0 && (
         <>
@@ -105,7 +106,7 @@ function FinderOpen({ now, onlyToday, specials, from }: { now: Moment; onlyToday
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Order the trains">
             {(["time", "price"] as const).map((k) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)} className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${sort === k ? "border-rose-400 bg-rose-600 text-white" : "border-slate-200 bg-white text-slate-600 hover:border-rose-300"}`}>{k === "time" ? `By time at ${originName(from)}` : "Cheapest first"}</button>)}
           </div>
-          {res.state === "loading" && <p className="mt-2 flex items-center gap-2 text-xs text-slate-600" aria-busy="true"><Loader2 size={14} className="animate-spin" aria-hidden="true" /> Finding the trains…</p>}
+          {res.state === "loading" && <LoadingMessage compact label="Finding the trains" />}
           {res.state === "error" && <p className="mt-2 rounded-lg border border-dashed border-slate-300 bg-white/70 px-3 py-2 text-xs text-slate-700">{res.error || "No fares could be shown."}</p>}
           {res.state === "ok" && res.env && res.env.data.stop.code === to && <FindResults answer={res.env.data} now={now} onlyToday={onlyToday} specials={specials} sort={sort} from={from} />}
         </div>

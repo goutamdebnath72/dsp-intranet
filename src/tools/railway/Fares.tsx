@@ -6,9 +6,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { AlertTriangle, Loader2 } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import { DateTime } from "luxon";
 import { useLive } from "@/hooks/useLive";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 import { CLASSES, LOCAL_CLASS, type FareSet } from "@/lib/live/fare";
 import type { FareAnswer, LegsAnswer } from "@/lib/live/fareService";
 import { ORDINARY_SOURCE } from "@/lib/live/ordinaryFare";
@@ -204,7 +205,7 @@ export function LegsBox({ number, from = "DGR" }: { number: string; from?: FareF
   const { state, env, error, reload } = useLive<LegsAnswer>(`/api/live/railway-fare-legs?train=${number}${fromQuery(from)}`, true);
   return (
     <div className="mt-2 min-w-0 max-w-full" data-legs-box>
-      {state === "loading" && <p className="flex items-center gap-2 text-xs text-slate-600" aria-busy="true"><Loader2 size={14} className="animate-spin" aria-hidden="true" /> Loading the fares to every stop…</p>}
+      {state === "loading" && <LoadingMessage compact label="Loading the fares to every stop" />}
       {state === "error" && <p className="rounded-lg border border-dashed border-slate-300 bg-white/70 px-3 py-2 text-xs text-slate-700">{error || "The fares to the stops could not be shown."} <button type="button" onClick={reload} className="ml-1 font-bold text-slate-800 underline">Try again</button></p>}
       {env && <><LegsTable answer={env.data} from={from} /><FareSource reservation={!env.data.hint} table={env.data.hint} /></>}
     </div>
@@ -216,7 +217,7 @@ export function FareBox({ number, local = false, from = "DGR" }: { number: strin
   const { state, env, error, reload } = useLive<FareAnswer>(`/api/live/railway-fare?train=${number}${fromQuery(from)}`, true);
   return (
     <div className="mt-2 min-w-0 max-w-full rounded-xl border border-slate-200 bg-slate-50/80 p-3" data-fare-box role="region" aria-label={`Fares of train ${number}`}>
-      {state === "loading" && <p className="flex items-center gap-2 text-xs text-slate-600" aria-busy="true"><Loader2 size={14} className="animate-spin" aria-hidden="true" /> Asking the railway&apos;s reservation system for the fares…</p>}
+      {state === "loading" && <LoadingMessage compact label="Asking the railway's reservation system for the fares" />}
       {state === "error" && (
         <div className="flex items-start gap-2 text-xs text-amber-900">
           <AlertTriangle size={14} className="mt-0.5 shrink-0" aria-hidden="true" />

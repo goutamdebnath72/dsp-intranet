@@ -10,6 +10,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "framer-motion";
 import { BookOpen, LogIn } from "lucide-react";
@@ -63,7 +64,7 @@ export function DocViewerView({ open: o, state, page, total, onPage, onClose, on
           {state !== "ready" && (
             <div className="flex h-full items-center justify-center p-6">
               <div role={state === "checking" ? "status" : "alert"} data-doc-state={state} className="max-w-md rounded-2xl bg-white p-6 text-center text-sm text-slate-700 shadow-2xl">
-                {state === "checking" && <p className="font-semibold">Opening the document...</p>}
+                {state === "checking" && <LoadingMessage compact label="Opening the document" />}
                 {state === "signin" && (
                   <>
                     <p className="font-semibold text-slate-900">Sign in to read this document.</p>

@@ -13,6 +13,8 @@ import React, { useState } from "react";
 import { AlertTriangle, ExternalLink } from "lucide-react";
 import { DateTime } from "luxon";
 import { useLive } from "@/hooks/useLive";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
+import { SourceLine } from "@/components/tools/live/LivePieces";
 import { NTES_URL, RAILRADAR_SITE, filterTrains, type Moment, type Train } from "@/lib/live/railway";
 import { durationText, STARTS, type FareState, type KolkataAnswer, type KolStation, type KolTrain, type StartCode } from "@/lib/live/kolkataView";
 import { Column, Switch } from "./RailwayCard";
@@ -110,10 +112,6 @@ export function LeftOutList({ data }: { data: KolkataAnswer }) {
   );
 }
 
-function Skeleton() {
-  return <div className="grid gap-3 sm:grid-cols-2" aria-busy="true" aria-label="Fetching the trains of the station">{[0, 1].map((i) => <div key={i} className="h-24 animate-pulse rounded-2xl bg-gradient-to-r from-slate-100 via-slate-50 to-slate-100" />)}</div>;
-}
-
 export function KolkataBody({ data, station, onStation, now, busy = false, todayOnly = false, specials = true }: { data: KolkataAnswer; station: StartCode; onStation: (c: StartCode) => void; now: Moment; busy?: boolean; todayOnly?: boolean; specials?: boolean }) {
   const [onlyToday, setOnlyToday] = useState(todayOnly);
   const [withSpecials, setWithSpecials] = useState(specials);
@@ -130,7 +128,7 @@ export function KolkataBody({ data, station, onStation, now, busy = false, today
       </p>
       <StationPicker stations={data.stations} value={station} onPick={onStation} />
       <div role="tabpanel" id="kolkata-station-panel" aria-labelledby={`kolkata-station-${station}`} data-station-panel={station}>
-        {!here ? <Skeleton /> : (
+        {!here ? <LoadingMessage label="Fetching the trains of the station" /> : (
           <>
             <SavedLine savedAt={data.savedAt} fareAt={data.fareAt} />
             <div className="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Which trains to show">
@@ -176,7 +174,12 @@ export function KolkataPanel({ now, start = "HWH" }: { now: Moment; start?: Star
         <div className="min-w-0"><p className="font-bold">The trains of the Kolkata stations cannot be shown just now</p><p>{error} Nothing is shown rather than a wrong list.</p>
           <button type="button" onClick={reload} className="mt-1 rounded-full border border-amber-300 bg-white px-2.5 py-0.5 font-bold text-amber-800">Try again</button></div>
       </div>
-    ) : <Skeleton />;
+    ) : <LoadingMessage label="Fetching the trains of the Kolkata stations" />;
   }
-  return <KolkataBody data={env.data} station={station} onStation={setStation} now={now} busy={state === "loading"} />;
+  return (
+    <>
+      <KolkataBody data={env.data} station={station} onStation={setStation} now={now} busy={state === "loading"} />
+      <SourceLine env={env} reload={reload} loading={state === "loading"} />
+    </>
+  );
 }

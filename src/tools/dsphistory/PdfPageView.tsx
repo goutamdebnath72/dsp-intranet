@@ -7,6 +7,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 import { docRoute } from "./docs";
 import { findQuote, pieceOf, type Rect } from "./highlight";
 
@@ -89,7 +90,7 @@ export function PdfPageView({ doc, page, quotes, onLoaded }: { doc: string; page
         {rects.map((r, i) => (
           <span key={i} data-doc-mark aria-hidden="true" className="pointer-events-none absolute rounded-[3px] bg-yellow-300/55 mix-blend-multiply ring-1 ring-yellow-500/40" style={{ left: r.x - 2, top: r.y - 1, width: r.w + 4, height: r.h + 2 }} />
         ))}
-        {status === "loading" && <p role="status" className="absolute inset-0 flex items-center justify-center text-sm font-semibold text-slate-500">Opening page {page}...</p>}
+        {status === "loading" && <div className="absolute inset-0 flex items-center justify-center"><LoadingMessage compact label={`Opening page ${page}`} /></div>}
         {status === "error" && <p role="alert" className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm font-semibold text-slate-700">This page could not be drawn just now. Use &ldquo;Open the whole document&rdquo; above, or try again.</p>}
       </div>
       {status === "ready" && asked && rects.length === 0 && <p data-doc-unmarked className="mx-auto mt-3 max-w-xl rounded-xl bg-white/90 px-3 py-2 text-center text-xs font-semibold text-slate-700">The quoted words could not be marked on this page; they are on it.</p>}

@@ -15,7 +15,8 @@
     "errors": "tsx --env-file=.env.local scripts/errors.ts",
     "docs:api": "node scripts/stamp.mjs && node scripts/docs/build-api-docs.mjs && node scripts/stamp.mjs",
     "stamp": "node scripts/stamp.mjs",
-    "stamp:show": "node scripts/stamp.mjs --show"
+    "stamp:show": "node scripts/stamp.mjs --show",
+    "scan:waits": "node scripts/scan-waits.mjs"
   },
   "dependencies": {
     "@auth/typeorm-adapter": "^2.11.2",

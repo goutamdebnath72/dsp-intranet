@@ -11,6 +11,7 @@ import { DateTime } from "luxon";
 import type { LiveEnvelope } from "@/lib/live/envelope";
 import type { LiveState } from "@/hooks/useLive";
 import type { Freshness, FreshnessLabel } from "@/lib/live/freshness";
+import { LoadingMessage } from "../LoadingMessage";
 
 const ZONE = "Asia/Kolkata";
 
@@ -67,11 +68,7 @@ export function SourceLine({ env, reload, loading = false }: { env: LiveEnvelope
 
 export function LiveGate({ state, error, reload, what, children }: { state: LiveState; error: string; reload: () => void; what: string; children: React.ReactNode }) {
   if (state === "loading") {
-    return (
-      <div className="grid gap-3 sm:grid-cols-3" aria-busy="true" aria-label={`Fetching ${what}`}>
-        {[0, 1, 2].map((i) => <div key={i} className="h-24 animate-pulse rounded-2xl bg-gradient-to-r from-slate-100 via-slate-50 to-slate-100" />)}
-      </div>
-    );
+    return <LoadingMessage label={`Fetching ${what}`} />;
   }
   if (state === "error") {
     return (
