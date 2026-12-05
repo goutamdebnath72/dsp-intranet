@@ -79,6 +79,7 @@ import { generateSmartSnippet } from "@/lib/utils/searchUtils";
 import { searchSites } from "@/lib/search/siteSearch";
 import { findDepartmentInText } from "@/lib/employees/departments";
 import { ExternalLink, Globe, UserRound, Phone, Mail, ShieldCheck, Copy, Check, AlertTriangle, ArrowLeft } from "lucide-react";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 import { EdsExamples } from "@/components/EdsExamples"; // my shelf of proven questions under Executive Deep Search
 import { ElapsedTimer } from "@/components/ElapsedTimer"; // the digital timer that goes with an Executive Deep Search answer
 
@@ -1371,6 +1372,8 @@ export function OmnibarModal({
                   </div>
                 ) : (
                   <>
+                    {/* the search has been sent and nothing is back yet: the space under the box says so (it was blank, with only a small wheel beside the box) */}
+                    {isLoading && mode !== "intellectual" && !understanding && <LoadingMessage label="Searching" />}
                     {edsShelfOpen && <EdsExamples onPick={(q) => runEds(q, true)} />}
                     {/* Calculators, converters and date answers appear as you type, or as a form after Enter. This runs in the browser: nothing typed here is stored or sent. */}
                     {understanding && (

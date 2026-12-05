@@ -57,6 +57,7 @@ import {
   SECONDARY,
   StatsCard,
 } from "./AccessLogAdminUi";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
 type Tab = "logs" | "people" | "history";
 
@@ -609,10 +610,7 @@ export function AccessLogAdminPanel({ open }: { open: AccessLogAdminOpen }) {
 
           {/* Results List */}
           {loadingLogs ? (
-            <div className="flex flex-col items-center justify-center py-12 text-slate-400">
-              <Loader2 className="h-7 w-7 animate-spin text-blue-600" />
-              <p className="mt-2 text-xs font-medium">Loading contact access records…</p>
-            </div>
+            <LoadingMessage label="Loading contact access records" />
           ) : rows.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white/50 py-12 text-center">
               <ShieldAlert className="h-8 w-8 text-slate-300" />

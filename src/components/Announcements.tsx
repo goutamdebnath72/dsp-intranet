@@ -3,11 +3,12 @@
 
 import React, { useState } from "react";
 import AnnouncementModal from "./AnnouncementModal";
-import { FileText, MessageSquareText, Loader } from "lucide-react";
+import { FileText, MessageSquareText } from "lucide-react";
 import { DateTime } from "luxon";
 import useSWR, { mutate } from "swr";
 import { motion } from "framer-motion";
 import { useVerifiedSession } from "@/components/SessionGuard";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
 // --- 2. ADDED NEW ANNOUNCEMENT TYPE (same as in AnnouncementModal.tsx) ---
 type Announcement = {
@@ -85,11 +86,7 @@ export default function Announcements() {
                 : "transparent transparent",
             }}
           >
-            {isLoading && (
-              <div className="h-full flex items-center justify-center">
-                <Loader className="animate-spin text-primary-700" size={32} />
-              </div>
-            )}
+            {isLoading && <LoadingMessage label="Loading the announcements" />}
 
             {error && (
               <div className="text-red-500">Failed to load announcements.</div>

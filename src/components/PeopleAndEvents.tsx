@@ -12,11 +12,12 @@ import { usePeopleEvents } from "./usePeopleEvents";
 import { lazyComponent } from "@/lib/ui/lazyLoad";
 import { PERF } from "@/lib/perf/switches";
 // The calendar (a date-picker library) and the confetti are not on the screen at first, so I fetch them once the page is interactive, not with it (src/lib/perf/switches.js: homeWidgetsLoad)
-const ReactConfetti = lazyComponent(() => import("react-confetti"), "default", PERF.homeWidgetsLoad);
-const EventCalendar = lazyComponent(() => import("./EventCalendar"), "EventCalendar", PERF.homeWidgetsLoad);
+const ReactConfetti = lazyComponent(() => import("react-confetti"), "default", PERF.homeWidgetsLoad, { loading: "none" });
+const EventCalendar = lazyComponent(() => import("./EventCalendar"), "EventCalendar", PERF.homeWidgetsLoad, { label: "Loading the calendar" });
 import { DIRECTION } from "@/lib/SCROLL_CONFIG";
 import { ZONE } from "@/lib/peopleEvents/rules";
 import { SAMPLE_BIRTHDAYS, USE_SAMPLE_LISTS, sampleRetirements } from "@/lib/peopleEvents/sampleLists";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
 export type FetchedHoliday = {
   id: number; // The real HolidayYear row id from the API: the only value
@@ -185,12 +186,7 @@ export function PeopleAndEvents() {
             {activeTab === "Calendar" && (
               <div className="p-4">
                 {isLoading && (
-                  <div className="flex flex-col items-center justify-center h-full min-h-[200px]">
-                    <Loader2 className="animate-spin text-primary-600" />
-                    <span className="mt-2 text-sm text-neutral-500">
-                      Loading Calendar...
-                    </span>
-                  </div>
+                  <LoadingMessage label="Loading the calendar" />
                 )}
                 {error && (
                   <div className="flex flex-col items-center justify-center h-full min-h-[200px]">
@@ -227,10 +223,7 @@ export function PeopleAndEvents() {
 export function PeopleTab({ loading, error, ready, children }: { loading: boolean; error: string | null; ready: boolean; children: React.ReactNode }) {
   if (!ready && loading) {
     return (
-      <div className="flex flex-col items-center justify-center h-full min-h-[200px]">
-        <Loader2 className="animate-spin text-primary-600" />
-        <span className="mt-2 text-sm text-neutral-500">Loading...</span>
-      </div>
+      <LoadingMessage label="Loading the list" />
     );
   }
   if (!ready && error) {

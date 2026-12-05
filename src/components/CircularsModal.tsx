@@ -21,6 +21,7 @@ import { ConfirmModal } from "./ConfirmModal";
 import { Tooltip } from "./Tooltip";
 import toast from "react-hot-toast";
 import { stickySuccess } from "@/lib/ui/stickyToast";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
 type Circular = {
   id: number;
@@ -310,27 +311,8 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
               className="space-y-3"
             >
               {isLoading || !selectedYear ? (
-                <motion.div
-                  variants={itemVariants}
-                  className="flex items-center justify-center gap-2 text-neutral-700 min-h-[50vh]"
-                >
-                  <span>Loading circulars</span>
-                  <span className="flex items-center gap-1" aria-hidden>
-                    {[0, 1, 2].map((i) => (
-                      <motion.span
-                        key={i}
-                        className="h-1.5 w-1.5 rounded-full bg-neutral-600"
-                        animate={{ opacity: [0.35, 1, 0.35] }}
-                        transition={{
-                          duration: 1,
-                          repeat: Infinity,
-                          delay: i * 0.2,
-                          ease: "easeInOut",
-                        }}
-                      />
-                    ))}
-                  </span>
-                  <span className="sr-only">Loading circulars…</span>
+                <motion.div variants={itemVariants} className="flex min-h-[50vh] items-center justify-center">
+                  <LoadingMessage label="Loading circulars" />
                 </motion.div>
               ) : circulars.length > 0 ? (
                 circulars.map((circular) => (

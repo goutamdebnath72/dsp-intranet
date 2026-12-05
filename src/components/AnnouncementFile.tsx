@@ -9,6 +9,7 @@ import { PdfBarMask } from "@/components/PdfBarMask";
 import React, { useState } from "react";
 import { Download, Eye, EyeOff, FileText, Maximize2 } from "lucide-react";
 import { fileRoute, formatBytes, type AnnouncementFileInfo } from "@/lib/announcements/attachment";
+import { LoadingFrame } from "@/components/tools/LoadingMessage";
 
 export function AnnouncementFile({ id, file, startOpen, onOpenFull, page }: { id: number; file: AnnouncementFileInfo; /** the page of the PDF where the search found its words; I open the preview there */ page?: number | null; /** I show the PDF at once when the announcement has no body text */ startOpen: boolean; /** opens the PDF full screen over the page. I let the announcement's window own the viewer, so that the card's button, the linked words and the title all open the same one. */ onOpenFull: () => void }) {
   const [open, setOpen] = useState(startOpen || !!page);
@@ -39,7 +40,7 @@ export function AnnouncementFile({ id, file, startOpen, onOpenFull, page }: { id
       {open && (
         // I put the frame in a clipped, rounded box and hide the viewer's own scrollbars until the pointer is over it (PdfBarMask).
         <div className="group relative h-[68vh] overflow-hidden rounded-md border border-slate-200 bg-slate-100">
-          <iframe title={file.name} src={`${src}#${at ? `page=${at}&` : ""}view=FitH`} data-pdf-frame className="h-full w-full border-0" />
+          <LoadingFrame label="Opening the PDF" title={file.name} src={`${src}#${at ? `page=${at}&` : ""}view=FitH`} data-pdf-frame className="h-full w-full border-0" />
           <PdfBarMask />
         </div>
       )}

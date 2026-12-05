@@ -15,6 +15,7 @@ import {
   Italic as ItalicIcon,
   Underline as UnderlineIcon,
 } from "lucide-react";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
 const DEFAULT_EDITOR_MIN_HEIGHT = "160px";
 
@@ -222,10 +223,9 @@ export default function RichTextEditor({
   if (!editor) {
     return (
       <div className="rounded-md border border-slate-500 shadow-md">
-        <div
-          className="animate-pulse bg-slate-50"
-          style={{ height: `calc(${minHeight} + 41px)` }}
-        />
+        <div className="flex items-center justify-center bg-slate-50" style={{ height: `calc(${minHeight} + 41px)` }}>
+          <LoadingMessage compact label="Opening the editor" />
+        </div>
       </div>
     );
   }

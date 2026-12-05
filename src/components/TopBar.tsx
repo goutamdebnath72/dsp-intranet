@@ -32,8 +32,8 @@ import { getFriendlyFirstName, getInitials } from "@/lib/utils/nameHelper";
 // The search window and the guide are the two biggest pieces of the page and nobody sees them before a click, so I fetch them AFTER the page is interactive (the search window once the browser is idle, the guide when the pointer reaches its button)
 const loadOmnibar = () => import("./OmnibarModal");
 const loadHelp = () => import("./HelpManualModal");
-const OmnibarModal = lazyComponent(loadOmnibar, "OmnibarModal", PERF.searchWindowLoad);
-const HelpManualModal = lazyComponent(loadHelp, "default", PERF.guideLoad);
+const OmnibarModal = lazyComponent(loadOmnibar, "OmnibarModal", PERF.searchWindowLoad, { openProp: "isOpen", label: "Opening the search window" });
+const HelpManualModal = lazyComponent(loadHelp, "default", PERF.guideLoad, { openProp: "isOpen", label: "Opening the guide" });
 
 // --- DspLogoVibrant ---
 const DspLogoVibrant: React.FC<{ onClick: () => void }> = ({ onClick }) => {

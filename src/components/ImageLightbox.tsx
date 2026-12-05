@@ -16,6 +16,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { lockPageScroll } from "@/lib/ui/scrollLock";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
 export interface LightboxPicture {
   src: string;
@@ -63,6 +64,7 @@ export function LightboxView({ picture, onClose, closeRef, onSize, size, display
         </div>
       </header>
       <div ref={roomRef} className="pointer-events-none relative flex min-h-0 flex-1 flex-col items-center justify-center gap-2 p-3 sm:p-6">
+        {!size && <div className="pointer-events-none absolute inset-0 flex items-center justify-center"><LoadingMessage compact label="Opening the picture" className="text-lg text-white" /></div>}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={picture.src} alt={picture.alt} data-lightbox-image onLoad={(e) => onSize?.(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)} style={display ? { width: display.w, height: display.h } : undefined} className="pointer-events-auto min-h-0 max-h-full max-w-full shrink-0 rounded-lg object-contain shadow-2xl" />
         <p className="pointer-events-auto shrink-0 rounded-full bg-black/40 px-3 py-1 text-center text-xs text-white/80">

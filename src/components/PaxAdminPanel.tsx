@@ -24,6 +24,7 @@ import { TypedConfirm } from "./facility/TypedConfirm";
 import { NonExecutiveAsk } from "./facility/NonExecutive";
 import { cleanInput, validateEntry, type FieldErrors } from "@/lib/pax/admin/validate";
 import { AuthoriseCard, ChangingBanner, ConfirmCard, CONFIRM_INPUT, ConflictView, DANGER, EntryFormView, EntryList, FIELD, HistoryList, IconField, Notice, PRIMARY, PaxAdminHeader, PaxShell, PaxTabs, PersonRow, SECONDARY, SearchBar, LineAboutToGo, StaleCard, rebaseEntry, theirEntryChanges, wordOfField, type FormValues } from "./PaxAdminUi";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
 // I re-export these because the tests and the rest of the app have always imported them from this file
 export { ConflictView, EntryFormView, EntryList, HistoryList, PaxAdminHeader, conflictText } from "./PaxAdminUi";
@@ -438,7 +439,7 @@ export function PaxAdminPanel({ open, initialDepartments }: { open: PaxAdminOpen
           <div className="space-y-2">
             <p className="flex items-center gap-2 text-sm font-bold text-slate-800"><ShieldCheck className="h-4 w-4 text-teal-600" aria-hidden="true" />Who may change PAX numbers</p>
             {delegates === null ? (
-              <p className="text-sm text-slate-600">Loading…</p>
+              <LoadingMessage compact label="Loading" />
             ) : delegates.length === 0 ? (
               <p className="text-sm text-slate-600">Nobody else has been authorised: only you can change the PAX directory.</p>
             ) : (
@@ -486,7 +487,7 @@ export function PaxAdminPanel({ open, initialDepartments }: { open: PaxAdminOpen
         </div>
       )}
 
-      {tab === "history" && (history === null ? <p className="text-sm text-slate-600">Loading…</p> : <HistoryList history={history} />)}
+      {tab === "history" && (history === null ? <LoadingMessage compact label="Loading" /> : <HistoryList history={history} />)}
     </PaxShell>
   );
 }

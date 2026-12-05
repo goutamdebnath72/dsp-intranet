@@ -4,9 +4,10 @@
 import { formatCircularTitle } from "@/lib/circularTitle";
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence } from "framer-motion";
-import { Loader2, AlertCircle, Sparkles } from "lucide-react";
+import { AlertCircle, Sparkles } from "lucide-react";
 import { ViewerShell } from "@/components/ViewerShell";
 import { isAligned, whenImagesSettled } from "@/lib/ui/scrollWhenSettled";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
 type Circular = {
   id: number;
@@ -161,11 +162,8 @@ export function CircularViewerLightbox({
           >
             {/* Absolute Centered Loader */}
             {isLoading && (
-              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/40 backdrop-blur-sm text-white gap-3">
-                <Loader2 className="animate-spin text-primary-400" size={54} />
-                <span className="text-sm font-medium tracking-wide text-neutral-200">
-                  Rendering circular pages...
-                </span>
+              <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+                <LoadingMessage label="Rendering the circular pages" className="text-lg text-white" />
               </div>
             )}
 

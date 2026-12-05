@@ -27,6 +27,7 @@ import type { PhotoUiState } from "./facility/PhotoField";
 import { photoSrc, preparePhoto, type PhotoDeps } from "@/lib/employees/photo/client";
 import { browserPhotoDeps } from "@/lib/employees/photo/browserDeps";
 import { NONEXEC_ROW, NonExecutiveAsk, NonExecutiveChip } from "./facility/NonExecutive";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
 // I re-export the form model here because the tests and the rest of the app have always imported it from this file
 export * from "./employeeFormModel";
@@ -348,7 +349,7 @@ export function EmployeeAdminPanel({ open, photoDeps = browserPhotoDeps }: { ope
       {tab === "people" && isHod && (
         <div className="space-y-3" data-emp-people="true">
           <p className="text-sm font-bold text-neutral-900">Who may add and modify employees</p>
-          {delegates === null ? <p className="text-sm text-neutral-600">Loading…</p> : delegates.length === 0 ? <p className="text-sm text-neutral-600">Nobody else has been authorised: only you can change the employee records.</p> : (
+          {delegates === null ? <LoadingMessage compact label="Loading" /> : delegates.length === 0 ? <p className="text-sm text-neutral-600">Nobody else has been authorised: only you can change the employee records.</p> : (
             <ul className="space-y-1">{delegates.map((d) => (
               <li key={d.ticket} data-emp-delegate={d.nonExecutive ? "non-executive" : "executive"} className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm shadow-sm ${d.nonExecutive ? NONEXEC_ROW : "border-slate-200 bg-white"}`}>
                 <span><span className="font-semibold">{d.name}</span>{d.nonExecutive && <NonExecutiveChip />} <span className="text-neutral-500">({d.ticket}) · authorised by {d.grantedByName} on {DateTime.fromISO(d.grantedAt).setZone(IST).setLocale("en-IN").toLocaleString({ dateStyle: "medium" })}</span></span>
@@ -374,7 +375,7 @@ export function EmployeeAdminPanel({ open, photoDeps = browserPhotoDeps }: { ope
         </div>
       )}
 
-      {tab === "history" && (history === null ? <p className="text-sm text-neutral-600">Loading…</p> : <EmployeeHistory history={history} />)}
+      {tab === "history" && (history === null ? <LoadingMessage compact label="Loading" /> : <EmployeeHistory history={history} />)}
     </PanelShell>
   );
 }

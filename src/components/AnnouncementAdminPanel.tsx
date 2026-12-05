@@ -59,6 +59,7 @@ import {
   PersonRow,
   SECONDARY,
 } from "./AnnouncementAdminUi";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
 type Tab = "publish" | "recent" | "people" | "history";
 
@@ -635,7 +636,7 @@ export function AnnouncementAdminPanel({ open }: { open: AnnouncementAdminOpen }
           )}
 
           {recentLoading && recentAnnouncements === null ? (
-            <p className="text-xs text-slate-500">Loading recent announcements…</p>
+            <LoadingMessage compact label="Loading recent announcements" />
           ) : recentAnnouncements && recentAnnouncements.length > 0 ? (
             <div className="space-y-2.5">
               {recentAnnouncements.map((a) => (
@@ -666,7 +667,7 @@ export function AnnouncementAdminPanel({ open }: { open: AnnouncementAdminOpen }
               Who may publish and manage announcements
             </p>
             {delegates === null ? (
-              <p className="text-sm text-slate-600">Loading…</p>
+              <LoadingMessage compact label="Loading" />
             ) : delegates.length === 0 ? (
               <p className="text-sm text-slate-600">
                 Nobody else has been authorised: only you as HOD can publish announcements.
@@ -776,7 +777,7 @@ export function AnnouncementAdminPanel({ open }: { open: AnnouncementAdminOpen }
             Audit history of announcement publications, edits, deletions, and delegation permissions.
           </p>
           {history === null ? (
-            <p className="text-xs text-slate-500">Loading audit history…</p>
+            <LoadingMessage compact label="Loading audit history" />
           ) : (
             <HistoryList history={history} />
           )}

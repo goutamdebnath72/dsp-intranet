@@ -54,6 +54,7 @@ import {
   PersonRow,
   SECONDARY,
 } from "./CircularAdminUi";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
 type Tab = "upload" | "recent" | "people" | "history";
 
@@ -519,7 +520,7 @@ export function CircularAdminPanel({ open }: { open: CircularAdminOpen }) {
           </div>
 
           {recentLoading && recentCirculars === null ? (
-            <p className="text-xs text-slate-500">Loading recent circulars…</p>
+            <LoadingMessage compact label="Loading recent circulars" />
           ) : recentCirculars && recentCirculars.length > 0 ? (
             <div className="space-y-2">
               {recentCirculars.map((c) => (
@@ -547,7 +548,7 @@ export function CircularAdminPanel({ open }: { open: CircularAdminOpen }) {
               Who may post and manage circulars
             </p>
             {delegates === null ? (
-              <p className="text-sm text-slate-600">Loading…</p>
+              <LoadingMessage compact label="Loading" />
             ) : delegates.length === 0 ? (
               <p className="text-sm text-slate-600">
                 Nobody else has been authorised: only you as HOD can post or manage circulars.
@@ -682,7 +683,7 @@ export function CircularAdminPanel({ open }: { open: CircularAdminOpen }) {
             Audit history of circular uploads and delegation permissions.
           </p>
           {history === null ? (
-            <p className="text-xs text-slate-500">Loading audit history…</p>
+            <LoadingMessage compact label="Loading audit history" />
           ) : (
             <HistoryList history={history} />
           )}

@@ -11,6 +11,7 @@ import { createPortal } from "react-dom";
 import { signOut } from "next-auth/react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Clock, KeyRound, Loader2, ShieldAlert, X } from "lucide-react";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
 interface Status {
   canChange: boolean;
@@ -130,7 +131,7 @@ export function ChangePasswordModal({ isOpen, onClose, required = false, onChang
               {!required && <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-1 text-neutral-500 hover:bg-neutral-100"><X size={18} /></button>}
             </div>
 
-            {gate.state === "loading" && <p className="flex items-center gap-2 py-6 text-sm text-neutral-500"><Loader2 size={16} className="animate-spin" />One moment…</p>}
+            {gate.state === "loading" && <LoadingMessage compact label="One moment" className="py-6" />}
             {gate.state === "error" && <p role="alert" className="py-4 text-sm text-red-600">The page could not be reached just now. Please close this window and try again.</p>}
             {gate.state === "locked" && (
               <div role="status" data-password-locked className="flex gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">

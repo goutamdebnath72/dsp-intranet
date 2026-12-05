@@ -5,7 +5,8 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { LiveGate } from "./live/LivePieces";
-import { LoadingMessage } from "./LoadingMessage";
+import { LoadingFrame, LoadingMessage, LoadingOverlay } from "./LoadingMessage";
+import { lazyComponent } from "../../lib/ui/lazyLoad";
 
 let pass = 0, fail = 0;
 const ok = (name: string, c: boolean, d = "") => { if (c) pass++; else { fail++; console.log("FAIL", name, d); } };
@@ -34,6 +35,19 @@ const noOld = ["src/tools", "src/components/tools"].flatMap((d) => {
   walk(d); return out;
 }).filter((f) => /animate-pulse|Loader2/.test(readFileSync(f, "utf8")) && !/LoadingMessage/.test(f));
 ok("no utility draws a pulsing grey box or a spinner for a wait any more (the only 'animate-pulse' left would be for something else)", noOld.length === 0, noOld.join());
+
+// ---- the rest of the app: windows, lazy pieces, PDF frames
+const overlay = renderToStaticMarkup(<LoadingOverlay label="Opening the guide" />);
+ok("the overlay is the message over the whole screen: fixed, dim backdrop, a white card in the middle, above the modals (z-[130]), labelled", /fixed inset-0/.test(overlay) && /z-\[130\]/.test(overlay) && /bg-neutral-900\/40/.test(overlay) && /bg-white/.test(overlay) && /aria-label="Opening the guide"/.test(overlay) && text(overlay) === "Loading . . .");
+const frame = renderToStaticMarkup(<div className="relative"><LoadingFrame label="Opening the PDF" title="t" src="/x.pdf" className="h-full w-full" /></div>);
+ok("a PDF frame says Loading in the middle of its box, and its page is hidden (opacity-0) until it has loaded", /data-frame-loading/.test(frame) && /aria-label="Opening the PDF"/.test(frame) && /<iframe[^>]*class="[^"]*opacity-0/.test(frame) && /src="\/x\.pdf"/.test(frame));
+const Window = lazyComponent(() => Promise.resolve({ Win: (_: { isOpen?: boolean }) => <p>WINDOW</p> }), "Win", "pointer", { openProp: "isOpen", label: "Opening the thing" });
+const closed = renderToStaticMarkup(<Window isOpen={false} />), opened = renderToStaticMarkup(<Window isOpen />);
+ok("a lazy WINDOW (drawn closed all the time) shows nothing while it is closed, and the full-screen message while it is open and its code has not come", !/data-loading/.test(closed) && /data-loading-overlay/.test(opened) && /aria-label="Opening the thing"/.test(opened));
+const Piece = lazyComponent(() => Promise.resolve({ P: () => <p>PIECE</p> }), "P", "pointer", { label: "Opening the panel" });
+const Quiet = lazyComponent(() => Promise.resolve({ Q: () => <p>Q</p> }), "Q", "pointer", { loading: "none" });
+const piece = renderToStaticMarkup(<Piece />), quiet = renderToStaticMarkup(<Quiet />);
+ok("a lazy PIECE (a panel, the calendar) draws the message in its own place while its code comes, and one that opted out (the confetti) draws nothing", /data-loading-message="panel"/.test(piece) && /aria-label="Opening the panel"/.test(piece) && !/data-loading/.test(quiet), piece + " | " + quiet);
 
 console.log(`LoadingMessage selftest: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

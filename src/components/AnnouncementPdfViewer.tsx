@@ -17,6 +17,7 @@ import { ViewerShell } from "@/components/ViewerShell";
 import { onEscape } from "@/components/ImageLightbox";
 import { lockPageScroll } from "@/lib/ui/scrollLock";
 import { fileRoute } from "@/lib/announcements/attachment";
+import { LoadingFrame } from "@/components/tools/LoadingMessage";
 
 /** This is how I open the PDF in the full-screen viewer: thumbnail panel closed, and a fixed 150% zoom. Not "fit to width": that stretched a page to the whole width of a wide screen. 150% is the same size on every screen (the reader can still zoom from the browser's own PDF toolbar). */
 export const FULL_SCREEN_VIEW = "#navpanes=0&zoom=150";
@@ -30,7 +31,7 @@ export function PdfViewerView({ id, title, fileName, onClose, page }: { id: numb
     <ViewerShell title={title} onClose={onClose} closeLabel="Close the PDF" zClass="z-[400]" escapeOwn>
       {/* I let the PDF take ALL the room below the header: no margin, no width limit, no rounded frame. The browser's own thumbnail panel is closed (navpanes=0) and the page opens at 150% (zoom=150), the same size on every screen, and is read by scrolling. */}
       <div role="presentation" data-pdf-viewer-canvas className="group relative min-h-0 flex-1" onClick={(e) => e.stopPropagation()}>
-        <iframe title={fileName} src={`${fileRoute(id)}${fullScreenView(page)}`} data-pdf-viewer-frame className="absolute inset-0 h-full w-full border-0 bg-white" />
+        <LoadingFrame label="Opening the PDF" title={fileName} src={`${fileRoute(id)}${fullScreenView(page)}`} data-pdf-viewer-frame className="absolute inset-0 h-full w-full border-0 bg-white" />
         <PdfBarMask />
       </div>
     </ViewerShell>

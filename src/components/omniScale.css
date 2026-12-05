@@ -35,6 +35,13 @@
 .omni-scale .text-\[17px\] { font-size: calc(17px * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
 .omni-scale .text-\[28px\] { font-size: calc(28px * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
 
+/* sizes written in rem (the Kolkata tab, the VIN reader, the railway tabs: a size that follows the reader's text size and the modal's width alike) */
+.omni-scale .text-\[0\.5625rem\] { font-size: calc(0.5625rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
+.omni-scale .text-\[0\.625rem\] { font-size: calc(0.625rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
+.omni-scale .text-\[0\.6875rem\] { font-size: calc(0.6875rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
+.omni-scale .text-\[0\.8125rem\] { font-size: calc(0.8125rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
+.omni-scale .text-\[0\.83rem\] { font-size: calc(0.83rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
+
 /* a leading class wins over the line height of a size class (as in Tailwind); these are unitless, so they follow the new font size by themselves */
 .omni-scale .leading-none { line-height: 1; }
 .omni-scale .leading-tight { line-height: 1.25; }
@@ -47,4 +54,10 @@
 @media (min-width: 640px) {
   .omni-scale .sm\:text-sm { font-size: calc(0.875rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); line-height: calc(1.25rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
   .omni-scale .sm\:text-base { font-size: calc(1rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); line-height: calc(1.5rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
+}
+
+/* the xl form (1280px), used by the VIN reader's chips and caption: same sizes as the base ones */
+@media (min-width: 1280px) {
+  .omni-scale .xl\:text-xs { font-size: calc(0.75rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); line-height: calc(1rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
+  .omni-scale .xl\:text-sm { font-size: calc(0.875rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); line-height: calc(1.25rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
 }

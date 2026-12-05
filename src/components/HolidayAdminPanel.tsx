@@ -52,6 +52,7 @@ import {
   YearBadge,
   YearSelect,
 } from "./HolidayAdminUi";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
 type Tab = "seed" | "clear" | "people" | "history";
 
@@ -403,8 +404,8 @@ export function HolidayAdminPanel({ open }: { open: HolidayAdminOpen }) {
             </div>
             <div className="flex flex-col justify-end">
               {yearLoading ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-2.5 text-xs text-slate-500 shadow-sm">
-                  Loading database records for {selectedYear}…
+                <div className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-sm">
+                  <LoadingMessage compact label={`Loading database records for ${selectedYear}`} />
                 </div>
               ) : yearView && yearView.totalHolidays > 0 ? (
                 <div className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-sm">
@@ -536,7 +537,7 @@ export function HolidayAdminPanel({ open }: { open: HolidayAdminOpen }) {
               Who may manage holidays
             </p>
             {delegates === null ? (
-              <p className="text-sm text-slate-600">Loading…</p>
+              <LoadingMessage compact label="Loading" />
             ) : delegates.length === 0 ? (
               <p className="text-sm text-slate-600">
                 Nobody else has been authorised: only you as HOD can seed or clear holidays.
@@ -667,7 +668,7 @@ export function HolidayAdminPanel({ open }: { open: HolidayAdminOpen }) {
       {/* ------------------------------------------------------------------- */}
       {tab === "history" && (
         <div className="space-y-2">
-          {history === null ? <p className="text-sm text-slate-600">Loading…</p> : <HistoryList history={history} />}
+          {history === null ? <LoadingMessage compact label="Loading" /> : <HistoryList history={history} />}
         </div>
       )}
     </HolidayShell>

@@ -45,7 +45,7 @@ ok("an empty list says so in words", h(<PeopleScrollList people={[]} direction={
 ok("the same card for the three lists, each with its own kind", ["birthday", "retirement", "jubilee"].every((k) => h(<PeopleScrollList people={two} direction={DIRECTION.DOWN} kind={k as "birthday"} emptyText="x" />).includes(`data-people-list="${k}"`)));
 
 // ---- the tab states ----
-ok("loading: a spinner and 'Loading...'", h(<PeopleTab loading={true} error={null} ready={false}><i>list</i></PeopleTab>).includes("Loading...") && !h(<PeopleTab loading={true} error={null} ready={false}><i>list</i></PeopleTab>).includes("<i>list"));
+ok("loading: the shared message, Loading . . . with the hopping dots, in the middle", /data-loading-message="panel"/.test(h(<PeopleTab loading={true} error={null} ready={false}><i>list</i></PeopleTab>)) && /Loading\s*<span[^>]*><span class="dot-hop"/.test(h(<PeopleTab loading={true} error={null} ready={false}><i>list</i></PeopleTab>)) && !h(<PeopleTab loading={true} error={null} ready={false}><i>list</i></PeopleTab>).includes("<i>list"));
 ok("an error is a sentence in red, announced; it names the fix when the database has no dates yet", (() => { const e = h(<PeopleTab loading={false} error="Run src/lib/nl2sql/sql/14_people_events.sql once in the Supabase SQL editor." ready={false}><i>list</i></PeopleTab>); return e.includes('role="alert"') && e.includes("14_people_events.sql") && !e.includes("<i>list"); })());
 ok("once the data is there the list is shown, even if a later refresh failed", h(<PeopleTab loading={false} error="x" ready={true}><i>list</i></PeopleTab>).includes("<i>list</i>") && h(<PeopleTab loading={true} error={null} ready={true}><i>list</i></PeopleTab>).includes("<i>list</i>"));
 

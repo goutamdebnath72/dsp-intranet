@@ -22,6 +22,7 @@ import toast from "react-hot-toast";
 import { Tooltip } from "./Tooltip";
 import { SCROLL_CONFIG } from "@/lib/SCROLL_CONFIG";
 import { EDIT_DELETE_WINDOW_HOURS } from "@/lib/constants";
+import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
 type Announcement = {
   id: number;
@@ -163,11 +164,7 @@ export function AnnouncementsFeed() {
 
   const renderContent = () => {
     if (isLoading && !announcementsData)
-      return (
-        <div className="flex items-center justify-center h-full">
-          <Loader2 className="animate-spin" />
-        </div>
-      );
+      return <LoadingMessage label="Loading the announcements" />;
     if (error) return <div className="text-red-500">Failed to load.</div>;
     if (!announcementsData || announcementsData.length === 0)
       return <div className="text-neutral-500">No announcements.</div>;

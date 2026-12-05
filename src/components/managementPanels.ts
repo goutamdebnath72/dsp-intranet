@@ -14,13 +14,13 @@ const loadAnnouncement = () => import("@/components/AnnouncementAdminPanel");
 const loadAccessLog = () => import("@/components/AccessLogAdminPanel");
 const loadBriefing = () => import("@/components/ExecutiveBriefing");
 
-export const PaxAdminPanel = lazyComponent(loadPax, "PaxAdminPanel");
-export const EmployeeAdminPanel = lazyComponent(loadEmployee, "EmployeeAdminPanel");
-export const HolidayAdminPanel = lazyComponent(loadHoliday, "HolidayAdminPanel");
-export const CircularAdminPanel = lazyComponent(loadCircular, "CircularAdminPanel");
-export const AnnouncementAdminPanel = lazyComponent(loadAnnouncement, "AnnouncementAdminPanel");
-export const AccessLogAdminPanel = lazyComponent(loadAccessLog, "AccessLogAdminPanel");
-export const ExecutiveBriefing = lazyComponent(loadBriefing, "ExecutiveBriefing");
+export const PaxAdminPanel = lazyComponent(loadPax, "PaxAdminPanel", "pointer", { label: "Opening the PAX directory" });
+export const EmployeeAdminPanel = lazyComponent(loadEmployee, "EmployeeAdminPanel", "pointer", { label: "Opening the employee page" });
+export const HolidayAdminPanel = lazyComponent(loadHoliday, "HolidayAdminPanel", "pointer", { label: "Opening the holiday page" });
+export const CircularAdminPanel = lazyComponent(loadCircular, "CircularAdminPanel", "pointer", { label: "Opening the circular page" });
+export const AnnouncementAdminPanel = lazyComponent(loadAnnouncement, "AnnouncementAdminPanel", "pointer", { label: "Opening the announcement page" });
+export const AccessLogAdminPanel = lazyComponent(loadAccessLog, "AccessLogAdminPanel", "pointer", { label: "Opening the contact access log" });
+export const ExecutiveBriefing = lazyComponent(loadBriefing, "ExecutiveBriefing", "pointer", { label: "Preparing the written summary" });
 
 /** Every management page's loader; the briefing is not one, because it is for an answer, not for a manager. */
 const PANELS = [loadPax, loadEmployee, loadHoliday, loadCircular, loadAnnouncement, loadAccessLog];
