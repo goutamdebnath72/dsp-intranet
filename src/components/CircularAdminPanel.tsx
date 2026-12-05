@@ -55,6 +55,7 @@ import {
   SECONDARY,
 } from "./CircularAdminUi";
 import { LoadingMessage } from "@/components/tools/LoadingMessage";
+import DateField from "dsp-shared/DateField";
 
 type Tab = "upload" | "recent" | "people" | "history";
 
@@ -401,11 +402,11 @@ export function CircularAdminPanel({ open }: { open: CircularAdminOpen }) {
               <label htmlFor="circular-issue-date" className="mb-1 block text-xs font-bold text-slate-700">
                 Circular Issue Date
               </label>
-              <input
+              <DateField
                 id="circular-issue-date"
-                type="date"
+                label="Circular issue date calendar"
                 value={issueDate}
-                onChange={(e) => setIssueDate(e.target.value)}
+                onChange={setIssueDate}
                 className={FIELD}
                 disabled={busy}
                 required

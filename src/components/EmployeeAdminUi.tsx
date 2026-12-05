@@ -12,6 +12,7 @@ import React from "react";
 import { DateTime } from "luxon";
 import { AlertCircle, AlertTriangle, ArrowRight, AtSign, BadgeCheck, Briefcase, Building2, CalendarCheck, CalendarDays, Check, CheckCircle2, History, Info, Lock, Mail, MapPin, Pencil, Phone, ShieldCheck, Sparkles, Stethoscope, Trash2, User, UserPlus, Users, Hash } from "lucide-react";
 import { IST } from "@/lib/dates";
+import DateField from "dsp-shared/DateField";
 import { MOBILE_HINT_EXECUTIVE, MOBILE_HINT_NONEXECUTIVE, NIC_DOMAIN, WEBMAIL_DOMAIN } from "@/lib/employees/admin/contact";
 import { cohortOfTicket, departmentFitsCohort, describeDates, gradeFitsCohort, isTicket } from "@/lib/employees/admin/validate";
 import type { AuditView, Authority, EmployeeConflict, EmployeeRecord, FieldErrors, GradeRef, Lookups } from "@/lib/employees/admin/types";
@@ -35,7 +36,6 @@ export const FIELD = INPUT;
 const INPUT_BAD = "border-rose-300 hover:border-rose-300 focus:border-rose-400 focus:ring-rose-100";
 const INPUT_OK = "border-emerald-200 hover:border-emerald-300";
 const DROPDOWN = `${INPUT} relative appearance-none pr-11 ${NATIVE_INDICATOR_AS_CLICK_AREA}`;
-const DATE_BOX = `${INPUT} pr-3 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-50`;
 const emptyDateStyle = (value: string): React.CSSProperties | undefined => (value ? undefined : { color: "#9ca3af" });
 
 export const PRIMARY =
@@ -333,6 +333,8 @@ export function EmployeeForm(p: EmployeeFormProps) {
   const grade = lookups.grades.find((g) => String(g.id) === v.gradeId);
   const id = (k: string) => `${idPrefix}-${k}`;
   const set = (k: keyof FormValues) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => p.onChange({ ...v, [k]: e.target.value } as FormValues, k);
+  /** The same for a field that gives the new value itself (the date fields), not a change event. */
+  const setValue = (k: keyof FormValues) => (value: string) => p.onChange({ ...v, [k]: value } as FormValues, k);
   /** A box that is typed in CAPITALS whatever the keys do (the name; my rule, 2 Nov 2026): I make the capitals show at once and keep the caret where it was. */
   const setUpper = (k: keyof FormValues) => (e: React.ChangeEvent<HTMLInputElement>) => {
     const el = e.target;
@@ -420,10 +422,10 @@ export function EmployeeForm(p: EmployeeFormProps) {
             <StepCard n={3} title="Service dates" state={steps[2].state} note={datesOpen ? "Only you, as the HOD of C&IT, see and set these." : "Complete Posting first."}>
               <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
                 <Field id={id("dateOfBirth")} label="Date of birth" error={errors.dateOfBirth} hint={live.age ? `Age ${live.age} · retires on ${live.retiresOn}` : datesOpen ? "Required to continue." : lockedHint} icon={<CalendarDays className={ico} />}>
-                  <input id={id("dateOfBirth")} data-emp-field="dateOfBirth" type="date" min="1930-01-01" max={todayIso} className={`${DATE_BOX} ${errors.dateOfBirth ? INPUT_BAD : ""}`} style={emptyDateStyle(v.dateOfBirth)} value={v.dateOfBirth} onChange={set("dateOfBirth")} disabled={!datesOpen} aria-invalid={errors.dateOfBirth ? true : undefined} />
+                  <DateField id={id("dateOfBirth")} label="Date of birth calendar" data-emp-field="dateOfBirth" min="1930-01-01" max={todayIso} className={`${INPUT} ${errors.dateOfBirth ? INPUT_BAD : ""}`} style={emptyDateStyle(v.dateOfBirth)} value={v.dateOfBirth} onChange={setValue("dateOfBirth")} disabled={!datesOpen} aria-invalid={errors.dateOfBirth ? true : undefined} />
                 </Field>
                 <Field id={id("dateOfJoining")} label="Date of joining" error={errors.dateOfJoining} hint={live.service ? `Service ${live.service} · 25 years on ${live.jubileeOn}` : datesOpen ? "Required to continue." : lockedHint} icon={<CalendarCheck className={ico} />}>
-                  <input id={id("dateOfJoining")} data-emp-field="dateOfJoining" type="date" max={todayIso} className={`${DATE_BOX} ${errors.dateOfJoining ? INPUT_BAD : ""}`} style={emptyDateStyle(v.dateOfJoining)} value={v.dateOfJoining} onChange={set("dateOfJoining")} disabled={!datesOpen} aria-invalid={errors.dateOfJoining ? true : undefined} />
+                  <DateField id={id("dateOfJoining")} label="Date of joining calendar" data-emp-field="dateOfJoining" max={todayIso} className={`${INPUT} ${errors.dateOfJoining ? INPUT_BAD : ""}`} style={emptyDateStyle(v.dateOfJoining)} value={v.dateOfJoining} onChange={setValue("dateOfJoining")} disabled={!datesOpen} aria-invalid={errors.dateOfJoining ? true : undefined} />
                 </Field>
               </div>
               {p.warnings.map((w) => <p key={w} className="mt-2 flex items-start gap-2 rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-900 ring-1 ring-rose-300" data-emp-warning="true"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{w}</p>)}

@@ -8,6 +8,7 @@ import { DateTime } from "luxon";
 import { answerDateQuestion, retirementDate, parseDate, fmtDate, ymd, ZONE } from "./dateCalc";
 import { num } from "@/lib/tools/money";
 import { Field, TextInput, Stat, inputCls } from "@/components/tools/toolAtoms";
+import DateField from "dsp-shared/DateField";
 import { ToolSelect } from "@/components/tools/toolKit";
 
 type DateMode = "between" | "add" | "age" | "retire";
@@ -45,8 +46,8 @@ export function DatesForm() {
         {tabs.map(([id, label]) => <button key={id} role="tab" aria-selected={mode === id} type="button" onClick={() => setMode(id)} className={`rounded-full px-4 py-1.5 text-[13px] font-bold transition ${mode === id ? "bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md shadow-violet-500/30" : "border border-slate-200 bg-white text-slate-600 hover:border-violet-300 hover:text-violet-700"}`}>{label}</button>)}
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
-        <Field id="dt-1" label={mode === "age" || mode === "retire" ? "Date of birth" : mode === "between" ? "From" : "Starting date"}><input id="dt-1" type="date" value={d1} onChange={(e) => setD1(e.target.value)} className={inputCls} /></Field>
-        {mode === "between" && <Field id="dt-2" label="To"><input id="dt-2" type="date" value={d2} onChange={(e) => setD2(e.target.value)} className={inputCls} /></Field>}
+        <Field id="dt-1" label={mode === "age" || mode === "retire" ? "Date of birth" : mode === "between" ? "From" : "Starting date"}><DateField id="dt-1" label="First date calendar" value={d1} onChange={setD1} className={inputCls} /></Field>
+        {mode === "between" && <Field id="dt-2" label="To"><DateField id="dt-2" label="Second date calendar" value={d2} onChange={setD2} className={inputCls} /></Field>}
         {mode === "add" && (
           <>
             <Field id="dt-sign" label="Add or subtract"><ToolSelect id="dt-sign" ariaLabel="Add or subtract" value={sign} onChange={setSign} options={[{ id: "+", label: "Add" }, { id: "-", label: "Subtract" }]} /></Field>

@@ -58,6 +58,7 @@ import {
   StatsCard,
 } from "./AccessLogAdminUi";
 import { LoadingMessage } from "@/components/tools/LoadingMessage";
+import DateField from "dsp-shared/DateField";
 
 type Tab = "logs" | "people" | "history";
 
@@ -553,21 +554,25 @@ export function AccessLogAdminPanel({ open }: { open: AccessLogAdminOpen }) {
             <div className="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-100 text-xs">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold text-slate-500">Date Range:</span>
-                <input
-                  type="date"
+                <DateField
+                  id="access-log-fromDate"
+                  compact
+                  label="From date calendar"
                   value={fromDate}
-                  onChange={(e) => {
-                    setFromDate(e.target.value);
+                  onChange={(value) => {
+                    setFromDate(value);
                     setPage(1);
                   }}
                   className="rounded-xl border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-700"
                 />
                 <span className="text-slate-400">to</span>
-                <input
-                  type="date"
+                <DateField
+                  id="access-log-toDate"
+                  compact
+                  label="To date calendar"
                   value={toDate}
-                  onChange={(e) => {
-                    setToDate(e.target.value);
+                  onChange={(value) => {
+                    setToDate(value);
                     setPage(1);
                   }}
                   className="rounded-xl border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-700"

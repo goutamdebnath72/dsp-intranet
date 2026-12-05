@@ -139,7 +139,7 @@ ok("...both lose their native arrow (appearance-none) and have the same height a
 ok("no native arrow style survives on either box (no second arrow)", !/<select[^>]*multiple/.test(fx) && (fx.match(/background-image:url/g) ?? []).length === 2);
 
 // ---- THE DATE BOXES ----
-ok("an empty date shows its 'dd/mm/yyyy' LIGHT (an inline grey) and a filled one in the normal colour; the calendar icon is soft", /data-emp-field="dateOfBirth"[^>]*style="color:#9ca3af"/.test(form({ ...FILLED, dateOfBirth: "" })) && !/data-emp-field="dateOfBirth"[^>]*style=/.test(form(FILLED)) && /calendar-picker-indicator\]:opacity-50/.test(withDates));
+ok("an empty date shows its 'dd/mm/yyyy' LIGHT (an inline grey) and a filled one in the normal colour; the calendar button is the shared one that opens AND closes the calendar (the browser's own icon is hidden)", /data-emp-field="dateOfBirth"[^>]*style="color:#9ca3af"/.test(form({ ...FILLED, dateOfBirth: "" })) && !/data-emp-field="dateOfBirth"[^>]*style=/.test(form(FILLED)) && /dsp-date-field/.test(withDates) && /aria-label="Date of birth calendar"/.test(withDates) && /aria-label="Date of joining calendar"/.test(withDates) && /aria-expanded="false"/.test(withDates));
 ok("a date box that is not open yet is inactive", disabledField(stageB, "dateOfBirth") && !disabledField(stageC, "dateOfBirth"));
 
 // ---- THE LOOK ----
