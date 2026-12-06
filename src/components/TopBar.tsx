@@ -19,7 +19,10 @@ import {
   Undo2,
   KeyRound,
   BookOpenText,
+  ChevronDown,
+  ImageOff,
 } from "lucide-react";
+import AvatarPicker from "dsp-shared/AvatarPicker";
 import { motion, AnimatePresence } from "framer-motion";
 import { LogoModal } from "./LogoModal";
 import { lazyComponent } from "@/lib/ui/lazyLoad";
@@ -295,12 +298,21 @@ export function TopBar() {
           </button>
 
           {status === "authenticated" && session?.user ? (
-            <div ref={dropdownRef} className="relative">
+            // THE PICTURE is the person's ONE picture for ESS, IMS and the intranet (dsp-shared/AvatarPicker, kept in one database row). The round button chooses it (the Mac's file window, then the round placement window);
+            // the small arrow beside it opens the menu that used to open from the circle.
+            <AvatarPicker owner={userTicket}>
+            {({ src: picture, choose, remove }) => (
+            <div ref={dropdownRef} className="relative flex items-center gap-1">
               <button
-                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                onClick={choose}
+                title={picture ? "Change your picture" : "Choose your picture"}
+                aria-label={picture ? "Change your picture" : "Choose your picture"}
                 className="relative w-10 h-10 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-blue-500"
               >
-                {session.user.image ? (
+                {picture ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- a local blob of the person's own picture; the image optimiser cannot carry the session
+                  <img src={picture} alt={session.user.name || "User Avatar"} className="h-full w-full rounded-full object-cover" />
+                ) : session.user.image ? (
                   <Image
                     src={session.user.image}
                     alt={session.user.name || "User Avatar"}
@@ -315,6 +327,14 @@ export function TopBar() {
                   </div>
                 )}
               </button>
+              <button
+                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                aria-label="Account menu"
+                aria-expanded={isDropdownOpen}
+                className="grid h-8 w-6 place-items-center rounded-full hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <ChevronDown size={16} />
+              </button>
               <AnimatePresence>
                 {isDropdownOpen && (
                   <motion.div
@@ -322,7 +342,7 @@ export function TopBar() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.2, ease: "easeInOut" }}
-                    className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-2xl border border-neutral-200/50 p-2 z-20"
+                    className="absolute right-0 top-full mt-2 w-64 bg-white rounded-lg shadow-2xl border border-neutral-200/50 p-2 z-20"
                   >
                     <div className="p-2 border-b border-neutral-200">
                       <p className="font-bold text-neutral-800">
@@ -342,6 +362,15 @@ export function TopBar() {
                           <Undo2 size={18} />
                           <span className="text-sm">Home</span>
                         </Link>
+                      )}
+                      {picture && (
+                        <button
+                          onClick={() => { setIsDropdownOpen(false); remove(); }}
+                          className="w-full flex items-center gap-3 p-2 rounded-md text-neutral-600 font-medium hover:bg-neutral-100 transition-colors"
+                        >
+                          <ImageOff size={18} />
+                          <span className="text-sm">Remove picture</span>
+                        </button>
                       )}
                       {PASSWORD_MODULE_ENABLED && <button
                         data-change-password-item
@@ -375,6 +404,8 @@ export function TopBar() {
                 )}
               </AnimatePresence>
             </div>
+            )}
+            </AvatarPicker>
           ) : (
             <button
               onClick={() => openModal()}

@@ -18,6 +18,25 @@
 @font-face { font-family: "Fira Code"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/fira-code-monospace/fira-code-v27-latin-600.woff2") format("woff2"); }
 @font-face { font-family: "Fira Code"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/fira-code-monospace/fira-code-v27-latin-700.woff2") format("woff2"); }
 
+/* ===== What the shared pieces (dsp-shared: the picture chooser's window) need beyond Tailwind =====
+   The `rise` entrance of a dialog and the `press` feel of a button: the same rules as ESS's and IMS's stylesheets. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(1.1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.press {
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  will-change: transform;
+}
+.press:active {
+  transform: scale(0.965);
+}
+@media (prefers-reduced-motion: reduce) {
+  .press:active {
+    transform: none;
+  }
+}
+
 /* Custom color palette (optional) */
 :root {
   --color-primary-50: #f0faff;

@@ -10,6 +10,8 @@ module.exports = {
     "./src/lib/utils/**/*.{ts,tsx}",
     // These are the topics of the search bar's tools (calculators, converters, readers, guides). Each folder draws its own cards, so without this line none of their classes would be generated.
     "./src/tools/**/*.{ts,tsx}",
+    // The pieces shared with ESS and IMS (dsp-shared) are TypeScript source drawn with Tailwind classes (the picture chooser's window): without this line their classes are never generated.
+    "./node_modules/dsp-shared/src/**/*.{ts,tsx}",
   ],
   theme: {
     extend: {
@@ -52,6 +54,12 @@ module.exports = {
           950: "var(--color-neutral-950)",
         },
         "link-blue": "var(--color-link-blue)",
+        // The colour NAMES the shared pieces use (text-ink, border-line, bg-card-solid ...): the same names, and the same light values, as ESS's and IMS's stylesheets. The intranet is light only, so there is no dark set.
+        ink: "rgb(11 42 63 / <alpha-value>)",
+        "ink-soft": "rgb(74 98 117 / <alpha-value>)",
+        line: "rgb(14 116 144 / 0.14)",
+        "card-solid": "rgb(255 255 255 / <alpha-value>)",
+        page: "#f4f9fd",
       },
       fontFamily: {
         sans: ["var(--font-poppins)"],
