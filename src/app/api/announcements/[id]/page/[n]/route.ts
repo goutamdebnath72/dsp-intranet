@@ -8,11 +8,14 @@
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { blobFileStorage } from "@/lib/announcements/attachment";
+import { pictureRouteAllowed, refusePicture } from "dsp-shared/pictureGuard";
 
 export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";
 
-export async function GET(_request: Request, { params: paramsPromise }: { params: Promise<{ id: string; n: string }> }) {
+export async function GET(request: Request, { params: paramsPromise }: { params: Promise<{ id: string; n: string }> }) {
+  // a page of a document is a picture: shown in a page, never opened on its own (dsp-shared/pictureGuard)
+  if (!pictureRouteAllowed(request.headers)) return refusePicture();
   const params = await paramsPromise;
   const id = Number.parseInt(params.id, 10);
   const n = Number.parseInt(params.n, 10);

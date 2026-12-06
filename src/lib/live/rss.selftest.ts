@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { DateTime } from "luxon";
 import { parseRss, imageOf, imageAddress, mergeFeeds, safeLink, decodeEntities, titleKey, parseDate, newestFirst, diffStories, sameStory, storyWords, wordCounts, storyKey } from "./rss";
 import { buildNews, NEWS_SOURCES, BUSINESS_SOURCES, NEWS_TABS, NEWS_LIMIT, SOURCES_OF, isLang, isTab, isPrintedPage } from "./news";
-import { buildSports, classify } from "./sports";
+import { buildSports, classify, SPORTS_SOURCES } from "./sports";
+import { ARTICLE_HOSTS, IMAGE_HOSTS } from "./thumb";
 
 let pass = 0, fail = 0;
 const ok = (name: string, c: boolean, d = "") => { if (c) pass++; else { fail++; console.log("FAIL", name, d); } };
@@ -161,7 +162,10 @@ ok("a paper whose list is short does not stop the others: the rest fill the plac
 ok("sports: India is told from its words", classify({ title: "Rishabh Pant on his way to join India's Test squad in New Zealand", summary: "" }).includes("india") && classify({ title: "IPL auction: new records", summary: "" }).includes("india") && classify({ title: "Anderson signs for Surrey", summary: "" }).join() === "other");
 ok("sports: a world event with or without India, and a story may be both", classify({ title: "Asian Games: hosts lead the table", summary: "" }).join() === "world" && classify({ title: "India beat Pakistan in the World Cup", summary: "" }).join() === "india,world" && classify({ title: "Wimbledon final set", summary: "" }).includes("world") && !/\bindia\b/i.test("Pakistan make U-19 Asia Cup final") && classify({ title: "Pakistan make U-19 Asia Cup final", summary: "" }).join() === "world");
 const sp = buildSports([fx("rss-cricinfo.xml"), null, null], NOW);
-ok("the sports list is classified, and names the feeds that did not answer", sp.items.length === 6 && sp.used.join() === "ESPNcricinfo" && sp.failed.length === 2 && sp.items.some((i) => i.groups.includes("india")) && sp.items.every((i) => i.groups.length >= 1));
+ok("the sports list is classified, and names the feeds that did not answer", sp.items.length === 6 && sp.used.join() === "ESPNcricinfo" && sp.failed.length === SPORTS_SOURCES.length - 1 && sp.items.some((i) => i.groups.includes("india")) && sp.items.every((i) => i.groups.length >= 1));
+
+const hostOk = (list: string[], url: string) => list.some((d) => new URL(url).hostname === d || new URL(url).hostname.endsWith(`.${d}`));
+ok("the sports sources include the Indian papers' sports sections (Indian Express, Times of India, Hindustan Times, News18, Firstpost), each read for its pages and each served from an allowed picture host", ["The Indian Express", "Times of India Sports", "Hindustan Times Sports", "News18 Sports", "Firstpost Sports"].every((n) => SPORTS_SOURCES.some((s) => s.name === n && /^https:\/\//.test(s.url))) && SPORTS_SOURCES.every((s) => hostOk(ARTICLE_HOSTS, s.url) || /espncricinfo|bbci|timesofindia|firstpost/.test(s.url)) && ["thgim.com", "toiimg.com", "indianexpress.com", "hindustantimes.com", "bbci.co.uk", "hscicdn.com", "images.news18.com", "images.firstpost.com"].every((h) => IMAGE_HOSTS.includes(h)));
 
 const spXml = (rows: Array<[string, string]>) => `<rss><channel>${rows.map(([t, d]) => `<item><title>${t}</title><link>https://x.com/${encodeURIComponent(t)}</link><pubDate>${d}</pubDate></item>`).join("")}</channel></rss>`;
 const spMixed = buildSports([

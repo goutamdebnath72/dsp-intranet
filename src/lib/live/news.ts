@@ -9,8 +9,8 @@ import { DateTime } from "luxon";
 import { curate as curateBengali, FRONT_PAGE } from "./bengali";
 import { attachPictures, bingSite, parseBingPictures, type PictureHint } from "./bingImages";
 import type { PageFacts } from "./pageFacts";
-import { isReadableArticle, usableImage } from "./thumb";
-import { mergeFeeds, newestFirst, parseRss, onePerPicture, parseSitemap, sameStory, titleKey, type FeedItem } from "./rss";
+import { applyFacts, lackingPicture, unlooked } from "./pictureRules";
+import { mergeFeeds, newestFirst, parseRss, onePerPicture, parseSitemap, type FeedItem } from "./rss";
 import { isSteelStory, searchItems, selectSteel, steelItemsOf, steelPapers, STEEL_HOURS, STEEL_SEARCHES } from "./steel";
 import { assignDesk, priorityOf, recordMove, SCOPE_RANK, type DeskItem } from "./priority";
 import { RECORD_SEARCHES } from "./records";
@@ -121,30 +121,8 @@ export const READ_OF = (tab: NewsTab): Array<{ name: string; url: string; home?:
 /** The pictures the helper feeds gave: the texts that come after the sources. */
 const hintsOf = (lang: NewsLang, texts: Array<string | null> | undefined): PictureHint[] => (texts ?? []).slice(NEWS_SOURCES[lang].length).flatMap((t) => (t ? parseBingPictures(t) : []));
 
-/**
- * MY TWO RULES FOR WHAT A CARD MAY SHOW, WITHOUT EXCEPTION, IN EVERY TAB (the Steel tab and the priority news too). (1) A story with no picture is not shown. (2) A story that needs a subscription is not shown.
- * Both are decided from the story's own page (src/lib/live/pageFacts.ts). The picture is looked for in this order: the feed's own; the paper's own page; a story of the same headline in the picture helpers' feeds; and, for a story still without one, Bing News searched
- * for that very headline (pictureByHeadline), accepted only when an item has the SAME headline, so that the picture is relevant or there is none. No picture after all of that: the story is discarded.
- */
-export const PICTURE_REQUIRED = true;
-export const PAID_STORIES_SHOWN = false;
-
-/** What my rules leave of a list: a story the paper marks as paid goes; a story with no picture goes (a priority story too); a story that has not been looked at keeps what its feed gave. */
-export function applyFacts<T extends FeedItem>(items: T[], facts: ReadonlyMap<string, PageFacts> | undefined, opts: { requirePicture: boolean } = { requirePicture: PICTURE_REQUIRED }): T[] {
-  // no facts at all (the pages were not asked: a test, or a caller that wants the plain list): the list as it is
-  if (!facts) return items;
-  return items.flatMap((it) => {
-    const f = facts?.get(it.link);
-    if (!PAID_STORIES_SHOWN && f?.paid) return [];
-    // the picture of the feed, or else the one on the story's own page: whichever can become a thumbnail (a 17 MB animated GIF cannot)
-    const image = [it.image, f?.image].find((x): x is string => !!x && usableImage(x));
-    if (!image && opts.requirePicture) return [];
-    return [image ? (image !== it.image ? { ...it, image } : it) : ((): T => { const { image: _drop, ...rest } = it; return rest as T; })()];
-  });
-}
-
-/** The stories to look at next, in the order of the tab (what has been looked at is left out), at most `n`: only those of papers whose pages are read. */
-const unlooked = (items: FeedItem[], facts: ReadonlyMap<string, PageFacts> | undefined, n: number): string[] => items.map((i) => i.link).filter((l, i, a) => isReadableArticle(l) && !facts?.has(l) && a.indexOf(l) === i).slice(0, n);
+// MY TWO RULES FOR WHAT A CARD MAY SHOW (a picture; free to read) are in pictureRules.ts, shared with the sports list; re-exported here for the callers that always took them from news.ts.
+export { PAID_STORIES_SHOWN, PICTURE_REQUIRED, applyFacts } from "./pictureRules";
 
 export const LANG_LABEL: Record<NewsTab, string> = { biz: "Business", steel: "Steel", en: "English", hi: "हिन्दी", bn: "বাংলা" };
 
@@ -345,25 +323,7 @@ export function needPictures(tab: NewsTab, textsByLang: Partial<Record<NewsLang,
   } else {
     pool = newestFirst(steelPool(texts).pool.filter((i) => i.publishedAt && DateTime.fromISO(i.publishedAt).isValid && now.diff(DateTime.fromISO(i.publishedAt), "hours").hours <= STEEL_HOURS), (i) => i.publishedAt);
   }
-  // THE SAME STORY FROM MANY PAPERS is searched ONCE (the Steel pool has one story in fifteen papers): `same` holds the links of its other reports, which share what is found
-  const groups: Array<{ head: FeedItem; same: string[] }> = [];
-  for (const it of pool) {
-    const g = groups.find((x) => titleKey(x.head.title) === titleKey(it.title) || sameStory(x.head.title, it.title));
-    if (g) g.same.push(it.link); else groups.push({ head: it, same: [] });
-  }
-  const out: Array<{ title: string; link: string; same: string[] }> = [];
-  for (const { head: it, same } of groups) {
-    const f = facts.get(it.link);
-    if (f?.paid) continue;
-    if ([it.image, f?.image].some((x) => !!x && usableImage(x))) continue;
-    // a page that can be read and has not been read yet will say for itself
-    if (isReadableArticle(it.link) && !f) continue;
-    // a story already searched for in this build is not asked again (what was found is in `facts`)
-    if (searched.has(it.link)) continue;
-    out.push({ title: it.title, link: it.link, same });
-    if (out.length >= n) break;
-  }
-  return out;
+  return lackingPicture(pool, facts, n, searched);
 }
 
 /**

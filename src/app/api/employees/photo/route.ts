@@ -9,7 +9,7 @@ import { isSameOrigin } from "@/lib/employees/admin/api";
 import { sessionActor, typeormEmpDb } from "@/lib/employees/admin/access";
 import { handlePhotoGet, handlePhotoPost } from "@/lib/employees/photo/api";
 import { blobStorage } from "@/lib/employees/photo/storage";
-import { imageFetchAllowed } from "@/lib/ui/imageGuard";
+import { imageFetchAllowed } from "dsp-shared/pictureGuard";
 
 export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";

@@ -8,7 +8,7 @@ import LoginModal from "@/components/LoginModal";
 import AppGateModal from "@/components/AppGateModal"; // the door of the ESS and IMS buttons
 import { SessionGuard } from "@/components/SessionGuard"; // Import the guard
 import AppToaster from "@/components/AppToaster";
-import ImageGuard from "@/components/ImageGuard"; // no photograph can be saved: I refuse right-click and drag on pictures
+import ImageGuard from "dsp-shared/ImageGuard"; // no photograph can be saved: I refuse right-click and drag on pictures
 import { CONSOLE_BRIDGE_SCRIPT } from "@/lib/dev/consoleBridge"; // development only: the browser console goes to .browser-console.log
 import { CLIENT_ERROR_SCRIPT } from "@/lib/errorLog/clientReport"; // production only: uncaught browser errors go to the error log
 

@@ -4,6 +4,7 @@
 // The address of a story's picture is found when the list is built (in the feed, on the story's own page, or at Bing; src/lib/live/pagePictures.ts), so this route never reads a story page. I read nothing else from the caller, and fetch only from the
 // listed hosts, over https, with a time limit and a size ceiling. A refusal or a failure is a small 404 (kept for ten minutes, so that a broken address is not asked again at once): the <img> then fails and the card shows its tile.
 import sharp from "sharp";
+import { pictureRouteAllowed, refusePicture } from "dsp-shared/pictureGuard";
 import { BROWSER_UA } from "@/lib/live/http";
 import { isAllowedImage, MAX_SOURCE_BYTES, smallerAddress, THUMB_H, THUMB_W } from "@/lib/live/thumb";
 
@@ -19,6 +20,8 @@ const MAX_MADE = 300;
 const gone = (why: string) => new Response(why, { status: 404, headers: { "Cache-Control": "public, max-age=600", "Content-Type": "text/plain; charset=utf-8" } });
 
 export async function GET(req: Request) {
+  // a story's picture is shown in the card, never opened on its own (dsp-shared/pictureGuard)
+  if (!pictureRouteAllowed(req.headers)) return refusePicture();
   const u = new URL(req.url).searchParams.get("u") ?? "";
   if (!isAllowedImage(u)) return gone("not a picture this route fetches");
   const hit = made.get(u);

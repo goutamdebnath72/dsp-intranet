@@ -20,6 +20,8 @@ export const IMAGE_HOSTS = [
   "jagran.com", "jagranimages.com", "amarujala.com", "telegraphindia.com", "anandabazar.com", "bartamanpatrika.com", "eisamay.com", "aajkaal.in", "thehindu.com", "thehindubusinessline.com",
   // Ei Samay's pictures, and Bing's own thumbnails (the picture Bing News holds of a story whose paper does not let me read its pages)
   "assettype.com", "bing.com",
+  // the sports papers: ESPNcricinfo's pictures (hscicdn.com), and the pictures of News18 and Firstpost, whose sports feeds carry the controversies and the celebrity stories of the sporting world (checked 6 Dec 2026: both servers give the picture to an ordinary request)
+  "hscicdn.com", "images.news18.com", "images.firstpost.com",
 ];
 
 /**
@@ -31,6 +33,10 @@ export const ARTICLE_HOSTS = [
   "jagran.com", "amarujala.com", "bartamanpatrika.com", "aajkaal.in", "sangbadpratidin.in", "eisamay.com",
   // the papers whose feeds already carry a picture are read too, for the other thing the page says: whether the story is free to read (src/lib/live/pageFacts.ts)
   "hindustantimes.com", "indianexpress.com", "thehindu.com", "thehindubusinessline.com", "livemint.com", "indiatimes.com", "ndtv.com", "bhaskar.com", "livehindustan.com", "wsj.com", "bbc.com", "bbc.co.uk",
+  // ESPNcricinfo (its robots.txt allows every agent but the AI-training bots; checked 6 Dec 2026: its pages answer an ordinary request in about 0.5 s, and its feed's links are on cricinfo.com)
+  "espncricinfo.com", "cricinfo.com",
+  // News18 (its robots.txt allows the story pages; checked 6 Dec 2026). Firstpost is NOT here: its robots.txt could not be read (access denied to an ordinary request), so I take its feed and its pictures and read none of its pages.
+  "news18.com",
 ];
 
 /** Is this an https address on one of the papers' image servers (no port, no login in it, no IP number)? */
@@ -53,13 +59,15 @@ export function isAllowedImage(raw: string): boolean {
 export const thumbSrc = (image: string | undefined | null): string | null => (image && isAllowedImage(image) ? `/api/live/thumb?u=${encodeURIComponent(image)}` : null);
 
 /**
- * Where a paper's image server lets the size be asked for in the address, I ask for a small one instead of fetching the big one and making it small here. Only Bhaskar needs it: most of its feed's pictures are animated GIFs, 1 to 7 MB
+ * Where a paper's image server lets the size be asked for in the address, I ask for the size the card needs instead of fetching the one the feed named. Bhaskar: a small one instead of the big one made small here. BBC: the feed names the 240-pixel-wide copy,
+ * which would be stretched to the 360 of the thumbnail, so I ask for its 480 (about 15 KB). Bhaskar needs it: most of its feed's pictures are animated GIFs, 1 to 7 MB
  * at the 1000 x 1000 the feed names and 1 MB at 200 x 200 (measured 28 Nov 2026). The other papers' pictures are 40 to 500 KB and are fetched as given.
  */
 export function smallerAddress(raw: string): string {
   try {
     const u = new URL(raw);
     if (u.hostname === "images.bhaskarassets.com") u.pathname = u.pathname.replace(/\/thumb\/\d+x\d+\//, "/thumb/200x200/");
+    if (u.hostname === "ichef.bbci.co.uk") u.pathname = u.pathname.replace(/\/ace\/standard\/240\//, "/ace/standard/480/");
     return u.toString();
   } catch {
     return raw;

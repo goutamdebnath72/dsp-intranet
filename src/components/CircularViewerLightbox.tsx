@@ -1,6 +1,7 @@
 // src/components/CircularViewerLightbox.tsx
 "use client";
 
+import { circularPageSrc } from "@/lib/circulars/pageAddress";
 import { formatCircularTitle } from "@/lib/circularTitle";
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence } from "framer-motion";
@@ -191,7 +192,7 @@ export function CircularViewerLightbox({
                       style={loadedPages.has(index) ? undefined : { aspectRatio: "210 / 297" }}
                     >
                       <img
-                        src={url}
+                        src={circularPageSrc(url)}
                         alt={`Page ${pageNo} of ${formatCircularTitle(circular.headline)}`}
                         onLoad={() => markLoaded(index)}
                         onError={() => markLoaded(index)}

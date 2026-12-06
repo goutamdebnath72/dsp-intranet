@@ -37,7 +37,7 @@ async function viaRoute() {
 const walk = (dir: string): string[] => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const files = walk("src").filter((p) => /\.(ts|tsx)$/.test(p) && !/selftest/.test(p));
 const read = (p: string) => readFileSync(p, "utf8");
-const users = files.filter((p) => p.endsWith(".tsx") && /\buseLive[<(]/.test(read(p)) && !/hooks|LivePieces/.test(p));
+const users = files.filter((p) => p.endsWith(".tsx") && /\buseLive(?:Wall)?[<(]/.test(read(p)) && !/hooks|LivePieces|LiveWall/.test(p));
 // The fare panels use FareSource, the same source line in the fewest words ("Source: RailRadar"); either one satisfies my rule.
 const hasSource = (p: string) => /<SourceLine\b/.test(read(p)) || /<FareSource\b/.test(read(p));
 ok("every card that asks a live route (useLive) ends with a source line (SourceLine, or the fare panels' short FareSource): " + users.map((p) => p.split("/").pop()).join(", "), users.length >= 10 && users.every(hasSource), users.filter((p) => !hasSource(p)).join());

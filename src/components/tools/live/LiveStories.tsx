@@ -22,7 +22,7 @@ import { ArrowUpRight, RotateCw } from "lucide-react";
 import { DateTime } from "luxon";
 import { diffStories, storyKey, type FeedItem } from "@/lib/live/rss";
 import { thumbSrc } from "@/lib/live/thumb";
-import { ago } from "./StoryList";
+import { ago } from "@/lib/live/ago";
 
 /** How long a story keeps its NEW chip after it comes in. */
 export const NEW_CHIP_MS = 90_000;
@@ -271,6 +271,7 @@ export function LiveStories({ items, lang, empty, pictureRequired = true }: { it
                             {ago(it.publishedAt, now)}
                           </span>
                         )}
+                        {it.tag && <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-800">{it.tag}</span>}
                         {updated && <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-800"><RotateCw size={10} aria-hidden="true" />Updated</span>}
                         {isNew && <span className="shrink-0 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">New</span>}
                         {began && <span className="min-w-0 truncate text-slate-500">{began}</span>}

@@ -21,9 +21,10 @@ import { savedAnswers } from "@/lib/live/savedAnswers";
 import { memo, memoExpire, recall } from "@/lib/live/memo";
 import { NEWS_LANGS, NEWS_LIMIT, NEWS_SOURCES, READ_OF, SOURCES_OF, buildNews, buildTab, candidateLinks, hasRecentPriority, isLang, isTab, looksLikeNewsAnswer, needPictures, type NewsData, type NewsLang, type NewsTab } from "@/lib/live/news";
 import { FRONT_PAGE } from "@/lib/live/bengali";
-import { pictureByHeadline } from "@/lib/live/bingImages";
-import { dropSamePhoto, isInspected, rejectLogos } from "@/lib/live/photoHash";
-import { resolveFacts, type PageFacts } from "@/lib/live/pageFacts";
+import { dropSamePhoto } from "@/lib/live/photoHash";
+import type { PageFacts } from "@/lib/live/pageFacts";
+import { fillWithPictures } from "@/lib/live/pictureFill";
+import type { Lacking } from "@/lib/live/pictureRules";
 import { parseRss } from "@/lib/live/rss";
 import { BreakingWatch, WATCHED } from "@/lib/live/newsWatch";
 import { dropSameMeaning, meaningLinks, meaningOf } from "@/lib/live/sameNews";
@@ -40,9 +41,8 @@ const wantOf = (lang: NewsTab) => (lang === "bn" ? FRONT_PAGE : NEWS_LIMIT);
 const FEED_TTL_MS = 2 * 60 * 1000;
 /** A feed that has not answered in this time is not waited for. */
 const FEED_DEADLINE_MS = 3000;
-/** How many stories' pages are read at a time, and at most how many times more are looked at when too few stories are left. */
+/** How many stories' pages are read at a time (pictureFill.ts looks at as many rounds of these as the tab needs). */
 const LOOK_AT = 30;
-const MAX_ROUNDS = 3;
 
 /** Keeps a background job alive after the response has gone (on the host); outside a request (a test) the job just runs. */
 const keep = (job: Promise<unknown>) => { try { after(() => job); } catch { /* nothing to keep it for */ } };
@@ -95,31 +95,9 @@ function tabOptions(lang: NewsTab) {
       const facts = new Map<string, PageFacts>();
       /** the stories whose headline has been searched for in this build */
       const searched = new Set<string>();
-      // Looks at the stories' pages, 30 at a time, as many rounds as the tab needs to fill itself (the pages already read are kept, so a rebuild looks only at what is new). A story that is still without a picture after its page has been
-      // looked at gets a second source: Bing News searched for its headline, a picture taken only from an item of the SAME headline (my rule: a relevant picture or no story).
-      const fill = async (more: () => string[], lacking: () => Array<{ title: string; link: string; same: string[] }>, make: () => NewsData): Promise<NewsData> => {
-        const until = Date.now() + 4000;
-        let data: NewsData | null = null;
-        for (let round = 0; round < MAX_ROUNDS; round++) {
-          const links = more();
-          // the pages are read and, at the same time, the headlines of the stories whose pages cannot be read (needPictures leaves out the readable ones not yet looked at) are searched at Bing
-          const [got] = await Promise.all([
-            links.length ? resolveFacts(links, { deadlineMs: Math.max(800, Math.min(3500, until - Date.now())) }) : Promise.resolve(new Map<string, PageFacts>()),
-            findPictures(lacking(), Math.max(600, until - Date.now())),
-          ]);
-          for (const [k, v] of got) facts.set(k, v);
-          // then those whose pages were read and gave no picture
-          const asked = lacking();
-          if (asked.length && Date.now() < until) await findPictures(asked, Math.max(600, until - Date.now()));
-          data = make();
-          if ((!links.length && !asked.length) || data.items.length >= want || Date.now() >= until) break;
-        }
-        data = data ?? make();
-        // NO RELEVANT PICTURE, NO STORY: a picture that is a logo (a paper's own, given by an image search for a story it has no picture of) is rejected, and the list is made again without those stories
-        // EVERY PICTURE SHOWN HAS BEEN LOOKED AT: the pictures of the list are looked at (4 s at most); a logo is rejected and the list made again without its story (twice); a story whose picture could not be looked at in time is NOT shown (a logo
-        // must never get through because the check was late), and the tab, short for it, is made again in two minutes, when the pictures looked at are remembered.
-        for (let pass = 0; pass < 3 && (await rejectLogos(data.items.map((i) => i.image), 4000)) > 0; pass++) data = make();
-        data = { ...data, items: data.items.filter((i) => isInspected(i.image)) };
+      // The picture stage (read the pages, ask Bing for the headline, look at the pictures, drop the stories left without one) is src/lib/live/pictureFill.ts, the same for the sports list; what is the news's own follows it here.
+      const fill = async (more: () => string[], lacking: () => Lacking[], make: () => NewsData): Promise<NewsData> => {
+        const data = await fillWithPictures({ want, more, lacking, make, facts, searched, keep });
         // ONE NEWS, ONE ROW, BEFORE THE ANSWER GOES: the judge of sameNews.ts (embeddings to shortlist, a light Gemini model to decide; only public headlines are sent) is asked about this list's own headlines, for at most 4 seconds, and the stories it calls
         // the same news are joined; what it said is kept, so a later build asks only about new headlines. Then one photograph, one story: two papers' copies of the same picture under stories of the same words are joined too.
         const asking = meaningLinks(data.items.map((i) => i.title)).catch(() => undefined);
@@ -138,23 +116,6 @@ function tabOptions(lang: NewsTab) {
           }));
         }
         return result;
-      };
-      /** Asks Bing News for the pictures of these headlines, all together; the answer waits at most `ms` for them. What is found is put with the story's page facts (and its other reports'). A search not finished in time goes on after the answer (it is kept, and the tab, which is then short, is rebuilt in two minutes). */
-      const findPictures = async (asked: Array<{ title: string; link: string; same: string[] }>, ms: number) => {
-        if (!asked.length) return;
-        const reader = (u: string) => getText(u, { timeoutMs: 6000 }).catch(() => null);
-        const jobs = Promise.allSettled(asked.map(async (a) => {
-          const image = await pictureByHeadline(a.title, reader);
-          searched.add(a.link);
-          for (const link of [a.link, ...a.same]) {
-            const had = facts.get(link);
-            facts.set(link, { image: image ?? had?.image ?? null, paid: had?.paid ?? false, read: had?.read ?? false });
-          }
-        }));
-        keep(jobs);
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        await Promise.race([jobs, new Promise((resolve) => { timer = setTimeout(resolve, ms); })]);
-        clearTimeout(timer);
       };
       if (isLang(lang)) {
         // A language tab also reads the feeds of the other two languages, so that the same death, accident or visit, told in three languages, stands in ONE tab only (the language it arrived in first; src/lib/live/priority.ts), unless it is a major one. ALL feeds are asked together.

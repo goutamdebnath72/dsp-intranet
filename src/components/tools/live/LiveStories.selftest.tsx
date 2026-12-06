@@ -7,6 +7,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { DateTime } from "luxon";
 import { LiveStories, Thumb, THUMB_BOX, THUMB_BOX_PHONE, VISIT_SCOPE_LABEL, FLAG_LABEL, planRefresh, pillText, isUpdated, rollVariants, isRecent, chipOf, NEW_CHIP_MS, RECENT_MIN, ROLL_STAGGER, FIRST_STAGGER } from "./LiveStories";
 import { LiveStrip, clock, modeOf } from "./LiveStrip";
+import { PillTabs } from "./PillTabs";
+import { NotAnswering, PictureNote } from "./LiveNotes";
 
 let pass = 0, fail = 0;
 const ok = (name: string, c: boolean, d = "") => { if (c) pass++; else { fail++; console.log("FAIL", name, d); } };
@@ -79,9 +81,18 @@ ok("the pill takes no room (a zero-height sticky holder), so it can never move a
 ok("times and chips are re-read by a clock of 15 seconds, and that clock is cleaned up", /setInterval\(\(\) => setNow\(DateTime\.now\(\)\), 15_000\)/.test(ls) && /clearInterval\(t\)/.test(ls));
 ok("the refresh is QUIET: a timer, only while the page is visible, no loading state, a failure sets lagging and keeps what is shown; there is still ONE fetch in the hook", /refreshMs/.test(hook) && /document\.hidden/.test(hook) && /visibilitychange/.test(hook) && /setLagging\(true\)/.test(hook) && (hook.match(/fetch\(/g) ?? []).length === 1 && !/setState\("loading"\)[\s\S]{0,40}quiet/.test(hook));
 ok("the quiet refresh is cleaned up when the card closes or the tab changes", /clearInterval\(timer\)/.test(hook) && /removeEventListener\("visibilitychange"/.test(hook));
-ok("the news card asks every minute (the route keeps one answer for a minute), pauses by hand, shows only the open tab's answer, and never swaps the list for a loading box on refresh", /NEWS_REFRESH_MS = 60_000/.test(card) && /refreshMs: paused \? 0 : NEWS_REFRESH_MS/.test(card) && /env\.data\.lang === lang/.test(card) && /state=\{mine \? "ok" : state\}/.test(card) && /<LiveStories/.test(card));
-ok("the route keeps a tab fresh for 30 minutes (5 while it holds a recent priority story) and serves an older one at once while it makes the next (the host's shared cache only a minute), keeps each feed on its own with a deadline, looks for breaking news every three minutes, and reads the stories' pages for picture and paywall", /TAB_FRESH_MS = 30 \* 60 \* 1000/.test(route) && /TAB_HOT_MS = 5 \* 60 \* 1000/.test(route) && /hasRecentPriority\(kept, DateTime\.now\(\)\)/.test(route) && /swr: \{ schedule: keep, cacheMs: 60 \* 1000 \}/.test(route) && /memo\(key, s\.ttlMs \?\? FEED_TTL_MS/.test(route) && /FEED_DEADLINE_MS = 3000/.test(route) && /recall<string>\(key\)/.test(route) && /Promise\.race/.test(route) && /lookForBreaking\(\)/.test(route) && /memoExpire\(`news-\$\{l\}`/.test(route) && /resolveFacts\(links/.test(route));
+ok("the news card asks every minute (the route keeps one answer for a minute), pauses by hand, shows only the open tab's answer, and never swaps the list for a loading box on refresh", /NEWS_REFRESH_MS = 60_000/.test(card) && /refreshMs: paused \? 0 : everyMs/.test(src("src/components/tools/live/LiveWall.tsx")) && /useLiveWall<NewsData>\(`\/api\/live\/news\?lang=\$\{lang\}`, NEWS_REFRESH_MS\)/.test(card) && /env\.data\.lang === lang/.test(card) && /state=\{mine \? "ok" : state\}/.test(card) && /<LiveStories/.test(card));
+ok("the route keeps a tab fresh for 30 minutes (5 while it holds a recent priority story) and serves an older one at once while it makes the next (the host's shared cache only a minute), keeps each feed on its own with a deadline, looks for breaking news every three minutes, and reads the stories' pages for picture and paywall", /TAB_FRESH_MS = 30 \* 60 \* 1000/.test(route) && /TAB_HOT_MS = 5 \* 60 \* 1000/.test(route) && /hasRecentPriority\(kept, DateTime\.now\(\)\)/.test(route) && /swr: \{ schedule: keep, cacheMs: 60 \* 1000 \}/.test(route) && /memo\(key, s\.ttlMs \?\? FEED_TTL_MS/.test(route) && /FEED_DEADLINE_MS = 3000/.test(route) && /recall<string>\(key\)/.test(route) && /Promise\.race/.test(route) && /lookForBreaking\(\)/.test(route) && /memoExpire\(`news-\$\{l\}`/.test(route) && /resolveFacts\(links/.test(src("src/lib/live/pictureFill.ts")) && /fillWithPictures\(/.test(route));
 
+
+// ---- the sports card is made of the same pieces as the news card
+{
+  const sc = src("src/components/tools/live/SportsCard.tsx"), nc = src("src/components/tools/live/NewsCard.tsx"), sr = src("src/app/api/live/sports/route.ts");
+  ok("the sports card uses the news card's own pieces (the wall of cards with the picture box, the round tabs, the live strip that asks again by itself, the lines under the list), so the two look and behave alike", ["LiveStories", "PillTabs", "useLiveWall", "WallStrip", "NotAnswering", "PictureNote"].every((n) => new RegExp(`\\b${n}\\b`).test(sc) && new RegExp(`\\b${n}\\b`).test(nc) || (n === "LiveStories" && /<LiveStories/.test(sc) && /<LiveStories/.test(nc))) && !/StoryList/.test(sc));
+  ok("the sports route puts every story through the picture stage of the news (fillWithPictures), keeps the list like the news tabs (serve-then-refresh, saved in the database), and saves only a list whose pictures were all looked at", /fillWithPictures\(/.test(sr) && /swr: \{ schedule: keep/.test(sr) && /persist: \{ store: savedAnswers, check: looksLikeSportsAnswer, seed: true \}/.test(sr) && /verified: true/.test(sr));
+  const html = renderToStaticMarkup(<LiveStories items={[{ ...st("India win the first Test by an innings", "2026-11-13T06:00:00Z", "BBC Sport"), image: "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/x.jpg", tag: "World event" }]} lang="en" empty="none" />);
+  ok("a sports card has the same picture box as a news card (180 x 120, 3:2) and its chip", /h-\[84px\] w-\[126px\][^"]*sm:h-\[120px\] sm:w-\[180px\]/.test(html) && html.includes("/api/live/thumb?u=") && />World event</.test(html));
+}
 
 // ---- the small picture of a card, and the visit chip
 {
@@ -96,6 +107,18 @@ ok("the picture box comes before the text, the same size on every card: 180 x 12
   ok("a visit has the chip Visit, and says where: To India for a foreign visitor, PM abroad for the Prime Minister", FLAG_LABEL.visit === "Visit" && VISIT_SCOPE_LABEL.india === "To India" && VISIT_SCOPE_LABEL.world === "PM abroad" && /Visit<\/span>/.test(html) && /To India/.test(html) && /PM abroad/.test(html));
   ok("a card whose picture could not be loaded goes from the list (the owner's rule: no picture, no story, priority news too)", /const \[broken, setBroken\]/.test(src("src/components/tools/live/LiveStories.tsx")) && /pictureRequired \? shown\.filter\(\(it\) => !broken\.has\(it\.link\)\) : shown/.test(src("src/components/tools/live/LiveStories.tsx")) && !/pictureRequired=/.test(src("src/components/tools/live/NewsCard.tsx")) && /onBroken=\{\(\) => setBroken/.test(src("src/components/tools/live/LiveStories.tsx")));
 ok("the Thumb alone: a failed picture falls back to the tile (the code switches on the image's error), and the box is decorative to a screen reader", /onError=\{\(\) => \{ setFailed\(true\); onBroken\?\.\(\); \}\}/.test(src("src/components/tools/live/LiveStories.tsx")) && /aria-hidden="true" className="relative h-\[84px\]/.test(src("src/components/tools/live/LiveStories.tsx")) && renderToStaticMarkup(<Thumb source="Mint" />).includes(">M<"));
+}
+
+// ---- the pieces the news card and the sports card share
+{
+  const tabs = [["a", "India"], ["b", "World events"]] as const;
+  const html = renderToStaticMarkup(<PillTabs label="Kind of sports" tabs={tabs} value="b" onChange={() => {}} tone="emerald" counts={(k) => (k === "a" ? 3 : null)} />);
+  ok("the round tabs are real tabs (tablist, aria-selected on the open one), carry the card's colour, and show a count only where one is given", /role="tablist" aria-label="Kind of sports"/.test(html) && (html.match(/role="tab"/g) ?? []).length === 2 && /aria-selected="false"[^>]*>India<span[^>]*>3<\/span>/.test(html) && /aria-selected="true"[^>]*>World events<\/button>/.test(html) && /from-emerald-600/.test(html) && !/from-sky-600/.test(html));
+  ok("the news tabs take the sky colour from the same piece", /from-sky-600/.test(renderToStaticMarkup(<PillTabs label="x" tabs={tabs} value="a" onChange={() => {}} tone="sky" />)));
+  ok("the note under the list names the feeds that did not answer, and is nothing when all did", /Not answering just now: BBC, Hindu\./.test(renderToStaticMarkup(<NotAnswering failed={["BBC", "Hindu"]} />)) && renderToStaticMarkup(<NotAnswering failed={[]} />) === "");
+  ok("the picture promise is one text for both cards: only stories with a picture, free to read, Bing's same headline, otherwise left out", /Only stories with a picture, free to read/.test(renderToStaticMarkup(<PictureNote />)) && /Bing News/.test(renderToStaticMarkup(<PictureNote />)));
+  const nc = readFileSync("src/components/tools/live/NewsCard.tsx", "utf8"), sc = readFileSync("src/components/tools/live/SportsCard.tsx", "utf8");
+  ok("neither card draws its own tabs, notes or story list any more (one piece each)", [nc, sc].every((s) => !/role="tablist"/.test(s) && !/Not answering just now/.test(s) && !/Only stories with a picture/.test(s)));
 }
 
 console.log(`LiveStories: ${pass} passed, ${fail} failed`);
