@@ -1,8 +1,8 @@
-// src/components/ImageGuard.tsx
+// components/ImageGuard.tsx  (src/components/ImageGuard.tsx in ESS and the intranet; the same file in all three apps)
 //
-// THE BROWSER SIDE OF "PHOTOGRAPHS CANNOT BE SAVED" (rules and limits: src/lib/ui/imageGuard.ts; the CSS side, no dragging and nothing printed, is in globals.css). It is mounted once in the root layout. Anywhere in the app it refuses,
-// the right-click menu and the drag of a picture (an <img>, a <canvas>, a <video>, or anything inside a picture's frame). I listen in the capture phase on the document, so a picture added later is covered too, and I
-// never touch the page's own clicks (a picture still opens full size when it is clicked).
+// THE BROWSER SIDE OF "PICTURES AND ICONS CANNOT BE SAVED" (rules and limits: lib/ui/imageGuard.ts; the CSS side, no dragging and nothing printed, is in globals.css). It is mounted once in the root layout. Anywhere in the app it refuses,
+// the right-click menu and the drag of a picture (an <img>, a <canvas>, a <video>, an inline <svg> icon, or anything inside a picture's frame). I listen in the capture phase on the document, so a picture added later is covered too, and I
+// never touch the page's own clicks (a picture still opens full size, or zooms, when it is clicked).
 "use client";
 
 import { useEffect } from "react";

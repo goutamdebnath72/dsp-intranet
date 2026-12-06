@@ -1,13 +1,13 @@
-// src/lib/ui/imageGuard.ts
+// lib/ui/imageGuard.ts  (src/lib/ui/imageGuard.ts in ESS and the intranet)
 //
-// Photographs cannot be saved from this app (my rule: strictly not; pure helpers, no React). What a web page can and cannot do:
+// THE ONE RULE FOR EVERY APP (dsp-intranet, ESS, IMS): no picture or icon can be saved from the app. This file is the same, byte for byte, in all three; change one, copy it to the other two. Pure helpers, no React. What a web page can and cannot do:
 //   * CAN: refuse the browser's own ways of saving a picture: the right-click menu (Save image as, Copy image, Open image in new tab), dragging it out, the long-press menu on a phone, "Print / Save as PDF" (the pictures are not printed), and
-//     opening the picture's own address on its own (the server answers only a request that comes from a page showing the picture: `Sec-Fetch-Dest: image`).
+//     opening the picture's own address on its own (the server answers only a request that comes from a page showing the picture: `Sec-Fetch-Dest: image`). Icons count as pictures: an inline <svg> is guarded the same way.
 //   * CANNOT: stop a screenshot, a photograph of the screen, or someone who reads the network traffic with the browser's developer tools. No website can; this keeps the casual routes shut, not those.
-// The browser side is src/components/ImageGuard.tsx and the rules in globals.css; the server side is src/middleware.ts (the public pictures) and the employee photo route.
+// The browser side is components/ImageGuard.tsx and the rules in globals.css; the server side is the proxy (IMS, ESS: proxy.ts) or middleware (intranet: middleware.ts), which answer the public pictures only to a page.
 
 /** These are the elements that show a picture: I refuse a right-click, a drag or a long press on them. */
-export const GUARDED_TAGS: ReadonlySet<string> = new Set(["IMG", "CANVAS", "PICTURE", "VIDEO"]);
+export const GUARDED_TAGS: ReadonlySet<string> = new Set(["IMG", "CANVAS", "PICTURE", "VIDEO", "SVG"]);
 
 /** Is this the element of a picture (the element itself, or one inside a picture's frame marked `data-photo`)? */
 export function isGuardedElement(el: { tagName?: string; closest?: (selector: string) => unknown } | null | undefined): boolean {

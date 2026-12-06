@@ -292,11 +292,12 @@ a[data-pdf-link]:hover {
   }
 }
 
-/* ===== No photograph can be saved from this app (src/lib/ui/imageGuard.ts) =====
-   A picture cannot be dragged out, selected or long-pressed into a menu, and "Print / Save as PDF" leaves every picture out of the page. */
+/* ===== No picture or icon can be saved from the app (lib/ui/imageGuard.ts; the same block in dsp-intranet, ESS and IMS) =====
+   A picture or an icon cannot be dragged out, selected or long-pressed into a menu, and "Print / Save as PDF" leaves every picture and icon out of the page. */
 img,
 canvas,
-video {
+video,
+svg {
   -webkit-user-drag: none;
   user-select: none;
   -webkit-user-select: none;
@@ -306,7 +307,8 @@ video {
   img,
   picture,
   canvas,
-  video {
+  video,
+  svg {
     display: none !important;
   }
 }

@@ -11,13 +11,13 @@ const ok = (name: string, c: boolean, d = "") => { if (c) pass++; else { fail++;
 const h = (o: Record<string, string>) => new Headers(o);
 const el = (tagName: string, inFrame = false) => ({ tagName, closest: (s: string) => (inFrame && /data-photo/.test(s) ? {} : null) });
 
-ok("a picture's elements are guarded: img, canvas, picture, video (any case)", ["IMG", "img", "CANVAS", "PICTURE", "VIDEO"].every((t) => isGuardedElement(el(t))));
+ok("a picture's elements are guarded: img, canvas, picture, video (any case)", ["IMG", "img", "CANVAS", "PICTURE", "VIDEO", "SVG", "svg"].every((t) => isGuardedElement(el(t))));
 ok("so is anything inside a picture's frame (data-photo, the Enlarge button, the page of a PDF viewer); a plain paragraph or button is not", isGuardedElement(el("SPAN", true)) && !isGuardedElement(el("P")) && !isGuardedElement(el("BUTTON")) && !isGuardedElement(null) && !isGuardedElement({}));
 ok("a picture loaded into a page (Sec-Fetch-Dest: image) is answered; one opened on its own (document, empty, iframe, a download) is not", imageFetchAllowed(h({ "sec-fetch-dest": "image" })) && !imageFetchAllowed(h({ "sec-fetch-dest": "document" })) && !imageFetchAllowed(h({ "sec-fetch-dest": "empty" })) && !imageFetchAllowed(h({ "sec-fetch-dest": "iframe" })));
 ok("a request that says nothing (an old browser, a program) is not refused by this rule", imageFetchAllowed(h({})));
 
 const css = readFileSync("src/app/globals.css", "utf8");
-ok("globals.css: pictures cannot be dragged, selected or long-pressed, and 'Print / Save as PDF' leaves every picture out (img, picture, canvas, video)", /-webkit-user-drag:\s*none/.test(css) && /-webkit-touch-callout:\s*none/.test(css) && /@media print\s*\{\s*img,\s*picture,\s*canvas,\s*video\s*\{\s*display:\s*none\s*!important/.test(css));
+ok("globals.css: pictures cannot be dragged, selected or long-pressed, and 'Print / Save as PDF' leaves every picture and icon out (img, picture, canvas, video, svg)", /-webkit-user-drag:\s*none/.test(css) && /-webkit-touch-callout:\s*none/.test(css) && /@media print\s*\{\s*img,\s*picture,\s*canvas,\s*video,\s*svg\s*\{\s*display:\s*none\s*!important/.test(css));
 const layout = readFileSync("src/app/layout.tsx", "utf8");
 ok("the root layout mounts the guard (so every page has it)", /import ImageGuard from "@\/components\/ImageGuard"/.test(layout) && /<ImageGuard \/>/.test(layout));
 const guard = readFileSync("src/components/ImageGuard.tsx", "utf8");
