@@ -6,6 +6,13 @@ Pictures of the DSP story card (src/tools/dsphistory/). All are SAIL's own photo
       SAIL, "Background & History" page (History Tree): https://sail.co.in/en/company/background-history  (the captions on the card are SAIL's)
   eric-coates-mission.jpg, queen-elizabeth-durgapur-club.jpg
       SAIL, "Steel Cities" (2020): https://www.sail.co.in/sites/default/files/publication/2020-06/sail_steel_cities.pdf  (pages 66 and 86)
+
+blast-furnace-1-president-prasad-1959.jpg, ks-sen-coke-oven-battery-1959.jpg, queen-elizabeth-with-niyogi-1961.jpg,
+  nehru-section-mill-1961.jpg, bc-roy-merchant-mill-1962.jpg, nehru-wheel-plant-1962.jpg, shastri-bell-1964.jpg, indira-gandhi-wadhera-1970.jpg,
+  sathe-modernisation-1985.jpg
+      SAIL, "Background & History" page (History Tree): https://sail.co.in/en/company/background-history  (the captions on the card are SAIL's)
+  eric-coates-mission.jpg, queen-elizabeth-durgapur-club.jpg
+      SAIL, "Steel Cities" (2020): https://www.sail.co.in/sites/default/files/publication/2020-06/sail_steel_cities.pdf  (pages 66 and 86)
   surajit-mishra.jpg
       SAIL, "Board & Organisation" page: https://sail.co.in/en/company/board  (the original file of that page, 354 x 472 px, https://sail.co.in/sites/default/files/2025-08/Surajit%20Mishra.jpg, replaced the 180 x 240 thumbnail on 16 November 2026)
 
@@ -16,7 +23,4 @@ panorama-inception.jpg was first the History Tree's copy (805 x 557 px). On 16 N
 Downloaded on 15 November 2026. They are SAIL's property and are used here on the plant's intranet with their SAIL captions and credit.
 If the use of any of them is not wanted, delete the file and its entry in src/tools/dsphistory/history.ts (PHOTOS): the card shows initials where a head has no picture.
 
-Portraits of six former heads (16 November 2026), supplied for this card from a folder given by the owner of this intranet; their original source is not recorded:
-  punkaj-kumar-bajaj.jpg, prakash-kumar-singh.jpg, arun-kumar-rath.jpg, anirban-dasgupta.jpg, a-v-kamlakar.jpg, brijendra-pratap-singh.jpg
-  (resized for the web; a-v-kamlakar.jpg is the sharp middle part of a picture that had blurred bars above and below it). The card says on screen that they were supplied and that their source is not recorded.
-  If the plant has its own official portraits, replace these files under the same names.
+The portraits of the heads of the plant are NOT in this folder: they are rows of the database (public.md_portrait, src/lib/nl2sql/sql/33_md_portrait.sql), shown to signed-in employees only. They are the framed portraits of the Managing Director's conference room, photographed by the owner of this intranet on 7 December 2026, cleaned (glare, stains, dust, grain) and cut to 3:4; the portraits of Prakash Kumar Singh, Arun Kumar Rath and Surajit Mishra are the sharper digital pictures that were already on the card (Mishra's is SAIL's, from its Board & Organisation page).

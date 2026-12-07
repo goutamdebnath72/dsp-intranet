@@ -2,7 +2,7 @@
 // This checks the route that serves a JO Manual: signed-in readers only; an unknown or not-yet-uploaded document is 404; ?info=1 is JSON; a Range request is passed on and answered 206; the Blob address never leaves the server.
 import { DOCS, docPageHref, docRoute, isPublic } from "./docs";
 import { serveDoc, type ServeDeps } from "./serve";
-import { SRC, EVENTS, KEY_DATES, FACTS, MAKERS, FIRST_ITEMS, SAIL_STORY, UNITS, OTHER_BODIES, HEADS, PHOTOS, type Source } from "./history";
+import { SRC, EVENTS, KEY_DATES, FACTS, MAKERS, FIRST_ITEMS, SAIL_STORY, UNITS, OTHER_BODIES, PHOTOS, type Source } from "./history";
 
 let pass = 0, fail = 0;
 const ok = (name: string, c: boolean, d = "") => { if (c) pass++; else { fail++; console.log("FAIL", name, d); } };
@@ -59,7 +59,7 @@ async function run() {
 // The cards' sources: every source that names a document must have its entry, and every cited page must be inside the document.
 const sources: Source[] = [];
 const walk = (v: unknown): void => { if (!v || typeof v !== "object") return; if (Array.isArray(v)) { v.forEach(walk); return; } const o = v as Record<string, unknown>; if (typeof o.name === "string" && typeof o.doc === "string") sources.push(o as unknown as Source); else Object.values(o).forEach(walk); };
-walk([EVENTS, KEY_DATES, FACTS, MAKERS, FIRST_ITEMS, SAIL_STORY, UNITS, OTHER_BODIES, HEADS, Object.values(PHOTOS)]);
+walk([EVENTS, KEY_DATES, FACTS, MAKERS, FIRST_ITEMS, SAIL_STORY, UNITS, OTHER_BODIES, Object.values(PHOTOS)]);
 ok("the two manuals in the source table are the documents on file: jo-086 and jo-089 (and the page links are our route's); every published PDF the card cites has its entry, with its own address", SRC.sailManual.doc === "jo-086" && SRC.dspManual.doc === "jo-089" && Object.values(SRC).filter((x) => /\.pdf/i.test((x as Source).url ?? "")).every((x) => !(x as Source).doc || DOCS[(x as Source).doc!]?.remote === (x as Source).url) && SRC.cities.doc === "steel-cities" && docPageHref("jo-089", 12) === "/api/history-docs/jo-089#page=12" && docPageHref("jo-089", 0) === "/api/history-docs/jo-089#page=1");
 ok("every cited manual page is a page of that manual (1 to its last)", sources.length > 20 && sources.every((s) => s.doc! in DOCS && (s.pages ?? []).every((p) => p >= 1 && p <= (DOCS[s.doc!].pages ?? Infinity))), String(sources.length));
 

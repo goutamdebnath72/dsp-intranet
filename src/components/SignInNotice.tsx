@@ -7,7 +7,8 @@
 import { LockKeyhole } from "lucide-react";
 import { SIGN_IN_BUTTON, SIGN_IN_NOTE } from "@/lib/search/signInNeeded";
 
-export function SignInNotice({ onSignIn }: { onSignIn: () => void }) {
+/** `note` is what is said beside the button; the default is the search bar's ("this question is answered by itself"). */
+export function SignInNotice({ onSignIn, note = SIGN_IN_NOTE }: { onSignIn: () => void; note?: string }) {
   return (
     <div data-sign-in-notice className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-sky-200 bg-sky-50/70 px-3 py-2.5">
       <button
@@ -18,7 +19,7 @@ export function SignInNotice({ onSignIn }: { onSignIn: () => void }) {
       >
         <LockKeyhole size={14} aria-hidden="true" /> {SIGN_IN_BUTTON}
       </button>
-      <p className="min-w-0 flex-1 text-xs leading-snug text-slate-600">{SIGN_IN_NOTE}</p>
+      <p className="min-w-0 flex-1 text-xs leading-snug text-slate-600">{note}</p>
     </div>
   );
 }

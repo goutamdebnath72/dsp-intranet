@@ -17,7 +17,7 @@ import { BookOpen, LogIn } from "lucide-react";
 import { ViewerShell } from "@/components/ViewerShell";
 import { onEscape } from "@/components/ImageLightbox";
 import { useVerifiedSession } from "@/components/SessionGuard";
-import { useModal } from "@/context/ModalContext";
+import { useSignInWindow } from "@/hooks/useSignInWindow";
 import { lockPageScroll } from "@/lib/ui/scrollLock";
 import { DOCS, docRoute, wholeDocHref } from "./docs";
 import { PdfPageView } from "./PdfPageView";
@@ -88,11 +88,6 @@ export function DocViewerView({ open: o, state, page, total, onPage, onClose, on
   );
 }
 
-/** When the card is inside the app I take the sign-in window's opener, and whether it is open, from there; they are not available in a test. */
-function useSignIn(): { openModal?: () => void; isModalOpen: boolean } {
-  try { const m = useModal(); return { openModal: m.openModal, isModalOpen: m.isModalOpen }; } catch { return { isModalOpen: false }; }
-}
-
 /** I draw the viewer's layer only while a document is open AND the reader is not away signing in: the sign-in window must be the topmost thing on the screen, and the layer (z-[400]) would cover it. */
 export const layerShown = (open: OpenDoc | null, away: boolean): boolean => !!open && !away;
 
@@ -102,7 +97,7 @@ export function DocViewer({ open, onClose }: { open: OpenDoc | null; onClose: ()
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState<number | null>(null);
   const { status: auth } = useVerifiedSession();
-  const { openModal, isModalOpen } = useSignIn();
+  const { openModal, isModalOpen } = useSignInWindow();
   // Set when "Sign in" is pressed: I let the layer step aside so that the sign-in window shows on top; it comes back when that window closes (and opens the document by itself if the reader signed in).
   const [away, setAway] = useState(false);
   const signIn = openModal ? () => { setAway(true); openModal(); } : undefined;

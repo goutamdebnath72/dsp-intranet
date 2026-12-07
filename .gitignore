@@ -74,3 +74,6 @@ HANDOFF*.md
 
 # the comment tool's working folder (scripts/comments/comments.mjs)
 .comment-work/
+
+# the cleaned portraits of the heads of DSP: loaded into the database (public.md_portrait) by npm run load:md-portraits, never published
+/db-seed/

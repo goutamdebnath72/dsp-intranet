@@ -31,7 +31,7 @@ async function pieces(id: string, n: number) {
 }
 const all: any[] = [];
 const walk = (v: any): void => { if (!v || typeof v !== "object") return; if (Array.isArray(v)) { v.forEach(walk); return; } if (v.doc && v.quote && v.pages) all.push(v); else Object.values(v).forEach(walk); };
-walk([H.EVENTS, H.KEY_DATES, H.FACTS, H.MAKERS, H.FIRST_ITEMS, H.SAIL_STORY, H.UNITS, H.OTHER_BODIES, H.HEADS, Object.values(H.PHOTOS)]);
+walk([H.EVENTS, H.KEY_DATES, H.FACTS, H.MAKERS, H.FIRST_ITEMS, H.SAIL_STORY, H.UNITS, H.OTHER_BODIES, Object.values(H.PHOTOS)]);
 
 (async () => {
   let ok = 0, bad = 0, outside = 0;

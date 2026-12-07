@@ -93,10 +93,9 @@ const memo = (find: string): Source => on(SRC.memoir, find);
 
 // ---------------------------------------------------------------- PICTURES
 export type PhotoId =
-  | "panorama" | "coates" | "bf1" | "senCoke" | "queenNiyogi" | "queenClub" | "nehruSection" | "royMerchant" | "nehruWheel" | "shastriBell" | "indiraWadhera" | "sathe" | "mishra" | "bajaj" | "pksingh" | "rath" | "dasgupta" | "kamlakar" | "bpsingh";
+  | "panorama" | "coates" | "bf1" | "senCoke" | "queenNiyogi" | "queenClub" | "nehruSection" | "royMerchant" | "nehruWheel" | "shastriBell" | "indiraWadhera" | "sathe";
 export interface Photo { id: PhotoId; file: string; caption: string; date: string | null; credit: string; /** Where the credit line leads: the exact page of the book (or the web page) that carries the picture, so that anyone can check it. It is none for a picture supplied without a recorded source. */ creditHref?: string; /** A tall picture: I draw it whole and never crop it to a landscape frame. */ portrait?: boolean }
 const SAIL_PHOTO = "Photograph: SAIL (History Tree, sail.co.in)";
-const SUPPLIED = "Photograph: as supplied for this card (the original source is not recorded)";
 const SAIL_BOOK = "Photograph: SAIL, Steel Cities (2020)";
 /** The picture as the BOOK prints it (whole, not cropped, at its own size), with the printed page. The History Tree shows the same picture, cropped and enlarged. */
 const SAIL_BOOK_P = (page: number) => `${SAIL_BOOK}, p. ${page} (the History Tree, sail.co.in, shows the same picture cropped and enlarged)`;
@@ -119,13 +118,6 @@ export const PHOTOS: Readonly<Record<PhotoId, Photo>> = {
   shastriBell: { id: "shastriBell", file: "shastri-bell-1964.jpg", caption: "Prime Minister Shri Lal Bahadur Shastri reviewing work on Durgapur Steel Plant's capacity expansion to 1.6 million tonnes with Mr D J Bell, General Manager", date: "January 11, 1964", credit: SAIL_TREE_COPY(86) , creditHref: BOOK_FIT(86)},
   indiraWadhera: { id: "indiraWadhera", file: "indira-gandhi-wadhera-1970.jpg", caption: "Prime Minister Smt Indira Gandhi with Major General B P Wadhera, then Director-in-Charge, Durgapur Steel Plant, during her visit to the plant", date: "1970", credit: SAIL_TREE_COPY(87) , creditHref: BOOK_FIT(87)},
   sathe: { id: "sathe", file: "sathe-modernisation-1985.jpg", caption: "Minister for Steel, Mines & Coal Shri Vasant Sathe announcing the modernisation plan for Durgapur Steel Plant", date: "January 23, 1985", credit: SAIL_TREE_COPY(88) , creditHref: BOOK_FIT(88)},
-  mishra: { id: "mishra", file: "surajit-mishra.jpg", caption: "Shri Surajit Mishra, Director In-charge (Burnpur and Durgapur Steel Plants)", date: null, credit: "Photograph: SAIL (Board & Organisation, sail.co.in)", creditHref: pageHref(on({ name: "SAIL, Board & Organisation", url: "https://sail.co.in/en/company/board" }, "Shri Surajit Mishra"))!, portrait: true },
-  bajaj: { id: "bajaj", file: "punkaj-kumar-bajaj.jpg", caption: "Shri Punkaj Kumar Bajaj, Managing Director, Durgapur Steel Plant", date: null, credit: SUPPLIED, portrait: true },
-  pksingh: { id: "pksingh", file: "prakash-kumar-singh.jpg", caption: "Shri Prakash Kumar Singh, Chief Executive Officer, Durgapur Steel Plant", date: null, credit: SUPPLIED, portrait: true },
-  rath: { id: "rath", file: "arun-kumar-rath.jpg", caption: "Shri Arun Kumar Rath, Chief Executive Officer, Durgapur Steel Plant", date: null, credit: SUPPLIED, portrait: true },
-  dasgupta: { id: "dasgupta", file: "anirban-dasgupta.jpg", caption: "Shri Anirban Dasgupta, Chief Executive Officer (additional charge of DSP and ASP)", date: null, credit: SUPPLIED, portrait: true },
-  kamlakar: { id: "kamlakar", file: "a-v-kamlakar.jpg", caption: "Shri A V Kamlakar, Chief Executive Officer (ISP, DSP and ASP)", date: null, credit: SUPPLIED, portrait: true },
-  bpsingh: { id: "bpsingh", file: "brijendra-pratap-singh.jpg", caption: "Shri Brijendra Pratap Singh, Director In-charge (Burnpur and Durgapur Steel Plants)", date: null, credit: SUPPLIED, portrait: true },
 };
 export const photoSrc = (id: PhotoId): string => `/dsp-history/${PHOTOS[id].file}`;
 
@@ -261,125 +253,12 @@ export const FIRST_MEMOIR = {
 /** Here I say once what is NOT known. */
 export const FIRST_UNKNOWN = "No document read lists what Durgapur rolled in 1959-62: the plant manual, SAIL's pages, the Ministry's 2002 backgrounder and the Steel Cities book give the dates the units opened (Section Mill, Merchant Mill, Wheel and Axle Plant), not their first products, nor DSP's own tonnes, which are not in any source. The only early figure is Hindustan Steel's, for Rourkela, Bhilai and Durgapur together: 0.158 MT of crude steel in 1959-60 and 1.6 MT in 1961-62 (SAIL JO Manual, p. 33).";
 
-// ---------------------------------------------------------------- THE HEADS
-export type EraId = "gm" | "dic" | "md" | "ceo" | "dic2";
-export interface Era { id: EraId; title: string; span: string; text: string }
-export const ERAS: readonly Era[] = [
-  { id: "gm", title: "General Manager", span: "the Hindustan Steel years, 1950s to 1960s", text: "The head of the plant was its General Manager. (The memoir adds that a senior works post, General Superintendent, ranked below him.)" },
-  { id: "dic", title: "Director-in-Charge", span: "by 1970", text: "Hindustan Steel appointed a Director-in-Charge for Durgapur, alongside the General Manager." },
-  { id: "md", title: "Managing Director", span: "the early 1970s to 2009", text: "From the early 1970s (the memoir) until 2009 (SAIL) the plant's head was named Managing Director." },
-  { id: "ceo", title: "Chief Executive Officer", span: "2012 until the SAIL Board was reorganised in 2020", text: "SAIL's plants were headed by Chief Executive Officers; for some years one CEO held charge of two or three plants." },
-  { id: "dic2", title: "Director In-charge", span: "since 2022", text: "Since SAIL's Board was reorganised in 2020, a Board Director, the Director In-charge, leads its plants; for Durgapur and Burnpur the first named in the sources is B P Singh, from April 2022." },
-];
-export type Basis = "SAIL record" | "SAIL report" | "Annual report" | "Press report" | "Obituary" | "Company report" | "Memoir";
-export interface Head {
-  id: string; name: string; era: EraId;
-  /** The tenure as (start – end) for the brackets after the name. I give each end only if a source gives it, else "not known"; where a head is known only from one dated sighting or from no date at all it is "start and end not known" (that sighting stays in `when`). It is written month first like every date of the card. */
-  tenure: string;
-  /** What the head is called in that source, as printed. */
-  title: string;
-  /** A display of the period as the source gives it; empty when the sources give none. */
-  when: string;
-  /** An ISO date or year, used only to order the list. */
-  sort: string;
-  photo: PhotoId | null;
-  note: string;
-  basis: Basis;
-  sources: Source[];
-}
-/** THE HEADS, in any order of typing: a new name can be written anywhere in this list (after its predecessor, or at the end). `HEADS` below puts every head in the order of its `sort` date, and the number each one carries on the card is its place in that order, so I never number anything by hand. */
-const HEAD_LIST: readonly Head[] = [
-  { id: "sen", tenure: "start and end not known", name: "Karunaketan Sen", era: "gm", title: "General Manager", when: "General Manager in November and December 1959", sort: "1959-11", photo: "senCoke", basis: "SAIL record",
-    note: "The General Manager of 1959, an **ICS officer** from the senior ranks of the West Bengal Government and, the memoir says, a student of history and literature. He lit Coke Oven Battery No. 1 on November 23, 1959, and sat among the dignitaries at the first blast furnace's inauguration. His Deputy General Manager was A N Banerjee; P C Neogi succeeded him. SAIL's captions print Mr KK Sen; the memoir prints it as K Sen and, once, as Karunaketan Sen.", sources: [hist("lighting Up Coke Oven battery", "General Manager Mr KK Sen lighting Up Coke Oven battery #1 at Durgapur Steel Plant."), city(89, "November 23, 1959: General Manager Mr KK Sen lighting up Coke Oven Battery # 1 at Durgapur Steel Plant"), memo("General Manager, K Sen and Indian Steel Consortium (ISCON) representatives"), memo("K Sen, one of the senior-most ICS officers of West Bengal Government"), memo("a sketch of K Sen, ICS. Karunaketan Sen"), memo("A student of history and literature"), memo("his Deputy General Manager, A.N. Banerjee"), memo("P C Neogi succeeded K Sen as General Manager")] },
-  { id: "niyogi", tenure: "start and end not known", name: "P C Niyogi", era: "gm", title: "General Manager", when: "General Manager in February 1961", sort: "1961-02", photo: "queenNiyogi", basis: "SAIL record",
-    note: "He received Queen Elizabeth II in February 1961. The memoir, which spells the name Neogi, says he succeeded K Sen and was a civil engineer of the Indian Railway Engineering Service.", sources: [hist("Queen Elizabeth with Mr PC Niyogi", "Queen Elizabeth with Mr PC Niyogi, then General Manager, during her visit to Durgapur Steel Plant."), city(8, "February 1961: Queen Elizabeth with Mr PC Niyogi, then General Manager, during her visit to Durgapur Steel Plant"), memo("P C Neogi succeeded K Sen as General Manager")] },
-  { id: "bell", tenure: "start and end not known", name: "D J Bell", era: "gm", title: "General Superintendent, then General Manager", when: "General Manager for nearly three years, and in the post on January 11, 1964", sort: "1964-01", photo: "shastriBell", basis: "SAIL record",
-    note: "Pictured with Lal Bahadur Shastri. The memoir says he was chief executive of ISCON, the British consortium, before he became General Superintendent of the plant, and later General Manager.", sources: [hist("Lal Bahadur Shstri reviewing work on Durgapur", "Prime Minister Shri Lal Bahadur Shstri reviewing work on Durgapur Steel Plant's Capacity Expansion to 1.6 million tonnes with Mr DJ Bell, General Manager."), city(86, "January 11, 1964: Prime Minister Shri Lal Bahadur Shastri reviewing work on Durgapur Steel Plant's capacity expansion to 1.6 million tonnes with Mr DJ Bell, General Manager"), memo("D J Bell, who was CEO of ISCON"), memo("Bell was General Manager for nearly three years.")] },
-  { id: "chatterjee", tenure: "start and end not known", name: "R K Chatterjee", era: "gm", title: "General Manager", when: "after D J Bell (no date given)", sort: "1965-06", photo: null, basis: "Memoir",
-    note: "The memoir describes him as the first insider, a mechanical engineer who had worked at Burnpur, to become General Manager. No SAIL record with his name was found.", sources: [memo("As he was the first insider to climb to the general manager's post"), memo("A Mechanical Engineer of Jhadhavpur University, Chatterjee was out and out a Burnpur product")] },
-  { id: "banerjee", tenure: "start and end not known", name: "A N Banerjee", era: "gm", title: "Deputy General Manager, later Resident Director", when: "in the 1960s (no date given)", sort: "1967-06", photo: null, basis: "Memoir",
-    note: "Deputy General Manager during construction; later, the memoir says, General Manager of Rourkela and, for a time, also Resident Director of Durgapur. No SAIL record with his name was found.", sources: [memo("A N Banerjee, General Manager of Rourkela"), memo("became Resident Director of Durgapur as well")] },
-  { id: "wadhera", tenure: "start and end not known", name: "Major General B P Wadhera", era: "dic", title: "Director-in-Charge", when: "Director-in-Charge in 1970", sort: "1970", photo: "indiraWadhera", basis: "SAIL record",
-    note: "Pictured with Prime Minister Indira Gandhi. The memoir says he came from the Army Staff College, Pune, while R K Chatterjee still held the post of General Manager.", sources: [hist("Indira Gandhi with Major General BP Wadhera", "Prime Minister Smt Indira Gandhi with Major General BP Wadhera, the Director-in-Charge, Durgapur Steel Plant, During her visit to the plant"), city(87, "1970: Prime Minister Smt Indira Gandhi with Major General BP Wadhera, then Director-in-Charge, Durgapur Steel Plant, during her visit to the plant"), memo("Maj. General Wadhera from Pune Army Staff College")] },
-  { id: "tulpule", tenure: "start and end not known", name: "Bhagaram Tulpule", era: "md", title: "Managing Director", when: "early 1970s (no date given)", sort: "1972", photo: null, basis: "Memoir",
-    note: "The memoir says Steel Minister Mohan Kumaramangalam chose him, from outside the industry, as Managing Director of Durgapur. No SAIL record with his name was found.", sources: [memo("Bagaram Tulpule was one such selection.")] },
-  { id: "paul", tenure: "start and end not known", name: "P K Paul", era: "md", title: "Head of the plant (\"CEO\" in the memoir)", when: "no date given", sort: "1975", photo: null, basis: "Memoir",
-    note: "The memoir calls him \"another great CEO of Durgapur\". The memoir gives neither his title in full nor his years; no SAIL record with his name was found.", sources: [memo("Another great CEO of Durgapur was P K Paul")] },
-  { id: "sbsingh", tenure: "1993 – 2001", name: "Shyam Bahadur Singh", era: "md", title: "Managing Director", when: "1993 to 2001, and Managing Director in April 1997", sort: "1993", photo: null, basis: "Company report",
-    note: "The 1997 press report prints him as S B Singh, plant managing director, setting the 1997-98 targets after the Rs 4,500 crore modernisation. His full name and years are from a profile of Shyam Bahadur Singh, \"Ex Managing Director, SAIL\", in the 2014-15 annual report of Skipper Limited, where he was an independent director: he \"rose to become the Managing Director of Durgapur Steel plant and a Director on the Board of SAIL in 1993, finally retiring from that position in 2001\". It gives no month or day, and does not say whether 1993 is his start as plant Managing Director or as SAIL Director. The 2001 end agrees with Dr Bhattacharyya taking charge that year.", sources: [at(SRC.skipper, 34, "He joined Steel Authority of India Ltd as a graduate engineer in 1959. Later, he rose to become the Managing Director of Durgapur Steel plant and a Director on the Board of SAIL in 1993, finally retiring from that position in 2001."), on(SRC.bs97, "Plant managing director S B Singh"), on(SRC.bs97, "fresh from the Rs 4,500 crore modernisation")] },
-  { id: "bhattacharyya", tenure: "2001 – December 2005", name: "Subir Kumar Bhattacharyya", era: "md", title: "Managing Director", when: "from 2001 to December 2005", sort: "2001", photo: null, basis: "Obituary",
-    note: "A metallurgical engineer (Ph.D., MIT) who joined Alloy Steels Plant, Durgapur in 1974 and later became Director of the R&D Centre for Iron & Steel (RDCIS), Ranchi. The obituary published by the Indian National Academy of Engineering after his death on February 1, 2022 says he took charge of Durgapur Steel Plant in 2001 and superannuated in December 2005; the exact day is not in it.", sources: [at(SRC.inae, 1, "He took charge as the Managing Director of Durgapur Steel Plant in 2001 and superannuated in December 2005."), at(SRC.inae, 1, "Former Director, SAIL, Ranchi and former Managing Director, Durgapur Steel Plant"), at(SRC.inae, 1, "In 1988, he joined R&D Centre for Iron & Steel (RDCIS), Ranchi")] },
-  { id: "shyam", tenure: "not known – October 31, 2009", name: "V Shyamsundar", era: "md", title: "Managing Director", when: "until October 31, 2009", sort: "2009-10", photo: null, basis: "SAIL report",
-    note: "He handed over to P K Bajaj at Ispat Bhawan, Durgapur Steel Plant, on October 31, 2009.", sources: [on(SRC.bajaj, "outgoing Managing Director, Mr. V. Shyamsundar, in a ceremony held at Ispat Bhawan, Durgapur Steel Plant on October 31, 2009", "He took over charge from the outgoing Managing Director, Mr. V. Shyamsundar, in a ceremony held at Ispat Bhawan, Durgapur Steel Plant on October 31, 2009, evening.")] },
-  { id: "bajaj", tenure: "November 1, 2009 – not known", name: "Punkaj Kumar Bajaj", era: "md", title: "Managing Director, SAIL, Durgapur Steel Plant", when: "from November 1, 2009", sort: "2009-11", photo: "bajaj", basis: "SAIL report",
-    note: "A metallurgical engineer who began at Rourkela Steel Plant in 1974; before this post, Executive Director (Operations) and In-charge, Special Steels, at the SAIL Corporate Office. How long he held the post is not in the sources read.", sources: [on(SRC.bajaj, "with effect from November 1, 2009", "has taken over as the new Managing Director of SAIL, Durgapur Steel Plant with effect from November 1, 2009"), on(SRC.bajaj, "Starting with SAIL, Rourkela Steel Plant in the year 1974"), on(SRC.bajaj, "Executive Director, Operations and In-charge, Special Steels")] },
-  { id: "pksingh", tenure: "May 2012 – December 2015", name: "Prakash Kumar Singh", era: "ceo", title: "Chief Executive Officer", when: "May 2012 to December 2015", sort: "2012-05", photo: "pksingh", basis: "SAIL report",
-    note: "A metallurgical engineer (IIT Roorkee) and blast-furnace expert, at Bokaro from 1980. Given additional charge of IISCO Steel Plant in July 2015; Chairman of SAIL from December 10, 2015.", sources: [on(SRC.pkSingh, "a position he took over in 2012"), on(SRC.pkSingh, "also given the additional charge of CEO, IISCO Steel Plant"), on(SRC.pkSingh, "started his career in Bokaro Steel Plant in 1980")] },
-  { id: "rath", tenure: "March 2016 – not known", name: "Arun Kumar Rath", era: "ceo", title: "Chief Executive Officer", when: "from March 2016", sort: "2016-03", photo: "rath", basis: "Press report",
-    note: "An electrical engineer (NIT Rourkela), at Rourkela Steel Plant from 1982; before this post, Executive Director (Projects) at IISCO Steel Plant. How long he held the post is not in the sources read.", sources: [on(SRC.rath, "Arun Kumar Rath has taken charge as Chief Executive Officer"), on(SRC.rath, "started his career at Rourkela Steel Plant (RSP) in 1982"), on(SRC.rath, "he was IISCO Steel Plant, Burnpur, SAIL Executive Director (Projects)"), on(SRC.bs16, "AK Rath have taken charge as CEO of Rourkela")] },
-  { id: "dasgupta", tenure: "October 2018 – not known", name: "Anirban Dasgupta", era: "ceo", title: "CEO (additional charge of DSP and ASP)", when: "October 2018, and again with Bhilai from June 2019", sort: "2018-10", photo: "dasgupta", basis: "SAIL report",
-    note: "As CEO of IISCO Steel Plant he was given additional charge of DSP and ASP in October 2018; in June 2019 he became CEO of Bhilai Steel Plant with additional charge of DSP and ASP.", sources: [on(SRC.dasgupta, "given additional charge of Durgapur Steel Plant (DSP) and Alloy Steel Plant (ASP)"), on(SRC.dasgupta, "In June, 2019 Shri Dasgupta was posted as Chief Executive Officer, Bhilai Steel Plant")] },
-  { id: "kamlakar", tenure: "start and end not known", name: "A V Kamlakar", era: "ceo", title: "CEO (ISP, DSP & ASP)", when: "September 2019", sort: "2019-09", photo: "kamlakar", basis: "SAIL report",
-    note: "Shown as CEO of the three plants in a post by SAIL Durgapur Steel Plant in September 2019. His start and end dates are not in the sources read.", sources: [{ ...SRC.dspPost, quote: "Shri AV Kamlakar, CEO (ISP, DSP & ASP) interacts with frontline executives of DSP" }] },
-  { id: "bpsingh", tenure: "April 19, 2022 – January 8, 2025", name: "Brijendra Pratap Singh", era: "dic2", title: "Director In-charge (Burnpur and Durgapur Steel Plants)", when: "April 19, 2022 to January 2025", sort: "2022-04", photo: "bpsingh", basis: "Annual report",
-    note: "Appointed to the Board with effect from April 19, 2022; the 2024-25 annual report shows him as Director up to January 8, 2025. A mining engineer (B.Tech).", sources: [at(SRC.ar23, 53, "Shri Brijendra Patap Singh has been appointed as Director (In Charge-Burnpur and Durgapur Steel Plant) w.e.f. 19th April, 2022."), at(SRC.ar23, 165, "B.Tech. (Mining Engineering)"), at(SRC.ar25, 54, "has ceased to be Director w.e.f. 8th January, 2025")] },
-  { id: "interim", tenure: "January 2025 – July 14, 2025", name: "Anirban Dasgupta and Alok Verma", era: "dic2", title: "Holding charge in turn", when: "January to July 2025", sort: "2025-01", photo: null, basis: "Annual report",
-    note: "After B P Singh the post was held by additional charge: Anirban Dasgupta (2024-25 report; Link Officer from April 8 to 30, 2025) and Alok Verma, Director In-charge of Rourkela (additional charge from April 8 to July 14, 2025, 2025-26 report).", sources: [at(SRC.ar25, 199, "Charge held by Shri Anirban Dasgupta"), at(SRC.ar26, 193, "Shri Anirban Dasgupta was acting as Link Officer for Director In-charge (ISP and DSP & ASP) from 8th April, 2025 to 30th April, 2025."), at(SRC.ar26, 193, "Shri Alok Verma was holding Additional Charge of the post of Director In-charge (ISP and DSP & ASP) from 8th April, 2025 to 14th July, 2025.")] },
-  { id: "mishra", tenure: "July 15, 2025 – present", name: "Surajit Mishra", era: "dic2", title: "Director In-charge (Burnpur and Durgapur Steel Plants)", when: "from July 15, 2025", sort: "2025-07", photo: "mishra", basis: "Annual report",
-    note: "Appointed Director (In-charge, Burnpur and Durgapur Steel Plants) from July 15, 2025. Before this, Chief General Manager (Maintenance) at Durgapur Steel Plant from July 1, 2022, and leader of the revival of VISL.", sources: [at(SRC.ar26, 49, "has been appointed as Director (In-charge, Burnpur and Durgapur Steel Plants) w.e.f. 15th July, 2025."), at(SRC.ar25, 408, "Shri Mishra was assigned the responsibility of Chief General Manager (Maintenance), Durgapur Steel Plant starting 1st July, 2022."), at(SRC.ar25, 408, "As GM in-charge at VISL, Shri Mishra revived operations at the Plant")] },
-];
-/** Returns the heads in the order of their dates. The sort is stable: two with the same `sort` keep the order they were typed in. */
-export function orderedHeads(list: readonly Head[]): Head[] {
-  return list.map((h, i) => ({ h, i })).sort((a, b) => (a.h.sort < b.h.sort ? -1 : a.h.sort > b.h.sort ? 1 : a.i - b.i)).map((x) => x.h);
-}
-/** The sequence number a head carries on the card: its place in the order of dates, from 1. */
 /** The sources the card shows for an entry: the first, and (where the sources disagree) the ones on the other side, each once. */
 export const shownSources = (sources: readonly Source[], differsAt?: readonly number[]): Source[] => {
   const out: Source[] = [];
   for (const s of [sources[0], ...(differsAt ?? []).map((i) => sources[i])]) if (s && !out.includes(s)) out.push(s);
   return out;
 };
-export const sequenceOf = (list: readonly Head[], id: string): number => list.findIndex((h) => h.id === id) + 1;
-export const HEADS: readonly Head[] = orderedHeads(HEAD_LIST);
-/** Where the sources leave a gap between two heads, I say it in words and never fill it. */
-/** `missing`: heads who certainly served in the span (it is far too long for one man) but whose names no source read for this card gives. The card marks the place and does not fill it. */
-export const HEAD_GAPS: ReadonlyArray<{ after: string; text: string; missing?: boolean }> = [
-  { after: "paul", missing: true, text: "Managing Directors are missing here. Between P K Paul (the 1970s) and Shyam Bahadur Singh (from 1993), about eighteen years, the plant had other Managing Directors; no further names were found in the sources read. DSP's own records (the heads' board) would fill this." },
-  { after: "bhattacharyya", text: "No name or date was found for the time between December 2005 and V Shyamsundar's handover on October 31, 2009; when he took charge is not in the sources read." },
-  { after: "bajaj", text: "No name was found for the time between P K Bajaj's appointment in November 2009 and P K Singh's in May 2012." },
-  { after: "rath", text: "How long A K Rath served, and who followed him until October 2018, is not in the sources read." },
-  { after: "kamlakar", text: "From late 2019 to April 2022, no further name was found." },
-];
-/** The pictures of the heads: where the plant has a face to show, it is a photograph, SAIL's own or one supplied for this card. Elsewhere I show initials and the card says no picture was found. */
-export const initials = (name: string): string => {
-  const words = name.replace(/\(.*?\)/g, " ").replace(/\band\b.*$/i, "").replace(/\./g, " ").split(/\s+/).filter((w) => /^[A-Z]/.test(w) && !/^(Major|General|Shri|Dr|Smt|Mr)$/.test(w));
-  return words.length === 0 ? "" : words.length === 1 ? words[0][0] : words[0][0] + words[words.length - 1][0];
-};
-/** Which of a head's sources the chip beside the name ("SAIL record", "Memoir", "Obituary"...) stands for: the kind of document that chip names. */
-const BASIS_SOURCE: Record<Basis, RegExp> = {
-  "SAIL record": /Steel Cities|Background & History/,
-  "SAIL report": /^SAIL(?! Annual Report)(?!, Steel Cities)(?!, Background)/,
-  "Annual report": /Annual Report/,
-  "Press report": /Business Standard|Millennium Post/,
-  "Obituary": /obituary/i,
-  "Company report": /Skipper/,
-  "Memoir": /memoir/i,
-};
-/** The source the chip opens. Of the head's sources of the kind it names, I take the one that is a cited PDF page (the exact page), else the first (a web page at its sentence). */
-export function basisSource(h: Head): Source | undefined {
-  const of = h.sources.filter((s) => s.url && BASIS_SOURCE[h.basis].test(s.name));
-  return of.find((s) => s.pages && s.pages.length > 0) ?? of[0];
-}
-/** Where the chip leads: the page of the document that carries the claim (a PDF is opened on that page, shown whole so that nothing has to be scrolled), or the web page at its sentence. */
-export function basisHref(h: Head): string | undefined {
-  const s = basisSource(h);
-  if (!s) return undefined;
-  const n = s.pages?.[0];
-  const href = pageHref(s, n);
-  return href && n !== undefined && /\.pdf$/i.test(s.url ?? "") ? `${href}&view=Fit` : href;
-}
-export const eraOf = (id: EraId): Era => ERAS.find((e) => e.id === id)!;
-export const headsByEra = (): Array<{ era: Era; heads: Head[] }> => ERAS.map((e) => ({ era: e, heads: HEADS.filter((h) => h.era === e.id) })).filter((x) => x.heads.length > 0);
 
 // ---------------------------------------------------------------- SAIL AND ITS UNITS
 export const SAIL_STORY: ReadonlyArray<{ when: string; what: string; source: Source[] }> = [

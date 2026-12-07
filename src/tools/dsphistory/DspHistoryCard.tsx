@@ -4,7 +4,7 @@
 //  1 "Story": the five dates, the plant in a few facts, and the whole timeline from 1954 to today, with SAIL's photographs and the source of every entry.
 //  2 "Who made it": the idea (Nehru), the British technology, Dr B C Roy, Pandit Nehru, the Queen's visit, the President, the site and the city.
 //  3 "First products": what the plant made at the very start, and what nobody wrote down.
-//  4 "Heads of DSP": the chronological list of the heads, by the title each bore (General Manager, Director-in-Charge, Managing Director, CEO, Director In-charge), with a picture where SAIL has one.
+//  4 "Heads of DSP": every head from 1956 in the strict order he took charge, as a portrait in a vertical oval with his tenure in colour beside it (HeadsTab.tsx; the portraits are kept in the database).
 //  5 "SAIL & units": the foundation of Hindustan Steel and of SAIL, its plants (with the country each came from) and its other bodies.
 // All of it comes from a reviewed file with its sources (history.ts), and I fetch nothing. Where two sources differ I show both; where nothing is known the card says so.
 "use client";
@@ -15,9 +15,10 @@ import { docPageHref } from "./docs";
 import { ExternalLink, Info, Landmark, Maximize2, Users } from "lucide-react";
 import { Pills } from "@/components/tools/Pills";
 import { ImageLightbox } from "@/components/ImageLightbox";
+import { HeadsGate } from "./HeadsGate";
 import {
-  EVENTS, FACTS, FIRST_ITEMS, SRC, basisHref, basisSource, sequenceOf, FIRST_MEMOIR, FIRST_UNKNOWN, HEADS, HEAD_GAPS, KEY_DATES, MAKERS, OTHER_BODIES, PHOTOS, SAIL_NOW, SAIL_STORY, UNITS, eraOf, headsByEra, initials, photoSrc,
-  pageHref, pdfPage, shownSources, type Basis, type Head, type Photo as PhotoT, type PhotoId, type Source, type Unit,
+  EVENTS, FACTS, FIRST_ITEMS, SRC, FIRST_MEMOIR, FIRST_UNKNOWN, KEY_DATES, MAKERS, OTHER_BODIES, PHOTOS, SAIL_NOW, SAIL_STORY, UNITS, photoSrc,
+  pageHref, pdfPage, shownSources, type Photo as PhotoT, type PhotoId, type Source, type Unit,
 } from "./history";
 
 export type DspHistoryTab = "story" | "makers" | "first" | "heads" | "sail";
@@ -44,26 +45,6 @@ function Bold({ text }: { text: string }) {
 }
 function ExtLink({ href, children }: { href: string; children: React.ReactNode }) {
   return <a className={`inline-flex items-center gap-0.5 ${LINK}`} href={href} target="_blank" rel="noopener noreferrer">{children}<ExternalLink size={11} aria-hidden="true" /></a>;
-}
-
-/** The chip beside a head's name ("SAIL record", "Memoir"...): it looks as it always did and says what the entry rests on; a click (or Enter) opens that source at its place. I made it a span with the role of a link, not an anchor or a button, so that the page's hover colour rule does not repaint it: only the pointer becomes a hand. */
-function BasisChip({ h }: { h: Head }) {
-  const href = basisHref(h), src = basisSource(h);
-  const cls = `rounded-full px-2 py-0.5 text-[11px] font-extrabold ${BASIS_STYLE[h.basis]}`;
-  if (!href || !src) return <span className={cls} data-basis>{h.basis}</span>;
-  const go = () => { window.open(href, "_blank", "noopener,noreferrer"); };
-  return (
-    <span
-      role="link"
-      tabIndex={0}
-      aria-label={`${h.basis}: open the source, ${src.name}${src.pages?.length ? `, page ${src.pages[0]}` : ""}`}
-      onClick={go}
-      onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }}
-      className={`${cls} cursor-pointer`}
-      data-basis
-      data-chip-link={href}
-    >{h.basis}</span>
-  );
 }
 
 /** One of SAIL's photographs, with its caption, its date and its credit; I open the picture full size in a new tab. */
@@ -133,16 +114,6 @@ function Sources({ sources, label = "Source", differsAt }: { sources: Source[]; 
     </div>
   );
 }
-
-const BASIS_STYLE: Record<Basis, string> = {
-  "SAIL record": "bg-emerald-100 text-emerald-800",
-  "SAIL report": "bg-sky-100 text-sky-800",
-  "Annual report": "bg-sky-100 text-sky-800",
-  "Press report": "bg-amber-100 text-amber-900",
-  "Obituary": "bg-slate-200 text-slate-800",
-  "Company report": "bg-teal-100 text-teal-800",
-  "Memoir": "bg-violet-100 text-violet-800",
-};
 
 /* ---------- tab 1: the story ---------- */
 
@@ -267,67 +238,6 @@ function FirstTab() {
 
 /* ---------- tab 4: the heads ---------- */
 
-/** I put the picture of a head at the TOP LEFT of the row, its top edge level with the top of the visible letters of the name beside it (mt-1: the name's line box has about 4 px of room above its letters; measured on the rendered page). A button centres its content, so the button is self-start. */
-function Avatar({ head }: { head: Head }) {
-  const [big, setBig] = useState(false);
-  if (head.photo) {
-    const p = PHOTOS[head.photo];
-    return (
-      <>
-        <button type="button" onClick={() => setBig(true)} aria-label={`${p.caption}: view the picture larger`} className="mt-1 block shrink-0 self-start" data-head-photo={head.photo}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={photoSrc(head.photo)} alt={p.caption} loading="lazy" decoding="async" className={`h-24 rounded-2xl border border-slate-200 shadow-sm ${p.portrait ? "w-[72px] object-cover object-top" : "w-32 object-cover"}`} />
-        </button>
-        <ImageLightbox picture={big ? { src: photoSrc(head.photo), alt: p.caption, title: p.caption, tag: p.date, credit: p.credit } : null} onClose={() => setBig(false)} />
-      </>
-    );
-  }
-  return <span aria-hidden="true" data-head-initials className="flex h-24 w-[72px] shrink-0 items-center justify-center self-start mt-1 rounded-2xl bg-gradient-to-br from-slate-200 to-slate-300 text-3xl font-extrabold tracking-wide text-slate-500">{initials(head.name)}</span>;
-}
-
-function HeadsTab() {
-  const erasColor: Record<string, string> = { gm: "from-orange-500 to-amber-600", dic: "from-rose-600 to-pink-600", md: "from-violet-600 to-purple-600", ceo: "from-sky-600 to-indigo-600", dic2: "from-teal-600 to-emerald-600" };
-  const withPhoto = HEADS.filter((h) => h.photo).length;
-  const fromSail = HEADS.filter((h) => h.photo && /SAIL/.test(PHOTOS[h.photo].credit)).length;
-  return (
-    <div role="tabpanel" id="dsphistory-panel-heads" aria-labelledby="dsphistory-tabs" className="space-y-3">
-      <Band icon={<Users size={15} className="mt-px shrink-0" aria-hidden="true" />} tone="rose">
-        <strong>The heads of the plant, in order.</strong> To know the first heads as people, with their successes and failures, read the <a data-heads-memoir className={`${LINK} underline underline-offset-2`} href={SRC.memoir.url} target="_blank" rel="noopener noreferrer" title="Durgapur - fifty years ago (opens the memoir)">memoir of M S Srinivasan</a>, who helped build the plant.
-        {` ${HEADS.length} heads; ${withPhoto} with a picture, the others show initials. ${fromSail} of the pictures are SAIL's own; the other ${withPhoto - fromSail} were supplied for this card, and their original source is not recorded.`}
-      </Band>
-      {headsByEra().map(({ era, heads }) => (
-        <section key={era.id} data-era={era.id} aria-label={era.title} className="space-y-2">
-          <div className={`rounded-2xl bg-gradient-to-r px-4 py-2 text-white shadow-md ${erasColor[era.id]}`}>
-            <div className="text-base font-extrabold">{era.title} <span className="text-sm font-semibold opacity-90">· {era.span}</span></div>
-            <div className="text-xs font-semibold opacity-95">{era.text}</div>
-          </div>
-          {heads.map((h) => (
-            <React.Fragment key={h.id}>
-              <article data-head={h.id} className="flex items-start gap-3 rounded-3xl border border-slate-200 bg-white/85 p-3 shadow-sm">
-                <span data-head-no className="flex h-11 w-11 shrink-0 items-center justify-center self-start rounded-full bg-gradient-to-br from-zinc-700 via-zinc-900 to-black ring-2 ring-amber-400 shadow-[0_0_0_3px_rgba(251,191,36,0.25),0_6px_14px_rgba(0,0,0,0.35)]"><span className="sr-only">Number </span><span aria-hidden="true" className="bg-gradient-to-b from-amber-200 via-yellow-400 to-amber-600 bg-clip-text text-xl font-black leading-none tabular-nums text-transparent">{sequenceOf(HEADS, h.id)}</span></span>
-                <Avatar head={h} />
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <h4 className="text-base font-extrabold text-slate-900">{h.name} <span data-head-tenure className="font-bold text-rose-700">({h.tenure})</span></h4>
-                    <BasisChip h={h} />
-                  </div>
-                  <div className="text-xs font-bold text-slate-600">{h.title} · <span className="text-rose-700">{h.when}</span></div>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-700" data-text-of-head><Bold text={h.note} /></p>
-                  {h.photo && <p className="mt-1 text-[11px] text-slate-500">Picture: {PHOTOS[h.photo].caption}{PHOTOS[h.photo].date ? ` (${PHOTOS[h.photo].date})` : ""}.</p>}
-                  <div className="mt-1"><Sources sources={h.sources} /></div>
-                </div>
-              </article>
-              {HEAD_GAPS.filter((g) => g.after === h.id).map((g) => (
-                <p key={g.text} data-head-gap {...(g.missing ? { "data-head-missing": "true" } : {})} className={g.missing ? "rounded-2xl border-2 border-dashed border-amber-500 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900" : "rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-500"}>{g.text}</p>
-              ))}
-            </React.Fragment>
-          ))}
-        </section>
-      ))}
-    </div>
-  );
-}
-
 /* ---------- tab 5: SAIL and its units ---------- */
 
 /** I colour the top edge of a unit's card by its kind. */
@@ -433,7 +343,7 @@ export function DspHistoryCard({ initialTab = "story" }: { initialTab?: DspHisto
       {tab === "story" && <StoryTab />}
       {tab === "makers" && <MakersTab />}
       {tab === "first" && <FirstTab />}
-      {tab === "heads" && <HeadsTab />}
+      {tab === "heads" && <HeadsGate />}
       {tab === "sail" && <SailTab />}
       <p className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs leading-snug text-slate-600"><strong>History as published.</strong> Dates and names are as SAIL, the Ministry of Steel, the plant&apos;s manuals and the press give them; where they differ the card shows both, and where nothing is published it leaves a gap.</p>
     </div>
