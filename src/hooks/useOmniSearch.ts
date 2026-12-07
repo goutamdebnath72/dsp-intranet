@@ -80,6 +80,8 @@ export interface AnalyticsAnswer {
   managementHub?: import("@/lib/facility/hub").ManagementHubOpen;
   /** The management page was asked for by someone who may not have it: I show the card that asks him to sign in, or tells him he is not authorised (ManagementGatePanel). */
   managementGate?: import("@/lib/facility/hub").ManagementGate;
+  /** Set when this is the answer a visitor who is NOT signed in gets for something that needs a login: the bar adds a Sign in button, and the same question is answered by itself after the login (src/lib/search/signInNeeded.ts). */
+  signInNeeded?: boolean;
   /** The ONE clean answer shown first, big and bold (step 61a). I use the same type in AnalyticsPayload (backend) and AnalyticsAnswer (frontend). */
   headline?: import("@/lib/ui/answerHeadline").AnswerHeadline;
   /**

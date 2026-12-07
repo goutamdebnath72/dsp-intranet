@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { DateTime } from "luxon";
 import { parseRss, imageOf, imageAddress, mergeFeeds, safeLink, decodeEntities, titleKey, parseDate, newestFirst, diffStories, sameStory, storyWords, wordCounts, storyKey } from "./rss";
 import { buildNews, NEWS_SOURCES, BUSINESS_SOURCES, NEWS_TABS, NEWS_LIMIT, SOURCES_OF, isLang, isTab, isPrintedPage } from "./news";
-import { buildSports, classify, SPORTS_SOURCES } from "./sports";
+import { buildSports, classify, kindOf, priorityOf, SPORTS_SOURCES } from "./sports";
 import { ARTICLE_HOSTS, IMAGE_HOSTS } from "./thumb";
 
 let pass = 0, fail = 0;
@@ -159,8 +159,8 @@ ok("a story BELONGS to the paper of highest priority that carried it: first repo
 ok("without weights the merge is the plain round robin as before (one from each in turn)", mergeFeeds([lots("A", 3), lots("B", 3)], 6, DateTime.fromISO("2026-11-13T09:30:00Z")).map((i) => i.source).join("") === "ABABAB");
 ok("a paper whose list is short does not stop the others: the rest fill the places", mergeFeeds([lots("A", 1), lots("B", 20)], 6, DateTime.fromISO("2026-11-13T09:30:00Z"), 36, [3, 3]).length === 6);
 
-ok("sports: India is told from its words", classify({ title: "Rishabh Pant on his way to join India's Test squad in New Zealand", summary: "" }).includes("india") && classify({ title: "IPL auction: new records", summary: "" }).includes("india") && classify({ title: "Anderson signs for Surrey", summary: "" }).join() === "other");
-ok("sports: a world event with or without India, and a story may be both", classify({ title: "Asian Games: hosts lead the table", summary: "" }).join() === "world" && classify({ title: "India beat Pakistan in the World Cup", summary: "" }).join() === "india,world" && classify({ title: "Wimbledon final set", summary: "" }).includes("world") && !/\bindia\b/i.test("Pakistan make U-19 Asia Cup final") && classify({ title: "Pakistan make U-19 Asia Cup final", summary: "" }).join() === "world");
+ok("sports: India is told from its words", classify({ title: "Rishabh Pant on his way to join India's Test squad in New Zealand", summary: "" }).includes("india") && classify({ title: "IPL auction: new records", summary: "" }).includes("india") && classify({ title: "Anderson signs for Surrey", summary: "" }).join() === "world");
+ok("sports: a story is in ONE kind, India or World, never both (a World Cup in which India plays is India's; a Grand Slam without India is the world's)", classify({ title: "Asian Games: hosts lead the table", summary: "" }).join() === "world" && classify({ title: "India beat Pakistan in the World Cup", summary: "" }).join() === "india" && classify({ title: "Wimbledon final set", summary: "" }).join() === "world" && classify({ title: "Pakistan make U-19 Asia Cup final", summary: "" }).join() === "world" && kindOf({ groups: ["india", "world"] }) === "india" && kindOf({ groups: ["other"] }) === "world" && kindOf({ groups: ["world"] }) === "world");
 const sp = buildSports([fx("rss-cricinfo.xml"), null, null], NOW);
 ok("the sports list is classified, and names the feeds that did not answer", sp.items.length === 6 && sp.used.join() === "ESPNcricinfo" && sp.failed.length === SPORTS_SOURCES.length - 1 && sp.items.some((i) => i.groups.includes("india")) && sp.items.every((i) => i.groups.length >= 1));
 
@@ -176,8 +176,10 @@ const spMixed = buildSports([
 const spTimes = spMixed.items.map((i) => i.publishedAt);
 const spOnly = (g: "india" | "world") => spMixed.items.filter((i) => i.groups.includes(g)).map((i) => i.publishedAt);
 const desc = (a: string[]) => a.every((t, k) => k === 0 || t <= a[k - 1]);
-ok("the sports list is in TIME order, the latest at the top, though the papers are chosen by turns (Kohli 09:30 first, the 04:00 story last)", spMixed.items.length === 6 && desc(spTimes) && spMixed.items[0].title.startsWith("Kohli") && spMixed.items[5].title.startsWith("Olympics"), spTimes.join());
-ok("each sports tab (India, World events) is a filter of that one list, so it is in time order too", spOnly("india").length >= 2 && desc(spOnly("india")) && desc(spOnly("world")), spOnly("india").join() + " | " + spOnly("world").join());
+const spTiers = spMixed.items.map((i) => priorityOf(i));
+const inTierOrder = (items: typeof spMixed.items) => items.every((i, k) => k === 0 || priorityOf(items[k - 1]) < priorityOf(i) || (priorityOf(items[k - 1]) === priorityOf(i) && items[k - 1].publishedAt >= i.publishedAt));
+ok("the sports list is in order of importance (the controversies and deaths of India, then of the world, then the other Indian stories, then the rest), and the latest first within each", spMixed.items.length === 6 && spTiers.every((t, k) => k === 0 || t >= spTiers[k - 1]) && inTierOrder(spMixed.items) && spMixed.items[0].title.startsWith("Kohli") && spMixed.items[5].title.startsWith("Olympics"), spMixed.items.map((i) => `${priorityOf(i)}:${i.publishedAt.slice(11, 16)}`).join());
+ok("each sports tab (India, International) is a filter of that one list, so it is in the same order", spOnly("india").length >= 2 && inTierOrder(spMixed.items.filter((i) => i.groups.includes("india"))) && inTierOrder(spMixed.items.filter((i) => i.groups.includes("world"))));
 
 
 // ---- the picture of a story (as the papers' feeds of 28 Nov 2026 give it)

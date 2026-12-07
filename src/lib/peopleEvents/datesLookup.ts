@@ -11,6 +11,7 @@
 
 import { DateTime } from "luxon";
 import type { AnalyticsPayload } from "@/lib/employees/analytics";
+import { needsSignIn } from "@/lib/search/signInNeeded";
 import type { EmployeeResult } from "@/lib/search/employeeSearch";
 import type { HospitalAnswer } from "@/lib/hospital/types";
 import { namedPeople } from "@/lib/pax/people";
@@ -68,7 +69,8 @@ export async function answerDates(typed: string, ticket: string | null, deps: Da
   }
   if (people.length === 0) return null;
 
-  if (!hod) return message("Not allowed", "no", REFUSAL);
+  // not signed in: the same sentence with the Sign in button (the HOD may be the one asking); signed in and not the HOD: the sentence alone
+  if (!hod) return ticket ? message("Not allowed", "no", REFUSAL) : needsSignIn(message("Please log in", "unknown", REFUSAL));
 
   const shown = people.slice(0, MAX_PEOPLE);
   let dates: DatesRow[];

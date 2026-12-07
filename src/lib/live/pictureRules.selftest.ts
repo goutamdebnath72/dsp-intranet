@@ -2,7 +2,7 @@
 // The rules every card list shares (pictureRules.ts) and how the sports list uses them (sports.ts): invented stories only.
 import { DateTime } from "luxon";
 import { applyFacts, lackingPicture, unlooked } from "./pictureRules";
-import { buildSports, looksLikeSportsAnswer, sportsLacking, sportsLinks, SPORTS_LIMIT } from "./sports";
+import { buildSports, looksLikeSportsAnswer, priorityOf, sportsLacking, sportsLinks, SPORTS_LIMIT, SPORTS_MIN_SAVED, SPORTS_SOURCE_LINKS, SPORTS_SOURCES, withRoomForAll } from "./sports";
 import type { PageFacts } from "./pageFacts";
 import type { FeedItem } from "./rss";
 
@@ -60,14 +60,54 @@ ok("no feed answering is no list to search or read, not a crash", sportsLinks([n
   const list = buildSports(t2, NOW, SPORTS_LIMIT, f2).items;
   ok("a story the Hindu marks as paid but the Indian Express tells free is shown, from the free copy (the paid copy does not take the story out)", list.some((i) => i.title === T && i.link !== hindu), JSON.stringify(list.map((i) => i.link)));
   ok("a paid copy is never shown, even for a story told by many", list.every((i) => i.link !== hindu));
-  const cut = buildSports(t2, NOW, 2, f2).items;
+  const cut = buildSports(t2, NOW, 1, f2).items; // one place in each kind
   ok("when the list must be cut, the story that most papers carry stays over stories told by one (and the quiet hockey story goes first)", cut.some((i) => i.title === T) && !cut.some((i) => i.title === V), JSON.stringify(cut.map((i) => i.title)));
   void blank;
 }
 
+// ---- the tabs: a story is in India or in World, never both; the cap is for each kind, so no count is a fixed total
+{
+  const rows: Array<[string, string]> = [["India beat Pakistan in the World Cup final", "https://www.bbc.com/sport/e1"], ["Messi scores twice as Argentina qualify", "https://www.bbc.com/sport/e2"], ["Grand Slam: Wimbledon final set", "https://www.bbc.com/sport/e3"]];
+  const ff = facts(rows.map(([, l], k) => [l, { image: `https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e${k}.jpg` }] as [string, Partial<PageFacts>]));
+  const out = buildSports([xml(rows), null, null], NOW, SPORTS_LIMIT, ff).items;
+  ok("a World Cup in which India plays is in India only, the other World Cup story in World only", out.every((i) => i.groups.length === 1) && out.filter((i) => i.groups[0] === "india").length === 1 && out.filter((i) => i.groups[0] === "world").length === 2, JSON.stringify(out.map((i) => [i.title, i.groups])));
+  const many = Array.from({ length: 70 }, (_, k) => [k % 2 ? `India win match ${k}` : `Brazil win match ${k}`, `https://www.bbc.com/sport/m${k}`] as [string, string]);
+  const fm = facts(many.map(([, l], k) => [l, { image: `https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/m${k}.jpg` }] as [string, Partial<PageFacts>]));
+  const big = buildSports([xml(many), null, null], NOW, 10, fm).items;
+  ok("each kind keeps at most the cap (10 here), so the two tabs hold up to twice that, not a fixed total", big.filter((i) => i.groups[0] === "india").length === 10 && big.filter((i) => i.groups[0] === "world").length === 10 && big.length === 20);
+}
+
 // ---- what may be taken back from the database
-const good = { verified: true as const, items: [{ ...a, image: IMG, groups: ["india"] }], used: ["BBC Sport"], failed: [] };
-ok("a saved sports answer is taken only when every story has an https picture and the list is marked looked-at", looksLikeSportsAnswer(good) && !looksLikeSportsAnswer({ ...good, verified: undefined }) && !looksLikeSportsAnswer({ ...good, items: [] }) && !looksLikeSportsAnswer({ ...good, items: [{ ...good.items[0], image: undefined }] }) && !looksLikeSportsAnswer({ ...good, items: [{ ...good.items[0], image: "http://x.com/p.jpg" }] }) && !looksLikeSportsAnswer(null));
+const story = (k: number) => ({ ...a, link: `https://www.bbc.com/sport/s${k}`, image: IMG, groups: ["india"] });
+const good = { verified: true as const, items: Array.from({ length: SPORTS_MIN_SAVED }, (_, k) => story(k)), used: ["BBC Sport"], failed: [] };
+ok("a saved sports answer is taken only when every story has an https picture, the list is marked looked-at, and it is not thin", looksLikeSportsAnswer(good) && !looksLikeSportsAnswer({ ...good, verified: undefined }) && !looksLikeSportsAnswer({ ...good, items: [] }) && !looksLikeSportsAnswer({ ...good, items: good.items.slice(0, SPORTS_MIN_SAVED - 1) }) && !looksLikeSportsAnswer({ ...good, items: [{ ...good.items[0], image: undefined }, ...good.items.slice(1)] }) && !looksLikeSportsAnswer({ ...good, items: [{ ...good.items[0], image: "http://x.com/p.jpg" }, ...good.items.slice(1)] }) && !looksLikeSportsAnswer(null));
+
+// ---- what comes first: the controversies and the deaths, India before the world
+const pr = (title: string) => priorityOf({ title, summary: "" });
+ok("a controversy or a death in Indian sport is first (0)", [pr("Gambhir's remarks on commentators: Shastri, Ashwin slam India coach"), pr("Kalyan Chaubey under pressure to resign as Bhutia condemns AIFF chief"), pr("Vinod Kambli hospitalised again with blood clot in brain"), pr("Former India hockey captain dies at 78")].every((p) => p === 0));
+ok("a controversy or a death in the world's sport is next (1)", [pr("Ronaldo quits Portugal after row with coach"), pr("Football legend passes away aged 80, tributes pour in"), pr("Premier League club banned from signing players")].every((p) => p === 1));
+ok("other Indian stories are 2, everything else 3, and everyday words of the game are not taken for a row or a death (in a row, Grand Slam, a century slammed, death overs, a dead rubber, rip through)", pr("Gagan Narang elected IOA president, PT Usha out") === 2 && pr("India win third ODI in a row") === 2 && pr("Kohli slams a century as India beat Australia") === 2 && pr("Bumrah rips through the Australian batting") === 2 && pr("Man City storm to victory over Leeds") === 3 && pr("Death overs plan decides the T20 for England") === 3 && pr("Dead rubber at Perth as England chase") === 3 && pr("Verstappen wins the Abu Dhabi Grand Prix") === 3 && pr("Grand Slam draw announced") === 3);
+{
+  const L = [1, 2, 3, 4].map((k) => `https://www.bbc.com/sport/p${k}`);
+  const rows: Array<[string, string]> = [["Verstappen wins the Abu Dhabi Grand Prix", L[0]], ["Kohli slams a century as India beat Australia", L[1]], ["Ronaldo quits Portugal after row with coach", L[2]], ["Gambhir row: Shastri and Ashwin slam India coach", L[3]]];
+  const tx = [xml(rows), null, null];
+  const ff = facts(L.map((l, k) => [l, { image: k % 2 ? IMG2 : IMG }] as [string, Partial<PageFacts>]));
+  const shown = buildSports(tx, NOW, SPORTS_LIMIT, ff).items.map((i) => i.link);
+  ok("the list shows the Indian controversy first, the world's controversy next, then the Indian story, then the rest", shown.join() === [L[3], L[2], L[1], L[0]].join(), shown.join());
+  const cut = buildSports(tx, NOW, 1, ff).items.map((i) => i.link);
+  ok("when each kind is cut (one place in India, one in the World), it is the ordinary stories that go", cut.length === 2 && cut.includes(L[3]) && cut.includes(L[2]), cut.join());
+}
+{
+  const mk = (n: number, title: string) => Array.from({ length: n }, (_, k) => item(`${title} ${k}`, `https://www.bbc.com/sport/${title.replace(/\W+/g, "")}${k}`, IMG));
+  const sorted = [...mk(30, "Gambhir row slam by India legends"), ...mk(30, "India win the match tonight"), ...mk(30, "Verstappen wins the grand prix")];
+  const kinds = (xs: FeedItem[]) => [0, 1, 2, 3].map((t) => xs.filter((i) => priorityOf(i) === t).length);
+  const got = withRoomForAll(sorted, 40);
+  ok("a full list leaves room for every kind: about 55% controversies and deaths, 25% other Indian stories, the rest everything else", got.length === 40 && kinds(got).join() === "22,0,10,8" && got[0] === sorted[0], kinds(got).join());
+  const quiet = withRoomForAll([...mk(3, "Gambhir row slam by India legends"), ...mk(50, "Verstappen wins the grand prix")], 40);
+  ok("a quiet day for controversies hands its room on, so the list is still full", quiet.length === 40 && kinds(quiet).join() === "3,0,0,37", kinds(quiet).join());
+  ok("it never invents stories, and keeps the order given", withRoomForAll(mk(5, "India win the match tonight"), 40).length === 5 && withRoomForAll(sorted, 10).every((i, k, a) => k === 0 || sorted.indexOf(a[k - 1]) < sorted.indexOf(i)));
+}
+ok("every source of the list has its link under the card", SPORTS_SOURCES.every((s) => SPORTS_SOURCE_LINKS.some((l) => l.name === s.name)) && SPORTS_SOURCE_LINKS.length === SPORTS_SOURCES.length);
 
 console.log(`pictureRules selftest: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

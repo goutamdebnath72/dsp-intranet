@@ -84,7 +84,8 @@ export function seedFromSaved<T>(key: string, persist: Persist<T>, now: () => nu
 export async function liveValue<T>(opts: { key: string; ttlMs: number | ((kept: T) => number); load: () => Promise<T>; persist?: Persist<T>; swr?: SwrOptions }): Promise<{ value: T; at: number; stale: boolean }> {
   if (opts.persist?.seed) await seedFromSaved(opts.key, opts.persist);
   const m = opts.swr ? await memoSwr(opts.key, opts.ttlMs, opts.load, opts.swr) : await memo(opts.key, typeof opts.ttlMs === "function" ? 0 : opts.ttlMs, opts.load);
-  if (opts.persist && !m.stale && savedAt.get(opts.key) !== m.at) {
+  // only a copy the card would take back is saved: a thin answer (a build that ran out of time) must not replace a good saved list
+  if (opts.persist && !m.stale && savedAt.get(opts.key) !== m.at && opts.persist.check(m.value)) {
     savedAt.set(opts.key, m.at);
     noCopyAt.delete(opts.key); // a copy is being saved: the database has one from now on
     const write = (async () => { try { await (await opts.persist!.store()).put(opts.key, m.value, m.at); } catch { /* The card must never fail because of the saved copy. */ } })();

@@ -3,6 +3,7 @@
 // This is my omnibar responder for Circular Management.
 // It detects circular admin intent and returns the payload to render the CircularAdminPanel in the modal.
 
+import { needsSignIn } from "@/lib/search/signInNeeded";
 import type { AnalyticsPayload } from "@/lib/employees/analytics";
 import type { HospitalAnswer } from "@/lib/hospital/types";
 import { detectCircularAdminIntent } from "./intent";
@@ -31,11 +32,11 @@ export async function answerCircularAdmin(
   if (!intent) return null;
 
   if (!ticket) {
-    return message(
+    return needsSignIn(message(
       "Please log in",
       "unknown",
       "Managing circulars is only for the HOD of C&IT, or an authorised delegate. Please log in with your ticket number first.",
-    );
+    ));
   }
 
   const [role, name] = await Promise.all([

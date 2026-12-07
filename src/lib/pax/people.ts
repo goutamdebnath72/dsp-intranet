@@ -22,7 +22,8 @@ export const MAX_NAME_WORDS = 4;
 /** I show at most this many executives for one name ("kumar" is hundreds). */
 export const MAX_PEOPLE = 10;
 
-export const isExecutiveTicket = (t: string | null | undefined): boolean => /^4\d{5}$/.test(String(t ?? "").trim());
+import { isExecutiveTicket } from "@/lib/search/signInNeeded";
+export { isExecutiveTicket };
 
 export const subjectWords = (tokens: string[]): string[] => tokens.filter((t) => t && !TITLES.has(t));
 

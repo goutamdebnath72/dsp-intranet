@@ -3,6 +3,7 @@
 // Omnibar responder for Announcement Management.
 // Here I detect announcement admin intent and return the payload that renders AnnouncementAdminPanel in the modal.
 
+import { needsSignIn } from "@/lib/search/signInNeeded";
 import type { AnalyticsPayload } from "@/lib/employees/analytics";
 import type { HospitalAnswer } from "@/lib/hospital/types";
 import { detectAnnouncementAdminIntent } from "./intent";
@@ -31,11 +32,11 @@ export async function answerAnnouncementAdmin(
   if (!intent) return null;
 
   if (!ticket) {
-    return message(
+    return needsSignIn(message(
       "Please log in",
       "unknown",
       "Managing plant announcements is only for the HOD of C&IT, or an authorised delegate. Please log in with your ticket number first.",
-    );
+    ));
   }
 
   const [role, name] = await Promise.all([

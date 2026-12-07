@@ -29,7 +29,7 @@ export interface FeedItem {
   flag?: { kind: "demise" | "accident" | "massacre" | "record" | "visit"; scope: "wb" | "india" | "world" };
   /** The picture the feed gives for the story (an https address, nothing else), shown as a small thumbnail through the resizing route (src/app/api/live/thumb). Many feeds have none (the Google News searches never do): then the card shows a tile with the paper's initial. */
   image?: string;
-  /** A short label the card shows as a chip ("World event" on the sports list); set by the list that knows it, never by a feed. */
+  /** A short label the card shows as a chip; set by the list that knows it, never by a feed. */
   tag?: string;
 }
 

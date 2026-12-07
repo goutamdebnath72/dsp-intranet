@@ -5,6 +5,7 @@
 //   - or says plainly why not: nobody is logged in; the person has no authority; a delegate asked to authorise somebody (only the HOD does that).
 // The decision uses the LOGIN's ticket (the omnibar's userKey), never anything typed. I read the sentence first (pure); I ask the database only when it IS such a sentence.
 
+import { needsSignIn } from "@/lib/search/signInNeeded";
 import type { AnalyticsPayload } from "@/lib/employees/analytics";
 import type { HospitalAnswer } from "@/lib/hospital/types";
 import { detectPaxAdminIntent } from "./intent";
@@ -25,7 +26,7 @@ export async function answerPaxAdmin(typed: string, ticket: string | null, deps:
   const intent = detectPaxAdminIntent(typed);
   if (!intent) return null;
   if (!ticket) {
-    return message("Please log in", "unknown", "Changing PAX numbers is only for the HOD of C&IT, or an executive he has authorised. Log in with your ticket number, then ask again.");
+    return needsSignIn(message("Please log in", "unknown", "Changing PAX numbers is only for the HOD of C&IT, or an executive he has authorised. Log in with your ticket number."));
   }
   // I ask for the authority and the NAME together (no extra waiting): the name rides along with the answer that opens the panel, so its header has it on the very first paint (step 67b)
   const [role, name] = await Promise.all([deps.authority(ticket).catch(() => null), deps.nameOf ? deps.nameOf(ticket).catch(() => null) : Promise.resolve(null)]);

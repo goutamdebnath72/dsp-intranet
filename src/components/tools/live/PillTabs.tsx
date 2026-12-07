@@ -1,6 +1,6 @@
 // src/components/tools/live/PillTabs.tsx
 //
-// THE ROW OF ROUND TABS of a live card (the news card: Business, Steel, English ...; the sports card: India, World events, All sports). One look for both, so the cards are alike: a pill, the open one filled with the card's colour, the others outlined.
+// THE ROW OF ROUND TABS of a live card (the news card: Business, Steel, English ...; the sports card: India, International). One look for both, so the cards are alike: a pill, the open one filled with the card's colour, the others outlined.
 // `tone` is the colour (sky for the news, emerald for sports); `counts` adds the number of stories of each tab in a small chip. The tabs are real tabs for a screen reader (role tab, aria-selected).
 "use client";
 

@@ -166,7 +166,7 @@ export const QUICK_REFERENCE: RefGroup[] = [
       { feature: "English news", short: ["english news", "the telegraph", "the hindu", "hindustan times", "indian express", "ndtv"], long: ["times of india"], what: "The Telegraph, The Hindu and The Times of India first, then Hindustan Times and The Indian Express", instant: true, expect: "live:news:en" },
       { feature: "Hindi news", short: ["hindi news", "samachar", "dainik bhaskar", "dainik jagran", "amar ujala", "navbharat times", "hindustan hindi"], long: ["hindi newspaper headlines", "today's hindi news headlines"], what: "Dainik Bhaskar, Dainik Jagran, Amar Ujala, Hindustan and Navbharat Times, in that order", instant: true, expect: "live:news:hi" },
       { feature: "Bengali news", short: ["bengali news", "bangla news", "anandabazar", "anandabazar patrika", "sangbad pratidin"], long: ["bengali newspaper headlines", "anandabazar patrika news"], what: "Anandabazar Patrika first, mixed with Sangbad Pratidin, Bartaman, Ei Samay, Aajkaal and BBC বাংলা", instant: true, expect: "live:news:bn" },
-      { feature: "Sports headlines", short: ["sports headlines", "cricket", "ipl", "olympics", "football news"], long: ["sports news feed", "cricket news india"], what: "ESPNcricinfo, The Hindu Sport and BBC Sport: tabs India, World events and All sports (headlines, not live scores)", instant: true, expect: "live:sports" },
+      { feature: "Sports headlines", short: ["sports headlines", "cricket", "ipl", "olympics", "football news"], long: ["sports news feed", "cricket news india"], what: "Sports headlines from eight papers: tabs India and International, each with its own count (headlines, not live scores)", instant: true, expect: "live:sports" },
     ],
   },
 ];

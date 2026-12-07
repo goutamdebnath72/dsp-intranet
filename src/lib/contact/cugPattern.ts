@@ -14,6 +14,7 @@
 
 import type { AnalyticsPayload } from "@/lib/employees/analytics";
 import type { EmployeeResult } from "@/lib/search/employeeSearch";
+import { isExecutiveTicket, signInAnswer } from "@/lib/search/signInNeeded";
 
 export const MAX_DIGITS = 6;
 export const MAX_SHOWN = 100;
@@ -62,6 +63,8 @@ export function readCugPattern(typed: string): CugPatternRead {
 
 export const REFUSALS = {
   signIn: "Questions about the digits of CUG numbers are answered for signed-in executives only.",
+  /** Signed in, but not an executive: the same rule without a Sign in button (it would lead nowhere). */
+  notExecutive: "Questions about the digits of CUG numbers are answered for executives only.",
   ends: "This search can tell you what a CUG number starts with, not how it ends: the last digits are what tell one number from another, and they are shown only on the card, behind the Reveal button.",
   contains: "This search can tell you what a CUG number starts with, not which digits it contains: the digits inside a number are shown only on the card, behind the Reveal button.",
   long: `Ask for the first ${MAX_DIGITS} digits at most (for example 943479): the rest of a number is shown only on the card, behind the Reveal button.`,
@@ -95,9 +98,9 @@ function allowed(ticket: string, now: number): boolean {
   return true;
 }
 
-const isExecutiveTicket = (t: string | null | undefined): boolean => /^4\d{5}$/.test(String(t ?? "").trim());
 const n = (x: number) => x.toLocaleString("en-IN");
 const refusal = (text: string): AnalyticsPayload => ({ kind: "clarify", answer: text });
+const loginRefusal = (text: string): AnalyticsPayload => signInAnswer(text);
 
 export function describePattern(q: CugPatternQuery): string {
   return `executives whose CUG mobile number ${q.negate ? "does not start" : "starts"} with ${q.digits}`;
@@ -106,8 +109,9 @@ export function describePattern(q: CugPatternQuery): string {
 export async function answerCugPattern(typed: string, ticket: string | null, deps: CugDeps): Promise<AnalyticsPayload | null> {
   const read = readCugPattern(typed);
   if (!read) return null;
-  // Not signed in as an executive: I give one sentence and read nothing (the sentence itself is the only thing looked at)
-  if (!isExecutiveTicket(ticket)) return refusal(REFUSALS.signIn);
+  // Not signed in, or not an executive: I give one sentence and read nothing (the sentence itself is the only thing looked at)
+  if (!ticket) return loginRefusal(REFUSALS.signIn); // not signed in: the sentence, the Sign in button, and the answer by itself after the login (signInNeeded.ts)
+  if (!isExecutiveTicket(ticket)) return refusal(REFUSALS.notExecutive);
   if (read.kind === "refused") return refusal(REFUSALS[read.why]);
   if (!allowed(String(ticket).trim(), (deps.now ?? Date.now)())) return refusal(REFUSALS.tooMany);
 

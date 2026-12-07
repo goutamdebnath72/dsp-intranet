@@ -85,7 +85,8 @@ export interface HubDeps {
   nameOf?: (ticket: string) => Promise<string | null>;
 }
 
-const gate = (g: ManagementGate): AnalyticsPayload => ({ kind: "count", answer: g.state === "login" ? GATE_TEXT.login : GATE_TEXT.denied, managementGate: g }) as AnalyticsPayload;
+// the login state is a sign-in answer like every other (signInNeeded.ts); its card draws the Sign in button itself, so the bar adds no second one (showsSignInNotice)
+const gate = (g: ManagementGate): AnalyticsPayload => ({ kind: "count", answer: g.state === "login" ? GATE_TEXT.login : GATE_TEXT.denied, managementGate: g, ...(g.state === "login" ? { signInNeeded: true } : {}) }) as AnalyticsPayload;
 
 /** Returns the tools this person holds, in the usual order (empty when none). */
 export function toolsOf(a: Authorities): HubTool[] {

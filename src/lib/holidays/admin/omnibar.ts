@@ -3,6 +3,7 @@
 // Omnibar responder for Holiday Management.
 // It detects holiday admin intent and returns the payload that renders the HolidayAdminPanel in the modal.
 
+import { needsSignIn } from "@/lib/search/signInNeeded";
 import type { AnalyticsPayload } from "@/lib/employees/analytics";
 import type { HospitalAnswer } from "@/lib/hospital/types";
 import { detectHolidayAdminIntent } from "./intent";
@@ -31,11 +32,11 @@ export async function answerHolidayAdmin(
   if (!intent) return null;
 
   if (!ticket) {
-    return message(
+    return needsSignIn(message(
       "Please log in",
       "unknown",
       "Managing holidays is only for the HOD of C&IT, or an authorised delegate. Please log in with your ticket number first.",
-    );
+    ));
   }
 
   const [role, name] = await Promise.all([

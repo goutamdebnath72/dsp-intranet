@@ -3,6 +3,7 @@
 // Omnibar responder for the Contact Access Log.
 // It detects the contact access log intent and returns the payload to render AccessLogAdminPanel in the modal.
 
+import { needsSignIn } from "@/lib/search/signInNeeded";
 import type { AnalyticsPayload } from "@/lib/employees/analytics";
 import type { HospitalAnswer } from "@/lib/hospital/types";
 import { detectAccessLogAdminIntent } from "./intent";
@@ -31,11 +32,11 @@ export async function answerAccessLogAdmin(
   if (!intent) return null;
 
   if (!ticket) {
-    return message(
+    return needsSignIn(message(
       "Please log in",
       "unknown",
       "Inspecting employee contact access logs is restricted to the HOD of C&IT, or an authorised delegate. Please log in with your ticket number first.",
-    );
+    ));
   }
 
   const [role, name] = await Promise.all([

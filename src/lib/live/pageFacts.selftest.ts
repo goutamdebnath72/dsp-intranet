@@ -16,11 +16,15 @@ ok("the facts of a page: its picture (og:image on an allowed server) and its pai
 // reading a page: the head, and no more than needed
 const streamOf = (chunks: string[]): Response => new Response(new ReadableStream({ start(c) { chunks.forEach((x) => c.enqueue(new TextEncoder().encode(x))); c.close(); } }), { status: 200 });
 (async () => {
-  const mintLike = "<html><head><meta property='og:image' content='https://www.livemint.com/lm-img/a.jpg'></head><body>" + "x".repeat(60_000) + ld('"False"') + "y".repeat(500_000) + "</body></html>";
+  const PARAS = "<p>The story's opening paragraph, long enough to count as one of them.</p>".repeat(8); // a real story page has its paragraphs near the top of the body (indianSport.ts reads them)
+  const mintLike = "<html><head><meta property='og:image' content='https://www.livemint.com/lm-img/a.jpg'></head><body>" + PARAS + "x".repeat(60_000) + ld('"False"') + "y".repeat(500_000) + "</body></html>";
   const r1 = await readPage(streamOf([mintLike.slice(0, 40_000), mintLike.slice(40_000, 90_000), mintLike.slice(90_000)]));
   ok("a page is read until the head has ended AND the mark has been seen (Mint's is far down the page, past the head), and not to its end", markedPaid(r1.text) && r1.text.length < mintLike.length - 100_000, String(r1.text.length));
-  const noMark = "<html><head><meta property='og:image' content='https://cdn.aajkaal.in/a.webp'></head><body>" + "z".repeat(900_000) + "</body></html>";
+  const noMark = "<html><head><meta property='og:image' content='https://cdn.aajkaal.in/a.webp'></head><body>" + PARAS + "z".repeat(900_000) + "</body></html>";
   const r2 = await readPage(streamOf([noMark.slice(0, 100_000), noMark.slice(100_000, 200_000), noMark.slice(200_000)]));
+  const bare = "<html><head><meta property='og:image' content='https://cdn.aajkaal.in/a.webp'></head><body>" + "z".repeat(900_000) + "</body></html>";
+  const r3 = await readPage(streamOf([bare.slice(0, 100_000), bare.slice(100_000, 300_000), bare.slice(300_000, 500_000), bare.slice(500_000)]));
+  ok("a page with no paragraph in it (nothing for indianSport.ts to read) is read on to the 400 KB limit and not beyond", r3.text.length >= 400 * 1024 && r3.text.length <= 520_000, String(r3.text.length));
   ok("a paper that puts no mark is read only to 150 KB past its head, never to the end of a megabyte page", r2.text.length <= 250_000 && /og:image/.test(r2.text), String(r2.text.length));
 
   // one story at a time, by a stand-in fetch

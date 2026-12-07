@@ -100,7 +100,7 @@ async function main() {
       continue;
     }
     const refused = await answerDates("date of birth of anil das", ticket, deps(true));
-    ok(`${label}: ONE plain sentence ('${REFUSAL}'), no date anywhere in the answer`, card(refused)?.status?.text === REFUSAL && card(refused)?.headline?.tone === "no" && !JSON.stringify(refused).match(/1985|2008|Mar|Jun|\d{2} [A-Z][a-z]{2} \d{4}/), JSON.stringify(refused)?.slice(0, 160));
+    ok(`${label}: ONE plain sentence ('${REFUSAL}'), no date anywhere in the answer, and a Sign in button only when nobody is signed in (signInNeeded)`, card(refused)?.status?.text === REFUSAL && card(refused)?.headline?.tone === (ticket ? "no" : "unknown") && !!(refused as { signInNeeded?: boolean } | null)?.signInNeeded === !ticket && !JSON.stringify(refused).match(/1985|2008|Mar|Jun|\d{2} [A-Z][a-z]{2} \d{4}/), JSON.stringify(refused)?.slice(0, 160));
     ok(`...and the DATES WERE NOT EVEN READ for ${label} (the database was asked who he is, never for the date)`, calls.datesOf === 0);
   }
   reset();

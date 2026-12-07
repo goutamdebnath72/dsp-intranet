@@ -8,6 +8,7 @@
 // Only a bounded amount of each page is read (400 KB, and not past the point where both the head has ended and the marker has been seen), the newest stories only, a few at a time, within a deadline, and every answer is kept (a day when read; five minutes when not), so that after the first
 // build only the stories that have just appeared cost a request. Only the papers whose pages answer an ordinary request are read (ARTICLE_HOSTS in thumb.ts); one that refuses (Anandabazar Patrika, The Telegraph) is not worked around.
 import { BROWSER_UA } from "./http";
+import { indianPage } from "./indianSport";
 import { isAllowedImage, isReadableArticle, MAX_PAGE_BYTES, pictureOfPage } from "./thumb";
 
 export interface PageFacts {
@@ -15,6 +16,8 @@ export interface PageFacts {
   image: string | null;
   /** True when the paper marks the story as needing a subscription (or the page wants a login); false when it says free or says nothing. */
   paid: boolean;
+  /** True when the page's own text says India (indianSport.ts): the paper's description and keywords, or the opening paragraphs. Decides the sports card's tab when the headline names nobody listed. Absent or false: the page said nothing of India, or was not read. */
+  indian?: boolean;
   /** False when the page could not be read (the answer is then a guess to be asked again soon). */
   read: boolean;
 }
@@ -33,23 +36,30 @@ export function markedPaid(html: string): boolean {
 /** The page's facts from its text (what was read of it). */
 export function factsOfPage(html: string, pageUrl: string): PageFacts {
   const pic = pictureOfPage(html, pageUrl);
-  return { image: pic && isAllowedImage(pic) ? pic : null, paid: markedPaid(html) || paidByAddress(pageUrl), read: true };
+  return { image: pic && isAllowedImage(pic) ? pic : null, paid: markedPaid(html) || paidByAddress(pageUrl), indian: indianPage(html), read: true };
 }
 
-/** Reads a page up to MAX_PAGE_BYTES, stopping early once the head has ended AND the paywall marker has been seen (or the head has ended and 150 KB are read: the papers that put no mark have none to find). */
+/** The paragraphs of a page read before stopping early (the opening ones tell whether the story is India's). */
+const PARAGRAPHS_WANTED = 6;
+
+/** Reads a page up to MAX_PAGE_BYTES, stopping early once the head has ended, the paywall marker has been seen and the opening paragraphs are in (or the head has ended, 150 KB are read and the paragraphs are in: the papers that put no mark have none to find). */
 export async function readPage(r: Response): Promise<{ text: string; url: string }> {
   const reader = r.body?.getReader();
   if (!reader) return { text: "", url: r.url };
   const dec = new TextDecoder("utf-8", { fatal: false });
-  let text = "", bytes = 0;
+  let text = "", bytes = 0, paragraphs = 0;
   try {
     for (;;) {
       const { done, value } = await reader.read();
       if (done || !value) break;
       bytes += value.length;
-      text += dec.decode(value, { stream: true });
+      const chunk = dec.decode(value, { stream: true });
+      text += chunk;
+      paragraphs += chunk.match(/<p[\s>]/gi)?.length ?? 0;
       const headDone = /<\/head>/i.test(text);
-      if (bytes >= MAX_PAGE_BYTES || (headDone && /isAccessibleForFree/i.test(text)) || (headDone && bytes >= 150 * 1024)) break;
+      // the opening paragraphs are wanted too (indianSport.ts reads them): stop at the marker or at 150 KB only once there are enough of them (or at the 400 KB limit)
+      const enough = paragraphs >= PARAGRAPHS_WANTED;
+      if (bytes >= MAX_PAGE_BYTES || (headDone && enough && /isAccessibleForFree/i.test(text)) || (headDone && enough && bytes >= 150 * 1024)) break;
     }
   } finally {
     reader.cancel().catch(() => undefined);

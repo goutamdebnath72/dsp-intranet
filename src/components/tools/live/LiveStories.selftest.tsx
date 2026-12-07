@@ -111,13 +111,14 @@ ok("the Thumb alone: a failed picture falls back to the tile (the code switches 
 
 // ---- the pieces the news card and the sports card share
 {
-  const tabs = [["a", "India"], ["b", "World events"]] as const;
+  const tabs = [["a", "India"], ["b", "International"]] as const;
   const html = renderToStaticMarkup(<PillTabs label="Kind of sports" tabs={tabs} value="b" onChange={() => {}} tone="emerald" counts={(k) => (k === "a" ? 3 : null)} />);
-  ok("the round tabs are real tabs (tablist, aria-selected on the open one), carry the card's colour, and show a count only where one is given", /role="tablist" aria-label="Kind of sports"/.test(html) && (html.match(/role="tab"/g) ?? []).length === 2 && /aria-selected="false"[^>]*>India<span[^>]*>3<\/span>/.test(html) && /aria-selected="true"[^>]*>World events<\/button>/.test(html) && /from-emerald-600/.test(html) && !/from-sky-600/.test(html));
+  ok("the round tabs are real tabs (tablist, aria-selected on the open one), carry the card's colour, and show a count only where one is given", /role="tablist" aria-label="Kind of sports"/.test(html) && (html.match(/role="tab"/g) ?? []).length === 2 && /aria-selected="false"[^>]*>India<span[^>]*>3<\/span>/.test(html) && /aria-selected="true"[^>]*>International<\/button>/.test(html) && /from-emerald-600/.test(html) && !/from-sky-600/.test(html));
   ok("the news tabs take the sky colour from the same piece", /from-sky-600/.test(renderToStaticMarkup(<PillTabs label="x" tabs={tabs} value="a" onChange={() => {}} tone="sky" />)));
   ok("the note under the list names the feeds that did not answer, and is nothing when all did", /Not answering just now: BBC, Hindu\./.test(renderToStaticMarkup(<NotAnswering failed={["BBC", "Hindu"]} />)) && renderToStaticMarkup(<NotAnswering failed={[]} />) === "");
   ok("the picture promise is one text for both cards: only stories with a picture, free to read, Bing's same headline, otherwise left out", /Only stories with a picture, free to read/.test(renderToStaticMarkup(<PictureNote />)) && /Bing News/.test(renderToStaticMarkup(<PictureNote />)));
   const nc = readFileSync("src/components/tools/live/NewsCard.tsx", "utf8"), sc = readFileSync("src/components/tools/live/SportsCard.tsx", "utf8");
+  ok("the sports card has exactly two tabs, India and International, and no tab that repeats them (no All sports); each tab's number is the count of its own cards", /\[\["india", "India"\], \["world", "International"\]\]/.test(sc) && !/All sports|"all"/.test(sc) && !/slice\(0, 12\)/.test(sc) && /kindOf\(i\) === t/.test(sc));
   ok("neither card draws its own tabs, notes or story list any more (one piece each)", [nc, sc].every((s) => !/role="tablist"/.test(s) && !/Not answering just now/.test(s) && !/Only stories with a picture/.test(s)));
 }
 

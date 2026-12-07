@@ -61,6 +61,8 @@ import { ClarifyChoices } from "@/components/ClarifyChoices";
 import { HospitalAnswerCard } from "@/components/HospitalAnswerCard";
 import { AccessLogAdminPanel, AnnouncementAdminPanel, CircularAdminPanel, EmployeeAdminPanel, ExecutiveBriefing, HolidayAdminPanel, PaxAdminPanel, preloadManagementPanels } from "@/components/managementPanels"; // I load this on first need, not with the search window
 import { ManagementBack, ManagementGatePanel, ManagementHubPanel } from "@/components/ManagementHubPanel";
+import { SignInNotice } from "@/components/SignInNotice";
+import { showsSignInNotice } from "@/lib/search/signInNeeded";
 import { detectManagementHubIntent } from "@/lib/facility/hub";
 import { TicketText } from "@/components/OriginSwitch";
 import { useOriginTint } from "@/lib/ui/originTint";
@@ -1488,6 +1490,8 @@ export function OmnibarModal({
                                 <FormattedAnswerText text={analytics.headline ? afterVerdict(analytics.answer) : analytics.answer} />
                               </p>
                             )}
+                            {/* every answer that needs a login shows the same Sign in button; after the login the search asks the same question again by itself (src/lib/search/signInNeeded.ts) */}
+                            {showsSignInNotice(analytics, authStatus) && <SignInNotice onSignIn={openModal} />}
                             {analytics.kind === "clarify" && analytics.ask && (
                               <ClarifyChoices key={analytics.answer} ask={analytics.ask} onAsk={(text) => triggerSearch("semantic", { query: text })} />
                             )}

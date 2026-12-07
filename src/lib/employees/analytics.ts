@@ -121,6 +121,8 @@ export interface AnalyticsPayload {
   managementHub?: import("@/lib/facility/hub").ManagementHubOpen;
   /** Set when someone who may not have the management page asked for it. I show the card that asks him to sign in, or tells him he is not authorised (ManagementGatePanel). */
   managementGate?: import("@/lib/facility/hub").ManagementGate;
+  /** Set when this is the answer a visitor who is NOT signed in gets for something that needs a login: the bar adds a Sign in button, and the same question is answered by itself after the login (src/lib/search/signInNeeded.ts). */
+  signInNeeded?: boolean;
   /** I show the ONE clean answer first, big and bold (step 61a): a Yes or No (holiday verdicts), the date asked for, the department asked for. Same type in AnalyticsPayload (backend) and AnalyticsAnswer (frontend). */
   headline?: import("@/lib/ui/answerHeadline").AnswerHeadline;
   typeBreakdown?: { type: string; label: string; count: number }[];

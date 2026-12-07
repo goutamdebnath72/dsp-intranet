@@ -1,6 +1,6 @@
 // src/app/api/live/sports/route.ts
 //
-// Sports headlines (India's own, and the world's big events) from ESPNcricinfo, The Hindu Sport and BBC Sport (src/lib/live/sports.ts). I read nothing from the caller.
+// Sports headlines (India's own, and the world's big events) from eight papers (SPORTS_SOURCES in src/lib/live/sports.ts), the controversies and deaths of Indian sport first. I read nothing from the caller.
 // EVERY STORY HAS A PICTURE AND IS FREE TO READ, by the very rules and stage of the news tabs (src/lib/live/pictureRules.ts and pictureFill.ts): the picture of the feed, else the one on the story's own page, else the picture Bing News has of the same headline (the
 // second source, when a paper does not give or let its picture be read); a story with no relevant picture, or that its paper marks as needing a subscription, is left out. The list is kept five minutes (two when it came out short of stories),
 // an older one is served at once while the next is made, and the finished list is saved in the database, so the first visitor after a restart is answered at once too.
@@ -12,7 +12,7 @@ import { dropSamePhoto } from "@/lib/live/photoHash";
 import type { PageFacts } from "@/lib/live/pageFacts";
 import { fillWithPictures } from "@/lib/live/pictureFill";
 import { savedAnswers } from "@/lib/live/savedAnswers";
-import { SPORTS_LIMIT, SPORTS_SOURCES, buildSports, looksLikeSportsAnswer, sportsLacking, sportsLinks, type SportsData } from "@/lib/live/sports";
+import { SPORTS_LIMIT, SPORTS_SOURCES, SPORTS_SOURCE_LINKS, buildSports, looksLikeSportsAnswer, sportsLacking, sportsLinks, type SportsData } from "@/lib/live/sports";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 25;
@@ -33,7 +33,7 @@ export async function GET() {
     swr: { schedule: keep, cacheMs: 60 * 1000 },
     source: SPORTS_SOURCES.map((s) => s.name).join(", "),
     sourceUrl: "https://www.espncricinfo.com/",
-    sourceLinks: [{ name: "ESPNcricinfo", url: "https://www.espncricinfo.com/" }, { name: "The Hindu Sport", url: "https://www.thehindu.com/sport/" }, { name: "BBC Sport", url: "https://www.bbc.com/sport" }],
+    sourceLinks: [...SPORTS_SOURCE_LINKS],
     load: async () => {
       const texts = await Promise.all(SPORTS_SOURCES.map((s) => getText(s.url, { timeoutMs: 7000 }).catch(() => null)));
       const now = DateTime.now();

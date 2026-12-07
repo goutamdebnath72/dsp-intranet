@@ -80,5 +80,10 @@ export async function fillWithPictures<T extends { items: FeedItem[] }>(o: Pictu
   // EVERY PICTURE SHOWN HAS BEEN LOOKED AT: the pictures of the list are looked at (4 s at most); a logo is rejected and the list made again without its story (twice); a story whose picture could not be looked at in time is NOT shown (a logo
   // must never get through because the check was late), and the list, short for it, is made again soon, when the pictures looked at are remembered.
   for (let pass = 0; pass < 3 && (await rejectLogos(data.items.map((i) => i.image), 4000)) > 0; pass++) data = o.make();
+  // The pictures not looked at in time (a slow picture server, a cold start): look again while the list is short. What was looked at is remembered, so each pass gets further; the second chance is bounded (two more passes of 4 s).
+  const seen = (d: T) => d.items.filter((i) => isInspected(i.image)).length;
+  for (let again = 0; again < 2 && seen(data) < Math.ceil(o.want / 2) && data.items.some((i) => !isInspected(i.image)); again++) {
+    if ((await rejectLogos(data.items.map((i) => i.image), 4000)) > 0) data = o.make();
+  }
   return { ...data, items: data.items.filter((i) => isInspected(i.image)) };
 }
