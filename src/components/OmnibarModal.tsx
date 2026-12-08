@@ -61,7 +61,8 @@ import { ClarifyChoices } from "@/components/ClarifyChoices";
 import { HospitalAnswerCard } from "@/components/HospitalAnswerCard";
 import { AccessLogAdminPanel, AnnouncementAdminPanel, CircularAdminPanel, EmployeeAdminPanel, ExecutiveBriefing, HolidayAdminPanel, PaxAdminPanel, preloadManagementPanels } from "@/components/managementPanels"; // I load this on first need, not with the search window
 import { ManagementBack, ManagementGatePanel, ManagementHubPanel } from "@/components/ManagementHubPanel";
-import { SignInNotice } from "@/components/SignInNotice";
+import { SignInAnswer, SignInNotice } from "@/components/SignInNotice";
+import { readLookupReply } from "@/lib/search/lookupReply";
 import { showsSignInNotice } from "@/lib/search/signInNeeded";
 import { detectManagementHubIntent } from "@/lib/facility/hub";
 import { TicketText } from "@/components/OriginSwitch";
@@ -530,6 +531,8 @@ export function OmnibarModal({
   // reveal endpoint unmasks + audits.
   const [employeeResults, setEmployeeResults] = useState<any[]>([]);
   const [employeeLoading, setEmployeeLoading] = useState(false);
+  // For a visitor who asked for a person by a number that needs a login (a CUG / mobile number, its last four digits, a SAIL P.No.): the sentence to show with the Sign in button (src/lib/search/signInNeeded.ts). The lookup is made again when the login completes.
+  const [employeeSignIn, setEmployeeSignIn] = useState<string | null>(null);
   // The directory name search can find the same person as the answer card, so I print each person once.
   const extraEmployees = useMemo(
     () => excludeShownPeople(analytics?.people, employeeResults),
@@ -578,6 +581,14 @@ export function OmnibarModal({
       setMore({ ...cur, loading: false, error: e?.message || "Could not load more just now." });
     }
   }, [analytics, moreNow]);
+  // "Show more" asked for by a visitor who then signs in: the next rows are fetched by themselves once the login completes, with no second press.
+  const moreWanted = useRef(false);
+  useEffect(() => {
+    if (authStatus !== "authenticated" || !moreWanted.current) return;
+    if (!analytics?.nl2sql?.canPage || moreNow?.loading) return;
+    moreWanted.current = false;
+    void loadMore();
+  }, [authStatus, analytics, moreNow, loadMore]);
   // I suggest signing in (or using Executive Deep Synthesis) where that would help.
   const loginHint = useMemo(
     () =>
@@ -614,18 +625,21 @@ export function OmnibarModal({
       // sets them directly and they should persist until the query changes).
       return;
     }
+    if (authStatus === "loading") return; // the lookup waits for the session: a visitor and a signed-in person are answered differently
     let cancelled = false;
     setEmployeeLoading(true);
     const t = setTimeout(() => {
       fetch(`/api/employees/search?mode=id&q=${encodeURIComponent(q)}`, {
         cache: "no-store",
       })
-        .then((r) => (r.ok ? r.json() : { results: [] }))
+        .then(readLookupReply)
         .then((d) => {
-          if (!cancelled) setEmployeeResults(Array.isArray(d.results) ? d.results : []);
+          if (cancelled) return;
+          setEmployeeResults(d.results);
+          setEmployeeSignIn(d.signIn);
         })
         .catch(() => {
-          if (!cancelled) setEmployeeResults([]);
+          if (!cancelled) { setEmployeeResults([]); setEmployeeSignIn(null); }
         })
         .finally(() => {
           if (!cancelled) setEmployeeLoading(false);
@@ -635,16 +649,19 @@ export function OmnibarModal({
       cancelled = true;
       clearTimeout(t);
     };
-  }, [query, mode, selection.scope, selection.facet]);
+  // (authStatus is a dependency so that a lookup that needed a login is made again, by itself, when the login completes)
+  }, [query, mode, selection.scope, selection.facet, authStatus]);
 
   // When the query is cleared or becomes an id/name, I keep the employee list sane.
   useEffect(() => {
     const q = (query || "").trim();
     if (q.length < 2) {
       setEmployeeResults([]);
+      setEmployeeSignIn(null);
       setRevealed({});
     } else if (!isIdQuery(q) && !looksLikeNameSearch(q)) {
       setEmployeeResults([]);
+      setEmployeeSignIn(null);
     }
   }, [query]);
 
@@ -657,10 +674,10 @@ export function OmnibarModal({
     setEmployeeLoading(true);
     try {
       const r = await fetch(`/api/employees/search?mode=${kind}&q=${encodeURIComponent(q)}`, { cache: "no-store" });
-      const d = r.ok ? await r.json() : { results: [] };
-      if (mine === employeeReq.current) setEmployeeResults(Array.isArray(d.results) ? d.results : []);
+      const d = await readLookupReply(r);
+      if (mine === employeeReq.current) { setEmployeeResults(d.results); setEmployeeSignIn(d.signIn); }
     } catch {
-      if (mine === employeeReq.current) setEmployeeResults([]);
+      if (mine === employeeReq.current) { setEmployeeResults([]); setEmployeeSignIn(null); }
     } finally {
       if (mine === employeeReq.current) setEmployeeLoading(false);
     }
@@ -761,7 +778,7 @@ export function OmnibarModal({
     return !!t && t.kind !== "form" && !isListPage(t.kind);
   })();
   // (a search whose box text has been edited since is stale: the choices come back so that the line can be sent again somewhere else, as they did for the deep answer)
-  const resultsShown = (mode !== null && !isStale) || (employeeResults.length > 0 && (!isStale || isIdQuery(query.trim()))) || toolForm !== null || !!routed || typedResult;
+  const resultsShown = (mode !== null && !isStale) || (employeeResults.length > 0 && (!isStale || isIdQuery(query.trim()))) || (!!employeeSignIn && isIdQuery(query.trim())) || toolForm !== null || !!routed || typedResult;
   // The choices leave only when the result would NEED A SCROLL BAR with them there (useResultRoom.ts: my rule of 27 Nov 2026, from my own idea): a small answer fits with them and keeps them (no Back is wanted then);
   // a tall one takes their room and the row of the answer gets its Back.
   const scrollAreaRef = useRef<HTMLDivElement>(null);
@@ -1663,6 +1680,7 @@ export function OmnibarModal({
                                 error: moreNow?.error ?? null,
                                 locked: authStatus !== "authenticated",
                                 onMore: loadMore,
+                                onSignIn: () => { moreWanted.current = true; openModal(); },
                               }
                             : null;
                         const peopleBlock =
@@ -1926,11 +1944,15 @@ export function OmnibarModal({
                       results.length === 0 &&
                       siteResults.length === 0 &&
                       employeeResults.length === 0 &&
+                      !employeeSignIn &&
                       !error && (
                         <div className="p-8 text-center text-neutral-500">
                           No results found for &quot;{query}&quot;
                         </div>
                       )}
+
+                    {/* A number that says whose it is (a CUG / mobile number, its last four digits, a SAIL P.No.) is looked up for signed-in users only: a visitor gets the sentence and the same Sign in button as every other answer that needs a login, and the lookup is made again by itself after the login (src/lib/search/signInNeeded.ts) */}
+                    {employeeSignIn && authStatus === "unauthenticated" && isIdQuery(query.trim()) && <SignInAnswer text={employeeSignIn} onSignIn={openModal} />}
 
                     {/* People (employee directory) — live ID lookups + Enter name search */}
                     {extraEmployees.length > 0 && (

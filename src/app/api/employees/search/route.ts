@@ -13,6 +13,7 @@ import { getSessionTicket } from "@/lib/apiAuth";
 import { clientIp, createLimiter, retryHeaders } from "@/lib/security/rateLimit";
 import { VISITOR_CUT_ENABLED, visitorView } from "@/lib/security/visitorView";
 import { maskAnswer } from "@/lib/security/sensitiveFields";
+import { lookupNeedsSignIn, numberLookupSignIn } from "@/lib/search/signInNeeded";
 
 export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";
@@ -47,7 +48,9 @@ export async function GET(request: Request) {
   // I allow finding a person BY HIS SAIL P.No. only for a signed-in person: the P.No. is also the first password, so an open lookup would tell anybody, for each guess, whether it is somebody's password.
   // I decide this before the database is touched.
   // The same goes for a lookup by MOBILE or CUG number: it would tell a visitor whose number it is.
-  if (mode === "id" && !ticket && ["sailpno", "mobile", "cug4"].includes(detectShape(q).kind)) return NextResponse.json({ results: [] }, { status: 401, headers: { "Cache-Control": "no-store" } });
+  // The reply says so (the sentence and `signInNeeded`), so the bar can show the Sign in button instead of staying silent (src/lib/search/signInNeeded.ts).
+  const kind = detectShape(q).kind;
+  if (mode === "id" && !ticket && lookupNeedsSignIn(kind)) return NextResponse.json(numberLookupSignIn(kind), { status: 401, headers: { "Cache-Control": "no-store" } });
   // Everybody gets the same cards (contacts masked, the P.No. masked; a reveal needs a sign-in and is audited). I keep the cut-down view for a visitor (src/lib/security/visitorView.ts) ready, but it is off.
   // The ticket number and the P.No. leave masked for everybody (src/lib/security/sensitiveFields.ts); a reveal needs a sign-in.
   const send = (results: unknown[]) => NextResponse.json({ results: maskAnswer(ticket || !VISITOR_CUT_ENABLED ? results : visitorView(results), { signedIn: !!ticket }) });

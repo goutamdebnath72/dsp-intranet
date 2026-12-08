@@ -5,6 +5,7 @@
 //   - once he has signed in, the very same question is asked again by the search (the search address carries the login: src/hooks/useOmniSearch.ts searchKey), so the answer, or the refusal, comes up without typing it again;
 //   - a person who IS signed in and may not have the answer gets the sentence with NO button (a button would lead nowhere).
 // Pure; used by the server-side answerers (the CUG digits, the dates, the PAX / employee / holiday / circular / announcement / access-log managers) and read by the bar.
+// The same rule also covers the LOOKUP OF A PERSON BY A NUMBER that tells whose it is (a CUG / mobile number, the last four digits of one, a SAIL P.No.): the employee search route answers a visitor with `numberLookupSignIn(kind)` (the sentence and the mark) instead of an empty list, and the bar draws the same Sign in notice (src/lib/search/lookupReply.ts reads that reply, OmnibarModal draws it, and searches again when the login completes). And the "Show more" of a long list (`SHOW_MORE_SIGN_IN`).
 import type { AnalyticsPayload } from "@/lib/employees/analytics";
 
 /** An executive's ticket number: six digits, the first one 4. (The one definition: the PAX code re-exports it.) */
@@ -26,3 +27,27 @@ export const signInAnswer = (text: string): AnalyticsPayload => needsSignIn({ ki
 export function showsSignInNotice(a: { signInNeeded?: boolean; managementGate?: unknown } | null | undefined, authStatus: string): boolean {
   return !!a?.signInNeeded && !a.managementGate && authStatus === "unauthenticated";
 }
+
+// ---------------------------------------------------------------- finding a person BY A NUMBER (needs a login)
+
+/** The kinds of lookup (src/lib/search/employeeSearch.ts detectShape) that say whose a number is: a visitor may not do them. A six-digit ticket number is not among them (it only brings up a card with its contacts masked). */
+export const LOOKUP_KINDS_NEEDING_SIGN_IN = ["sailpno", "mobile", "cug4"] as const;
+export type SignInLookupKind = (typeof LOOKUP_KINDS_NEEDING_SIGN_IN)[number];
+
+export const lookupNeedsSignIn = (kind: string | null | undefined): kind is SignInLookupKind => (LOOKUP_KINDS_NEEDING_SIGN_IN as readonly string[]).includes(String(kind));
+
+/** What a visitor is told, said once. A SAIL P.No. is also a first password, a CUG number tells whose it is: the reasons differ, the rule does not. */
+export const NUMBER_LOOKUP_SENTENCES: Record<SignInLookupKind, string> = {
+  mobile: "Finding a person by a CUG mobile number is for signed-in users only.",
+  cug4: "Finding a person by the last four digits of a CUG mobile number is for signed-in users only.",
+  sailpno: "Finding a person by a SAIL P.No. is for signed-in users only.",
+};
+
+/** The reply the employee search route gives a visitor for such a lookup: no people, the sentence, and the mark (the bar then draws the Sign in button). */
+export function numberLookupSignIn(kind: SignInLookupKind): { results: never[]; signInNeeded: true; answer: string } {
+  return { results: [], signInNeeded: true, answer: NUMBER_LOOKUP_SENTENCES[kind] };
+}
+
+/** "Show more" on a long list, for a visitor who is not signed in (the rest of a list is for signed-in users only). */
+export const SHOW_MORE_SIGN_IN = "The rest of this list is for signed-in users only.";
+export const SHOW_MORE_NOTE = "Sign in with your ticket number: the next rows load by themselves as soon as you are signed in.";

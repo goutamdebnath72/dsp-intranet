@@ -18,6 +18,8 @@ import { exportNote, filterRows, formatCell, pageProgress, rowCountLabel, sortRo
 import { isDesignationColumn, isTicketColumn, tidyDesignation } from "@/lib/nl2sql/designationFilter";
 import { OriginSwitch, TicketText } from "@/components/OriginSwitch";
 import { useOriginTint } from "@/lib/ui/originTint";
+import { SignInAnswer } from "@/components/SignInNotice";
+import { SHOW_MORE_NOTE, SHOW_MORE_SIGN_IN } from "@/lib/search/signInNeeded";
 
 const VIEW_META: Record<ViewKind, { label: string; Icon: typeof Table2 }> = {
   cards: { label: "Cards", Icon: LayoutList },
@@ -225,19 +227,20 @@ export function BarChartView({ table, columns, bar }: { table: Nl2SqlTable; colu
   );
 }
 
-/** I show "Show 100 more" with a running count; for a signed-out visitor it says to log in. */
+/** I show "Show 100 more" with a running count; for a signed-out visitor it is the sentence and the Sign in button every answer that needs a login shows (src/lib/search/signInNeeded.ts), and the rows load by themselves after the login. */
 export function ShowMore({ more }: { more: MoreState }) {
   const p = pageProgress(more.shown, more.total);
+  if (more.locked) return <SignInAnswer text={`${SHOW_MORE_SIGN_IN} ${p.progress}`.trim()} note={SHOW_MORE_NOTE} onSignIn={more.onSignIn} />;
   return (
     <div className="mt-2 flex flex-col items-center gap-1 px-1">
       <button
         type="button"
         onClick={more.onMore}
-        disabled={more.locked || more.loading}
+        disabled={more.loading}
         className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {more.loading ? <Loader2 size={15} className="animate-spin" aria-hidden="true" /> : <ChevronDown size={15} aria-hidden="true" />}
-        {more.locked ? "Log in to see the rest" : more.loading ? "Loading\u2026" : p.label}
+        {more.loading ? "Loading\u2026" : p.label}
         <span className="text-xs font-normal text-slate-400">{p.progress}</span>
       </button>
       {more.error && (
@@ -256,6 +259,8 @@ export interface MoreState {
   error: string | null;
   locked: boolean;
   onMore: () => void;
+  /** opens the login window (the Sign in button of a locked list) */
+  onSignIn: () => void;
 }
 
 export function AnswerResult({

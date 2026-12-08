@@ -19,7 +19,7 @@ for (const f of builders) {
 }
 // the open search route: I require a login for a P.No. lookup, and a limiter sits in front of it
 const route = src("src/app/api/employees/search/route.ts");
-ok("a lookup by P.No. (and by mobile or CUG) in the open search route needs a signed-in person (401 otherwise), and the check comes before the database is asked", /mode === "id" && !ticket && \["sailpno", "mobile", "cug4"\]\.includes\(detectShape\(q\)\.kind\)\) return NextResponse\.json\(\{ results: \[\] \}, \{ status: 401/.test(route) && route.indexOf('["sailpno", "mobile", "cug4"]') < route.indexOf("getDb()"));
+ok("a lookup by P.No. (and by mobile or CUG) in the open search route needs a signed-in person (401 with the sign-in sentence otherwise), and the check comes before the database is asked", /mode === "id" && !ticket && lookupNeedsSignIn\(kind\)\) return NextResponse\.json\(numberLookupSignIn\(kind\), \{ status: 401/.test(route) && route.indexOf("lookupNeedsSignIn(kind)") < route.indexOf("getDb()"));
 ok("the open search route is rate-limited (429 with Retry-After) by address, or by ticket when signed in", /createLimiter\(\{ max: 240/.test(route) && /createLimiter\(\{ max: 120/.test(route) && /status: 429/.test(route) && route.indexOf("byTicket.take") < route.indexOf("getDb()"));
 // I keep the HOD's P.No. out of the code, the guide and the tests as a real value
 const all = ["src/lib/constants.ts", "src/lib/help/quickReference.ts", "src/lib/tools/intent.ts", "src/lib/tools/intent.selftest.ts", "src/lib/search/idQuery.selftest.ts"].map(src).join("\n");
