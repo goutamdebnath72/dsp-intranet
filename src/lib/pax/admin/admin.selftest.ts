@@ -3,6 +3,7 @@
 
 import { acknowledgementCovers, describeLine, findConflicts, placeKey, savedLines } from "./conflicts";
 import { detectPaxAdminIntent } from "./intent";
+import { paxFixQuestion } from "dsp-shared/paxFix";
 import { cleanInput, composeLabel, PAX_NUMBER_RULE, validateEntry } from "./validate";
 import type { PaxArea, PaxRow } from "../matcher";
 import { DEPARTMENT_CHOICE, departmentsOf, pickDepartment } from "./store";
@@ -96,6 +97,23 @@ for (const q of notAdmin) ok(`NOT an admin intent: "${q}"`, intent(q) === null, 
 ok("the number typed is picked out to save typing: 'add pax 42555 for Garage' -> number 42555, department Garage", (() => { const i = intent("add pax 42555 for Garage"); return i?.op === "add" && i.prefill?.number === "42555" && i.prefill?.department === "garage"; })(), JSON.stringify(intent("add pax 42555 for Garage")));
 ok("a number that is not a PAX number is NOT picked out (52555)", intent("add pax 52555")?.prefill?.number === undefined);
 ok("modify and delete get a search word, not a department: 'edit the pax of fire service' -> query 'fire service'", intent("edit the pax of fire service")?.prefill?.query === "fire service" && intent("delete pax 42046")?.prefill?.number === "42046");
+// ---- the sentences IMS sends (dsp-shared/paxFix, the link on IMS's PAX check page): each must open the editor with the right tab and the right boxes filled ----
+{
+  const fix = (kind: "new-place" | "different-number" | "number-elsewhere", departmentName: string, location: string, paxNo = "42046", directoryNumbers?: string[]) => intent(paxFixQuestion({ kind, departmentName, location, paxNo, directoryNumbers }));
+  const a = fix("new-place", "Stores", "Main Gate (North)");
+  ok("IMS: a place the directory lacks opens the Add tab with the number, the department and the place (its capitals kept)", a?.op === "add" && a.prefill?.number === "42046" && a.prefill?.department === "Stores" && a.prefill?.location === "Main Gate (North)", JSON.stringify(a));
+  const b = fix("new-place", "Civil (A - Zone)", "Store Yard 3");
+  ok("IMS: a department with brackets and a place with a digit survive", b?.op === "add" && b.prefill?.department === "Civil (A - Zone)" && b.prefill?.location === "Store Yard 3", JSON.stringify(b));
+  const c = fix("new-place", "Stores", "");
+  ok("IMS: an add without a place has no location prefilled", c?.op === "add" && c.prefill?.department === "stores" && c.prefill?.location === undefined, JSON.stringify(c));
+  const d = fix("different-number", "Stores", "Main Gate", "42046", ["40926"]);
+  ok("IMS: other numbers at the place open the Change tab searched for a number the directory holds there", d?.op === "modify" && d.prefill?.number === "40926", JSON.stringify(d));
+  const e = fix("number-elsewhere", "Stores", "Main Gate");
+  ok("IMS: a number listed elsewhere opens the Change tab searched for the number", e?.op === "modify" && e.prefill?.number === "42046", JSON.stringify(e));
+  ok("IMS: the question for 'open the editor' (manage pax directory) opens the first tab", intent("manage pax directory")?.op === "manage");
+  ok("a plain 'add pax 42555 for Garage at Gate 2' fills the location too", (() => { const i = intent("add pax 42555 for Garage at Gate 2"); return i?.prefill?.department === "Garage" && i.prefill?.location === "Gate 2"; })());
+  ok("'at' means a location only in an add: 'edit the pax of fire service at main gate' stays a search", intent("edit the pax of fire service at main gate")?.prefill?.location === undefined);
+}
 ok("a plain 'add new pax number' prefills nothing", JSON.stringify(intent("add new pax number")) === JSON.stringify({ op: "add" }));
 
 // ---- my rule (23 Nov 2026): the department is CHOSEN from the plant's departments (public.sail_department), never typed ----

@@ -89,7 +89,7 @@ Rules inside and between bands:
 | Line | Could be | Decision |
 |---|---|---|
 | `2025` | year (circulars) or CUG4 | a year between 1990 and 2100 is a year (today's rule); any other 4 digits is CUG4 |
-| `42046` | PAX extension or nothing | only with a PAX cue ("who has 42046", "is 42046 a pax number"); otherwise documents |
+| `42046` | PAX extension | a bare five-digit number lights the PAX button (9 Dec 2026); the PAX engine already answers it under Everything when it is in the directory, otherwise documents |
 | `roy blast furnace` | person + department | people, intent `find`, filter department |
 | `blast furnace` | department or document | people (`list`) claims at band 3; documents at band 5; ask only if the line also holds a document cue |
 | `c&it attendance` | department + topic | documents (a department with a topic word is not a person) |

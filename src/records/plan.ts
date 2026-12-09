@@ -6,6 +6,7 @@
 // It never routes a line by itself: with the selection on "Everything" the existing paths decide exactly as before; with a selection chosen the reader decided.
 // It follows the order of docs/QUERY_UMBRELLA_PLAN.md: an explicit domain word, then an exact identifier, then the shape of a name, with the margin that asks instead of guessing.
 
+import { isBareDate } from "@/lib/holidays/bareDate";
 import { isIdQuery } from "@/lib/search/idQuery";
 import { looksLikeNameSearch } from "@/lib/search/nameSearchGate";
 import type { Claim, DomainId, Plan } from "./types";
@@ -36,6 +37,11 @@ export function planLine(raw: string): Plan {
       claims.push({ domain: d.id, band: 3, strength: Math.min(85, 55 + 10 * (count(d.cues, line) - 1)), why: `a word of ${d.label}` });
     }
   }
+  // A bare five-digit number is a PAX extension (the PAX engine answers it under Everything as well, when it is in the directory); it is not a ticket (six digits) nor a mobile number (ten)
+  if (/^\d{5}$/.test(line)) claims.push({ domain: "pax", band: 2, strength: 90, why: "a five-digit number looks like a PAX extension" });
+  // A line that is only a calendar date ("1st may") is asked about as a holiday; the word PhD (or doctorate) alone is the degrees' list of PhD holders. Both outrank the "shape of a name" a short word has.
+  if (isBareDate(line)) claims.push({ domain: "holidays", band: 2, strength: 90, why: "a calendar date: is it a holiday?" });
+  if (/^(?:ph\.?\s?d\.?|doctorates?)(?:\s+holders?)?$/.test(line)) claims.push({ domain: "degrees", band: 2, strength: 90, why: "the PhD word alone" });
   if (isIdQuery(line)) claims.push({ domain: "people", band: 2, strength: 95, why: "an identifier (ticket, P.No, mobile, CUG4)" });
   else if (/\p{L}/u.test(line) && looksLikeNameSearch(line)) claims.push({ domain: "people", band: 3, strength: 40, why: "the shape of a name" });
   else if (!claims.some((c) => c.domain === "people") && DOMAINS[0].cues.test(line)) claims.push({ domain: "people", band: 3, strength: 55, why: "a word about people" });

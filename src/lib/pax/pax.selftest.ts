@@ -344,7 +344,7 @@ async function main() {
   const wiring = src.slice(src.indexOf("pax: async (qq)"), src.indexOf("hospital: async (qq)"));
   const code = (t: string) => t.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
   const routeSrc = readFileSync("src/lib/pax/route.ts", "utf8");
-  ok("omnibar.ts calls answerPaxRoute (src/lib/pax/route.ts), which reads with getDb() (the app's own connection)", wiring.includes("answerPaxRoute") && routeSrc.includes("getDb") && routeSrc.includes("loadPaxRows"), wiring.slice(0, 300));
+  ok("omnibar.ts calls answerPaxRoute (src/lib/pax/route.ts), which reads with getDb() (the app's own connection)", wiring.includes("answerPaxRoute") && routeSrc.includes("getDb") && routeSrc.includes("loadAnsweringRows"), wiring.slice(0, 300));
   ok("...and neither the wiring's nor route.ts's CODE ever uses withClient / withDefaultClient / nlq_reader (comments may name them)", !/withClient|withDefaultClient|nlq_reader|NL2SQL_DATABASE_URL/.test(code(wiring) + code(routeSrc)));
   ok("...the route sits BEFORE the hospital route in runOmnibar", src.indexOf("deps.pax ?") > 0 && src.indexOf("deps.pax ?") < src.indexOf("deps.hospital ?"));
   ok("the table is not in the model's schema: no nlq view mentions pax_directory", !/pax_directory/.test(readFileSync("src/lib/nl2sql/context.ts", "utf8")));

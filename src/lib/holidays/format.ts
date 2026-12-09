@@ -3,6 +3,7 @@
 // Pure text helpers for holiday answers. I keep database and model imports out of this file, so it is trivially testable.
 
 import { DateTime } from "luxon";
+import { nationalDayNote } from "./nationalDays";
 
 const VALID = /^[A-D]$/;
 
@@ -106,7 +107,8 @@ export function buildHolidayDetails(rows: DetailInputRow[], typeLabel: Record<st
           audience: formatCategoryList(r.categories),
         };
       }),
-      explanation: uniq(parts.map((p) => p.explanation)).join(" ") || null,
+      // a national holiday says so first (nationalDays.ts), then whatever reason the calendar itself carries
+      explanation: uniq([...g.map((r) => { const d = DateTime.fromISO(r.date); return nationalDayNote(d.month, d.day, r.type); }), ...parts.map((p) => p.explanation)]).join(" ") || null,
       sourceNote: uniq(parts.map((p) => p.sourceNote)).join(" ") || null,
     });
   }

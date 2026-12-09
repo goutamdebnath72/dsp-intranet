@@ -18,11 +18,13 @@ const taken = [
   "who are the phd holders", "how many phd holders are there", "list of employees with PhD", "list the Ph.D holders", "which employees have a doctorate", "show phd holders in the plant",
   "number of phd holders in dsp", "list of phd holders", "names of the employees having phd",
 ];
+// the word alone is taken since 9 Dec 2026 (the owner typed "phd" and expected the PhD holders; it was left alone before)
+taken.push("phd", "PhD", "doctorate", "phd holders");
 for (const q of taken) ok(`taken: ${q}`, isPhdQuestion(q));
 // ---- what must NOT be taken: a rule, a paper, a department, a different subject
 const left = [
   "phd sponsorship policy for employees", "circular about phd leave", "phd holders in electrical department", "list of phd holders in the stores department", "scholarship for phd for employees",
-  "how to apply for phd study leave", "who is the nodal officer for phd holders", "list of employees", "phd", "phd holders of mechanical dept", "phd holders from c&it", "list of DNB doctors", "who are the doctors",
+  "how to apply for phd study leave", "who is the nodal officer for phd holders", "list of employees", "phd holders of mechanical dept", "phd holders from c&it", "list of DNB doctors", "who are the doctors",
 ];
 for (const q of left) ok(`left alone: ${q}`, !isPhdQuestion(q));
 ok("an empty or missing question is left alone", !isPhdQuestion("") && !isPhdQuestion(undefined as never));

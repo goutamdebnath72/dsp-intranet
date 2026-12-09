@@ -8,6 +8,8 @@ import { parseFacet, parseScope, stepAllowed, nothingInScope, selectionQuery, fi
 import { planLine, suggestDomain, PRECEDENCE } from "./plan";
 import { COLLISIONS } from "./collisions";
 import { planPaxQuery } from "@/lib/pax/matcher";
+import { holidayLine, isBareDate } from "@/lib/holidays/bareDate";
+import { isPhdQuestion } from "@/lib/nl2sql/phdHolders";
 import { answerHospital } from "@/lib/hospital/engine";
 import type { HolidaysOn } from "@/lib/hospital/closure";
 import { answerDegreeQuestion } from "@/lib/qualifications/degreeAnswer";
@@ -52,6 +54,11 @@ const ok = (name: string, cond: boolean, extra = "") => { if (cond) pass++; else
     const got = p.ambiguous ? "ask" : p.best?.domain ?? null;
     ok(`register: "${c.line}" -> ${c.expect} (${c.why})`, got === c.expect, `got ${got} ${JSON.stringify(p.claims)}`);
   }
+  ok("a bare five-digit number suggests PAX; a ticket (6 digits) and a mobile (10) do not", suggestDomain("42046") === "pax" && suggestDomain("498301") === "people" && suggestDomain("9876543210") === "people");
+  ok("a bare date is read as a date only when it is one: '15th august 2026' yes, 'august circular' and '15' no", isBareDate("15th august 2026") && isBareDate("May 1") && isBareDate("1 may") && !isBareDate("august circular") && !isBareDate("15") && !isBareDate("1st may holiday list") && holidayLine("1st may") === "is 1st may a holiday" && holidayLine("diwali") === "diwali");
+  ok("PhD alone is a PhD-holders question for the engine", isPhdQuestion("phd") && isPhdQuestion("PhD holders") && isPhdQuestion("doctorate") && !isPhdQuestion("phd scholarship policy") && !isPhdQuestion("phd in electrical"));
+  ok("Degrees: a bare two-letter degree in lower case ('md', 'ms') is answered, because the reader chose Degrees", ["md", "ms", "mtech", "dnb"].every((w) => answerDegreeQuestion(domainById("degrees")!.scopeLines(w)[0]) !== null) && domainById("degrees")!.scopeLines("mba degree")[0] === "what is mba degree");
+  ok("Holidays: a bare date is made the engine's own line", domainById("holidays")!.scopeLines("1st may")[0] === "is 1st may a holiday");
   ok("a line with nothing to go on suggests nothing", suggestDomain("") === null && suggestDomain("x") === null && suggestDomain("2026 ??") === null);
   ok("the planner is pure and fast: 2000 lines under 200 ms", (() => { const t = Date.now(); for (let i = 0; i < 2000; i++) planLine(COLLISIONS[i % COLLISIONS.length].line); return Date.now() - t < 200; })());
   ok("the planner never throws on odd input", ["   ", "'; drop table", "কলকাতা", "😀😀", "a".repeat(5000)].every((l) => { try { planLine(l); return true; } catch { return false; } }));
@@ -80,7 +87,7 @@ const ok = (name: string, cond: boolean, extra = "") => { if (cond) pass++; else
   const hl = (q: string) => hol.scopeLines(q).join(" | ");
   ok("Holidays: the line as typed first (the parser understands 'diwali 2026'), then 'when is ...'; a bare year becomes 'holiday list ...'; a holiday line is left alone", hl("diwali 2026") === "diwali 2026 | when is diwali 2026" && hl("2026") === "holiday list 2026" && hl("holiday list 2026") === "holiday list 2026" && hl("restricted holidays 2026") === "restricted holidays 2026");
 
-  ok("Degrees: a bare degree becomes 'what is ...'; a question and a PhD line are left alone", deg.scopeLines("mtech")[0] === "what is mtech" && deg.scopeLines("is MD a postgraduate degree")[0] === "is MD a postgraduate degree" && deg.scopeLines("who are the PhD holders")[0] === "who are the PhD holders");
+  ok("Degrees: a bare degree becomes 'what is ... degree' a question and a PhD line are left alone", deg.scopeLines("mtech")[0] === "what is mtech degree" && deg.scopeLines("is MD a postgraduate degree")[0] === "is MD a postgraduate degree" && deg.scopeLines("who are the PhD holders")[0] === "who are the PhD holders");
   ok("Degrees: 'mtech' under the selection is answered", answerDegreeQuestion(deg.scopeLines("mtech")[0]) !== null);
   ok("Degrees: the examples are DNB (not MD or MS: the familiar ones need no example), the PhD holders, and the degrees of the doctors; no 'what is mtech'", JSON.stringify(deg.examples) === JSON.stringify(["is DNB a postgraduate degree", "who are the PhD holders", "list the degrees of the doctors"]) && !deg.examples.some((e) => /mtech|\bMD\b/i.test(e)));
   ok("Degrees: 'is DNB a postgraduate degree' is answered Yes by the table of degrees", answerDegreeQuestion(deg.scopeLines(deg.examples[0])[0])?.card.headline?.text === "Yes");

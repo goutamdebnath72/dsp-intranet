@@ -24,6 +24,7 @@ import { buildSourceInfo, emptyScheduleAnswer, pendingScheduleNote, scheduleAske
 import { comparisonVerdict } from "./rankingCheck";
 import { peopleHeadline } from "./medicalCadre";
 import { COKE_OVEN_REFRACTORY_CODE, finishDepartmentNote, resolveDepartmentWords, type DepartmentWordResult } from "./departmentWords";
+import { holidayLine } from "@/lib/holidays/bareDate";
 import { answerPhd } from "./phdHolders";
 import { dateAsked, emptyDateNote } from "./healthDates";
 import { healthHeadline } from "./healthHeadline";
@@ -724,10 +725,11 @@ export async function answerOmnibar(q: string, userKey: string | null, retry: Re
     holiday: async (qq) => {
       const { parseHolidayIntent } = await import("@/lib/holidays/parser");
       const { DateTime } = await import("luxon");
-      const intent = await parseHolidayIntent(qq, DateTime.now());
+      const asked = holidayLine(qq); // a bare date ("1st may") is asked as "is 1st may a holiday"
+      const intent = await parseHolidayIntent(asked, DateTime.now());
       if (!intent) return null;
       const { answerAnalytics } = await import("@/lib/employees/analytics");
-      return answerAnalytics(qq);
+      return answerAnalytics(asked);
     },
     legacy: async (qq) => {
       const { answerEmployeeQuery } = await import("@/lib/employees/queryOrchestrator");

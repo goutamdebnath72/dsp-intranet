@@ -14,7 +14,7 @@ import type { PaxAdminOp } from "./types";
 
 export interface PaxAdminIntent {
   op: PaxAdminOp;
-  prefill?: { department?: string; number?: string; query?: string };
+  prefill?: { department?: string; location?: string; number?: string; query?: string };
 }
 
 const CUE = /\b(?:pax|extension|extn|intercom)\b/;
@@ -61,17 +61,25 @@ export function detectPaxAdminIntent(typed: string): PaxAdminIntent | null {
   if (/^(?:how many|what|which|whose|when|where|list|show|display|tell)\b/.test(norm) && !askAboutPrivilege) return null;
 
   const number = /\b4\d{4}\b/.exec(norm)?.[0];
-  const tail = / (?:for|of|to|in|at) (.+)$/.exec(norm)?.[1] ?? "";
-  const hint = tail
-    .split(" ")
-    .filter((w) => w && !CUE.test(w) && !/^\d+$/.test(w) && !["number", "numbers", "no", "new", "a", "an", "the", "entry", "entries", "directory", "someone", "another", "executive", "him", "her", "them", "access", "permission"].includes(w))
-    .join(" ")
-    .slice(0, 60);
+  const IGNORED = new Set(["number", "numbers", "no", "new", "a", "an", "the", "entry", "entries", "directory", "someone", "another", "executive", "him", "her", "them", "access", "permission"]);
+  const hintOf = (text: string) =>
+    text
+      .split(" ")
+      .filter((w) => w && !CUE.test(w) && !/^\d+$/.test(w) && !IGNORED.has(w))
+      .join(" ")
+      .slice(0, 60);
+  // "add pax 42046 for Stores at Main Gate" (the sentence IMS sends: dsp-shared/paxFix): what follows "at" is the LOCATION, kept with the capitals the sentence had, so the Add form arrives filled in. Only an add has one.
+  const rawTail = / (?:for|of|to|in|at) (.+)$/i.exec(typed.replace(/\s+/g, " ").trim())?.[1] ?? "";
+  const at = op === "add" ? /^(.+?) at (.+)$/i.exec(rawTail) : null;
+  const location = at ? at[2].replace(/[.,;:\s]+$/, "").slice(0, 80) : "";
+  // with a location the department is the words before "at", exactly as written (the Add form's list matches it by name, so "Civil (A - Zone)" stays whole); without one, the cleaned words as before
+  const hint = at ? at[1].trim().slice(0, 60) : hintOf(/ (?:for|of|to|in|at) (.+)$/.exec(norm)?.[1] ?? "");
   // "update pax directory" names no single line, so the panel opens on its first tab
   if (op === "modify" && /\bdirectory\b/.test(norm) && !number && !hint) op = "manage";
   const prefill: NonNullable<PaxAdminIntent["prefill"]> = {};
   if (number) prefill.number = number;
   if (hint && op === "add") prefill.department = hint;
+  if (location) prefill.location = location;
   if (hint && (op === "modify" || op === "delete")) prefill.query = hint;
   return Object.keys(prefill).length ? { op, prefill } : { op };
 }

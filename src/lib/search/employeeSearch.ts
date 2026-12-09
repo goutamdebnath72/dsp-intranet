@@ -1,4 +1,5 @@
 // src/lib/search/employeeSearch.ts
+import { CUG_PREFIX } from "dsp-shared/contactNo";
 import { DataSource } from "typeorm";
 import { isDoctorPerson, isPhdHolder, stripDoctorTitle, titleFor } from "@/lib/employees/honorific";
 import { disciplineOfTicket } from "@/lib/hospital/discipline";
@@ -52,8 +53,7 @@ function maskEmail(e: string | null): string | null {
   return `xxxxxx${e.slice(at)}`;
 }
 
-// The executive CUG mobile prefix. I need it because users often type only the last 4 digits.
-const CUG_PREFIX = "943479";
+// The executive CUG mobile prefix (kept once, in dsp-shared/contactNo). I need it because users often type only the last 4 digits.
 
 // ---- Query-shape detection ---------------------------------------------------
 export type QueryShape =

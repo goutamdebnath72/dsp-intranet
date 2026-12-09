@@ -76,7 +76,7 @@ export function RecordsScopeBar({ selection, onChange, suggestion, onExample, on
       <div className="grid grid-cols-1 gap-y-1.5 sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-x-3">
       <div className="contents">
         <span className="hidden self-start whitespace-nowrap pt-[0.6em] text-[11px] font-bold uppercase tracking-wider text-neutral-400 sm:inline">Search in</span>
-        <div role="radiogroup" aria-label="Search in" className="flex min-w-0 flex-wrap gap-1.5 py-0.5">
+        <div role="radiogroup" aria-label="Search in" title="From the search box, the left and right arrow keys change this choice" className="flex min-w-0 flex-wrap gap-1.5 py-0.5">
           {[{ id: "auto" as ScopeId, label: "Everything" }, ...DOMAINS.map((d) => ({ id: d.id as ScopeId, label: d.label }))].map((c) => {
             const Icon = ICONS[c.id];
             const on = scope === c.id;

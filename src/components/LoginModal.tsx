@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { useModal } from "@/context/ModalContext";
 import { markTabSessionActive } from "./SessionGuard";
+import { takeLoginTicket } from "@/lib/launch";
 import { StepOne } from "./StepOne";
 import { StepTwo } from "./StepTwo";
 
@@ -31,6 +32,13 @@ export default function LoginModal() {
       }, 300);
       return () => clearTimeout(timer);
     }
+  }, [isModalOpen]);
+
+  // Opened by IMS's link, which says who is asking: the window comes up holding that ticket number, at the password, so only the password is asked ("Back" still lets another number be typed)
+  useEffect(() => {
+    if (!isModalOpen) return;
+    const ticket = takeLoginTicket();
+    if (ticket) { setTicketNo(ticket); setStep(2); }
   }, [isModalOpen]);
 
   const handleNext = () => {

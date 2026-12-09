@@ -74,10 +74,11 @@ export async function answerContact(typed: string, deps: ContactDeps): Promise<A
 /** The entry point the omnibar calls: it uses the real database and the existing people searches. */
 export async function answerPaxRoute(typed: string): Promise<AnalyticsPayload | null> {
   const { getDb } = await import("@/lib/db");
-  const { loadPaxRows } = await import("./store");
+  const { loadAnsweringRows } = await import("./reported");
   const { searchEmployeesById, searchEmployeesByName } = await import("@/lib/search/employeeSearch");
   return answerContact(typed, {
-    loadPax: () => loadPaxRows(async (sql, params) => (await getDb()).query(sql, params)),
+    // BOTH lists: the master directory and what IMS users have reported (reported.ts)
+    loadPax: () => loadAnsweringRows(async (sql, params) => (await getDb()).query(sql, params)),
     findByName: async (name) => searchEmployeesByName(await getDb(), name),
     findByTicket: async (ticket) => searchEmployeesById(await getDb(), { kind: "ticket", value: ticket }),
   });

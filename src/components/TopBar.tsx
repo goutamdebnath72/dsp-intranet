@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { useVerifiedSession } from "@/components/SessionGuard";
+import { isTabSessionActive, useVerifiedSession } from "@/components/SessionGuard";
 import { useModal } from "@/context/ModalContext";
 import { ChangePasswordModal } from "@/components/ChangePasswordModal";
 import { PASSWORD_MODULE_ENABLED } from "@/lib/security/passwordModule";
@@ -29,6 +29,8 @@ import { lazyComponent } from "@/lib/ui/lazyLoad";
 import { PERF } from "@/lib/perf/switches"; // I choose there when the search window and the guide are fetched
 import type { GuideTab } from "./HelpManualModal";
 import { OMNIBAR_PREFILL_EVENT, OPEN_GUIDE_EVENT } from "@/lib/help/sampleQuestions";
+import { offerLoginTicket, settleArrival } from "@/lib/launch";
+import { clearPending, readPending } from "@/lib/tabLive";
 import { HolidayNotificationToast } from "./HolidayNotificationToast";
 import { getFriendlyFirstName, getInitials } from "@/lib/utils/nameHelper";
 
@@ -186,6 +188,25 @@ export function TopBar() {
   const closeLogoModal = () => setIsLogoModalOpen(false);
 
   const [isOmnibarOpen, setIsOmnibarOpen] = useState(false);
+  // A question to ask in the search window: the one the address carried (IMS's "Open the PAX editor", dsp-shared/paxFix), settled by src/lib/launch.ts, or one that was waiting when this page was loaded again (src/lib/tabLive.ts keeps it until it has been asked).
+  // I open the search window and give the question to it; a tab with no login of its own gets the sign-in window at once, holding the ticket number IMS sent so that only the password is asked.
+  const [launchQuestion, setLaunchQuestion] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    void settleArrival().then(() => {
+      if (!live) return;
+      const todo = readPending();
+      if (!todo) return;
+      setLaunchQuestion(todo.question);
+      setIsOmnibarOpen(true);
+      if (!isTabSessionActive()) {
+        offerLoginTicket(todo.ticket);
+        openModal();
+      }
+    });
+    return () => { live = false; };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- once per page: openModal only sets a flag
+  }, []);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
   const [guideTab, setGuideTab] = useState<GuideTab>("samples");
 
@@ -424,6 +445,8 @@ export function TopBar() {
         setIsOpen={setIsOmnibarOpen}
         isExecutive={isExecutiveUser}
         ticketNo={userTicket.trim() || undefined}
+        launchQuestion={launchQuestion}
+        onLaunchHandled={() => { setLaunchQuestion(null); clearPending(); }}
       />
       <HelpManualModal isOpen={isHelpOpen} onClose={() => setIsHelpOpen(false)} initialTab={guideTab} isExecutive={isExecutiveUser} onTry={tryQuestion} />
       {PASSWORD_MODULE_ENABLED && <ChangePasswordModal isOpen={isPasswordOpen} required={passwordRequired} onChanged={() => setPasswordRequired(false)} onClose={() => setIsPasswordOpen(false)} />}

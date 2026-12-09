@@ -28,6 +28,9 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { useSession, signOut } from "next-auth/react";
 import type { Session } from "next-auth";
+import { hasArrival, settleArrival } from "@/lib/launch";
+import { isRetired, keepTabListed } from "@/lib/tabLive";
+import { TAB_MARKER_KEY, isTabSessionActive, markTabSessionActive } from "@/lib/tabMarker";
 
 /**
  * This is the single source of truth for the tab-liveness marker's key name.
@@ -35,13 +38,8 @@ import type { Session } from "next-auth";
  * should call markTabSessionActive() below and not touch sessionStorage
  * directly, so I never have to duplicate or re-type this key elsewhere.
  */
-const TAB_MARKER_KEY = "is_session_active";
-
-export function markTabSessionActive() {
-  if (typeof window !== "undefined") {
-    sessionStorage.setItem(TAB_MARKER_KEY, "true");
-  }
-}
+// (the key and the two functions live in src/lib/tabMarker.ts; they are re-exported here for the components that already import them from this file)
+export { markTabSessionActive, isTabSessionActive };
 
 type VerifiedSessionValue =
   | { data: Session; status: "authenticated" }
@@ -59,7 +57,31 @@ export function SessionGuard({ children }: { children: React.ReactNode }) {
     status: "loading",
   });
 
+  // A tab opened by such a link does nothing about the login until its arrival is settled (the other tabs are asked first): a new tab's clearing of "a leftover cookie" (below) would sign the OTHER tab out as well, the cookie being shared
+  const [arrivalSettled, setArrivalSettled] = useState(false);
   useEffect(() => {
+    let cancelled = false;
+    void settleArrival().then(() => { if (!cancelled) setArrivalSettled(true); });
+    return () => { cancelled = true; };
+  }, []);
+
+  // THIS TAB IS FOUND BY A NEW TAB, and may be retired by it (src/lib/tabLive.ts): the intranet is open once, in the tab a link has just opened (IMS's "Open the PAX editor"). A retired tab shows a note, and closes itself where the browser allows that.
+  // It starts to be found only after its own arrival is settled: two links clicked at once must not retire each other.
+  const [retired, setRetired] = useState(false);
+  useEffect(() => { if (isRetired()) setRetired(true); }, []); // loaded again after it was retired: still retired
+  useEffect(() => {
+    if (!arrivalSettled || isRetired()) return;
+    return keepTabListed({
+      isLive: isTabSessionActive,
+      onRetire: () => {
+        setRetired(true);
+        window.close(); // allowed only for a tab that a script or a link opened; for any other the note stays
+      },
+    });
+  }, [arrivalSettled]);
+
+  useEffect(() => {
+    if (!arrivalSettled) return;
     if (rawStatus === "loading") {
       // A tab with no live-login marker (a freshly opened tab) cannot be logged in, whatever any cookie says,
       // so there is nothing to wait for: I report "unauthenticated" at once instead of leaving the screen blank
@@ -68,7 +90,7 @@ export function SessionGuard({ children }: { children: React.ReactNode }) {
         typeof window !== "undefined" &&
         sessionStorage.getItem(TAB_MARKER_KEY) === "true";
       setVerified(
-        tabIsLive
+        tabIsLive || hasArrival() // a tab that came with a question waits for the session to be known: a leftover cookie has to be cleared before the question is asked
           ? { data: null, status: "loading" }
           : { data: null, status: "unauthenticated" },
       );
@@ -95,14 +117,26 @@ export function SessionGuard({ children }: { children: React.ReactNode }) {
       // consumer for this -- I report unauthenticated immediately and clear
       // the stale cookie in the background. No component ever sees the
       // in-between state, so there is nothing left to flash.
-      setVerified({ data: null, status: "unauthenticated" });
-      signOut({ redirect: false });
+      // When this tab came with a question the cookie must be gone BEFORE the tab says "unauthenticated": the question is asked the moment it does, and the server answers by the cookie
+      if (hasArrival()) void signOut({ redirect: false }).finally(() => setVerified({ data: null, status: "unauthenticated" }));
+      else {
+        setVerified({ data: null, status: "unauthenticated" });
+        signOut({ redirect: false });
+      }
     }
-  }, [rawStatus, rawSession]);
+  }, [rawStatus, rawSession, arrivalSettled]);
 
   return (
     <VerifiedSessionContext.Provider value={verified}>
       {children}
+      {retired && (
+        <div role="status" className="fixed inset-0 z-[300] grid place-items-center bg-white p-6 text-center">
+          <div className="max-w-md">
+            <p className="text-lg font-semibold text-neutral-900">The DSP Intranet continues in your newer tab</p>
+            <p className="mt-2 text-sm text-neutral-600">This tab is not needed any more. You can close it.</p>
+          </div>
+        </div>
+      )}
     </VerifiedSessionContext.Provider>
   );
 }

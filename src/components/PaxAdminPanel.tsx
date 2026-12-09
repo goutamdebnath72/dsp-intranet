@@ -59,7 +59,7 @@ async function call(payload: Json): Promise<{ ok: boolean; status: number; body:
   }
 }
 
-const emptyForm = (p?: PaxAdminOpen["prefill"]): FormValues => ({ department: p?.department ?? "", location: "", number: p?.number ?? "" });
+const emptyForm = (p?: PaxAdminOpen["prefill"]): FormValues => ({ department: p?.department ?? "", location: p?.location ?? "", number: p?.number ?? "" });
 const tabFor = (op: PaxAdminOpen["op"]): Tab => (op === "modify" ? "modify" : op === "delete" ? "delete" : op === "delegate" ? "people" : "add");
 
 /** Set to true and the change form saves only when the PAX NUMBER has been changed (my rule of 31 Oct 2026); set to false and it saves when the department, the location or the number has been changed (23 Nov 2026) */

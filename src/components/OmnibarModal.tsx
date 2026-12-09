@@ -22,10 +22,10 @@ import { useOmniSearch } from "@/hooks/useOmniSearch";
 import { useResultRoom } from "./useResultRoom";
 import { countLines, inputRows } from "./inputRows";
 import { RecordsScopeBar } from "@/components/RecordsScopeBar";
-import { ADMIN_CHOICE, EDS_CHOICE, domainById, facetById } from "@/records/domains";
+import { ADMIN_CHOICE, DOMAINS, EDS_CHOICE, domainById, facetById } from "@/records/domains";
 import { suggestDomain } from "@/records/plan";
 import { AUTO_SELECTION, finderLabel, finderReady } from "@/records/scope";
-import type { Selection } from "@/records/types";
+import type { PeopleFacet, ScopeId, Selection } from "@/records/types";
 import { OMNIBAR_PREFILL_EVENT } from "@/lib/help/sampleQuestions";
 import { ToolPanel } from "@/components/tools/ToolPanel";
 import { toolFormIsWide, toolFormMaxRem } from "@/components/tools/toolWidth";
@@ -33,7 +33,7 @@ import { detectTool, type FormKind } from "@/lib/tools/detect";
 import { clearIntent, intentById, worthAsking } from "@/lib/tools/intent";
 import { askIntent } from "@/lib/tools/intentClient";
 import { answerNeedsWideModal, needsWideModal } from "@/lib/search/edsLayout";
-import { useVerifiedSession } from "@/components/SessionGuard";
+import { isTabSessionActive, useVerifiedSession } from "@/components/SessionGuard";
 import { useModal } from "@/context/ModalContext";
 import { InterpretationNote, PatternFeedbackBar } from "@/components/AnalyticsFeedback";
 import { Nl2SqlAnswerExtras } from "@/components/Nl2SqlAnswerExtras";
@@ -91,6 +91,10 @@ interface OmnibarModalProps {
   setIsOpen: (val: boolean) => void;
   isExecutive?: boolean;
   ticketNo?: string;
+  /** A question the address carried (/?ask=..., dsp-shared/paxFix: IMS sends one to open the PAX editor): asked once, by itself, as soon as the session is known. */
+  launchQuestion?: string | null;
+  /** Called once the launch question has been asked, so it is never asked again when the window is opened later. */
+  onLaunchHandled?: () => void;
 }
 
 const BASE_MODAL_WIDTH_REM = 52; // the floor: I never let the box get narrower than this
@@ -250,6 +254,8 @@ export function OmnibarModal({
   setIsOpen,
   isExecutive = false,
   ticketNo,
+  launchQuestion = null,
+  onLaunchHandled,
 }: OmnibarModalProps) {
   const {
     query,
@@ -423,7 +429,21 @@ export function OmnibarModal({
   // I do not list the documents the answer already cites a second time below it: the answer's source line is their one link.
   // The same goes for the documents a SUMMARY is drawn from: its "Summarised from" line is their link, so I do not list them a second time below it.
   const answeredKeys = new Set([...(circularAnswer.answer?.sources ?? []), ...(circularAnswer.summary?.sources ?? [])].map((s) => `${s.type}-${s.id}`));
-  const { openModal } = useModal();
+  const { openModal, isModalOpen: loginOpen } = useModal();
+  // A QUESTION THAT CAME WITH THE ADDRESS (IMS's "Open the intranet" on its PAX check page): I ask it as soon as the session is known, so it is asked once, as the right person. A visitor who is not signed in gets the sign-in window at once
+  // (the answer also carries the Sign in button, in case it is closed); when the login completes the search address changes (it carries the login), so the same question is answered by itself, and the editor opens with its boxes filled.
+  // A tab that has no login of its own is signed out by the tab rule, so its sign-in window need not wait for the session to be read (a freshly started server can need a second for that): it comes up with the search window.
+  useEffect(() => {
+    if (launchQuestion && isOpen && authStatus === "loading" && !isTabSessionActive()) openModal();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- openModal is a new function on every render
+  }, [launchQuestion, isOpen, authStatus]);
+  useEffect(() => {
+    if (!launchQuestion || !isOpen || authStatus === "loading") return;
+    onLaunchHandled?.();
+    triggerSearch("semantic", { query: launchQuestion });
+    if (authStatus === "unauthenticated") openModal();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- asked once: triggerSearch and openModal are new functions on every render
+  }, [launchQuestion, isOpen, authStatus]);
   // The "sign in" advice for an EDS-category question (step 83): when the visitor signs in as an executive while that question is on screen, it runs by itself through EDS.
   // (Signing in changes the search address, so the plain search restarts by itself; I send it to EDS instead, so nobody has to close the window and ask again.)
   const wasExecutiveRef = useRef(isExecutive);
@@ -711,14 +731,26 @@ export function OmnibarModal({
     triggerSearch("semantic", { query: finderLabel({ ...labels, nm: selection.nm }) });
   };
   // I make choosing another selection (or another way of looking for a person) leave nothing of the old one on the screen
-  const changeSelection = (next: Selection) => {
+  // A DRAFT is a line typed and not yet searched (no result on the screen, or a result whose words were edited since). Pressing a selection with a draft in the box keeps the draft and, for the selections that search records, searches it there
+  // (the PAX number typed first and the PAX button pressed after, my owner's usual order). A line whose result is already on the screen is finished: the box starts empty, as I always did, so an old search is never taken for a new one.
+  const walkingChoices = useRef(false); // true while the arrow keys are walking through the choices of "Search in" (see the box's key handler)
+  const [draftRun, setDraftRun] = useState<{ line: string; scope: ScopeId; facet: PeopleFacet } | null>(null);
+  useEffect(() => {
+    if (!draftRun || selection.scope !== draftRun.scope || selection.facet !== draftRun.facet) return;
+    setDraftRun(null);
+    runScoped(draftRun.line);
+  });
+  const changeSelection = (next: Selection, opts?: { run?: boolean }) => {
     const moved = next.scope !== selection.scope || next.facet !== selection.facet;
+    const draft = resultsShown ? "" : query.trim();
+    const keepDraft = moved && draft.length >= 2 && next.scope !== "admin" && !(next.scope === "people" && next.facet === "roster");
     setSelection(next);
     if (moved) {
       employeeReq.current++;
       setEmployeeResults([]);
       clearSearch();
-      setQuery(""); // I do not carry the words written for one choice over to another: the box starts empty
+      if (keepDraft) { if (opts?.run !== false && next.scope !== "auto" && next.scope !== "eds") setDraftRun({ line: draft, scope: next.scope, facet: next.facet }); } // Everything and Executive Deep Search keep the words and wait for Enter (the second costs a model call)
+      else setQuery(""); // I do not carry the words written for one choice over to another: the box starts empty
       setEdsNote(null);
       setToolForm(null);
       forgetRoute();
@@ -1011,11 +1043,12 @@ export function OmnibarModal({
   }, [setQuery]);
 
   useEffect(() => {
-    if (isOpen && !selectedCircularId) {
+    // not while the sign-in window is up over this one: it has the cursor (in its password box), and typing must go there
+    if (isOpen && !selectedCircularId && !loginOpen) {
       const timer = setTimeout(() => textareaRef.current?.focus(), 80);
       return () => clearTimeout(timer);
     }
-  }, [isOpen, selectedCircularId]);
+  }, [isOpen, selectedCircularId, loginOpen]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -1150,8 +1183,10 @@ export function OmnibarModal({
                   ref={textareaRef}
                   rows={boxRows}
                   value={query}
+                  onPointerDown={() => { walkingChoices.current = false; }}
                   onChange={(e) => {
                     const val = e.target.value;
+                    walkingChoices.current = false;
                     setQuery(val);
                     if (toolForm) setToolForm(null); // I close a calculator that Enter had opened when the text is edited
                     if (routed || routedQuery || understanding) forgetRoute(); // ... and I forget a utility that was found from the old line
@@ -1166,6 +1201,23 @@ export function OmnibarModal({
                       e.preventDefault();
                       handleCloseAll();
                     }
+                    // The left and right arrow keys change the choice of "Search in" while the choices are on the screen, without leaving the box and without searching (Enter then searches in the new choice). In the text they
+                    // keep their own work (moving the caret): they change the choice only when the caret is already at the end (right) or the start (left) of the text, or the box is empty, and once a choice has been changed by a key they
+                    // go on changing it until another key is typed or the box is clicked, so a row of choices can be walked through at one go.
+                    if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && !e.shiftKey && !e.altKey && !e.ctrlKey && !e.metaKey && !e.nativeEvent.isComposing) {
+                      const el = e.currentTarget;
+                      const caretAlone = el.selectionStart === el.selectionEnd;
+                      const atEdge = caretAlone && (e.key === "ArrowRight" ? el.selectionEnd === el.value.length : el.selectionStart === 0);
+                      if (!pageAlone && !panelHidden && !deepAnswerShown && (atEdge || el.value.length === 0 || walkingChoices.current)) {
+                        e.preventDefault();
+                        walkingChoices.current = true;
+                        const ids = ["auto", ...DOMAINS.map((d) => d.id)] as ScopeId[];
+                        const at = ids.indexOf(selection.scope);
+                        const to = ids[(at + (e.key === "ArrowRight" ? 1 : -1) + ids.length) % ids.length];
+                        changeSelection({ ...AUTO_SELECTION, scope: to, facet: "find" }, { run: false });
+                        return;
+                      }
+                    } else if (e.key.length === 1 || e.key === "Backspace" || e.key === "Delete") walkingChoices.current = false;
                     if (e.key === "Enter" && !e.shiftKey) {
                       e.preventDefault();
                       const qTrim = (query || "").trim();

@@ -178,6 +178,8 @@ export function useOmniSearch(isOpen: boolean, ticketNo?: string) {
   }, [isOpen, clearSearch]);
 
   // This runs ONLY when a mode button is explicitly clicked.
+  // Under Everything a search needs three letters (two are too short to mean anything); under a chosen selection two are enough, because the reader said what they are ("md" and "ms" under Degrees, a two-letter department under PAX)
+  const minChars = selection.scope === "auto" ? 3 : 2;
   const triggerSearch = (selectedMode: SearchMode, opts?: { auto?: boolean; query?: string }) => {
     if (!selectedMode) return;
     setAutoRouted(!!opts?.auto && selectedMode === "intellectual");
@@ -187,7 +189,7 @@ export function useOmniSearch(isOpen: boolean, ticketNo?: string) {
     // A choice made under a clarifying question (step 49a) searches for its own text and puts it in the box.
     const text = (opts?.query ?? query).trim();
     if (opts?.query !== undefined) setQuery(opts.query);
-    if (text.length >= 3) {
+    if (text.length >= minChars) {
       setSubmittedQuery(text);
     } else {
       setSubmittedQuery("");
@@ -198,13 +200,13 @@ export function useOmniSearch(isOpen: boolean, ticketNo?: string) {
   // found when asked for; a request already on its way is shared, not repeated. Nothing is shown and nothing changes on screen.
   const prefetchSearch = (selectedMode: SearchMode, text: string, sel: Selection = selection) => {
     const t = text.trim();
-    if (!isOpen || !selectedMode || t.length < 3) return;
+    if (!isOpen || !selectedMode || t.length < minChars) return;
     preload(searchKey(t, selectedMode, ticketNo, null, sel), fetcher).catch(() => undefined);
   };
 
   // I am strict here: SWR only fetches if the modal is open, a button was clicked (mode !== null), and text is submitted.
   const shouldFetch =
-    isOpen && mode !== null && submittedQuery.trim().length >= 3;
+    isOpen && mode !== null && submittedQuery.trim().length >= minChars;
 
   const {
     data,

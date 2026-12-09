@@ -12,7 +12,7 @@ export interface PaxAdminOpen {
   /** The logged-in person's name. I send it WITH the answer that opens the editor (step 67b) so that the header shows it on the very first paint, with no request. The server looks it up from the session's ticket; it is never typed. */
   name?: string;
   /** Words and a number picked out of the typed sentence, only to save typing. The person can change every one. */
-  prefill?: { department?: string; number?: string; query?: string };
+  prefill?: { department?: string; location?: string; number?: string; query?: string };
 }
 
 /** One saved line as the panel shows it, in the table's own wording (department, location, number). */

@@ -22,9 +22,13 @@ const ABOUT_A_DOCUMENT = /\b(policy|policies|scheme|schemes|rules?|leave|sponsor
 /** "in electrical", "of the stores department": a department is named. "of employees", "of the employee", "in the plant", "in dsp" do not name a department. */
 const NAMES_A_DEPARTMENT = /\b(?:in|from|under|at|within|of)\s+(?:the\s+)?(?!(?:employees?|persons?|people|staff|executives?|non|all|dsp|plant|company|sail|steel|this|our|us|them|those|whom|who|their|his|her|its|a|an|the|any|each|every|ph\.?\s?d|doctorates?|doctoral|holders?)\b)[a-z]/i;
 
+/** The PhD word on its own line, with or without "holders". */
+const BARE_PHD = /^\s*(?:ph\.?\s?d\.?|doctorates?)(?:\s+holders?)?\s*\??\s*$/i;
+
 /** Says whether this is a question that asks who the PhD holders are. */
 export function isPhdQuestion(q: string): boolean {
   const s = String(q ?? "");
+  if (BARE_PHD.test(s)) return true; // the word alone ("phd", "phd holders", "doctorate") is the same question
   return PHD_WORD.test(s) && ASKS_WHO.test(s) && !ABOUT_A_DOCUMENT.test(s) && !NAMES_A_DEPARTMENT.test(s);
 }
 

@@ -3,6 +3,7 @@
 // The fixed selections, one entry each: its words, its example lines, and the way a typed line is made its own. Adding a selection takes one entry here (and its engine call in src/lib/nl2sql/omnibar.ts).
 // I keep only `examples` lines that really work: src/records/records.selftest.ts runs them through the engines that can run offline.
 
+import { holidayLine, isBareDate } from "@/lib/holidays/bareDate";
 import type { Domain, DomainId, FacetInfo, PeopleFacet } from "./types";
 
 const has = (re: RegExp, s: string) => re.test(s.toLowerCase());
@@ -57,13 +58,14 @@ export const DOMAINS: readonly Domain[] = [
     label: "Holidays",
     hint: "The plant's holiday lists, a festival's date, and comparisons between years.",
     placeholder: "Type a festival, a year or a question about holidays…",
-    examples: ["holiday list 2026", "when is diwali", "how many restricted holidays in 2026"],
+    examples: ["holiday list 2026", "when is diwali", "1st may", "how many restricted holidays in 2026"],
     cues: HOLIDAY_WORD,
     named: /\bholidays?\b/,
     // The parser understands "diwali 2026" and "when is diwali" but not "holiday diwali 2026", so I try the line as typed first, then "when is ...", then (a bare year) "holiday list ..."
     scopeLines: (q) => {
       const t = q.trim();
       if (has(HOLIDAY_WORD, t)) return [t];
+      if (isBareDate(t)) return [holidayLine(t)]; // "1st may" is asked as "is 1st may a holiday"
       return /^\d{4}$/.test(t) ? [`holiday list ${t}`] : [t, `when is ${t}`];
     },
   },
@@ -78,7 +80,9 @@ export const DOMAINS: readonly Domain[] = [
     scopeLines: (q) => {
       const t = q.trim();
       // A degree question, a PhD line, or the degrees of the doctors is the engine's own line; I turn a bare degree ("dnb") into "what is dnb"
-      return has(DEGREE_QUESTION, t) || /\b(phd|holders?)\b/i.test(t) || doctorDegreesAsked(t) ? [t] : [`what is ${t}`];
+      if (has(DEGREE_QUESTION, t) || /\b(phd|holders?)\b/i.test(t) || doctorDegreesAsked(t)) return [t];
+      // The reader chose Degrees, so the word is a degree: "md" and "ms" are taken for a degree only in capitals or when the question says "degree", so I say it ("what is md degree")
+      return [/\bdegrees?\b/i.test(t) ? `what is ${t}` : `what is ${t} degree`];
     },
   },
   {

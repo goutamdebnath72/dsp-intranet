@@ -16,6 +16,7 @@ import { DateTime } from "luxon";
 import { getDb } from "@/lib/db";
 import { HolidayType } from "@/lib/db/models/holiday-master.model";
 import { normTerm } from "@/lib/employees/designations";
+import { MONTH_NAMES } from "./bareDate";
 
 // ----------------------------------------------------------------------------
 // Type-code / type-name -> HolidayType
@@ -129,20 +130,7 @@ export function resolveCategory(normalizedText: string): CategoryResolution | nu
 // ----------------------------------------------------------------------------
 // Month names
 // ----------------------------------------------------------------------------
-const MONTH_NAMES: Record<string, number> = {
-  jan: 1, january: 1,
-  feb: 2, february: 2,
-  mar: 3, march: 3,
-  apr: 4, april: 4,
-  may: 5,
-  jun: 6, june: 6,
-  jul: 7, july: 7,
-  aug: 8, august: 8,
-  sep: 9, sept: 9, september: 9,
-  oct: 10, october: 10,
-  nov: 11, november: 11,
-  dec: 12, december: 12,
-};
+// (the table is in bareDate.ts, a file with no database in it, so the browser can read it too)
 
 export const MONTH_LABEL: Record<number, string> = {
   1: "January", 2: "February", 3: "March", 4: "April", 5: "May", 6: "June",

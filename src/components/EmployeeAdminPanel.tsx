@@ -12,6 +12,7 @@
 //   Mobile numbers and e-mails are shown as the search cards show them (masked); typing replaces, empty keeps.
 // Plain text only (React escapes it). I use no <form> tag: the search modal already holds a text area, and forms must not nest; Enter in a field is left alone (the buttons act).
 
+import { isTicketNo } from "dsp-shared/ticketNo";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DateTime } from "luxon";
 import { Search, Trash2 } from "lucide-react";
@@ -363,7 +364,7 @@ export function EmployeeAdminPanel({ open, photoDeps = browserPhotoDeps }: { ope
               <button type="button" className={SECONDARY} disabled={busy || !find.trim()} onClick={() => void doFind()}>Find</button>
             </div>
             <p className="text-xs text-neutral-500">An executive (a ticket that starts with 4) is authorised at once; a non-executive, found by his ticket number, only after you confirm. He can add and change employees; he cannot see or set the dates, delete anybody, or authorise others.</p>
-            {found && (found.length === 0 ? (/^\d{6}$/.test(find.trim()) ? <p data-emp-no-ticket="true" className="text-sm font-semibold text-rose-700">No employee has this ticket number.</p> : <p className="text-sm text-neutral-600">No executive matches.</p>) : (
+            {found && (found.length === 0 ? (isTicketNo(find) ? <p data-emp-no-ticket="true" className="text-sm font-semibold text-rose-700">No employee has this ticket number.</p> : <p className="text-sm text-neutral-600">No executive matches.</p>) : (
               <ul className="space-y-1">{found.map((f) => (
                 <li key={f.ticket} className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm shadow-sm ${f.nonExecutive ? NONEXEC_ROW : "border-slate-200 bg-white"}`}>
                   <span><span className="font-semibold">{f.name}</span>{f.nonExecutive && <NonExecutiveChip />} <span className="text-neutral-500">({f.ticket}) · {f.designation}{f.department ? `, ${f.department}` : ""}</span></span>
