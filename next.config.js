@@ -168,8 +168,9 @@ const nextConfig = {
       ],
       // The live fuel-trend route reads PPAC's daily price table (a PDF) with pdf-parse, whose engine is found by a computed path that the build-time tracer cannot follow, so I include it by hand.
       "/api/live/fuel-trend": ["./node_modules/pdf-parse/**/*"],
-      // the developer reference (scripts/docs/build-api-docs.mjs) is read from disk by the route that serves it, so the deployed route must carry its folder
-      "/developers/[[...path]]": ["./developer-docs/**/*"],
+      // the developer reference (scripts/docs/build-api-docs.mjs) is read from disk by the route that serves it, so the deployed route must carry its folder.
+      // The key's brackets MUST be escaped: Next matches the key as a glob, and an unescaped [[...path]] is a character class that never matches, so the folder was left out of the deployed function ("Not found ... run npm run docs:api" on Vercel).
+      "/developers/\\[\\[\\.\\.\\.path\\]\\]": ["./developer-docs/**/*"],
       // pg has been in serverComponentsExternalPackages since long before
       // tonight's changes, and the homepage/every DB-backed route worked
       // fine in every test tonight -- but confirmed directly by inspecting
