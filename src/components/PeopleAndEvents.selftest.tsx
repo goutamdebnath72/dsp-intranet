@@ -33,7 +33,7 @@ ok("a retirement card: 'Retiring: Oct 31, 2026' in red, as before", rt.includes(
 const jb = h(<PersonCard person={P({ on: "2026-10-12" })} kind="jubilee" />);
 ok("a silver jubilee card: '25 years: Oct 12, 2026'", jb.includes("25 years: Oct 12, 2026") && !jb.includes("Retiring"));
 ok("a birthday card never shows a date, even if one is passed", !h(<PersonCard person={P({ on: "2026-10-31" })} kind="birthday" />).includes("Oct 31"));
-ok("a person with no photo gets the INITIALS in the same 64 x 80 box", (() => { const a = h(<Avatar person={P()} />); return a.includes('data-avatar="initials"') && a.includes(">OR<") && a.includes("width:64px") && a.includes("height:80px") && !a.includes("<img"); })());
+ok("a person with no photo gets the INITIALS in the same 64 x 80 box", (() => { const a = h(<Avatar person={P()} />); return a.includes('data-avatar="initials"') && a.includes(">OR<") && a.includes("width:4rem") && a.includes("height:5rem") && !a.includes("<img"); })());
 ok("a person with a photo gets the photo (lazy, with his name as the description)", (() => { const a = h(<Avatar person={P({ imageUrl: "https://photos.example/o.jpg" })} />); return a.includes('src="https://photos.example/o.jpg"') && a.includes('alt="OLIVIA REED"') && a.includes('loading="lazy"') && !a.includes("data-avatar"); })());
 ok("everything typed in a record is escaped", !h(<PersonCard person={P({ name: "<img src=x onerror=alert(1)>", designation: "<b>x</b>", department: "<script>" })} kind="birthday" />).match(/<img src=x|<b>x|<script>/));
 
@@ -54,7 +54,7 @@ const w = h(<PeopleAndEvents />);
 ok("the four tabs, in this order: Birthdays (Today), Calendar, Retirements (month), Silver Jubilee (month)", TABS_FOR_TEST.join() === "Birthdays,Calendar,Retirements,Silver Jubilee" && /Birthdays[\s\S]*\(Today\)[\s\S]*Calendar[\s\S]*Retirements[\s\S]*Silver Jubilee/.test(w), w.slice(0, 300));
 ok("the month shows on Retirements and on Silver Jubilee, in three letters ('Oct'), the month in India", (w.match(/\((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\)/g) ?? []).length === 2);
 ok("the tabs are a real tab list; the first is chosen", w.includes('role="tablist"') && (w.match(/role="tab"/g) ?? []).length === 4 && /aria-selected="true"[^>]*>(?:(?!<button)[\s\S])*Birthdays/.test(w));
-ok("the tab strip scrolls sideways (the four tabs do not fit the small panel), with no visible scrollbar, and no tab shrinks or wraps", w.includes("overflow-x-auto") && w.includes("[&amp;::-webkit-scrollbar]:hidden") && (w.match(/flex-shrink-0 whitespace-nowrap/g) ?? []).length === 4);
+ok("the tab strip scrolls sideways (the four tabs do not fit the small panel), with no visible scrollbar, and no tab shrinks or wraps", w.includes("overflow-x-auto") && w.includes("[&amp;::-webkit-scrollbar]:hidden") && (w.match(/shrink-0 whitespace-nowrap/g) ?? []).length === 4);
 ok("the first tab (Birthdays) shows its sample people at once, with their pictures, and does not wait for the database", !w.includes("Loading...") && w.includes("Eleanor Vance") && w.includes("/Eleanor_Vance.jpeg") && (w.match(/data-person-card="birthday"/g) ?? []).length === 5);
 ok("there is no 'sample' note on the widget (the data is sample data by design in this development phase; owner, 1 Nov 2026)", !w.includes("data-sample-note") && !/Sample dates/i.test(readFileSync("src/components/PeopleAndEvents.tsx", "utf8")));
 

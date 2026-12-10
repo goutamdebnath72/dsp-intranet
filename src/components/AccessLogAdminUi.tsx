@@ -31,7 +31,7 @@ import {
   User,
   Users,
 } from "lucide-react";
-import { IST } from "@/lib/dates";
+import { IST } from "dsp-shared/dates";
 import type {
   AccessLogAuditView,
   AccessLogDelegateView,
@@ -42,11 +42,11 @@ import { NONEXEC_ROW, NonExecutiveChip } from "./facility/NonExecutive";
 
 const GRAD = "bg-gradient-to-br from-blue-700 via-indigo-600 to-sky-600";
 export const FIELD =
-  "h-10 w-full rounded-2xl border border-slate-200 bg-white/95 px-3.5 text-xs text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-blue-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400";
+  "h-10 w-full rounded-2xl border border-slate-200 bg-white/95 px-3.5 text-xs text-slate-900 shadow-xs outline-hidden transition placeholder:text-slate-400 hover:border-blue-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400";
 export const PRIMARY =
   "inline-flex items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-blue-500/25 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-slate-300 disabled:via-slate-300 disabled:to-slate-300 disabled:shadow-none cursor-pointer";
 export const SECONDARY =
-  "inline-flex items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50/50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer";
+  "inline-flex items-center justify-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:border-blue-300 hover:bg-blue-50/50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer";
 export const DANGER =
   "inline-flex items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-rose-500/30 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-slate-300 disabled:via-slate-300 disabled:to-slate-300 disabled:shadow-none cursor-pointer";
 
@@ -84,7 +84,7 @@ export function AccessLogAdminHeader({
           </p>
         ) : null}
         <span
-          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-white shadow-sm ${
+          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold text-white shadow-xs ${
             isHod ? "bg-gradient-to-r from-amber-500 to-orange-500" : "bg-gradient-to-r from-emerald-500 to-teal-500"
           }`}
           data-role={authority}
@@ -93,7 +93,7 @@ export function AccessLogAdminHeader({
           {isHod ? "HOD of C&IT" : "Authorised delegate"}
         </span>
       </div>
-      <p className="text-xs font-medium text-slate-500 pl-13">
+      <p className="text-xs font-medium text-slate-500">
         Audit, inspection, and tracking of employee contact reveals and copies
       </p>
     </div>
@@ -182,12 +182,12 @@ export function StatsCard({
   return (
     <div className={`flex items-center gap-3.5 rounded-2xl border p-3 shadow-xs ${colorMap[color]}`}>
       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white shadow-xs">
-        <Icon className="h-4.5 w-4.5" />
+        <Icon className="" />
       </div>
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">{label}</p>
+        <p className="text-[0.6875rem] font-semibold uppercase tracking-wider text-slate-500">{label}</p>
         <p className="text-base font-extrabold text-slate-900">{value.toLocaleString()}</p>
-        {sublabel && <p className="text-[10px] text-slate-500">{sublabel}</p>}
+        {sublabel && <p className="text-[0.625rem] text-slate-500">{sublabel}</p>}
       </div>
     </div>
   );
@@ -210,7 +210,7 @@ export function LogRow({ row }: { row: AccessLogRowView }) {
 
   return (
     <div className="group rounded-2xl border border-slate-200/80 bg-white/90 p-3.5 shadow-xs transition hover:border-blue-300 hover:shadow-md">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2 text-[11px]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2 text-[0.6875rem]">
         <div className="flex items-center gap-1.5 text-slate-500">
           <Clock className="h-3.5 w-3.5 text-slate-400" />
           <span className="font-medium text-slate-600">{time}</span>
@@ -218,7 +218,7 @@ export function LogRow({ row }: { row: AccessLogRowView }) {
         <div className="flex items-center gap-1.5">
           {/* Action badge */}
           <span
-            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.625rem] font-bold ${
               isCopy
                 ? "border border-purple-200 bg-purple-50 text-purple-700"
                 : "border border-sky-200 bg-sky-50 text-sky-700"
@@ -229,7 +229,7 @@ export function LogRow({ row }: { row: AccessLogRowView }) {
           </span>
 
           {/* Field badge */}
-          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${fieldBadge.cls}`} data-log-field={row.field.toLowerCase()}>
+          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.625rem] font-bold ${fieldBadge.cls}`} data-log-field={row.field.toLowerCase()}>
             <FieldIcon className="h-2.5 w-2.5" />
             {fieldBadge.label}
           </span>
@@ -244,15 +244,15 @@ export function LogRow({ row }: { row: AccessLogRowView }) {
           </div>
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex items-center justify-between gap-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Viewer</span>
-              <span className="font-mono text-[10px] font-bold text-slate-600 bg-white px-1.5 py-0.5 rounded-md border border-slate-200 shadow-xs">
+              <span className="text-[0.625rem] font-bold uppercase tracking-wider text-slate-400">Viewer</span>
+              <span className="font-mono text-[0.625rem] font-bold text-slate-600 bg-white px-1.5 py-0.5 rounded-md border border-slate-200 shadow-xs">
                 #{row.viewerTicketNo}
               </span>
             </div>
             <p className="truncate font-bold text-slate-900 text-xs">
               {row.viewerName || "Unknown"}
             </p>
-            <div className="flex flex-col gap-0.5 pt-0.5 text-[11px]">
+            <div className="flex flex-col gap-0.5 pt-0.5 text-[0.6875rem]">
               <div className="flex items-center gap-1.5 text-slate-600">
                 <Briefcase className="h-3 w-3 shrink-0 text-slate-400" />
                 <span className="truncate font-medium">{row.viewerDesignation || "Designation not recorded"}</span>
@@ -272,15 +272,15 @@ export function LogRow({ row }: { row: AccessLogRowView }) {
           </div>
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex items-center justify-between gap-1.5">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600">Viewed Contact</span>
-              <span className="font-mono text-[10px] font-bold text-blue-700 bg-white px-1.5 py-0.5 rounded-md border border-blue-200 shadow-xs">
+              <span className="text-[0.625rem] font-bold uppercase tracking-wider text-blue-600">Viewed Contact</span>
+              <span className="font-mono text-[0.625rem] font-bold text-blue-700 bg-white px-1.5 py-0.5 rounded-md border border-blue-200 shadow-xs">
                 #{row.viewedTicketNo || "—"}
               </span>
             </div>
             <p className="truncate font-bold text-slate-900 text-xs">
               {row.viewedName || "Unknown Employee"}
             </p>
-            <div className="flex flex-col gap-0.5 pt-0.5 text-[11px]">
+            <div className="flex flex-col gap-0.5 pt-0.5 text-[0.6875rem]">
               <div className="flex items-center gap-1.5 text-slate-700">
                 <Briefcase className="h-3 w-3 shrink-0 text-blue-500" />
                 <span className="truncate font-medium">{row.viewedDesignation || "Designation not recorded"}</span>
@@ -338,7 +338,7 @@ export function ConfirmCard({
   busy?: boolean;
 }) {
   return (
-    <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-4 shadow-sm">
+    <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-4 shadow-xs">
       <h4 className="text-sm font-bold text-rose-950">{title}</h4>
       <div className="mt-1 text-xs text-rose-800">{body}</div>
       <div className="mt-3 flex items-center justify-end gap-2">
@@ -374,11 +374,11 @@ export function HistoryList({ history }: { history: AccessLogAuditView[] }) {
         return (
           <li
             key={`${row.at}-${row.actorTicket}-${idx}`}
-            className="rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-sm text-xs text-slate-700 space-y-1"
+            className="rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-xs text-xs text-slate-700 space-y-1"
           >
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-900 capitalize">{actionLabel}</span>
-              <span className="text-[11px] text-slate-500">{time}</span>
+              <span className="text-[0.6875rem] text-slate-500">{time}</span>
             </div>
             <p>
               Actor: <span className="font-semibold text-slate-800">{row.actorName} ({row.actorTicket})</span> [{row.actorRole}]

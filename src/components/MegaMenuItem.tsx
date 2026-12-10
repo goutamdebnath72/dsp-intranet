@@ -99,7 +99,7 @@ export function MegaMenuItem({ menuItem }: MegaMenuItemProps) {
                             {/* This is the grid for the columns */}
                             <div className="flex flex-wrap gap-x-8 gap-y-6">
                                 {menuItem.columns.map((column) => (
-                                    <div key={column.heading} className="flex-shrink-0 w-56">
+                                    <div key={column.heading} className="shrink-0 w-56">
                                         {/* Column Heading */}
                                         <h3 className="text-sm font-bold text-white mb-3 border-b border-white/50 pb-2">
                                             {column.heading}

@@ -69,13 +69,13 @@ export function DocViewerView({ open: o, state, page, total, onPage, onClose, on
                   <>
                     <p className="font-semibold text-slate-900">Sign in to read this document.</p>
                     <p className="mt-1 text-xs text-slate-500">The JO Manuals are internal to SAIL, so they open only for a signed-in reader. This page opens by itself once you are signed in.</p>
-                    {onSignIn && <button type="button" onClick={onSignIn} data-doc-signin className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-rose-300 bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-rose-700"><LogIn size={13} aria-hidden="true" />Sign in</button>}
+                    {onSignIn && <button type="button" onClick={onSignIn} data-doc-signin className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-rose-300 bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-rose-700"><LogIn size={13} aria-hidden="true" />Sign in</button>}
                   </>
                 )}
                 {state === "missing" && (
                   <>
                     <p className="font-semibold">This document has not been uploaded yet.</p>
-                    {d?.remote && <a href={wholeDocHref(o.doc, o.page)} target="_blank" rel="noopener noreferrer" data-doc-at-source className="mt-3 inline-block rounded-md border border-rose-300 bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-rose-700" style={{ color: "#fff" }}>Open the publisher&apos;s file at page {o.page} meanwhile</a>}
+                    {d?.remote && <a href={wholeDocHref(o.doc, o.page)} target="_blank" rel="noopener noreferrer" data-doc-at-source className="mt-3 inline-block rounded-md border border-rose-300 bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-rose-700" style={{ color: "#fff" }}>Open the publisher&apos;s file at page {o.page} meanwhile</a>}
                   </>
                 )}
                 {state === "error" && <p className="font-semibold">The document could not be opened just now. Please try again.</p>}

@@ -14,8 +14,8 @@ export function NonExecutiveAsk({ name, ticket, busy, onYes, onNo }: { name: str
       <p className="text-sm font-bold text-rose-800">Non-executive: {name} ({ticket}).</p>
       <p className="text-sm text-rose-700">Are you sure you want to authorise a non-executive?</p>
       <div className="flex gap-2">
-        <button type="button" data-nonexec-yes="true" disabled={busy} onClick={onYes} className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50"><Check className="h-4 w-4" aria-hidden="true" />Yes, authorise</button>
-        <button type="button" data-nonexec-no="true" disabled={busy} onClick={onNo} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"><X className="h-4 w-4" aria-hidden="true" />No</button>
+        <button type="button" data-nonexec-yes="true" disabled={busy} onClick={onYes} className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50"><Check className="h-4 w-4" aria-hidden="true" />Yes, authorise</button>
+        <button type="button" data-nonexec-no="true" disabled={busy} onClick={onNo} className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"><X className="h-4 w-4" aria-hidden="true" />No</button>
       </div>
     </div>
   );

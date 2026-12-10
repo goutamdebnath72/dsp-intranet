@@ -8,7 +8,7 @@
 //
 // Everything outside the logic (the embedding service, the database) is injected, so I can test it without network access.
 
-import { nowIso } from "../dates";
+import { nowIso } from "dsp-shared/dates";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { documentEmbeddingText, type PlannedChunk } from "./chunking";

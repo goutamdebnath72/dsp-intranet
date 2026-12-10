@@ -47,7 +47,7 @@ const TONE = {
 /** A station of a train's journey: the name (bold). I pick out a JUNCTION in amber (a tinted, ringed label) because it is where the passenger may change trains; the hover note says so. */
 function StationName({ label }: { label: { name: string; junction: boolean } }) {
   return label.junction
-    ? <span className="rounded bg-amber-100 px-1 font-bold text-amber-900 ring-1 ring-inset ring-amber-300" title="Junction: several railway lines meet here" data-junction>{label.name}</span>
+    ? <span className="rounded-sm bg-amber-100 px-1 font-bold text-amber-900 ring-1 ring-inset ring-amber-300" title="Junction: several railway lines meet here" data-junction>{label.name}</span>
     : <span className="font-semibold">{label.name}</span>;
 }
 
@@ -71,25 +71,25 @@ export function Row({ t, now, next, tone = "express", fares: withFares = true, o
     <li data-premium={premium ? t.label : undefined} className={`flex flex-wrap items-baseline gap-3 rounded-xl border px-3 py-2.5 supports-[text-box:trim-start_cap_alphabetic]:items-start ${next ? "border-emerald-300 bg-emerald-50" : premium ? premium.row : c.row} ${gone ? "opacity-55" : ""}`} aria-current={next ? "true" : undefined}>
       <span className="w-[4.25rem] shrink-0">
         <span className={`relative top-[0.05em] block text-lg font-extrabold leading-none tabular-nums text-slate-900 ${TRIM}`}>{main}</span>
-        <span className="mt-1 block text-[11px] font-semibold tabular-nums text-slate-500">{under}</span>
+        <span className="mt-1 block text-[0.6875rem] font-semibold tabular-nums text-slate-500">{under}</span>
       </span>
       <span className="min-w-0 flex-1">
         <span className={`block truncate text-sm font-bold leading-snug ${c.sub} ${HEADROOM} ${TRIM}`} title={t.name}>{t.name}</span>
-        <span className="mt-[calc(0.125rem-0.12em)] block truncate pt-[0.12em] text-xs text-slate-500">{t.number} · {premium ? <span className={`rounded px-1.5 py-px text-[10px] font-extrabold tracking-wide ${premium.badge}`} title={`${t.label}: a premium train`}>{premium.text}</span> : t.label}{viaOf(t.number) && <> · <span data-via-route={viaOf(t.number)!.via} className="font-semibold text-slate-700" title={viaOf(t.number)!.note}>via {viaOf(t.number)!.via}</span></>}</span>
+        <span className="mt-[calc(0.125rem-0.12em)] block truncate pt-[0.12em] text-xs text-slate-500">{t.number} · {premium ? <span className={`rounded-sm px-1.5 py-px text-[0.625rem] font-extrabold tracking-wide ${premium.badge}`} title={`${t.label}: a premium train`}>{premium.text}</span> : t.label}{viaOf(t.number) && <> · <span data-via-route={viaOf(t.number)!.via} className="font-semibold text-slate-700" title={viaOf(t.number)!.note}>via {viaOf(t.number)!.via}</span></>}</span>
         <span className="mt-0.5 block text-xs leading-snug text-slate-700" data-route>
-          <StationName label={from} />&nbsp;<abbr title={`Railway station code ${from.code}`} className="text-[11px] font-bold text-slate-400 no-underline">({from.code})</abbr>
+          <StationName label={from} />&nbsp;<abbr title={`Railway station code ${from.code}`} className="text-[0.6875rem] font-bold text-slate-400 no-underline">({from.code})</abbr>
           <span aria-hidden="true"> → </span><span className="sr-only"> to </span>
-          <StationName label={to} />&nbsp;<abbr title={`Railway station code ${to.code}`} className="text-[11px] font-bold text-slate-400 no-underline">({to.code})</abbr>
+          <StationName label={to} />&nbsp;<abbr title={`Railway station code ${to.code}`} className="text-[0.6875rem] font-bold text-slate-400 no-underline">({to.code})</abbr>
         </span>
-        {(from.place || to.place) && <span className="block text-[11px] leading-snug text-slate-500" data-places>{from.place ?? from.name} <span aria-hidden="true">→</span><span className="sr-only"> to </span> {to.place ?? to.name}</span>}
+        {(from.place || to.place) && <span className="block text-[0.6875rem] leading-snug text-slate-500" data-places>{from.place ?? from.name} <span aria-hidden="true">→</span><span className="sr-only"> to </span> {to.place ?? to.name}</span>}
         <span className="mt-1 flex flex-wrap items-center gap-1.5">
-          <span title={chip.title} className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${c.chip}`}>{chip.text}</span>
-          {hasFares && <button type="button" aria-expanded={fares} onClick={() => setFares((v) => !v)} className="rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-[11px] font-bold text-slate-700 hover:border-rose-300 hover:text-rose-700" data-fares-button>{fares ? (isLocal ? "Hide hint" : "Hide fares") : isLocal ? "₹ Fare hint" : "₹ Fares"}</button>}
+          <span title={chip.title} className={`rounded-full px-2 py-0.5 text-[0.6875rem] font-bold ${c.chip}`}>{chip.text}</span>
+          {hasFares && <button type="button" aria-expanded={fares} onClick={() => setFares((v) => !v)} className="rounded-full border border-slate-300 bg-white px-2.5 py-0.5 text-[0.6875rem] font-bold text-slate-700 hover:border-rose-300 hover:text-rose-700" data-fares-button>{fares ? (isLocal ? "Hide hint" : "Hide fares") : isLocal ? "₹ Fare hint" : "₹ Fares"}</button>}
           {extra}
-          {t.kind === "special" && <span className="rounded-full bg-fuchsia-100 px-2 py-0.5 text-[11px] font-bold text-fuchsia-800" title="A special train (festival, Puja, Chhath or on demand), not in the regular timetable">Special</span>}
+          {t.kind === "special" && <span className="rounded-full bg-fuchsia-100 px-2 py-0.5 text-[0.6875rem] font-bold text-fuchsia-800" title="A special train (festival, Puja, Chhath or on demand), not in the regular timetable">Special</span>}
         </span>
       </span>
-      {next && <span className="shrink-0 rounded-full bg-emerald-600 px-2 py-0.5 text-[11px] font-extrabold text-white">Next · {until(now.hm, clock(t))}</span>}
+      {next && <span className="shrink-0 rounded-full bg-emerald-600 px-2 py-0.5 text-[0.6875rem] font-extrabold text-white">Next · {until(now.hm, clock(t))}</span>}
       {/* I let the fares take the whole width of the row (below the time and the details), not the narrow column of the details. */}
       {hasFares && fares && <div className="min-w-0 basis-full"><FareBox number={t.number} local={isLocal} from={origin} /></div>}
     </li>
@@ -109,7 +109,7 @@ export function Column({ title, list, now, empty, tone, sub, fares = true, origi
         // `relative`: the screen-reader-only words inside the rows are absolutely positioned; without a positioned list around them the list does not clip them, each stays at its place down the (long) list,
         // and together they stretch the scroll area of the whole window by thousands of pixels (a blank, scrollable space under the card).
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-        <ol tabIndex={0} aria-label={`${title}: list of trains`} className="relative max-h-[26rem] space-y-1.5 overflow-y-auto pr-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300">
+        <ol tabIndex={0} aria-label={`${title}: list of trains`} className="relative max-h-[26rem] space-y-1.5 overflow-y-auto pr-1 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-300">
           {list.map((t) => <Row key={`${t.number}-${clock(t)}`} t={t} now={now} next={t === next} tone={tone} fares={typeof fares === "function" ? fares(t) : fares} origin={origin} extra={extra?.(t)} reserved={reserved} />)}
         </ol>
       )}
@@ -125,7 +125,7 @@ function Section({ title, group, now, filters, note, tone = "express" }: { title
   const east = filterTrains(group.east, opts), west = filterTrains(group.west, opts), other = filterTrains(group.other, opts);
   return (
     <section aria-label={title} className={`mt-5 first:mt-0 ${TONE[tone].panel}`} data-tone={tone}>
-      <h4 className={`mb-2 flex items-center gap-2 text-base font-extrabold ${TONE[tone].head}`}>{tone === "local" && <span className="rounded-md bg-violet-600 px-1.5 py-0.5 text-[11px] font-extrabold tracking-wide text-white">MEMU</span>}{title}</h4>
+      <h4 className={`mb-2 flex items-center gap-2 text-base font-extrabold ${TONE[tone].head}`}>{tone === "local" && <span className="rounded-md bg-violet-600 px-1.5 py-0.5 text-[0.6875rem] font-extrabold tracking-wide text-white">MEMU</span>}{title}</h4>
       {note && <p className="mb-2 text-xs leading-snug text-slate-500">{note}</p>}
       <div className="grid gap-4 md:grid-cols-2">
         <Column title={TO_HOWRAH} list={east} now={now} empty="None with these switches." tone={tone} />
@@ -161,9 +161,9 @@ export function RailwayBody({ data, now, todayOnly = false, specials = true }: {
         <Switch on={withSpecials} onClick={() => setWithSpecials((v) => !v)}>Special trains</Switch>
       </div>
       <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600" data-legend>
-        <span><span className="rounded bg-amber-100 px-1 font-bold text-amber-900 ring-1 ring-inset ring-amber-300">Amber</span> = a junction (several lines meet; a place to change trains)</span>
-        <span><span className="rounded bg-cyan-600 px-1.5 py-px text-[10px] font-extrabold text-white">VANDE BHARAT</span> <span className="rounded bg-indigo-600 px-1.5 py-px text-[10px] font-extrabold text-white">SHATABDI</span> = the premium trains</span>
-        <span><span className="rounded bg-violet-600 px-1.5 py-0.5 text-[11px] font-extrabold text-white">MEMU</span> violet panel = the local trains</span>
+        <span><span className="rounded-sm bg-amber-100 px-1 font-bold text-amber-900 ring-1 ring-inset ring-amber-300">Amber</span> = a junction (several lines meet; a place to change trains)</span>
+        <span><span className="rounded-sm bg-cyan-600 px-1.5 py-px text-[0.625rem] font-extrabold text-white">VANDE BHARAT</span> <span className="rounded-sm bg-indigo-600 px-1.5 py-px text-[0.625rem] font-extrabold text-white">SHATABDI</span> = the premium trains</span>
+        <span><span className="rounded-sm bg-violet-600 px-1.5 py-0.5 text-[0.6875rem] font-extrabold text-white">MEMU</span> violet panel = the local trains</span>
       </p>
       <FareFinder now={now} onlyToday={onlyToday} specials={withSpecials} />
       <Section title="Express and mail trains" group={data.express} now={now} filters={filters} note="Press ₹ Fares on a train for its reserved-class fares from Durgapur to the end of its run (approximate; unreserved fares are not published by the source)." />

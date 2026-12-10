@@ -7,7 +7,7 @@
 // I reach the database through a tiny interface (PaxDb), so the same code runs against the application's connection and against a scratch database in the tests.
 // SECURITY: like pax_directory, the tables here are closed to the public API roles. Only the application's own connection touches them, never the language model's read-only client.
 
-import { toIsoInstant } from "../../dates";
+import { toIsoInstant } from "dsp-shared/dates";
 import { versionOf } from "@/lib/concurrency/version";
 import { Forbidden, authorityOf as sharedAuthorityOf, begin as sharedBegin, grantDelegate as sharedGrant, listDelegates as sharedList, revokeDelegate as sharedRevoke } from "@/lib/facility/authority";
 import { lastChangeOf as sharedLastChange, recentAuditRows, writeAudit } from "@/lib/facility/audit";

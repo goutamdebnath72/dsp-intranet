@@ -16,7 +16,7 @@ export function OmniLoginHint({ hint, onSignIn }: { hint: LoginHint; onSignIn?: 
         <button
           type="button"
           onClick={onSignIn}
-          className="shrink-0 rounded-md border border-amber-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-amber-900 shadow-sm transition hover:bg-amber-100"
+          className="shrink-0 rounded-md border border-amber-300 bg-white px-2.5 py-1 text-[0.6875rem] font-semibold text-amber-900 shadow-xs transition hover:bg-amber-100"
         >
           Sign in
         </button>

@@ -20,7 +20,7 @@ export function PfPage({ start = "maturity", today }: { start?: PfTab; today?: Y
   const uid = useId();
   return (
     <div data-pf-page>
-      <div role="tablist" aria-label="Provident fund calculators" className="mb-4 flex flex-wrap gap-1 rounded-2xl border border-slate-200 bg-white/80 p-1 shadow-sm">
+      <div role="tablist" aria-label="Provident fund calculators" className="mb-4 flex flex-wrap gap-1 rounded-2xl border border-slate-200 bg-white/80 p-1 shadow-xs">
         {TABS.map((t) => (
           <button
             key={t.id}

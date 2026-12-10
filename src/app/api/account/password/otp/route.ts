@@ -7,8 +7,8 @@
 import { NextResponse } from "next/server";
 import { getSessionTicket } from "@/lib/apiAuth";
 import { isSuperAdmin } from "@/lib/superAdmin";
-import { createLimiter, retryHeaders } from "@/lib/security/rateLimit";
-import { sameOrigin } from "@/lib/security/sameOrigin";
+import { createLimiter, retryHeaders } from "dsp-shared/rateLimit";
+import { sameOrigin } from "dsp-shared/sameOrigin";
 import { HOD_LOCKED_MESSAGE, isProductionPhase } from "@/lib/security/changePassword";
 import { config, destinationOf, otpDeps, tablesReady } from "@/lib/security/passwordRuntime";
 import { sendOtp } from "@/lib/security/otp";

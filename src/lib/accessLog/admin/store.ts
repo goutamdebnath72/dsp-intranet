@@ -12,7 +12,7 @@ import type {
   AccessLogRowView,
   AccessLogStatsView,
 } from "./types";
-import { toIsoInstant } from "@/lib/dates";
+import { toIsoInstant } from "dsp-shared/dates";
 
 export type AccessLogDb = FacilityDb;
 

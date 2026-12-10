@@ -19,14 +19,14 @@ function useInstant(): (q: string) => boolean {
 function TypeChips({ words, onTry, instantOf }: { words: string[]; onTry?: (q: string) => void; instantOf: (q: string) => boolean }) {
   return (
     <div className="mt-1.5 flex flex-wrap items-center gap-1.5" data-type-chips>
-      <span className="inline-flex items-center rounded-full bg-emerald-600 px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wide text-white">Type</span>
+      <span className="inline-flex items-center rounded-full bg-emerald-600 px-2 py-0.5 text-[0.6562rem] font-extrabold uppercase tracking-wide text-white">Type</span>
       {words.map((w) => {
         const inst = instantOf(w);
-        const label = <><span className="font-semibold">{w}</span><span className="ml-1.5 inline-flex items-center gap-0.5 text-[10.5px] font-bold text-slate-500">{inst ? <><Zap size={10} aria-hidden="true" /> as you type</> : <><CornerDownLeft size={10} aria-hidden="true" /> Enter</>}</span></>;
+        const label = <><span className="font-semibold">{w}</span><span className="ml-1.5 inline-flex items-center gap-0.5 text-[0.6562rem] font-bold text-slate-500">{inst ? <><Zap size={10} aria-hidden="true" /> as you type</> : <><CornerDownLeft size={10} aria-hidden="true" /> Enter</>}</span></>;
         return onTry ? (
-          <button key={w} type="button" onClick={() => onTry(w)} title="Put this in the search bar" data-type-word={w} className="rounded-md bg-emerald-50 px-2 py-0.5 text-left text-[13px] text-emerald-900 hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500">{label}</button>
+          <button key={w} type="button" onClick={() => onTry(w)} title="Put this in the search bar" data-type-word={w} className="rounded-md bg-emerald-50 px-2 py-0.5 text-left text-[0.8125rem] text-emerald-900 hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500">{label}</button>
         ) : (
-          <span key={w} data-type-word={w} className="rounded-md bg-emerald-50 px-2 py-0.5 text-[13px] text-emerald-900">{label}</span>
+          <span key={w} data-type-word={w} className="rounded-md bg-emerald-50 px-2 py-0.5 text-[0.8125rem] text-emerald-900">{label}</span>
         );
       })}
     </div>
@@ -37,29 +37,29 @@ export function UtilityServicesTab({ onTry, children }: { onTry?: (q: string) =>
   const instantOf = useInstant();
   return (
     <div className="space-y-4" data-utility-services>
-      <section aria-label={UTILITY_TITLE} className="overflow-hidden rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-sky-50 shadow-sm">
+      <section aria-label={UTILITY_TITLE} className="overflow-hidden rounded-xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-sky-50 shadow-xs">
         <div className="px-4 py-3.5">
-          <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.14em] text-emerald-700"><Wrench size={15} aria-hidden="true" /> {UTILITY_TITLE}</p>
-          <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-700">{UTILITY_LEAD}</p>
-          <ol className="mt-2.5 space-y-1 text-[13px] text-slate-700">
+          <p className="flex items-center gap-2 text-[0.75rem] font-extrabold uppercase tracking-[0.14em] text-emerald-700"><Wrench size={15} aria-hidden="true" /> {UTILITY_TITLE}</p>
+          <p className="mt-1.5 text-[0.8438rem] leading-relaxed text-slate-700">{UTILITY_LEAD}</p>
+          <ol className="mt-2.5 space-y-1 text-[0.8125rem] text-slate-700">
             {UTILITY_HOW.map((s, i) => (
-              <li key={s} className="flex items-start gap-1.5"><span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">{i + 1}</span><span>{s}</span></li>
+              <li key={s} className="flex items-start gap-1.5"><span className="mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[0.6875rem] font-bold text-white">{i + 1}</span><span>{s}</span></li>
             ))}
           </ol>
-          <p data-calculators-line className="mt-3 flex items-start gap-2 rounded-lg border border-sky-200 bg-sky-50/70 px-3 py-2 text-[13px] leading-snug text-slate-700">
+          <p data-calculators-line className="mt-3 flex items-start gap-2 rounded-lg border border-sky-200 bg-sky-50/70 px-3 py-2 text-[0.8125rem] leading-snug text-slate-700">
             <Calculator size={15} className="mt-0.5 shrink-0 text-sky-700" aria-hidden="true" />
             <span>
               {CALCULATORS_LINE.before}{" "}
-              <code className="rounded bg-white px-1.5 py-0.5 font-bold text-sky-800">{CALCULATORS_LINE.command}</code>{" "}
+              <code className="rounded-sm bg-white px-1.5 py-0.5 font-bold text-sky-800">{CALCULATORS_LINE.command}</code>{" "}
               {CALCULATORS_LINE.after}{" "}
               <strong className="text-slate-900">{CALCULATORS_LINE.tools.join("; ")}</strong>.
             </span>
           </p>
-          <p data-services-line className="mt-2 flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-[13px] leading-snug text-slate-700">
+          <p data-services-line className="mt-2 flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-[0.8125rem] leading-snug text-slate-700">
             <LayoutGrid size={15} className="mt-0.5 shrink-0 text-emerald-700" aria-hidden="true" />
             <span>
               {SERVICES_LINE.before}{" "}
-              <code className="rounded bg-white px-1.5 py-0.5 font-bold text-emerald-800">{SERVICES_LINE.command}</code>{" "}
+              <code className="rounded-sm bg-white px-1.5 py-0.5 font-bold text-emerald-800">{SERVICES_LINE.command}</code>{" "}
               {SERVICES_LINE.after}
             </span>
           </p>
@@ -68,15 +68,15 @@ export function UtilityServicesTab({ onTry, children }: { onTry?: (q: string) =>
 
       <ul className="grid gap-2 sm:grid-cols-2" aria-label="The Utility Services">
         {UTILITY_SERVICES.map((s) => (
-          <li key={s.label} data-service={s.label} className={`rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[12.5px] leading-snug text-slate-600${s.parts ? " sm:col-span-2" : ""}`}>
-            <strong className="text-[14px] text-slate-900">{s.label}</strong>
+          <li key={s.label} data-service={s.label} className={`rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-[0.7812rem] leading-snug text-slate-600${s.parts ? " sm:col-span-2" : ""}`}>
+            <strong className="text-[0.875rem] text-slate-900">{s.label}</strong>
             {s.type && <TypeChips words={s.type} onTry={onTry} instantOf={instantOf} />}
             <p className="mt-1.5">{s.detail}</p>
             {s.parts && (
               <ol className="mt-1.5 space-y-1.5" data-service-parts>
                 {s.parts.map((p, i) => (
                   <li key={p.title} className="rounded-md bg-slate-50 px-2 py-1.5">
-                    <span className="flex items-start gap-1.5"><span aria-hidden="true" className="mt-px flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[10px] font-bold text-white">{i + 1}</span><strong className="text-slate-900">{p.title}</strong></span>
+                    <span className="flex items-start gap-1.5"><span aria-hidden="true" className="mt-px flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[0.625rem] font-bold text-white">{i + 1}</span><strong className="text-slate-900">{p.title}</strong></span>
                     <TypeChips words={p.type} onTry={onTry} instantOf={instantOf} />
                     <p className="mt-1">{p.detail}</p>
                   </li>
@@ -90,8 +90,8 @@ export function UtilityServicesTab({ onTry, children }: { onTry?: (q: string) =>
       {children}
 
       <div>
-        <p className="mb-1 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wide text-amber-700"><CircleAlert size={13} aria-hidden="true" /> Good to know</p>
-        <ul className="list-disc space-y-1 pl-5 text-[12.5px] leading-snug text-slate-600">
+        <p className="mb-1 flex items-center gap-1.5 text-[0.75rem] font-bold uppercase tracking-wide text-amber-700"><CircleAlert size={13} aria-hidden="true" /> Good to know</p>
+        <ul className="list-disc space-y-1 pl-5 text-[0.7812rem] leading-snug text-slate-600">
           {UTILITY_LIMITS.map((l) => <li key={l}>{l}</li>)}
         </ul>
       </div>

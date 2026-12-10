@@ -38,13 +38,13 @@ function PinChip({ pin, count, onClick, big = false, hint }: { pin: string; coun
     <>
       <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full" style={{ background: st.dot }} />
       <span className={`tabular-nums ${big ? "text-sm font-extrabold" : "text-xs font-bold"}`}>{pin}</span>
-      {count !== undefined && <span className="text-[10px] font-semibold opacity-70">×{count}</span>}
+      {count !== undefined && <span className="text-[0.625rem] font-semibold opacity-70">×{count}</span>}
     </>
   );
   const cls = "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5";
   const style = { background: st.soft, borderColor: st.border, color: st.ink };
   return onClick ? (
-    <button type="button" onClick={onClick} data-pin={pin} title={hint ?? `Show the wards of PIN ${pin}`} className={`${cls} transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400`} style={style}>{body}</button>
+    <button type="button" onClick={onClick} data-pin={pin} title={hint ?? `Show the wards of PIN ${pin}`} className={`${cls} transition hover:brightness-95 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-violet-400`} style={style}>{body}</button>
   ) : (
     <span data-pin={pin} className={cls} style={style}>{body}</span>
   );
@@ -52,7 +52,7 @@ function PinChip({ pin, count, onClick, big = false, hint }: { pin: string; coun
 
 function SeatTag({ seat }: { seat: Seat }) {
   const s = SEATS[seat];
-  return <span className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold" style={{ background: s.soft, borderColor: `${s.color}55`, color: s.ink }} data-seat={seat}><span aria-hidden="true" className="h-2 w-2 rounded-sm" style={{ background: s.color }} />{s.name}</span>;
+  return <span className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[0.6875rem] font-bold" style={{ background: s.soft, borderColor: `${s.color}55`, color: s.ink }} data-seat={seat}><span aria-hidden="true" className="h-2 w-2 rounded-xs" style={{ background: s.color }} />{s.name}</span>;
 }
 
 /** The search box. The browser draws its own cross (blue, on hover) inside a search input; I switch it off, so the card's one cross is the only one: it shows when something is typed, turns red on hover and on keyboard focus, and after a click the cursor is back in the box. */
@@ -63,8 +63,8 @@ function SearchBox({ value, onChange, label, placeholder }: { value: string; onC
       <span className="sr-only">{label}</span>
       <Search size={15} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
       <input ref={input} type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} autoComplete="off" spellCheck={false}
-        className="h-10 w-full rounded-2xl border border-slate-200 bg-white/90 pl-9 pr-10 text-sm [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none text-slate-900 shadow-inner outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-200" />
-      {value && <button type="button" onClick={() => { onChange(""); input.current?.focus(); }} aria-label="Clear the search" title="Clear" className="absolute right-2 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-slate-400 transition hover:bg-rose-100 hover:text-rose-600 focus-visible:bg-rose-100 focus-visible:text-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"><X size={14} strokeWidth={2.5} /></button>}
+        className="h-10 w-full rounded-2xl border border-slate-200 bg-white/90 pl-9 pr-10 text-sm [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none text-slate-900 shadow-inner outline-hidden transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-200" />
+      {value && <button type="button" onClick={() => { onChange(""); input.current?.focus(); }} aria-label="Clear the search" title="Clear" className="absolute right-2 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-slate-400 transition hover:bg-rose-100 hover:text-rose-600 focus-visible:bg-rose-100 focus-visible:text-rose-600 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-300"><X size={14} strokeWidth={2.5} /></button>}
     </label>
   );
 }
@@ -75,9 +75,9 @@ function AreaRow({ a, police = false }: { a: Area; police?: boolean }) {
   return (
     <li className="min-w-0 rounded-xl bg-white/80 px-2.5 py-1.5 ring-1 ring-slate-100" data-area data-police={a[4]}>
       <span className="block text-sm font-semibold leading-snug text-slate-800">
-        {withAliases(a[1]).map((p, k) => typeof p === "string" ? p : <React.Fragment key={k}>{p.word} <span className="mx-0.5 inline-block rounded-md bg-violet-100 px-1.5 align-middle text-[10px] font-bold text-violet-800" data-alias>also {p.alias}</span></React.Fragment>)}
+        {withAliases(a[1]).map((p, k) => typeof p === "string" ? p : <React.Fragment key={k}>{p.word} <span className="mx-0.5 inline-block rounded-md bg-violet-100 px-1.5 align-middle text-[0.625rem] font-bold text-violet-800" data-alias>also {p.alias}</span></React.Fragment>)}
       </span>
-      {police && <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-bold" style={{ color: st.ink }} data-area-police><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: st.color }} />{shortName(a[4])}</span>}
+      {police && <span className="mt-0.5 inline-flex items-center gap-1 text-[0.6875rem] font-bold" style={{ color: st.ink }} data-area-police><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: st.color }} />{shortName(a[4])}</span>}
     </li>
   );
 }
@@ -108,34 +108,34 @@ function PinCard({ pin, offices, all, go }: { pin: string; offices: PostOffice[]
   const gps = panchayatsOfPin(pin);
   const dsp = isDspPin(pin);
   return (
-    <article className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white/90 shadow-sm" data-pin-card={pin} data-dsp={dsp ? "true" : "false"}>
+    <article className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white/90 shadow-xs" data-pin-card={pin} data-dsp={dsp ? "true" : "false"}>
       <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1.5" style={{ background: st.rail }} />
       <div className="py-3 pl-5 pr-3.5">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
           <span aria-hidden="true" className="h-3 w-3 rounded-full ring-2 ring-white" style={{ background: st.dot, boxShadow: `0 0 0 1px ${st.border}` }} />
           <h4 className="text-xl font-extrabold tabular-nums leading-none" style={{ color: st.ink }}>{pin}</h4>
-          {dsp && <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white shadow-sm" title="A post office of this PIN is named for the Durgapur Steel Plant"><Factory size={11} aria-hidden="true" /> DSP</span>}
-          {isSailPin(pin) && <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-white" title="A post office of this PIN is named for the Alloy Steel Project (SAIL's Alloy Steels Plant)">SAIL ASP</span>}
-          <span className="ml-auto text-[11px] font-semibold text-slate-500">{all ? `${offices.length} post office${offices.length === 1 ? "" : "s"}` : `${offices.length} matching`}</span>
+          {dsp && <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-2 py-0.5 text-[0.625rem] font-extrabold uppercase tracking-wide text-white shadow-xs" title="A post office of this PIN is named for the Durgapur Steel Plant"><Factory size={11} aria-hidden="true" /> DSP</span>}
+          {isSailPin(pin) && <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[0.625rem] font-extrabold uppercase tracking-wide text-white" title="A post office of this PIN is named for the Alloy Steel Project (SAIL's Alloy Steels Plant)">SAIL ASP</span>}
+          <span className="ml-auto text-[0.6875rem] font-semibold text-slate-500">{all ? `${offices.length} post office${offices.length === 1 ? "" : "s"}` : `${offices.length} matching`}</span>
         </div>
         <ul className="mt-2 space-y-1">
           {shown.map((o) => (
             <li key={o.name} className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm leading-snug text-slate-800">
               <span className={`font-semibold ${o.dsp ? "text-amber-700" : ""}`}>{o.name}</span>
-              <span className={`rounded px-1.5 py-px text-[10px] font-extrabold ${OFFICE_KIND_STYLE[o.kind]}`} title={KIND_TEXT[o.kind]}>{SHORT_KIND[o.kind]}</span>
-              {!o.delivers && <span className="rounded px-1.5 py-px text-[10px] font-bold text-slate-500 ring-1 ring-slate-200" title="This office does not deliver post">no delivery</span>}
-              {o.block && o.block !== "Durgapur Municipal Corporation" && <span className="text-[11px] text-slate-500">{o.block} block</span>}
+              <span className={`rounded-sm px-1.5 py-px text-[0.625rem] font-extrabold ${OFFICE_KIND_STYLE[o.kind]}`} title={KIND_TEXT[o.kind]}>{SHORT_KIND[o.kind]}</span>
+              {!o.delivers && <span className="rounded-sm px-1.5 py-px text-[0.625rem] font-bold text-slate-500 ring-1 ring-slate-200" title="This office does not deliver post">no delivery</span>}
+              {o.block && o.block !== "Durgapur Municipal Corporation" && <span className="text-[0.6875rem] text-slate-500">{o.block} block</span>}
             </li>
           ))}
         </ul>
         {offices.length > 6 && <button type="button" onClick={() => setMore((v) => !v)} className="mt-1.5 text-xs font-bold text-violet-700 hover:underline">{more ? "Show fewer" : `Show all ${offices.length} post offices`}</button>}
         {(wards.length > 0 || gps.length > 0) && (
           <div className="mt-2.5 border-t border-slate-100 pt-2">
-            <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">{wards.length > 0 ? "Wards that use this PIN" : "Gram panchayats of Kanksa block"}</p>
+            <p className="mb-1 text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500">{wards.length > 0 ? "Wards that use this PIN" : "Gram panchayats of Kanksa block"}</p>
             <div className="flex flex-wrap gap-1.5">
               {wards.map((w) => { const s = SEATS[w.seat]; return (
                 <button key={w.ward} type="button" onClick={() => go("wards", `ward ${w.ward}`)} data-ward-chip={w.ward} title={`Ward ${w.ward}, ${s.name}: ${w.parts} polling area${w.parts === 1 ? "" : "s"} of the roll carry this PIN`}
-                  className="rounded-lg border px-2 py-0.5 text-xs font-bold transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400" style={{ background: s.soft, borderColor: `${s.color}55`, color: s.ink }}>
+                  className="rounded-lg border px-2 py-0.5 text-xs font-bold transition hover:brightness-95 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-violet-400" style={{ background: s.soft, borderColor: `${s.color}55`, color: s.ink }}>
                   Ward {w.ward}
                 </button>
               ); })}
@@ -158,15 +158,15 @@ function PinsTab({ go, initialQuery = "" }: { go: (tab: PincodeTab, query?: stri
     <div role="tabpanel" id="pincode-panel-pins" aria-labelledby="pincode-tabs" className="space-y-3">
       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-violet-900 p-4 text-white shadow-lg" data-dsp-lens>
         <div aria-hidden="true" className="pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-amber-400/20 blur-2xl" />
-        <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-amber-300"><Factory size={14} aria-hidden="true" /> Through the lens of the Steel Plant</p>
+        <p className="flex items-center gap-2 text-[0.6875rem] font-extrabold uppercase tracking-[0.16em] text-amber-300"><Factory size={14} aria-hidden="true" /> Through the lens of the Steel Plant</p>
         <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
           <p className="text-lg font-extrabold leading-tight">Durgapur Steel Plant</p>
-          <span className="rounded-full bg-white px-3 py-0.5 text-lg font-extrabold tabular-nums text-indigo-950 shadow" data-dsp-pin>713203</span>
+          <span className="rounded-full bg-white px-3 py-0.5 text-lg font-extrabold tabular-nums text-indigo-950 shadow-sm" data-dsp-pin>713203</span>
         </div>
         <p className="mt-2 text-xs leading-relaxed text-indigo-100">
           The plant&apos;s own address (Ispat Bhawan, Durgapur Steel Plant, Durgapur) carries PIN <strong className="text-white">713203</strong>, as in SAIL&apos;s filing with the environment ministry
           {" "}<a href="https://environmentclearance.nic.in/auth/ECGeneral_Report.aspx?pid=41953" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 font-bold text-amber-300 hover:underline">source<ExternalLink size={11} aria-hidden="true" /></a>.
-          Three PIN codes have a post office named for the plant, marked <span className="rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-1.5 py-px text-[10px] font-extrabold text-white">DSP</span> below: Durgapur Steel Project (713203), Steel Town West (713204) and Steel Town East (713205).
+          Three PIN codes have a post office named for the plant, marked <span className="rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-1.5 py-px text-[0.625rem] font-extrabold text-white">DSP</span> below: Durgapur Steel Project (713203), Steel Town West (713204) and Steel Town East (713205).
         </p>
       </div>
 
@@ -175,8 +175,8 @@ function PinsTab({ go, initialQuery = "" }: { go: (tab: PincodeTab, query?: stri
       </div>
       <p className="text-xs text-slate-500" aria-live="polite">{found.length + kanksa.length === 0 ? "No PIN code or post office matches that." : q.trim() ? `${found.length + kanksa.length} PIN code${found.length + kanksa.length === 1 ? "" : "s"} found` : `${DURGAPUR_PINS.length} PIN codes, ${DURGAPUR_PINS[0]} to ${DURGAPUR_PINS[DURGAPUR_PINS.length - 1]}. Each has its own colour, the same on every tab.`}</p>
 
-      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-slate-500" data-legend>Ward buttons are coloured by seat:
-        {(["purba", "paschim"] as Seat[]).map((k) => <span key={k} className="inline-flex items-center gap-1"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-sm" style={{ background: SEATS[k].color }} />{SEATS[k].name}</span>)}
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.6875rem] font-semibold text-slate-500" data-legend>Ward buttons are coloured by seat:
+        {(["purba", "paschim"] as Seat[]).map((k) => <span key={k} className="inline-flex items-center gap-1"><span aria-hidden="true" className="h-2.5 w-2.5 rounded-xs" style={{ background: SEATS[k].color }} />{SEATS[k].name}</span>)}
       </p>
       <div className="grid gap-2.5 sm:grid-cols-2">
         {found.map((f) => <PinCard key={f.pin} pin={f.pin} offices={f.offices} all={f.all} go={go} />)}
@@ -202,11 +202,11 @@ const shortName = (p: Police) => POLICE[p].name.replace(" Police Station", " PS"
 /** A police station in its own colour; it is a button when it can be pressed */
 function PoliceTag({ p, count, onClick }: { p: Police; count?: number; onClick?: () => void }) {
   const st = POLICE[p];
-  const body = (<><ShieldCheck size={12} aria-hidden="true" /><span>{shortName(p)}</span>{count !== undefined && <span className="text-[10px] font-semibold opacity-70">×{count}</span>}</>);
-  const cls = "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-bold";
+  const body = (<><ShieldCheck size={12} aria-hidden="true" /><span>{shortName(p)}</span>{count !== undefined && <span className="text-[0.625rem] font-semibold opacity-70">×{count}</span>}</>);
+  const cls = "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[0.6875rem] font-bold";
   const style = { background: st.soft, borderColor: `${st.color}55`, color: st.ink };
   return onClick ? (
-    <button type="button" onClick={onClick} data-police-tag={p} title={`See the areas under ${st.name}`} className={`${cls} transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400`} style={style}>{body}</button>
+    <button type="button" onClick={onClick} data-police-tag={p} title={`See the areas under ${st.name}`} className={`${cls} transition hover:brightness-95 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-violet-400`} style={style}>{body}</button>
   ) : (
     <span data-police-tag={p} className={cls} style={style}>{body}</span>
   );
@@ -234,7 +234,7 @@ function usePinJump(open: boolean, openIt: () => void, attr = "data-pin-group", 
   }, [flash]);
   /* A closed list takes a moment to open (0.22 s) and the window can only scroll as far as the list has grown, so I make the scroll wait until the list has opened */
   const jump = (pin: string) => { if (!open) openIt(); setWant({ pin, wait: open ? 0 : 450 }); };
-  const lit = (pin: string): React.CSSProperties | undefined => (flash === pin ? { boxShadow: `0 0 0 3px ${tone(pin).border}`, background: tone(pin).soft } : undefined);
+  const lit = (pin: string): React.CSSProperties | undefined => (flash === pin ? { boxShadow: `0 0 0 0.1875rem ${tone(pin).border}`, background: tone(pin).soft } : undefined);
   return { root, jump, lit };
 }
 
@@ -244,10 +244,10 @@ function WardCard({ w, areas, filtered, open, onToggle, go }: { w: Ward; areas: 
   const groups = useMemo(() => groupByPin(areas, w.pins), [areas, w.pins]);
   const preview = areas.slice(0, 3).map((a) => a[1]);
   return (
-    <article ref={root} className="overflow-hidden rounded-2xl border border-slate-200 bg-white/90 shadow-sm" data-ward-card={w.ward} data-seat={w.seat}>
+    <article ref={root} className="overflow-hidden rounded-2xl border border-slate-200 bg-white/90 shadow-xs" data-ward-card={w.ward} data-seat={w.seat}>
       <div className="flex flex-wrap items-start gap-3 p-3">
         <div className={`flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-md ${s.gradient}`} aria-label={`Ward ${w.ward}`}>
-          <span className="text-[9px] font-extrabold uppercase tracking-widest opacity-80">Ward</span>
+          <span className="text-[0.5625rem] font-extrabold uppercase tracking-widest opacity-80">Ward</span>
           <span className="text-2xl font-extrabold tabular-nums leading-none">{w.ward}</span>
         </div>
         <div className="min-w-0 flex-1">
@@ -258,7 +258,7 @@ function WardCard({ w, areas, filtered, open, onToggle, go }: { w: Ward; areas: 
           </div>
         </div>
         <button type="button" onClick={onToggle} aria-expanded={open} aria-label={`${open ? "Hide" : "Show"} the ${areas.length} areas of ward ${w.ward}`}
-          className="ml-auto inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50">
+          className="ml-auto inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700 shadow-xs transition hover:border-slate-300 hover:bg-slate-50">
           {areas.length} area{areas.length === 1 ? "" : "s"}{filtered ? " found" : ""}
           <ChevronDown size={14} aria-hidden="true" className={`transition-transform ${open ? "rotate-180" : ""}`} />
         </button>
@@ -268,7 +268,7 @@ function WardCard({ w, areas, filtered, open, onToggle, go }: { w: Ward; areas: 
         <div className="space-y-3 border-t border-slate-100 bg-slate-50/70 p-3">
           {groups.map((g) => (
             <section key={g.pin} aria-label={`Areas with PIN ${g.pin}`} data-pin-group={g.pin} style={lit(g.pin)} className="-m-1.5 scroll-mt-2 rounded-xl p-1.5 transition-shadow duration-500">
-              <div className="mb-1.5 flex items-center gap-2"><PinChip pin={g.pin} /><span className="text-[11px] font-semibold text-slate-500">{g.areas.length} area{g.areas.length === 1 ? "" : "s"}</span></div>
+              <div className="mb-1.5 flex items-center gap-2"><PinChip pin={g.pin} /><span className="text-[0.6875rem] font-semibold text-slate-500">{g.areas.length} area{g.areas.length === 1 ? "" : "s"}</span></div>
               <ul className="grid gap-1.5 sm:grid-cols-2">{g.areas.map((a) => <AreaRow key={a[0] + a[2]} a={a} police={w.thanas.length > 1} />)}</ul>
             </section>
           ))}
@@ -339,34 +339,34 @@ function SeatPanel({ seat, go }: { seat: Seat; go: (tab: PincodeTab, query?: str
   }, [wards, seat]);
   const [openGp, setOpenGp] = useState<string | null>(null);
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white/90 shadow-sm" data-seat-panel={seat} aria-label={s.name}>
+    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white/90 shadow-xs" data-seat-panel={seat} aria-label={s.name}>
       <header className={`relative bg-gradient-to-br px-4 py-3.5 text-white ${s.gradient}`}>
         <div aria-hidden="true" className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/15 blur-xl" />
-        <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/80"><Vote size={13} aria-hidden="true" /> Assembly constituency No. {s.no}</p>
+        <p className="flex items-center gap-1.5 text-[0.6875rem] font-extrabold uppercase tracking-[0.16em] text-white/80"><Vote size={13} aria-hidden="true" /> Assembly constituency No. {s.no}</p>
         <h4 className="text-xl font-extrabold leading-tight">{s.name}</h4>
       </header>
       <div className="space-y-3 p-3.5">
         <div className="grid grid-cols-3 gap-2 text-center">
           {[{ n: wards.length, t: wards.length === 1 ? "ward" : "wards" }, { n: parts, t: "polling areas" }, { n: pins.length, t: "PIN codes" }].map((x) => (
-            <div key={x.t} className="rounded-xl px-2 py-1.5" style={{ background: s.soft }}><p className="text-2xl font-extrabold tabular-nums leading-none" style={{ color: s.ink }}>{x.n}</p><p className="mt-0.5 text-[11px] font-semibold text-slate-600">{x.t}</p></div>
+            <div key={x.t} className="rounded-xl px-2 py-1.5" style={{ background: s.soft }}><p className="text-2xl font-extrabold tabular-nums leading-none" style={{ color: s.ink }}>{x.n}</p><p className="mt-0.5 text-[0.6875rem] font-semibold text-slate-600">{x.t}</p></div>
           ))}
         </div>
         <div>
-          <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">Wards {rangesText(ORDER_WARDS[seat])} of the Durgapur Municipal Corporation</p>
+          <p className="mb-1.5 text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500">Wards {rangesText(ORDER_WARDS[seat])} of the Durgapur Municipal Corporation</p>
           <div className="flex flex-wrap gap-1.5">
             {wards.map((w) => (
               <button key={w.ward} type="button" onClick={() => go("wards", `ward ${w.ward}`)} data-ward-chip={w.ward} title={`Ward ${w.ward}: ${w.areas.length} areas`}
-                className="h-8 min-w-[2.25rem] rounded-lg border px-2 text-sm font-extrabold tabular-nums transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400" style={{ background: s.soft, borderColor: `${s.color}55`, color: s.ink }}>{w.ward}</button>
+                className="h-8 min-w-[2.25rem] rounded-lg border px-2 text-sm font-extrabold tabular-nums transition hover:brightness-95 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-violet-400" style={{ background: s.soft, borderColor: `${s.color}55`, color: s.ink }}>{w.ward}</button>
             ))}
           </div>
         </div>
         <div>
-          <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">PIN codes, by number of polling areas</p>
+          <p className="mb-1.5 text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500">PIN codes, by number of polling areas</p>
           <div className="flex flex-wrap gap-1.5">{pins.map(([pin, n]) => <PinChip key={pin} pin={pin} count={n} onClick={() => go("wards", pin)} />)}</div>
         </div>
         {seat === "purba" && (
           <div>
-            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">And three gram panchayats of Kanksa block</p>
+            <p className="mb-1.5 text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500">And three gram panchayats of Kanksa block</p>
             <div className="space-y-1.5">{PANCHAYATS.map((g) => <PanchayatBox key={g.id} g={g} open={openGp === g.id} onToggle={() => setOpenGp((v) => (v === g.id ? null : g.id))} />)}</div>
           </div>
         )}
@@ -398,7 +398,7 @@ function PhoneLink({ n, light = false }: { n: string; light?: boolean }) {
   const digits = n.replace(/\D/g, "");
   const href = `tel:+91${digits.startsWith("0") ? digits.slice(1) : digits}`;
   const cls = light ? "bg-white/15 text-white hover:bg-white/25" : "bg-slate-100 text-slate-800 hover:bg-slate-200";
-  return <a href={href} data-phone={n} className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-bold tabular-nums transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${cls}`}><Phone size={11} aria-hidden="true" />{n}</a>;
+  return <a href={href} data-phone={n} className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-bold tabular-nums transition focus:outline-hidden focus-visible:ring-2 focus-visible:ring-violet-400 ${cls}`}><Phone size={11} aria-hidden="true" />{n}</a>;
 }
 
 /** One row for an investigation centre or outpost: I show its name, where it is, its number, and the station it is under */
@@ -406,11 +406,11 @@ function UnitRow({ u, under }: { u: PoliceUnit; under: Police | null }) {
   const st = under ? POLICE[under] : null;
   return (
     <li className="min-w-0 rounded-xl bg-white/80 px-2.5 py-1.5 ring-1 ring-slate-100" data-unit={u.name} data-unit-under={under ?? "none"}>
-      <span className="flex flex-wrap items-baseline gap-x-2"><span className="text-sm font-bold leading-snug text-slate-800">{u.name}</span><span className="text-[11px] font-semibold text-slate-500">{u.kind}</span></span>
+      <span className="flex flex-wrap items-baseline gap-x-2"><span className="text-sm font-bold leading-snug text-slate-800">{u.name}</span><span className="text-[0.6875rem] font-semibold text-slate-500">{u.kind}</span></span>
       <span className="block text-xs leading-snug text-slate-600">{u.address}{u.note ? <span className="font-semibold text-sky-800"> · {u.note}</span> : null}</span>
       <span className="mt-1 flex flex-wrap items-center gap-1.5">
-        {u.phone ? <PhoneLink n={u.phone} /> : <span className="text-[11px] text-slate-500">no number shown</span>}
-        {st ? <span className="inline-flex items-center gap-1 text-[11px] font-bold" style={{ color: st.ink }}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: st.color }} />under {shortName(under!)}</span> : <span className="text-[11px] font-semibold text-slate-500">station not stated</span>}
+        {u.phone ? <PhoneLink n={u.phone} /> : <span className="text-[0.6875rem] text-slate-500">no number shown</span>}
+        {st ? <span className="inline-flex items-center gap-1 text-[0.6875rem] font-bold" style={{ color: st.ink }}><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: st.color }} />under {shortName(under!)}</span> : <span className="text-[0.6875rem] font-semibold text-slate-500">station not stated</span>}
       </span>
     </li>
   );
@@ -422,48 +422,48 @@ function StationCard({ p, places, parts, areasFound, open, onToggle, searching }
   const { root, jump, lit } = usePinJump(open, onToggle, "data-place-group", placeTone);
   const wardCount = places.filter((x) => x.ward).length, gpCount = places.length - wardCount;
   return (
-    <article ref={root} className="overflow-hidden rounded-2xl border border-slate-200 bg-white/90 shadow-sm" data-police-card={p}>
+    <article ref={root} className="overflow-hidden rounded-2xl border border-slate-200 bg-white/90 shadow-xs" data-police-card={p}>
       <header className={`relative bg-gradient-to-br px-4 py-3.5 text-white ${st.gradient}`}>
         <div aria-hidden="true" className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/15 blur-xl" />
-        <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white/80"><ShieldCheck size={13} aria-hidden="true" /> {st.zone}, Asansol-Durgapur Police</p>
+        <p className="flex items-center gap-1.5 text-[0.6875rem] font-extrabold uppercase tracking-[0.16em] text-white/80"><ShieldCheck size={13} aria-hidden="true" /> {st.zone}, Asansol-Durgapur Police</p>
         <h4 className="text-xl font-extrabold leading-tight">{st.name}</h4>
         <p className="mt-0.5 text-xs font-semibold text-white/90">{st.address}</p>
         <div className="mt-2 flex flex-wrap items-center gap-1.5" data-station-phones>{st.phone && <PhoneLink n={st.phone} light />}{st.mobile && <PhoneLink n={st.mobile} light />}</div>
-        <p className="mt-1.5 text-[11px] font-semibold leading-snug text-white/85">Reports to {st.reportsTo}{st.acpOffice ? <> · ACP&apos;s office <span className="tabular-nums">{st.acpOffice}</span></> : null}</p>
-        <a href={st.page} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-white underline-offset-2 hover:underline">Its page on the Commissionerate&apos;s site <ExternalLink size={11} aria-hidden="true" /></a>
+        <p className="mt-1.5 text-[0.6875rem] font-semibold leading-snug text-white/85">Reports to {st.reportsTo}{st.acpOffice ? <> · ACP&apos;s office <span className="tabular-nums">{st.acpOffice}</span></> : null}</p>
+        <a href={st.page} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex items-center gap-1 text-[0.6875rem] font-bold text-white underline-offset-2 hover:underline">Its page on the Commissionerate&apos;s site <ExternalLink size={11} aria-hidden="true" /></a>
       </header>
       <div className="space-y-3 p-3.5">
         <div className="grid grid-cols-3 gap-2 text-center">
           {[{ n: wardCount, t: wardCount === 1 ? "ward" : "wards" }, { n: parts, t: "polling areas" }, { n: areasFound, t: searching ? "areas found" : "areas" }].map((x) => (
-            <div key={x.t} className="rounded-xl px-2 py-1.5" style={{ background: st.soft }}><div className="text-xl font-extrabold tabular-nums" style={{ color: st.ink }}>{x.n}</div><div className="text-[11px] font-semibold text-slate-600">{x.t}</div></div>
+            <div key={x.t} className="rounded-xl px-2 py-1.5" style={{ background: st.soft }}><div className="text-xl font-extrabold tabular-nums" style={{ color: st.ink }}>{x.n}</div><div className="text-[0.6875rem] font-semibold text-slate-600">{x.t}</div></div>
           ))}
         </div>
         {!searching && st.units.length > 0 && (
           <div data-station-units>
-            <div className="mb-1 text-[11px] font-extrabold uppercase tracking-widest text-slate-500">Investigation centres and outposts under it</div>
+            <div className="mb-1 text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-500">Investigation centres and outposts under it</div>
             <ul className="grid gap-1.5">{st.units.map((u) => <UnitRow key={u.name} u={u} under={p} />)}</ul>
           </div>
         )}
         {places.length > 0 && (
           <div>
-            <div className="mb-1 text-[11px] font-extrabold uppercase tracking-widest text-slate-500">Where it is: press one to see its areas</div>
+            <div className="mb-1 text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-500">Where it is: press one to see its areas</div>
             <div className="flex flex-wrap gap-1.5">
               {places.map((x) => {
                 const key = placeKey(x), seat = x.ward ? SEATS[x.ward.seat] : SEATS.purba;
                 return (
                   <button key={key} type="button" onClick={() => jump(key)} data-place-chip={key} title={`Jump to the areas of ${x.ward ? `ward ${x.ward.ward}` : x.panchayat!.en} under ${st.name}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-xs font-bold transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400" style={{ background: seat.soft, borderColor: `${seat.color}55`, color: seat.ink }}>
-                    <span aria-hidden="true" className="h-2 w-2 rounded-sm" style={{ background: seat.color }} />{x.ward ? `Ward ${x.ward.ward}` : x.panchayat!.en}<span className="text-[10px] font-semibold opacity-70">{x.areas.length}</span>
+                    className="inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-xs font-bold transition hover:brightness-95 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-violet-400" style={{ background: seat.soft, borderColor: `${seat.color}55`, color: seat.ink }}>
+                    <span aria-hidden="true" className="h-2 w-2 rounded-xs" style={{ background: seat.color }} />{x.ward ? `Ward ${x.ward.ward}` : x.panchayat!.en}<span className="text-[0.625rem] font-semibold opacity-70">{x.areas.length}</span>
                   </button>
                 );
               })}
             </div>
-            {gpCount > 0 && <p className="mt-1 text-[11px] text-slate-500">Gram panchayats of Kanksa block are in Durgapur Purba.</p>}
+            {gpCount > 0 && <p className="mt-1 text-[0.6875rem] text-slate-500">Gram panchayats of Kanksa block are in Durgapur Purba.</p>}
           </div>
         )}
         {places.length === 0 && <p className="text-sm text-slate-500">No area matches that under this station.</p>}
         {places.length > 0 && (
-          <button type="button" onClick={onToggle} aria-expanded={open} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50">
+          <button type="button" onClick={onToggle} aria-expanded={open} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-700 shadow-xs transition hover:border-slate-300 hover:bg-slate-50">
             {open ? "Hide" : "Show"} the {areasFound} area{areasFound === 1 ? "" : "s"}
             <ChevronDown size={14} aria-hidden="true" className={`transition-transform ${open ? "rotate-180" : ""}`} />
           </button>
@@ -480,7 +480,7 @@ function StationCard({ p, places, parts, areasFound, open, onToggle, searching }
                 <div className="mb-1.5 flex flex-wrap items-center gap-2">
                   <span className="text-sm font-extrabold text-slate-800">{x.ward ? `Ward ${x.ward.ward}` : `${x.panchayat!.en} gram panchayat`}</span>
                   <SeatTag seat={x.ward ? x.ward.seat : "purba"} />
-                  <span className="text-[11px] font-semibold text-slate-500">{x.areas.length} area{x.areas.length === 1 ? "" : "s"}</span>
+                  <span className="text-[0.6875rem] font-semibold text-slate-500">{x.areas.length} area{x.areas.length === 1 ? "" : "s"}</span>
                 </div>
                 <div className="space-y-2">
                   {groups.map((g) => (
@@ -526,7 +526,7 @@ function PoliceTab({ query, setQuery }: { query: string; setQuery: (q: string) =
       </div>
       {!searching && (
         <div className="grid gap-3 lg:grid-cols-2" data-also-serving>
-          <section className="rounded-2xl border border-slate-200 bg-white/80 p-3 shadow-sm" aria-label="Also serving the city">
+          <section className="rounded-2xl border border-slate-200 bg-white/80 p-3 shadow-xs" aria-label="Also serving the city">
             <h4 className="mb-1.5 text-sm font-extrabold text-slate-900">Also serving the city</h4>
             <ul className="space-y-2">
               {ALSO_SERVING.map((s) => (
@@ -537,7 +537,7 @@ function PoliceTab({ query, setQuery }: { query: string; setQuery: (q: string) =
               ))}
             </ul>
           </section>
-          <section className="rounded-2xl border border-slate-200 bg-white/80 p-3 shadow-sm" aria-label="Posts whose station is not stated">
+          <section className="rounded-2xl border border-slate-200 bg-white/80 p-3 shadow-xs" aria-label="Posts whose station is not stated">
             <h4 className="mb-1 text-sm font-extrabold text-slate-900">Posts whose station is not stated</h4>
             <p className="mb-1.5 text-xs text-slate-500">The sources name these posts in Durgapur but do not say which station they work under, so they are not put under one.</p>
             <ul className="grid gap-1.5">{OTHER_UNITS.map((u) => <UnitRow key={u.name} u={u} under={null} />)}</ul>
@@ -572,7 +572,7 @@ export function PincodeCard({ initialTab = "pins", initialQuery = "" }: { initia
     <div data-pincode-card>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <Pills<PincodeTab> id="pincode-tabs" label="Durgapur areas" gradient={PILL} value={tab} onChange={setTab} tabs={TABS} />
-        <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500"><Mailbox size={13} aria-hidden="true" /> {ROLL_NOTE}</p>
+        <p className="inline-flex items-center gap-1.5 text-[0.6875rem] font-semibold text-slate-500"><Mailbox size={13} aria-hidden="true" /> {ROLL_NOTE}</p>
       </div>
       <div id="pincode-tabs" className="sr-only">Durgapur areas</div>
       {tab === "pins" && <PinsTab go={go} initialQuery={initialTab === "pins" ? initialQuery : ""} />}

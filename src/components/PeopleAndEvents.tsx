@@ -121,7 +121,7 @@ export function PeopleAndEvents() {
 
       {/* === Tab Navigation === */}
       <div
-        className="flex border-b border-neutral-300 flex-shrink-0 sticky top-0 bg-gray-100 z-10 px-1 pt-1 h-11 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex border-b border-neutral-300 shrink-0 sticky top-0 bg-gray-100 z-10 px-1 pt-1 h-11 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         role="tablist"
         aria-label="People and events"
       >
@@ -134,7 +134,7 @@ export function PeopleAndEvents() {
               setActiveTab(tab);
               e.currentTarget.scrollIntoView?.({ inline: "nearest", block: "nearest", behavior: "smooth" });
             }}
-            className={`relative px-3 text-sm font-semibold transition-colors rounded-t-md h-10 flex items-center flex-shrink-0 whitespace-nowrap ${
+            className={`relative px-3 text-sm font-semibold transition-colors rounded-t-md h-10 flex items-center shrink-0 whitespace-nowrap ${
               activeTab === tab
                 ? "text-primary-600"
                 : "text-neutral-500 hover:text-neutral-800 hover:bg-gray-200/50"
@@ -189,7 +189,7 @@ export function PeopleAndEvents() {
                   <LoadingMessage label="Loading the calendar" />
                 )}
                 {error && (
-                  <div className="flex flex-col items-center justify-center h-full min-h-[200px]">
+                  <div className="flex flex-col items-center justify-center h-full min-h-[12.5rem]">
                     <span className="text-sm text-red-600">{error}</span>
                   </div>
                 )}
@@ -228,7 +228,7 @@ export function PeopleTab({ loading, error, ready, children }: { loading: boolea
   }
   if (!ready && error) {
     return (
-      <div className="flex items-center justify-center h-full min-h-[200px] px-4 text-center">
+      <div className="flex items-center justify-center h-full min-h-[12.5rem] px-4 text-center">
         <span className="text-sm text-red-600" role="alert">{error}</span>
       </div>
     );

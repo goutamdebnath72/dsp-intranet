@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 import { DateTime } from "luxon";
 import axios from "axios";
-import { IST, toIsoInstant } from "@/lib/dates";
+import { IST, toIsoInstant } from "dsp-shared/dates";
 import { CIRCULAR_UPLOAD_ESTIMATED_SECONDS } from "@/lib/constants";
 import type {
   CircularAdminOpen,
@@ -393,7 +393,7 @@ export function CircularAdminPanel({ open }: { open: CircularAdminOpen }) {
                 disabled={busy}
                 required
               />
-              <span className="mt-1 block text-right text-[11px] text-slate-400">
+              <span className="mt-1 block text-right text-[0.6875rem] text-slate-400">
                 {headline.length}/500
               </span>
             </div>
@@ -447,7 +447,7 @@ export function CircularAdminPanel({ open }: { open: CircularAdminOpen }) {
 
           {/* Progress Bar (during upload & OCR processing) */}
           {uploadStatus === "uploading" && (
-            <div className="rounded-2xl border border-blue-200 bg-white p-4 shadow-sm space-y-2">
+            <div className="rounded-2xl border border-blue-200 bg-white p-4 shadow-xs space-y-2">
               <div className="flex items-center justify-between text-xs font-bold text-blue-950">
                 <span className="flex items-center gap-1.5">
                   <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
@@ -461,7 +461,7 @@ export function CircularAdminPanel({ open }: { open: CircularAdminOpen }) {
                   style={{ width: `${uploadProgress}%` }}
                 />
               </div>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[0.6875rem] text-slate-500">
                 Please remain on this tab while pages are OCRed and vector embeddings are indexed into pgvector.
               </p>
             </div>
@@ -600,7 +600,7 @@ export function CircularAdminPanel({ open }: { open: CircularAdminOpen }) {
           </div>
 
           {/* Authorise New Person */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
             <p className="text-sm font-bold text-slate-800">Authorise Delegate</p>
             <div className="mt-2 flex flex-wrap items-end gap-2">
               <div className="min-w-[12rem] flex-1">
@@ -641,7 +641,7 @@ export function CircularAdminPanel({ open }: { open: CircularAdminOpen }) {
                         <span className="font-bold text-slate-900">{p.name}</span>{" "}
                         <span className="text-slate-500">({p.ticket}) · {p.department}</span>
                         {p.nonExecutive && (
-                          <span className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
+                          <span className="ml-1.5 rounded-sm bg-amber-100 px-1.5 py-0.5 text-[0.625rem] font-bold text-amber-800">
                             Non-executive
                           </span>
                         )}

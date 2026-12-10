@@ -5,7 +5,7 @@
 
 import type { DataSource } from "typeorm";
 import { DateTime } from "luxon";
-import { IST } from "@/lib/dates";
+import { IST } from "dsp-shared/dates";
 
 /** the most characters of one source handed to the writer; I use the circulars' own budget */
 export const EDS_SOURCE_CHARS = 60000;

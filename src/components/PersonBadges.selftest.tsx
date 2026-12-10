@@ -11,7 +11,7 @@ const ok = (name: string, cond: boolean, extra = "") => {
   else { fail++; console.log(`FAIL ${name} ${extra}`); }
 };
 const h = (el: React.ReactElement) => renderToStaticMarkup(el);
-const EXE = '<span class="ml-2 align-middle rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">EXE</span>';
+const EXE = '<span class="ml-2 align-middle rounded-sm bg-amber-100 px-1.5 py-0.5 text-[0.625rem] font-bold text-amber-700">EXE</span>';
 
 ok("an executive: the EXE badge, exactly as before, and no PhD", h(<PersonBadges isExecutive />) === EXE, h(<PersonBadges isExecutive />));
 ok("an executive with a PhD: EXE first, then PhD", /EXE<\/span><span[^>]*>PhD<\/span>$/.test(h(<PersonBadges isExecutive phd />)) && h(<PersonBadges isExecutive phd />).startsWith(EXE));

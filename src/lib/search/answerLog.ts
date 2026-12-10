@@ -4,7 +4,7 @@
  * model was shown. `scripts/answer-replay.ts` re-runs the whole file through the CURRENT rules with no model call, so I can understand, fix and prove a refusal from the file
  * instead of going one query at a time.
  */
-import { nowIso } from "../dates";
+import { nowIso } from "dsp-shared/dates";
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import type { Passage, VerifyResult } from "./circularAnswer";

@@ -226,7 +226,7 @@ export const PALETTE = ["#f59e0b", "#0ea5e9", "#10b981", "#8b5cf6", "#ef4444", "
 export const SERIES_A = "#f59e0b";
 export const SERIES_B = "#0ea5e9";
 
-/** I make "nice" axis ticks from 0 (or the minimum) to a rounded maximum: 0, 50, 100, 150. */
+/** I make "nice" axis ticks from 0 (or the minimum) to a rounded-sm maximum: 0, 50, 100, 150. */
 export function niceTicks(min: number, max: number, count = 4): number[] {
   const lo = Math.min(0, min);
   const hi = max <= lo ? lo + 1 : max;

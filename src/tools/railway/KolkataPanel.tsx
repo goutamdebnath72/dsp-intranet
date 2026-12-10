@@ -62,7 +62,7 @@ export function StationPicker({ stations, value, onPick }: { stations: KolStatio
         const st = startOf(s.code), on = s.code === value, place = stationLabel(s.code, st.full);
         return (
           <button key={s.code} type="button" role="tab" id={`kolkata-station-${s.code}`} aria-selected={on} aria-controls="kolkata-station-panel" tabIndex={on ? 0 : -1} onClick={() => onPick(s.code)} onKeyDown={onKey} data-station={s.code}
-            className={`min-w-0 rounded-2xl border px-3 py-2.5 text-left transition ${on ? "border-rose-400 bg-rose-50 shadow-sm ring-2 ring-rose-200" : "border-slate-200 bg-white hover:border-rose-300 hover:bg-rose-50/40"}`}>
+            className={`min-w-0 rounded-2xl border px-3 py-2.5 text-left transition ${on ? "border-rose-400 bg-rose-50 shadow-xs ring-2 ring-rose-200" : "border-slate-200 bg-white hover:border-rose-300 hover:bg-rose-50/40"}`}>
             <span className="flex flex-wrap items-baseline justify-between gap-x-2">
               <span className={`text-base font-extrabold leading-tight ${on ? "text-rose-900" : "text-slate-900"}`}>{st.name}</span>
               <abbr title={`Railway station code ${s.code}`} className="text-xs font-bold tracking-wide text-slate-400 no-underline">{s.code}</abbr>
@@ -136,9 +136,9 @@ export function KolkataBody({ data, station, onStation, now, busy = false, today
               <Switch on={withSpecials} onClick={() => setWithSpecials((v) => !v)}>Special trains</Switch>
             </div>
             <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600" data-legend>
-              <span><span className="rounded bg-amber-100 px-1 font-bold text-amber-900 ring-1 ring-inset ring-amber-300">Amber</span> = a junction (several lines meet; a place to change trains)</span>
-              <span><span className="rounded bg-cyan-600 px-1.5 py-px text-[0.625rem] font-extrabold text-white">VANDE BHARAT</span> <span className="rounded bg-indigo-600 px-1.5 py-px text-[0.625rem] font-extrabold text-white">SHATABDI</span> = the premium trains</span>
-              <span><span className="rounded bg-violet-600 px-1.5 py-0.5 text-[0.6875rem] font-extrabold text-white">LOCAL</span> violet panel = the local and suburban trains</span>
+              <span><span className="rounded-sm bg-amber-100 px-1 font-bold text-amber-900 ring-1 ring-inset ring-amber-300">Amber</span> = a junction (several lines meet; a place to change trains)</span>
+              <span><span className="rounded-sm bg-cyan-600 px-1.5 py-px text-[0.625rem] font-extrabold text-white">VANDE BHARAT</span> <span className="rounded-sm bg-indigo-600 px-1.5 py-px text-[0.625rem] font-extrabold text-white">SHATABDI</span> = the premium trains</span>
+              <span><span className="rounded-sm bg-violet-600 px-1.5 py-0.5 text-[0.6875rem] font-extrabold text-white">LOCAL</span> violet panel = the local and suburban trains</span>
             </p>
             <FareFinder key={station} now={now} onlyToday={onlyToday} specials={withSpecials} from={station} />
             <h4 className="mb-2 text-base font-extrabold text-slate-900">Express, mail and special trains of {st.name}</h4>

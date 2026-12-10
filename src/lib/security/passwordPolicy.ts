@@ -16,7 +16,7 @@ export const SAME_AS_CURRENT_MESSAGE = "The new password cannot be the same as y
 export const expiredMessage = (days: number = PASSWORD_VALID_DAYS): string => `Your password has expired. A password is valid for ${days} days. Please set a new one now: it will be valid for the next ${days} days, and cannot be any of your last ${HISTORY_KEEP} passwords.`;
 export const validityNote = (days: number = PASSWORD_VALID_DAYS): string => `A new password is valid for ${days} days. It cannot be any of your last ${HISTORY_KEEP} passwords.`;
 
-/** All times here are epoch milliseconds. I keep dates in Luxon in this program: src/lib/dates.selftest.ts forbids the built-in Date. */
+/** All times here are epoch milliseconds. I keep dates in Luxon in this program: dsp-shared dates selftest.ts forbids the built-in Date. */
 export type Age =
   | { state: "unrecorded" }
   | { state: "valid"; daysLeft: number; expiresAt: number }

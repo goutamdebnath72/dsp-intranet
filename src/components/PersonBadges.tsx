@@ -10,17 +10,17 @@ export function PersonBadges({ isExecutive, phd, discipline }: { isExecutive?: b
   return (
     <>
       {isExecutive && (
-        <span className="ml-2 align-middle rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-700">
+        <span className="ml-2 align-middle rounded-sm bg-amber-100 px-1.5 py-0.5 text-[0.625rem] font-bold text-amber-700">
           EXE
         </span>
       )}
       {discipline && (
-        <span title="Discipline" className="ml-1.5 align-middle rounded bg-teal-100 px-1.5 py-0.5 text-[10px] font-bold text-teal-700">
+        <span title="Discipline" className="ml-1.5 align-middle rounded-sm bg-teal-100 px-1.5 py-0.5 text-[0.625rem] font-bold text-teal-700">
           {discipline}
         </span>
       )}
       {phd && (
-        <span title="Holds a PhD" className="ml-1.5 align-middle rounded bg-sky-100 px-1.5 py-0.5 text-[10px] font-bold text-sky-700">
+        <span title="Holds a PhD" className="ml-1.5 align-middle rounded-sm bg-sky-100 px-1.5 py-0.5 text-[0.625rem] font-bold text-sky-700">
           PhD
         </span>
       )}

@@ -23,7 +23,7 @@ export function stamp(iso: string): string {
 
 const PILL: Record<Freshness, string> = {
   // I make LIVE a solid green with a soft glow and a ping ring round its dot: it is the one thing on the card meant to catch the eye. The motion stops for people who ask their device for less.
-  live: "bg-emerald-600 text-white ring-emerald-300 shadow-[0_0_0_3px_rgba(16,185,129,0.28),0_0_14px_rgba(16,185,129,0.55)] motion-safe:animate-livepulse",
+  live: "bg-emerald-600 text-white ring-emerald-300 shadow-[0_0_0_0.1875rem_rgba(16,185,129,0.28),0_0_0.875rem_rgba(16,185,129,0.55)] motion-safe:animate-livepulse",
   last: "bg-white/90 text-slate-700 ring-slate-300",
   saved: "bg-amber-100 text-amber-900 ring-amber-300",
 };
@@ -31,7 +31,7 @@ const PILL: Record<Freshness, string> = {
 /** This is the one pill that says whether a figure is live, the last close, or a saved copy. The words and the colours are the same on every card; I use light fills so it reads on a dark tile and on a pale card. */
 export function StatusPill({ label }: { label: FreshnessLabel }) {
   return (
-    <span data-freshness={label.state} title={label.detail} className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-extrabold ring-1 ${PILL[label.state]}`}>
+    <span data-freshness={label.state} title={label.detail} className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[0.625rem] font-extrabold ring-1 ${PILL[label.state]}`}>
       {label.state === "live" && (
         <span aria-hidden="true" data-live-dot className="relative flex h-2 w-2">
           <span className="absolute inline-flex h-full w-full rounded-full bg-white opacity-75 motion-safe:animate-ping" />
@@ -58,7 +58,7 @@ export function SourceLine({ env, reload, loading = false }: { env: LiveEnvelope
       <span>Fetched {stamp(env.fetchedAt)} IST</span>
       {env.stale && <span className="rounded-full bg-amber-100 px-2 py-0.5 font-bold text-amber-800">The source is not answering now: these are the last figures received</span>}
       {reload && (
-        <button type="button" onClick={reload} disabled={loading} className="ml-auto inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-600 shadow-sm transition hover:border-slate-300 disabled:opacity-60">
+        <button type="button" onClick={reload} disabled={loading} className="ml-auto inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-600 shadow-xs transition hover:border-slate-300 disabled:opacity-60">
           <RefreshCw size={12} className={loading ? "animate-spin" : ""} /> Refresh
         </button>
       )}
@@ -77,7 +77,7 @@ export function LiveGate({ state, error, reload, what, children }: { state: Live
         <div className="min-w-0">
           <p className="font-bold">{what} cannot be shown just now</p>
           <p className="text-xs">{error || "The source did not answer."} Nothing is shown rather than a wrong figure.</p>
-          <button type="button" onClick={reload} className="mt-1.5 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-white px-3 py-1 text-xs font-bold text-amber-800 shadow-sm hover:bg-amber-50"><RefreshCw size={12} /> Try again</button>
+          <button type="button" onClick={reload} className="mt-1.5 inline-flex items-center gap-1 rounded-full border border-amber-300 bg-white px-3 py-1 text-xs font-bold text-amber-800 shadow-xs hover:bg-amber-50"><RefreshCw size={12} /> Try again</button>
         </div>
       </div>
     );
@@ -247,7 +247,7 @@ export function TrendChart({ points, color = "#0ea5e9", format, ariaLabel, step 
   return (
     <div>
       <div className="flex gap-2">
-        <div className="relative w-16 shrink-0 text-right text-[11px] font-semibold text-slate-500" aria-hidden="true">
+        <div className="relative w-16 shrink-0 text-right text-[0.6875rem] font-semibold text-slate-500" aria-hidden="true">
           {geo.grid.map((g) => <span key={g.v} className="absolute right-0 -translate-y-1/2 whitespace-nowrap" style={{ top: `${pctY(g.y)}%` }}>{format(g.v)}</span>)}
         </div>
         <div ref={box} className="relative h-56 flex-1 touch-none select-none rounded-2xl border border-slate-200 bg-white/80 shadow-inner" onPointerMove={(e) => setHover(idx(e))} onPointerLeave={() => setHover(null)} role="img" aria-label={`${ariaLabel}. Highest ${format(hi.value)} on ${full(hi)}, lowest ${format(lo.value)} on ${full(lo)}, latest ${format(now.value)} on ${full(now)}.`}>
@@ -265,10 +265,10 @@ export function TrendChart({ points, color = "#0ea5e9", format, ariaLabel, step 
           </motion.div>
           {marks.map((m) => (
             <React.Fragment key={m.kind}>
-              <span className={`pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow ${m.tone}`} style={{ left: `${pctX(m.i)}%`, top: `${pctY(geo.xy[m.i].y)}%` }} />
+              <span className={`pointer-events-none absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-sm ${m.tone}`} style={{ left: `${pctX(m.i)}%`, top: `${pctY(geo.xy[m.i].y)}%` }} />
               <span
-                className={`pointer-events-none absolute whitespace-nowrap rounded-lg px-2 py-1 text-[11px] font-bold leading-tight text-white shadow-md ${m.tone}`}
-                style={{ left: `${pctX(m.i)}%`, top: `${pctY(geo.xy[m.i].y)}%`, transform: `translate(${edgeShift(pctX(m.i))}, ${m.above ? "calc(-100% - 12px)" : "12px"})` }}
+                className={`pointer-events-none absolute whitespace-nowrap rounded-lg px-2 py-1 text-[0.6875rem] font-bold leading-tight text-white shadow-md ${m.tone}`}
+                style={{ left: `${pctX(m.i)}%`, top: `${pctY(geo.xy[m.i].y)}%`, transform: `translate(${edgeShift(pctX(m.i))}, ${m.above ? "calc(-100% - 0.75rem)" : "0.75rem"})` }}
               >
                 {m.kind} {format(points[m.i].value)} · {full(points[m.i])}
               </span>
@@ -277,13 +277,13 @@ export function TrendChart({ points, color = "#0ea5e9", format, ariaLabel, step 
           {h && (
             <>
               <span className="pointer-events-none absolute inset-y-0 w-px bg-slate-400/60" style={{ left: `${(h.q.x / W) * 100}%` }} />
-              <span className="pointer-events-none absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow" style={{ left: `${(h.q.x / W) * 100}%`, top: `${(h.q.y / H) * 100}%`, background: color }} />
+              <span className="pointer-events-none absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-sm" style={{ left: `${(h.q.x / W) * 100}%`, top: `${(h.q.y / H) * 100}%`, background: color }} />
               <span className="pointer-events-none absolute top-1 z-10 whitespace-nowrap rounded-lg bg-slate-900 px-2 py-1 text-xs font-bold text-white shadow-lg" style={{ left: `${(h.q.x / W) * 100}%`, transform: `translateX(${edgeShift((h.q.x / W) * 100)})` }}>{full(h.p)}: {format(h.p.value)}</span>
             </>
           )}
         </div>
       </div>
-      <div className="relative ml-[4.5rem] mt-1 h-4 text-[11px] font-semibold text-slate-500" aria-hidden="true">
+      <div className="relative ml-[4.5rem] mt-1 h-4 text-[0.6875rem] font-semibold text-slate-500" aria-hidden="true">
         {geo.dates.map((i) => {
           const pc = pctX(i);
           return <span key={i} className="absolute top-0 whitespace-nowrap" style={{ left: `${pc}%`, transform: `translateX(${edgeShift(pc)})` }}>{points[i].label}</span>;
@@ -291,25 +291,25 @@ export function TrendChart({ points, color = "#0ea5e9", format, ariaLabel, step 
       </div>
       <dl className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-slate-200 bg-white/80 px-3 py-2">
-          <dt className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">Start{ago ? ` · ${ago} ago` : ""}</dt>
+          <dt className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-500">Start{ago ? ` · ${ago} ago` : ""}</dt>
           <dd className="text-sm font-bold leading-snug text-slate-900">{format(first.value)} <span className="font-semibold text-slate-600">on {full(first)}</span></dd>
           <dd className="text-xs text-slate-600">{`the latest is ${Math.abs(fromFirst).toFixed(1)}% ${fromFirst < 0 ? "below" : "above"} it`}</dd>
           {first.note && <dd className="text-xs text-slate-600">{first.note}</dd>}
         </div>
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 px-3 py-2">
-          <dt className="text-[11px] font-extrabold uppercase tracking-widest text-emerald-700">Highest</dt>
+          <dt className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-emerald-700">Highest</dt>
           <dd className="text-sm font-bold leading-snug text-slate-900">{format(hi.value)} <span className="font-semibold text-slate-600">on {full(hi)}</span></dd>
           <dd className="text-xs text-slate-600">{geo.iHi === last || hi.value === now.value ? "that is the latest rate" : `the latest is ${Math.abs(fromHigh).toFixed(1)}% ${fromHigh < 0 ? "below" : "above"} it`}</dd>
           {step && <dd className="text-xs text-slate-600">{heldText(geo.iHi, geo.heldHi)}</dd>}
         </div>
         <div className="rounded-2xl border border-rose-200 bg-rose-50/80 px-3 py-2">
-          <dt className="text-[11px] font-extrabold uppercase tracking-widest text-rose-700">Lowest</dt>
+          <dt className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-rose-700">Lowest</dt>
           <dd className="text-sm font-bold leading-snug text-slate-900">{format(lo.value)} <span className="font-semibold text-slate-600">on {full(lo)}</span></dd>
           <dd className="text-xs text-slate-600">{geo.iLo === last || lo.value === now.value ? "that is the latest rate" : `the latest is ${Math.abs(fromLow).toFixed(1)}% ${fromLow < 0 ? "below" : "above"} it`}</dd>
           {step && <dd className="text-xs text-slate-600">{heldText(geo.iLo, geo.heldLo)}</dd>}
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white/80 px-3 py-2">
-          <dt className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">{latestLabel}</dt>
+          <dt className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-500">{latestLabel}</dt>
           <dd className="text-sm font-bold leading-snug text-slate-900">{format(now.value)} <span className="font-semibold text-slate-600">on {full(now)}</span></dd>
           <dd className="text-xs text-slate-600">{pointsText ?? `${points.length} trading days shown`}</dd>
           {todayIso && now.iso && now.iso < todayIso && <dd className="text-xs text-slate-600">None is published for today yet (nor on weekends and holidays), so this is the latest published.</dd>}

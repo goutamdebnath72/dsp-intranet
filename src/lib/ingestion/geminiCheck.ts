@@ -6,7 +6,7 @@
  * a rate-limit refusal waits for the window to clear, and a run stops after a limit on live calls, so one command cannot burn the quota.
  * Nothing here touches the database: it reads, compares and reports.
  */
-import { nowIso } from "../dates";
+import { nowIso } from "dsp-shared/dates";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

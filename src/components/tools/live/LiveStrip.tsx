@@ -43,7 +43,7 @@ export function LiveStrip({ fetchedAt, arrivedAt, everyMs, mode, refreshing, onT
   const calm = useReducedMotion();
   const look = LOOK[mode];
   return (
-    <div className="mb-3 rounded-2xl border border-slate-200 bg-white/80 px-3 py-2 shadow-sm">
+    <div className="mb-3 rounded-2xl border border-slate-200 bg-white/80 px-3 py-2 shadow-xs">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-600">
         <span className={`inline-flex items-center gap-1.5 font-extrabold uppercase tracking-widest ${look.text}`}>
           <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
@@ -55,10 +55,10 @@ export function LiveStrip({ fetchedAt, arrivedAt, everyMs, mode, refreshing, onT
         <span>{mode === "lagging" ? "Last update" : "Updated"} <span className="font-semibold tabular-nums text-slate-800">{clock(fetchedAt)}</span> IST</span>
         {mode !== "paused" && <Countdown key={arrivedAt} arrivedAt={arrivedAt} everyMs={everyMs} />}
         <span className="ml-auto flex items-center gap-1.5">
-          <button type="button" onClick={onTogglePause} aria-pressed={mode === "paused"} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-600 shadow-sm transition hover:border-slate-300 hover:text-slate-900">
+          <button type="button" onClick={onTogglePause} aria-pressed={mode === "paused"} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-600 shadow-xs transition hover:border-slate-300 hover:text-slate-900">
             {mode === "paused" ? <Play size={12} /> : <Pause size={12} />}{mode === "paused" ? "Resume" : "Pause"}
           </button>
-          <button type="button" onClick={onRefresh} disabled={refreshing} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-600 shadow-sm transition hover:border-slate-300 hover:text-slate-900 disabled:opacity-60">
+          <button type="button" onClick={onRefresh} disabled={refreshing} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 font-bold text-slate-600 shadow-xs transition hover:border-slate-300 hover:text-slate-900 disabled:opacity-60">
             <RefreshCw size={12} className={refreshing ? "animate-spin" : ""} />Check now
           </button>
         </span>

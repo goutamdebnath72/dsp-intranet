@@ -23,7 +23,7 @@ const VIA_CHIP: Record<Via, { text: string; title: string; cls: string }> = {
   pass: { text: "Passes Durgapur, no stop", title: "This train runs over Durgapur without stopping there: to take it, go to Asansol", cls: "bg-rose-100 text-rose-800" },
   away: { text: "Not via Durgapur", title: "This train does not go over Durgapur at all: it is not in Durgapur's timetable", cls: "bg-slate-200 text-slate-700" },
 };
-const viaChip = (t: Train) => { const c = VIA_CHIP[(t as AsansolTrain).via]; return <span data-via={(t as AsansolTrain).via} title={c.title} className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${c.cls}`}>{c.text}</span>; };
+const viaChip = (t: Train) => { const c = VIA_CHIP[(t as AsansolTrain).via]; return <span data-via={(t as AsansolTrain).via} title={c.title} className={`rounded-full px-2 py-0.5 text-[0.6875rem] font-bold ${c.cls}`}>{c.text}</span>; };
 
 export function AsansolBody({ data, now, todayOnly = false, specials = true }: { data: AsansolTrains; now: Moment; todayOnly?: boolean; specials?: boolean }) {
   const [onlyToday, setOnlyToday] = useState(todayOnly);
@@ -40,9 +40,9 @@ export function AsansolBody({ data, now, todayOnly = false, specials = true }: {
         <Switch on={withSpecials} onClick={() => setWithSpecials((v) => !v)}>Special trains</Switch>
       </div>
       <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600" data-legend>
-        <span><span className="rounded bg-amber-100 px-1 font-bold text-amber-900 ring-1 ring-inset ring-amber-300">Amber</span> = a junction (several lines meet; a place to change trains)</span>
-        <span><span className="rounded bg-cyan-600 px-1.5 py-px text-[10px] font-extrabold text-white">VANDE BHARAT</span> <span className="rounded bg-indigo-600 px-1.5 py-px text-[10px] font-extrabold text-white">SHATABDI</span> = the premium trains</span>
-        <span><span className="rounded bg-violet-600 px-1.5 py-0.5 text-[11px] font-extrabold text-white">MEMU</span> violet panel = the local trains</span>
+        <span><span className="rounded-sm bg-amber-100 px-1 font-bold text-amber-900 ring-1 ring-inset ring-amber-300">Amber</span> = a junction (several lines meet; a place to change trains)</span>
+        <span><span className="rounded-sm bg-cyan-600 px-1.5 py-px text-[0.625rem] font-extrabold text-white">VANDE BHARAT</span> <span className="rounded-sm bg-indigo-600 px-1.5 py-px text-[0.625rem] font-extrabold text-white">SHATABDI</span> = the premium trains</span>
+        <span><span className="rounded-sm bg-violet-600 px-1.5 py-0.5 text-[0.6875rem] font-extrabold text-white">MEMU</span> violet panel = the local trains</span>
       </p>
       <FareFinder now={now} onlyToday={onlyToday} specials={withSpecials} from="ASN" />
       <h4 className="mb-2 text-base font-extrabold text-slate-900">Express, mail and special trains</h4>
@@ -51,7 +51,7 @@ export function AsansolBody({ data, now, todayOnly = false, specials = true }: {
         <Column title="Do not go over Durgapur" sub="They stop at Asansol and go another way (towards Gomoh, Adra, Tatanagar, Andal, Sainthia...), or start or end at Asansol." list={away} now={now} empty="None with these switches." tone="express" origin="ASN" extra={viaChip} />
       </div>
       <section aria-label="Local trains (MEMU) of Asansol" className="mt-5 rounded-2xl border border-violet-200 bg-violet-50/70 p-3 sm:p-4" data-tone="local">
-        <h4 className="mb-2 flex items-center gap-2 text-base font-extrabold text-violet-900"><span className="rounded-md bg-violet-600 px-1.5 py-0.5 text-[11px] font-extrabold tracking-wide text-white">MEMU</span>Local trains of Asansol that do not stop at Durgapur</h4>
+        <h4 className="mb-2 flex items-center gap-2 text-base font-extrabold text-violet-900"><span className="rounded-md bg-violet-600 px-1.5 py-0.5 text-[0.6875rem] font-extrabold tracking-wide text-white">MEMU</span>Local trains of Asansol that do not stop at Durgapur</h4>
         <Column title="Local trains (MEMU)" list={local} now={now} empty="None with these switches." tone="local" origin="ASN" extra={viaChip} />
       </section>
       <ShortForms />

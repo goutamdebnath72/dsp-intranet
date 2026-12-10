@@ -9,7 +9,7 @@ import React from "react";
 import ReactDOM from "react-dom";
 import { cookies } from "next/headers";
 import { getDb } from "@/lib/db";
-import { withDbRetry } from "@/lib/db/resilience";
+import { withDbRetry } from "dsp-shared/dbResilience";
 import { Link } from "@/lib/db/models";
 import { getRecentCircularIds } from "@/lib/circulars/newStatus";
 import { ACTIVE_UI_DESIGN } from "@/lib/config";

@@ -12,8 +12,8 @@ import { BhEligibility, BhTaxEstimate } from "./BhTools";
 
 function Block({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white/90 p-3.5 shadow-sm">
-      <h4 className="flex items-center gap-2 text-sm font-extrabold text-slate-900"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow">{icon}</span>{title}</h4>
+    <div className="rounded-2xl border border-slate-200 bg-white/90 p-3.5 shadow-xs">
+      <h4 className="flex items-center gap-2 text-sm font-extrabold text-slate-900"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm">{icon}</span>{title}</h4>
       <div className="mt-2 text-sm leading-relaxed text-slate-700">{children}</div>
     </div>
   );
@@ -24,7 +24,7 @@ function Steps({ items }: { items: Array<{ head: string; text: string }> }) {
     <ol className="mt-1 grid gap-2">
       {items.map((s, i) => (
         <li key={s.head} className="flex items-start gap-3 rounded-xl bg-slate-50 px-3 py-2">
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-xs font-extrabold text-white shadow">{i + 1}</span>
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-xs font-extrabold text-white shadow-sm">{i + 1}</span>
           <div className="min-w-0"><div className="text-sm font-extrabold text-slate-900">{s.head}</div><div className="text-sm leading-snug text-slate-600">{s.text}</div></div>
         </li>
       ))}
@@ -90,9 +90,9 @@ export function BhGuide() {
             <li><b>####</b>: four digits, 0001 to 9999, given at random.</li>
             <li><b>XX</b>: one or two letters, A to Z and then AA to ZZ, never I or O (they look like 1 and 0).</li>
           </ul>
-          <div className="mt-3 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="mt-3 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
             <table className="w-full min-w-[34rem] text-left text-xs">
-              <thead className="bg-slate-100 text-[11px] uppercase tracking-wide text-slate-600"><tr><th className="px-2.5 py-1.5 font-semibold" /><th className="px-2.5 py-1.5 font-semibold">Ordinary State mark</th><th className="px-2.5 py-1.5 font-semibold">BH series</th></tr></thead>
+              <thead className="bg-slate-100 text-[0.6875rem] uppercase tracking-wide text-slate-600"><tr><th className="px-2.5 py-1.5 font-semibold" /><th className="px-2.5 py-1.5 font-semibold">Ordinary State mark</th><th className="px-2.5 py-1.5 font-semibold">BH series</th></tr></thead>
               <tbody>
                 {COMPARE.map(([a, b, c]) => <tr key={a} className="border-t border-slate-100 align-top"><th className="px-2.5 py-1.5 font-bold text-slate-800">{a}</th><td className="px-2.5 py-1.5 text-slate-600">{b}</td><td className="px-2.5 py-1.5 font-medium text-emerald-900">{c}</td></tr>)}
               </tbody>
@@ -139,9 +139,9 @@ export function BhGuide() {
 
         <Block icon={<Receipt size={16} />} title="The road tax, and how it is worked out">
           <p>The tax is on the <b>invoice price without GST</b>, for <b>two years or a multiple of two</b>. The rate depends on the price band and the fuel:</p>
-          <div className="mt-3 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="mt-3 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
             <table className="w-full min-w-[26rem] text-center text-sm">
-              <thead className="bg-slate-100 text-[11px] uppercase tracking-wide text-slate-600"><tr><th className="px-2.5 py-1.5 text-left font-semibold">Invoice price (without GST)</th><th className="px-2.5 py-1.5 font-semibold">Petrol, CNG, hybrid</th><th className="px-2.5 py-1.5 font-semibold">Diesel</th><th className="px-2.5 py-1.5 font-semibold">Electric</th></tr></thead>
+              <thead className="bg-slate-100 text-[0.6875rem] uppercase tracking-wide text-slate-600"><tr><th className="px-2.5 py-1.5 text-left font-semibold">Invoice price (without GST)</th><th className="px-2.5 py-1.5 font-semibold">Petrol, CNG, hybrid</th><th className="px-2.5 py-1.5 font-semibold">Diesel</th><th className="px-2.5 py-1.5 font-semibold">Electric</th></tr></thead>
               <tbody>
                 {BH_BANDS.map((b) => <tr key={b.label} className="border-t border-slate-100"><th className="px-2.5 py-1.5 text-left font-bold text-slate-800">{b.label[0].toUpperCase() + b.label.slice(1)}</th><td className="font-extrabold text-slate-900">{b.base}%</td><td className="font-extrabold text-amber-700">{b.base + 2}%</td><td className="font-extrabold text-emerald-700">{b.base - 2}%</td></tr>)}
               </tbody>

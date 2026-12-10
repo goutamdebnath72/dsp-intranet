@@ -13,6 +13,8 @@
 // A person who held the post twice (Anirban Dasgupta) has two entries, one for each term; the second is marked "again" by `again()`.
 // Order is NOT by hand: `HEADS` below sorts by `from`, and the number of a head is his place in that order (`numberOf`).
 
+import { DateTime } from "luxon";
+
 export interface MdHead {
   id: string;
   name: string;
@@ -72,12 +74,13 @@ export const tenureText = (h: MdHead): string => `${dayText(h.from)} to ${h.to ?
 export function lengthOf(h: MdHead): string | null {
   if (!h.to) return null;
   const [y1, m1, d1] = parts(h.from), [y2, m2, d2] = parts(h.to);
-  const days = Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86_400_000) + 1;
+  const last = DateTime.utc(y2, m2, d2);
+  const days = Math.round(last.diff(DateTime.utc(y1, m1, d1), "days").days) + 1;
   if (days < 61) return `${days} day${days === 1 ? "" : "s"}`;
   // whole months from the first day up to the day after the last (so 1 May to 30 April is exactly 12 months)
-  const end = new Date(Date.UTC(y2, m2 - 1, d2 + 1));
-  let months = (end.getUTCFullYear() - y1) * 12 + (end.getUTCMonth() + 1 - m1);
-  if (end.getUTCDate() < d1) months -= 1;
+  const end = last.plus({ days: 1 });
+  let months = (end.year - y1) * 12 + (end.month - m1);
+  if (end.day < d1) months -= 1;
   const years = Math.floor(months / 12), rest = months % 12;
   const y = years ? `${years} year${years === 1 ? "" : "s"}` : "";
   const m = rest ? `${rest} month${rest === 1 ? "" : "s"}` : "";

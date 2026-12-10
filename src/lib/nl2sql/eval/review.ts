@@ -16,7 +16,7 @@
 // stops cleanly and --resume continues later. Only the read-only nlq_reader role touches your data.
 // Output (git-ignored by the pattern nl2sql-eval-*): nl2sql-eval-review.md and nl2sql-eval-review-results.json
 
-import { nowIso } from "../../dates";
+import { nowIso } from "dsp-shared/dates";
 import { Client } from "pg";
 import { existsSync, readFileSync, writeFileSync } from "fs";
 

@@ -79,8 +79,8 @@ export function ProductionGauge({ value, max, label, unit }: ProductionGaugeProp
       <div
         className="relative"
         style={{
-          width: "min(14.5vw, 220px)",
-          height: "calc(min(14.5vw, 220px) * 0.55)",
+          width: "min(14.5vw, 13.75rem)",
+          height: "calc(min(14.5vw, 13.75rem) * 0.55)",
         }}
       >
         <svg

@@ -59,7 +59,7 @@ function Facts({ items }: { items: Array<{ title: string; big: string; sub: stri
     <dl className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
       {items.map((x) => (
         <div key={x.title} className={`rounded-2xl border px-3 py-2 ${x.tone}`}>
-          <dt className="text-[11px] font-extrabold uppercase tracking-widest text-slate-600">{x.title}</dt>
+          <dt className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-600">{x.title}</dt>
           <dd className="text-lg font-extrabold leading-tight tabular-nums text-slate-900">{x.big}</dd>
           <dd className="text-xs text-slate-600">{x.sub}</dd>
         </div>
@@ -90,7 +90,7 @@ export function IndexView({ data, initialState = "West Bengal", initialSector = 
       </div>
       <h4 className="mb-1 mt-3 text-sm font-extrabold text-slate-800">{state}: Consumer Price Index, {sector}, {monthText(first)} to {monthText(last)}</h4>
       <ColumnChart bars={indexBars(data.months, series)} from={from} format={tick} valueFormat={f2} color={SECTOR_COLOR[sector]} ariaLabel={`${state}, Consumer Price Index, ${sector}, ${monthText(first)} to ${monthText(last)}`} showValues={data.months.length <= 12} />
-      <p className="mt-1 text-[11px] text-slate-500">Base year 2024 = 100; the bars start at {from}. Hover or touch a bar for its month and the inflation rate.</p>
+      <p className="mt-1 text-[0.6875rem] text-slate-500">Base year 2024 = 100; the bars start at {from}. Hover or touch a bar for its month and the inflation rate.</p>
       {lv !== null && (
         <Facts items={[
           { title: `Latest, ${monthText(last)}`, big: f2(lv), sub: lr === null ? "inflation not given" : `inflation ${f2(lr)}% over ${monthText(`${Number(last.slice(0, 4)) - 1}-${last.slice(5, 7)}`)}`, tone: "border-amber-200 bg-amber-50/80" },
@@ -131,12 +131,12 @@ export function InflationView({ data, initial = "1" }: { data: Cpi; initial?: "1
       <h4 className="mb-1 mt-3 text-sm font-extrabold text-slate-800">India: inflation rate (CPI, year on year, %), last {years === "1" ? "year" : `${years} years`}</h4>
       <ColumnChart bars={inflationBars(pts)} from="zero" format={tick} valueFormat={f2} color={INFLATION_COLOR} ariaLabel={`India inflation rate, ${monthText(pts[0].month)} to ${monthText(now.month)}`} showValues={pts.length <= 13} />
       {band && (
-        <p role="status" data-inflation-alert={band.level} className={`mt-3 flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm leading-snug ${band.level === "above" ? "border-rose-300 bg-rose-50 text-rose-950 shadow-sm shadow-rose-200/60" : band.level === "below" ? "border-sky-300 bg-sky-50 text-sky-950" : "border-emerald-200 bg-emerald-50 text-emerald-950"}`}>
+        <p role="status" data-inflation-alert={band.level} className={`mt-3 flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm leading-snug ${band.level === "above" ? "border-rose-300 bg-rose-50 text-rose-950 shadow-xs shadow-rose-200/60" : band.level === "below" ? "border-sky-300 bg-sky-50 text-sky-950" : "border-emerald-200 bg-emerald-50 text-emerald-950"}`}>
           {band.level === "above" ? <AlertTriangle size={18} className="mt-0.5 shrink-0 text-rose-600" aria-hidden="true" /> : <Info size={18} className={`mt-0.5 shrink-0 ${band.level === "below" ? "text-sky-600" : "text-emerald-600"}`} aria-hidden="true" />}
           <span><strong className="font-extrabold">{band.lead}</strong> {band.text}</span>
         </p>
       )}
-      <p className="mt-2 text-[11px] text-slate-500">The rate of the all-India Combined CPI over the same month a year before, as MoSPI gives it: the old series (base 2012) to December 2025, the new (base 2024) after it. {pts.length} months{reach}.{blank.length > 0 && <> MoSPI&apos;s service has no figure for {blank.join(" and ")}: left blank, not filled in.</>}</p>
+      <p className="mt-2 text-[0.6875rem] text-slate-500">The rate of the all-India Combined CPI over the same month a year before, as MoSPI gives it: the old series (base 2012) to December 2025, the new (base 2024) after it. {pts.length} months{reach}.{blank.length > 0 && <> MoSPI&apos;s service has no figure for {blank.join(" and ")}: left blank, not filled in.</>}</p>
       <Facts items={[
         { title: `Latest, ${monthText(now.month)}`, big: `${f2(now.value)}%`, sub: "year on year", tone: "border-sky-200 bg-sky-50/80" },
         { title: "Highest", big: `${f2(hi.value)}%`, sub: monthText(hi.month), tone: "border-rose-200 bg-rose-50/80" },

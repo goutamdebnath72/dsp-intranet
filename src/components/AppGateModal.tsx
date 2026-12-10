@@ -136,7 +136,7 @@ export default function AppGateModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs"
           onClick={() => setApp(null)}
         >
           <motion.div
@@ -144,13 +144,13 @@ export default function AppGateModal() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 50, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="relative w-full max-w-sm rounded-lg bg-white shadow-2xl overflow-hidden min-h-[370px] flex flex-col"
+            className="relative w-full max-w-sm rounded-lg bg-white shadow-2xl overflow-hidden min-h-[23.125rem] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             <button onClick={() => setApp(null)} className="absolute top-4 right-4 text-neutral-500 hover:text-neutral-800 transition-colors z-20" aria-label="Close">
               <X size={24} />
             </button>
-            <div className="flex flex-col flex-grow p-8">
+            <div className="flex flex-col grow p-8">
               <div>
                 <h2 className="mb-2 text-2xl font-bold font-heading text-neutral-800">Open {target.label}</h2>
                 <p className={`h-5 text-sm ${pendingCode ? "text-green-700" : "text-red-600"}`}>{error || " "}</p>

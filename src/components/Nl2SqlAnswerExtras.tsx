@@ -10,6 +10,7 @@
 //   * Nl2SqlTable -- a plain table for breakdowns and other non-list answers.
 
 import type { Nl2SqlExtras, Nl2SqlTable as TableData } from "@/lib/nl2sql/clientTypes";
+import { citName } from "dsp-shared/citName";
 
 // The same name appearing twice means two department records with different codes; I show it once with a count.
 function groupNames(names: string[]): string[] {
@@ -63,7 +64,7 @@ export function Nl2SqlTable({ table }: { table: TableData }) {
     <div className="mb-2 p-1">
       <div className="max-h-80 overflow-auto rounded-lg border border-slate-200 bg-white">
         <table className="min-w-full text-left text-sm">
-          <thead className="sticky top-0 bg-slate-50 text-[11px] uppercase text-slate-500">
+          <thead className="sticky top-0 bg-slate-50 text-[0.6875rem] uppercase text-slate-500">
             <tr>
               {table.columns.map((c) => (
                 <th key={c} className="px-3 py-2 font-semibold">{c.replace(/_/g, " ")}</th>
@@ -74,7 +75,7 @@ export function Nl2SqlTable({ table }: { table: TableData }) {
             {table.rows.map((r, i) => (
               <tr key={i} className="border-t border-slate-100">
                 {table.columns.map((c) => (
-                  <td key={c} className="px-3 py-1.5 text-slate-700">{r[c] === null || r[c] === undefined ? "—" : String(r[c])}</td>
+                  <td key={c} className="px-3 py-1.5 text-slate-700">{r[c] === null || r[c] === undefined ? "—" : citName(String(r[c]))}</td>
                 ))}
               </tr>
             ))}

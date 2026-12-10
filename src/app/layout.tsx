@@ -8,8 +8,9 @@ import LoginModal from "@/components/LoginModal";
 import AppGateModal from "@/components/AppGateModal"; // the door of the ESS and IMS buttons
 import { SessionGuard } from "@/components/SessionGuard"; // Import the guard
 import AppToaster from "@/components/AppToaster";
+import TruncationScroller from "dsp-shared/TruncationScroller"; // every cut-off label rotates on hover or focus, the same way in every app
 import ImageGuard from "dsp-shared/ImageGuard"; // no photograph can be saved: I refuse right-click and drag on pictures
-import { CONSOLE_BRIDGE_SCRIPT } from "@/lib/dev/consoleBridge"; // development only: the browser console goes to .browser-console.log
+import { CONSOLE_BRIDGE_SCRIPT } from "dsp-shared/consoleBridge"; // development only: the browser console goes to .browser-console.log
 import { CLIENT_ERROR_SCRIPT } from "@/lib/errorLog/clientReport"; // production only: uncaught browser errors go to the error log
 
 // I now SELF-HOST the fonts from /public/fonts via @font-face in globals.css.
@@ -29,13 +30,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      {/* In DEVELOPMENT the browser console is written to .browser-console.log (src/lib/dev/consoleBridge.ts); in PRODUCTION uncaught errors are sent to the error log (src/lib/errorLog/clientReport.ts). Both listen before React hydrates. */}
+      {/* In DEVELOPMENT the browser console is written to .browser-console.log (dsp-shared/src/consoleBridge.ts); in PRODUCTION uncaught errors are sent to the error log (src/lib/errorLog/clientReport.ts). Both listen before React hydrates. */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: process.env.NODE_ENV === "development" ? CONSOLE_BRIDGE_SCRIPT : CLIENT_ERROR_SCRIPT }} />
       </head>
       <body className="bg-neutral-100">
         <AppToaster />
         <ImageGuard />
+        <TruncationScroller />
         <AuthProvider>
           <ModalProvider>
             {/* I wrap the content in SessionGuard to ensure tab-session integrity */}

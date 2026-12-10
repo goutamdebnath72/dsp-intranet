@@ -35,7 +35,7 @@ function IndexTile({ q, i, saved }: { q: Quote; i: number; saved: readonly strin
       <div className="relative mt-1 text-3xl font-extrabold tabular-nums leading-tight text-white">{num(q.price)}</div>
       <div className="relative mt-1"><ChangeChip abs={q.change} pct={q.pct} /></div>
       <div className="relative mt-2"><Sparkline values={q.spark} color="#ffffff" /></div>
-      <div className={`relative mt-1 flex justify-between text-[11px] font-semibold ${c.sub}`}><span>Low {q.low !== null ? num(q.low) : "—"}</span><span>High {q.high !== null ? num(q.high) : "—"}</span></div>
+      <div className={`relative mt-1 flex justify-between text-[0.6875rem] font-semibold ${c.sub}`}><span>Low {q.low !== null ? num(q.low) : "—"}</span><span>High {q.high !== null ? num(q.high) : "—"}</span></div>
       <div data-status-corner className="relative mt-2 flex justify-end"><StatusPill label={quoteFreshness(q, DateTime.now(), saved)} /></div>
     </motion.div>
   );
@@ -68,7 +68,7 @@ export function MarketsBody({ data }: { data: MarketsData }) {
       )}
 
       {data.stocks.length > 0 && (
-        <div className="mt-4 rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-sm">
+        <div className="mt-4 rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-xs">
           <h4 className="text-sm font-bold text-slate-900">Trending in the watch list <span className="font-normal text-slate-500">(biggest movers of {data.stocks.length} large companies, SAIL included)</span></h4>
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
             <div>

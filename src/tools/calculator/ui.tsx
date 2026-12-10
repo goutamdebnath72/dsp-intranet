@@ -31,7 +31,7 @@ export const calcUi: TopicUi = {
       const words = hit.result.exact ? "" : indianWords(hit.result.value);
       return (
         <ToolShell title="Calculator" subtitle="Appears as you type" tone="sky" icon={<Calculator size={20} />} instant notice={{ typing: true }}>
-          <div className="flex items-start gap-3 rounded-3xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
+          <div className="flex items-start gap-3 rounded-3xl border border-slate-200 bg-white px-5 py-4 shadow-xs">
             <div className="min-w-0 flex-1">
               <div className="break-words text-sm font-medium text-slate-500">{hit.result.shown} =</div>
               <div className={`mt-1 break-all bg-gradient-to-r from-sky-700 via-indigo-600 to-violet-600 bg-clip-text font-extrabold leading-tight text-transparent transition-[font-size] duration-300 ${fitSize(text)}`}>{text}</div>

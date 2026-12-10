@@ -28,17 +28,17 @@ export function GratuityForm() {
         <Field id="gr-act" label="Covered by the Payment of Gratuity Act?" hint={act ? "15 days' pay = pay × 15 ÷ 26 for each year." : "Not covered: pay × 15 ÷ 30 for each year."}>
           <ToolSelect id="gr-act" ariaLabel="Covered by the Payment of Gratuity Act" value={act ? "yes" : "no"} onChange={(id) => setAct(id === "yes")} options={[{ id: "yes", label: "Yes (÷ 26)" }, { id: "no", label: "No (÷ 30)" }]} />
         </Field>
-        <label className="mt-5 flex items-center gap-2 text-[13px] text-slate-700"><input type="checkbox" checked={dd} onChange={(e) => setDd(e.target.checked)} className="h-4 w-4" /> Leaving by death or disability</label>
+        <label className="mt-5 flex items-center gap-2 text-[0.8125rem] text-slate-700"><input type="checkbox" checked={dd} onChange={(e) => setDd(e.target.checked)} className="h-4 w-4" /> Leaving by death or disability</label>
       </div>
       <div className="mt-4">
-        {!touched ? <p className="text-[13px] text-slate-500">Enter the last pay and the years of service to see the gratuity.</p> : isProblem(res) ? <Problem text={res.error} /> : (
+        {!touched ? <p className="text-[0.8125rem] text-slate-500">Enter the last pay and the years of service to see the gratuity.</p> : isProblem(res) ? <Problem text={res.error} /> : (
           <div className="space-y-3">
             <div className="grid gap-2 sm:grid-cols-3">
               <Stat label="Gratuity" value={rupees(res.amount)} big tone="emerald" />
               <Stat label="Years counted" value={String(res.completedYears)} />
               <Stat label="Per year of service" value={rupees(res.perYear)} />
             </div>
-            <p className="text-[13px] text-slate-700">{rupees(num(pay))} × 15 ÷ {act ? 26 : 30} × {res.completedYears} years = {rupees(res.uncapped)}{res.capped ? `; the upper limit of ${rupees(num(ceiling))} is applied` : ""}.</p>
+            <p className="text-[0.8125rem] text-slate-700">{rupees(num(pay))} × 15 ÷ {act ? 26 : 30} × {res.completedYears} years = {rupees(res.uncapped)}{res.capped ? `; the upper limit of ${rupees(num(ceiling))} is applied` : ""}.</p>
             {res.message && <Problem text={res.message} />}
           </div>
         )}

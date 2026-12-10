@@ -182,7 +182,7 @@ export function AnswerFeedback({ query, source, nl2sqlLogId, userKey, attempt, o
           value={note}
           onChange={(e) => setNote(e.target.value.slice(0, 200))}
           placeholder="What did you expect? (optional)"
-          className="mt-2 w-full rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-700 outline-none focus:border-blue-400"
+          className="mt-2 w-full rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-700 outline-hidden focus:border-blue-400"
         />
         <div className="mt-2 flex items-center gap-2">
           {canRetry && !reportOnly && (
@@ -242,7 +242,7 @@ export function AnswerFeedback({ query, source, nl2sqlLogId, userKey, attempt, o
         onClick={yes}
         aria-label="Yes, this is what I was looking for"
         title="Yes, this is what I was looking for"
-        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-600 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-emerald-300"
       >
         <ThumbsUp size={14} />
       </button>
@@ -251,7 +251,7 @@ export function AnswerFeedback({ query, source, nl2sqlLogId, userKey, attempt, o
         onClick={() => setPhase("reason")}
         aria-label="No, this is not what I was looking for"
         title="No, this is not what I was looking for"
-        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
+        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-600 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-300"
       >
         <ThumbsDown size={14} />
       </button>

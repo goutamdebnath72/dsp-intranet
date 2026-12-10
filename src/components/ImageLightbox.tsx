@@ -55,11 +55,11 @@ export function LightboxView({ picture, onClose, closeRef, onSize, size, display
       {/* The dark area itself is a button: a click outside the picture closes it. I keep it out of the tab order, since the cross and Escape are the keyboard's way. */}
       <button type="button" tabIndex={-1} aria-label="Close the picture" data-lightbox-backdrop onClick={onClose} className="absolute inset-0 h-full w-full cursor-default" />
       <header className="relative flex shrink-0 items-center gap-3 border-b border-white/10 bg-black/50 p-3 text-white">
-        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close the picture" data-lightbox-close className="rounded-full p-1.5 text-white/80 transition hover:scale-110 hover:bg-red-100 hover:text-red-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close the picture" data-lightbox-close className="rounded-full p-1.5 text-white/80 transition hover:scale-110 hover:bg-red-100 hover:text-red-600 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-white">
           <X size={26} aria-hidden="true" />
         </button>
         <div className="min-w-0 flex-1">
-          {picture.tag && <span className="mr-2 inline-block rounded-full bg-rose-600 px-2 py-0.5 text-[11px] font-extrabold text-white">{picture.tag}</span>}
+          {picture.tag && <span className="mr-2 inline-block rounded-full bg-rose-600 px-2 py-0.5 text-[0.6875rem] font-extrabold text-white">{picture.tag}</span>}
           <span className="text-sm font-semibold leading-snug">{picture.title}</span>
         </div>
       </header>

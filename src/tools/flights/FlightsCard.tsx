@@ -45,12 +45,12 @@ function Row({ f, now, next, kind, today }: { f: Flight; now: string; next: bool
         <span className="mt-[calc(0.125rem-0.12em)] block truncate pt-[0.12em] text-xs text-slate-500">{f.airline} {f.number} · {kind === "dep" ? `reaches ${f.otherTime}` : `leaves ${f.otherTime}`} · {duration(f.minutes)}</span>
         {(days || fare) && (
           <span className="mt-1 flex flex-wrap items-center gap-1.5">
-            {days && <span title={days.title} className="rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-bold text-sky-800">{days.text}</span>}
-            {fare && <span title={fare.title} className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">{fare.text} <span className="font-semibold text-amber-800/80">one way, economy</span></span>}
+            {days && <span title={days.title} className="rounded-full bg-sky-100 px-2 py-0.5 text-[0.6875rem] font-bold text-sky-800">{days.text}</span>}
+            {fare && <span title={fare.title} className="rounded-full bg-amber-100 px-2 py-0.5 text-[0.6875rem] font-bold text-amber-900">{fare.text} <span className="font-semibold text-amber-800/80">one way, economy</span></span>}
           </span>
         )}
       </span>
-      {next && <span className="shrink-0 rounded-full bg-emerald-600 px-2 py-0.5 text-[11px] font-extrabold text-white">Next · {until(now, f.time)}</span>}
+      {next && <span className="shrink-0 rounded-full bg-emerald-600 px-2 py-0.5 text-[0.6875rem] font-extrabold text-white">Next · {until(now, f.time)}</span>}
     </li>
   );
 }

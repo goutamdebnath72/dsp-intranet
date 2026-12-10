@@ -31,7 +31,7 @@ export function BhCard({ start }: { start: string }) {
         <input id="bh-no" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" spellCheck={false} className={`${inputCls} max-w-xs text-lg font-extrabold uppercase tracking-widest focus:border-emerald-400 focus:ring-emerald-100`} />
         <span className="text-xs text-slate-500">try</span>
         {BH_SAMPLES.map((s) => (
-          <button key={s.text} type="button" onClick={() => setText(s.text)} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:text-emerald-800">{s.label}</button>
+          <button key={s.text} type="button" onClick={() => setText(s.text)} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-300 hover:text-emerald-800">{s.label}</button>
         ))}
       </div>
 
@@ -39,14 +39,14 @@ export function BhCard({ start }: { start: string }) {
         {r.ok ? (
           <motion.div key="read" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
             <div className="mt-4 flex justify-center rounded-3xl bg-gradient-to-br from-slate-100 to-slate-200 px-3 py-6 shadow-inner" aria-label="The number, part by part">
-              <div className="rounded-xl border-[3px] border-slate-900 bg-white px-4 pb-2 pt-3 shadow-xl">
+              <div className="rounded-xl border-[0.1875rem] border-slate-900 bg-white px-4 pb-2 pt-3 shadow-xl">
                 {/* Each part is one column: its characters, its bar and its label, so the label is always centred under its own bar, whatever the width of the characters. */}
                 <div className="flex items-start justify-center gap-3 sm:gap-5">
                   {r.parts.map((p) => (
                     <div key={p.id} className="flex flex-col items-stretch">
                       <span className="text-center text-4xl font-extrabold leading-none tracking-wider text-slate-900">{p.text}</span>
                       <span className={`mt-1.5 h-1.5 rounded-full ${PART_STYLE[p.id].bar}`} />
-                      <span className="mt-1 text-center text-[10px] font-bold uppercase tracking-widest text-slate-500">{PART_LABEL[p.id]}</span>
+                      <span className="mt-1 text-center text-[0.625rem] font-bold uppercase tracking-widest text-slate-500">{PART_LABEL[p.id]}</span>
                     </div>
                   ))}
                 </div>
@@ -55,7 +55,7 @@ export function BhCard({ start }: { start: string }) {
 
             <ul className="mt-3 grid gap-2">
               {r.parts.map((p) => (
-                <li key={p.id} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white/90 px-3.5 py-2.5 shadow-sm">
+                <li key={p.id} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white/90 px-3.5 py-2.5 shadow-xs">
                   <span className={`mt-0.5 inline-flex min-w-[3.25rem] justify-center rounded-lg px-2 py-1 text-sm font-extrabold tracking-wider ${PART_STYLE[p.id].chip}`}>{p.text}</span>
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-slate-900">{p.meaning}</div>
@@ -67,8 +67,8 @@ export function BhCard({ start }: { start: string }) {
 
             <dl className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {r.facts.map((f, i) => (
-                <div key={f.label} className="rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 px-3.5 py-2.5 shadow-sm">
-                  <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500"><span className="text-emerald-500">{FACT_ICON[i % 4]}</span>{f.label}</dt>
+                <div key={f.label} className="rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 px-3.5 py-2.5 shadow-xs">
+                  <dt className="flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-slate-500"><span className="text-emerald-500">{FACT_ICON[i % 4]}</span>{f.label}</dt>
                   <dd className="mt-0.5 text-base font-extrabold leading-tight text-slate-900">{f.value}</dd>
                 </div>
               ))}

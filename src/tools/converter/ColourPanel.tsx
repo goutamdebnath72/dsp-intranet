@@ -71,7 +71,7 @@ function StepBox({ label, short, value, fallback, min, max, inputMode, maxLength
         aria-label={label} inputMode={inputMode} autoComplete="off" spellCheck={false} maxLength={maxLength} value={value} aria-invalid={invalid}
         onChange={(e) => onText(e.target.value)}
         onKeyDown={(e) => { if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); step((e.key === "ArrowUp" ? 1 : -1) * (e.shiftKey ? 10 : 1)); } }}
-        className="w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-2 py-3.5 text-center text-2xl font-extrabold tabular-nums text-slate-900 outline-none transition focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-200"
+        className="w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 px-2 py-3.5 text-center text-2xl font-extrabold tabular-nums text-slate-900 outline-hidden transition focus:border-indigo-400 focus:bg-white focus:ring-2 focus:ring-indigo-200"
       />
       <button type="button" tabIndex={-1} aria-label={`Decrease ${short}`} {...press(-1)} className={`${arrow} bottom-0.5`}><ChevronDown size={13} strokeWidth={3} aria-hidden="true" /></button>
     </div>
@@ -126,15 +126,15 @@ export function ColourPanel({ startHex = DEFAULT_HEX }: { startHex?: string }) {
   return (
     <div className="mt-4" data-colour-panel>
       <div className="grid grid-cols-1 items-stretch gap-3 lg:[grid-template-columns:1.2fr_auto_1fr_auto_1.2fr]">
-        <div className="relative min-w-0 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm" data-colour-model="rgb">
+        <div className="relative min-w-0 rounded-3xl border border-slate-200 bg-white p-4 shadow-xs" data-colour-model="rgb">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">RGB</span>
+            <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-slate-400">RGB</span>
             <CopyButton text={rgbText} />
           </div>
           <div className="mt-2 grid grid-cols-3 gap-2">
             {RGB_PARTS.map((p, i) => (
               <label key={p.letter} className="block min-w-0">
-                <span className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold ${p.chip}`}>{p.letter}</span>
+                <span className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[0.625rem] font-extrabold ${p.chip}`}>{p.letter}</span>
                 <StepBox label={`${p.name}, 0 to 255`} short={p.name} value={rgb[i]} fallback={[colour.r, colour.g, colour.b][i]} min={0} max={255} inputMode="numeric" maxLength={3} invalid={parseChannel(rgb[i]) === null} onText={(t) => editRgb(i, t)} />
               </label>
             ))}
@@ -146,23 +146,23 @@ export function ColourPanel({ startHex = DEFAULT_HEX }: { startHex?: string }) {
         <div className="relative min-w-0 overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-sky-900 p-4 text-white shadow-xl shadow-indigo-900/20 ring-1 ring-white/10" data-colour-model="hex">
           <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-sky-400/30 blur-3xl" />
           <div className="relative flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-sky-300">HEX</span>
+            <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-sky-300">HEX</span>
             <CopyButton dark text={hexText} />
           </div>
-          <input aria-label="HEX colour, 3 or 6 digits" autoComplete="off" spellCheck={false} maxLength={7} value={hex} onChange={(e) => editHex(e.target.value)} aria-invalid={bad === "hex"} className="relative mt-3 w-full min-w-0 bg-transparent text-3xl font-extrabold uppercase tabular-nums tracking-wide text-white outline-none placeholder:text-white/40" />
+          <input aria-label="HEX colour, 3 or 6 digits" autoComplete="off" spellCheck={false} maxLength={7} value={hex} onChange={(e) => editHex(e.target.value)} aria-invalid={bad === "hex"} className="relative mt-3 w-full min-w-0 bg-transparent text-3xl font-extrabold uppercase tabular-nums tracking-wide text-white outline-hidden placeholder:text-white/40" />
         </div>
 
         {arrow}
 
-        <div className="relative min-w-0 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm" data-colour-model="hsl">
+        <div className="relative min-w-0 rounded-3xl border border-slate-200 bg-white p-4 shadow-xs" data-colour-model="hsl">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">HSL</span>
+            <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-slate-400">HSL</span>
             <CopyButton text={hslText} />
           </div>
           <div className="mt-2 grid grid-cols-3 gap-2">
             {HSL_PARTS.map((p, i) => (
               <label key={p.letter} className="block min-w-0">
-                <span className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold ${p.chip}`}>{p.letter}</span>
+                <span className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[0.625rem] font-extrabold ${p.chip}`}>{p.letter}</span>
                 <StepBox label={p.name} short={p.short} value={hsl[i]} fallback={[hslNow.h, hslNow.s, hslNow.l][i]} min={0} max={p.max} inputMode="decimal" maxLength={5} invalid={parseHslPart(hsl[i], p.max) === null} onText={(t) => editHsl(i, t)} />
               </label>
             ))}

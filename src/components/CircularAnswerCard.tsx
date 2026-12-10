@@ -56,7 +56,7 @@ function SourceItem({ s, target, onOpenSource }: { s: SourceOf; target: { page: 
   const openable = s.type === "circular" || s.type === "announcement";
   const body = (
     <>
-      {s.type === "announcement" ? <Megaphone size={16} className="mt-0.5 flex-shrink-0 text-orange-600" aria-hidden /> : <FileText size={16} className="mt-0.5 flex-shrink-0 text-blue-600" aria-hidden />}
+      {s.type === "announcement" ? <Megaphone size={16} className="mt-0.5 shrink-0 text-orange-600" aria-hidden /> : <FileText size={16} className="mt-0.5 shrink-0 text-blue-600" aria-hidden />}
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-semibold text-neutral-800">{formatCircularTitle(s.headline)}</span>
         <span className="text-xs text-neutral-500">
@@ -66,7 +66,7 @@ function SourceItem({ s, target, onOpenSource }: { s: SourceOf; target: { page: 
         </span>
       </span>
       {openable && (
-        <span className="mt-0.5 flex flex-shrink-0 items-center gap-1 text-xs font-semibold text-blue-700">
+        <span className="mt-0.5 flex shrink-0 items-center gap-1 text-xs font-semibold text-blue-700">
           {s.type === "announcement" ? "Open announcement" : "Open circular"} <ExternalLink size={12} aria-hidden />
         </span>
       )}
@@ -91,25 +91,25 @@ function SourceItem({ s, target, onOpenSource }: { s: SourceOf; target: { page: 
  */
 export function SummaryCard({ summary, onOpenSource }: { summary: NonNullable<AnswerState["summary"]>; onOpenSource: OpenSource }) {
   return (
-    <section aria-label="Summary" data-summary-card={summary.via} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
+    <section aria-label="Summary" data-summary-card={summary.via} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_1px_0.125rem_rgba(15,23,42,0.05)]">
       <div className="flex items-center gap-2 bg-gradient-to-r from-slate-600 to-slate-700 px-4 py-2 text-white">
         <Sparkles size={14} aria-hidden />
-        <span className="text-[11px] font-bold uppercase tracking-[0.14em]">{summary.via === "opening" ? "Summary \u00B7 opening of the document" : "Summary"}</span>
+        <span className="text-[0.6875rem] font-bold uppercase tracking-[0.14em]">{summary.via === "opening" ? "Summary \u00B7 opening of the document" : "Summary"}</span>
       </div>
       <p data-summary-text className="px-4 pt-3.5 text-sm leading-relaxed text-neutral-800">{summary.text}</p>
       {summary.addresses === false ? (
-        <p data-summary-note="not-addressed" className="mx-4 mt-2 flex items-start gap-2 text-[13px] leading-relaxed text-amber-700">
-          <Info size={14} className="mt-0.5 flex-shrink-0 text-amber-500" aria-hidden />
+        <p data-summary-note="not-addressed" className="mx-4 mt-2 flex items-start gap-2 text-[0.8125rem] leading-relaxed text-amber-700">
+          <Info size={14} className="mt-0.5 shrink-0 text-amber-500" aria-hidden />
           <span>This is a summary of the closest match. It does not answer your question directly: check the document before you rely on it.</span>
         </p>
       ) : summary.via === "opening" ? (
-        <p data-summary-note="opening" className="mx-4 mt-2 flex items-start gap-2 text-[13px] leading-relaxed text-slate-500">
-          <Info size={14} className="mt-0.5 flex-shrink-0 text-slate-400" aria-hidden />
+        <p data-summary-note="opening" className="mx-4 mt-2 flex items-start gap-2 text-[0.8125rem] leading-relaxed text-slate-500">
+          <Info size={14} className="mt-0.5 shrink-0 text-slate-400" aria-hidden />
           <span>A written summary was not available just now: this is how the document begins, in its own words.</span>
         </p>
       ) : null}
-      <div className="mt-3.5 border-t border-neutral-100 bg-neutral-50/70 px-4 py-3">
-        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Summarised from</div>
+      <div className="mt-3.5 border-t border-neutral-100 px-4 py-3">
+        <div className="text-[0.6875rem] font-bold uppercase tracking-wider text-slate-400">Summarised from</div>
         <ul className="mt-1.5 space-y-1">
           {summary.sources.map((s) => (
             <SourceItem key={`${s.type}-${s.id}`} s={s} target={{ page: s.page, quote: "" }} onOpenSource={onOpenSource} />
@@ -126,7 +126,7 @@ export function CircularAnswerCard({ state, onOpenSource }: { state: AnswerState
 
   if (state.status === "loading") {
     return (
-      <section role="status" aria-live="polite" aria-label="Loading summary" aria-busy="true" className="flex items-center justify-center gap-2 rounded-2xl border border-blue-100 bg-white px-4 py-3 text-sm font-semibold text-blue-700 shadow-sm">
+      <section role="status" aria-live="polite" aria-label="Loading summary" aria-busy="true" className="flex items-center justify-center gap-2 rounded-2xl border border-blue-100 bg-white px-4 py-3 text-sm font-semibold text-blue-700 shadow-xs">
         <Sparkles size={14} aria-hidden />
         <span>
           Loading Summary
@@ -151,29 +151,29 @@ export function CircularAnswerCard({ state, onOpenSource }: { state: AnswerState
   }
 
   return (
-    <section aria-label="Answer" className="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.05),0_12px_28px_-16px_rgba(37,99,235,0.35)]">
+    <section aria-label="Answer" className="overflow-hidden rounded-2xl border border-blue-100 bg-white shadow-[0_1px_0.125rem_rgba(15,23,42,0.05),0_0.75rem_1.75rem_-1rem_rgba(37,99,235,0.35)]">
       <div className="flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-white">
         <Sparkles size={14} aria-hidden />
-        <span className="text-[11px] font-bold uppercase tracking-[0.14em]">Answer</span>
+        <span className="text-[0.6875rem] font-bold uppercase tracking-[0.14em]">Answer</span>
       </div>
 
       {/* I keep the heading as plain text, for circulars and announcements alike: the way into the document is the Source row below ("Open circular" / "Open announcement") */}
-      <h3 className="px-4 pt-3.5 text-[17px] font-semibold leading-snug text-neutral-900">{a.title}</h3>
+      <h3 className="px-4 pt-3.5 text-[1.0625rem] font-semibold leading-snug text-neutral-900">{a.title}</h3>
 
       {single ? (
         <div className="mx-4 mt-3 rounded-xl bg-blue-50/70 px-4 py-3">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-blue-700">
+          <div className="text-[0.6875rem] font-semibold uppercase tracking-wider text-blue-700">
             {a.rows[0].label}
             {a.rows[0].column && !repeatsLabel(a.rows[0].label, a.rows[0].column) ? ` \u00B7 ${a.rows[0].column}` : ""}
           </div>
-          <div className="mt-0.5 break-words text-[28px] font-bold leading-tight tabular-nums text-neutral-900">{a.rows[0].value}</div>
+          <div className="mt-0.5 break-words text-[1.75rem] font-bold leading-tight tabular-nums text-neutral-900">{a.rows[0].value}</div>
         </div>
       ) : (
         <div className="mx-4 mt-3 overflow-hidden rounded-xl border border-neutral-200">
           <table className="w-full border-collapse text-sm">
             {sharedColumn && (
               <thead>
-                <tr className="bg-neutral-50 text-[11px] uppercase tracking-wider text-neutral-500">
+                <tr className="bg-neutral-50 text-[0.6875rem] uppercase tracking-wider text-neutral-500">
                   <th scope="col" className="px-3 py-2 text-left font-semibold" />
                   <th scope="col" className="px-3 py-2 text-right font-semibold">
                     {sharedColumn}
@@ -209,21 +209,21 @@ export function CircularAnswerCard({ state, onOpenSource }: { state: AnswerState
       )}
 
       {a.note ? (
-        <div className="mx-4 mt-3 flex items-start gap-2.5 rounded-xl border border-blue-100 bg-blue-50/50 p-3 text-[13px] leading-relaxed text-neutral-700">
-          <Info size={16} className="mt-0.5 flex-shrink-0 text-blue-600" aria-hidden />
+        <div className="mx-4 mt-3 flex items-start gap-2.5 rounded-xl border border-blue-100 bg-blue-50/50 p-3 text-[0.8125rem] leading-relaxed text-neutral-700">
+          <Info size={16} className="mt-0.5 shrink-0 text-blue-600" aria-hidden />
           <span className="flex-1 font-medium">{a.note}</span>
         </div>
       ) : null}
 
       {a.rows.some((r) => r.linked === false) ? (
-        <p className="mx-4 mt-2 flex items-start gap-2 text-[13px] leading-relaxed text-amber-700">
-          <Info size={14} className="mt-0.5 flex-shrink-0 text-amber-500" aria-hidden />
+        <p className="mx-4 mt-2 flex items-start gap-2 text-[0.8125rem] leading-relaxed text-amber-700">
+          <Info size={14} className="mt-0.5 shrink-0 text-amber-500" aria-hidden />
           <span>The row names are the assistant&apos;s own wording. The exact words below are the document&apos;s: please check them.</span>
         </p>
       ) : null}
 
-      <div className="mt-3.5 border-t border-neutral-100 bg-neutral-50/70 px-4 py-3">
-        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{a.sources.length > 1 ? "Sources" : "Source"}</div>
+      <div className="mt-3.5 border-t border-neutral-100 px-4 py-3">
+        <div className="text-[0.6875rem] font-bold uppercase tracking-wider text-slate-400">{a.sources.length > 1 ? "Sources" : "Source"}</div>
         <ul className="mt-1.5 space-y-1">
           {a.sources.map((s) => (
             <SourceItem key={`${s.type}-${s.id}`} s={s} target={openTargetFor(a, s)} onOpenSource={onOpenSource} />
@@ -237,7 +237,7 @@ export function CircularAnswerCard({ state, onOpenSource }: { state: AnswerState
           <ul className="mt-1.5 space-y-2">
             {evidence.map((e, i) => (
               <li key={i} className="border-l-2 border-blue-200 pl-3 leading-relaxed">
-                <span className="mb-0.5 block text-[11px] font-semibold uppercase tracking-wider text-slate-400">{e.labels.join(", ")}</span>
+                <span className="mb-0.5 block text-[0.6875rem] font-semibold uppercase tracking-wider text-slate-400">{e.labels.join(", ")}</span>
                 <span className="break-words italic">&ldquo;{e.quote}&rdquo;</span>
               </li>
             ))}

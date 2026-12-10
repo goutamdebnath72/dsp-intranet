@@ -1,6 +1,28 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind v4: the same version and the same CSS-first setup as IMS and ESS. The theme (what tailwind.config.js used to say) is the @theme block below. */
+@import "tailwindcss";
+/* The pieces shared with ESS and IMS (dsp-shared) are TypeScript source in node_modules, which Tailwind does not scan by itself. The app's own files are found automatically. */
+@source "../../node_modules/dsp-shared/src";
+/* THE ONE SCALE of all three apps (IMS, ESS, this one): the root font size grows with the screen, and every size below is rem, so the whole interface grows with it (dsp-shared/src/sizeScale.css). */
+@import "../../node_modules/dsp-shared/src/sizeScale.css";
+
+/* v4 changed three defaults of v3; these keep the intranet looking exactly as it did: the border colour of a plain `border` / `divide`, the pointer on a button, the colour of a placeholder. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+}
 
 /* ===== Self-hosted fonts — served from /public/fonts, never fetched remotely =====
    Replaces next/font/google (Poppins + Source Sans 3). Unused weights declared
@@ -37,8 +59,10 @@
   }
 }
 
-/* Custom color palette (optional) */
-:root {
+/* ===== The theme (was tailwind.config.js) =====
+   `static`: every colour is written out as a variable on :root even when no utility uses it yet, because the stylesheet below (a:hover ...) reads var(--color-primary-500) itself. */
+@theme static {
+  /* Custom color palette */
   --color-primary-50: #f0faff;
   --color-primary-100: #e0f2fe;
   --color-primary-200: #bae6fd;
@@ -64,10 +88,35 @@
   --color-neutral-950: #020617;
 
   --color-link-blue: #0000ff;
+  /* The colour NAMES the shared pieces use (text-ink, border-line, bg-card-solid ...): the same names, and the same light values, as ESS's and IMS's stylesheets. The intranet is light only, so there is no dark set. */
+  --color-ink: rgb(11 42 63);
+  --color-ink-soft: rgb(74 98 117);
+  --color-line: rgb(14 116 144 / 0.14);
+  --color-card-solid: rgb(255 255 255);
+  --color-page: #f4f9fd;
+
+  --breakpoint-lg-custom: 1500px;
+  --breakpoint-xl-custom: 1800px;
+
+  /* The LIVE pill's light blink dims to about two thirds and comes back, slowly, so that it is seen without being tiring. */
+  --animate-livepulse: livepulse 2.2s ease-in-out infinite;
+  @keyframes livepulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+}
+
+/* The two font roles read the local font variables of :root (below). */
+@theme inline {
+  --font-sans: var(--font-poppins);
+  --font-heading: var(--font-source-sans);
+}
+
+:root {
 
   /* ===== Site content width — the ONE value to tune =====
      Used as `md:w-[var(--content-width)]` on every page/section wrapper
-     (home, admin). Below the `md` breakpoint (768px) pages are always
+     (home, admin). Below the `md` breakpoint (48rem) pages are always
      full width; at `md` and up, this is the wrapper's width, expressed
      as a percentage of the viewport (vw) so it holds steady at any
      browser zoom level. Change ONLY this line to tune it everywhere. */
@@ -116,8 +165,8 @@ button.modal-close:hover svg,
 
 /* Safari and older Chrome */
 *::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 0.5rem;
+  height: 0.5rem;
 }
 *::-webkit-scrollbar-track,
 *::-webkit-scrollbar-corner {
@@ -125,8 +174,8 @@ button.modal-close:hover svg,
 }
 *::-webkit-scrollbar-thumb {
   background-color: transparent;
-  border-radius: 10px;
-  border: 2px solid transparent;
+  border-radius: 0.625rem;
+  border: 0.125rem solid transparent;
   background-clip: content-box;
   transition: background-color 0.2s ease;
 }
@@ -180,7 +229,7 @@ button.modal-close:hover svg,
   to { opacity: 1; }
 }
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(1.25rem); }
   to { opacity: 1; transform: translateY(0); }
 }
 .animate-fade-in {
@@ -205,7 +254,7 @@ button.modal-close:hover svg,
 */
 .ql-toolbar .ql-active {
   background-color: #e8f0fe !important; /* A light blue, like Google's */
-  border-radius: 4px !important;
+  border-radius: 0.25rem !important;
   color: #1b66c9 !important; /* Darker blue icon for contrast */
 }
 
@@ -291,16 +340,16 @@ button.modal-close:hover svg,
 a[data-pdf-link] {
   color: #1d4ed8;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 0.125rem;
   cursor: pointer;
-  border-radius: 2px;
+  border-radius: 0.125rem;
 }
 a[data-pdf-link]:hover {
   background: rgba(37, 99, 235, 0.1);
 }
 
 /* ===== The width of the page, for the omnibar box =====
-   --omni-page-width is the width of the page behind the omnibar box: the full width below the md breakpoint (768px), --content-width from md up (the same rule as
+   --omni-page-width is the width of the page behind the omnibar box: the full width below the md breakpoint (48rem), --content-width from md up (the same rule as
    `w-full md:w-[var(--content-width)]` on every page wrapper). The box is never wider than this, and a wide answer (a table of 4+ columns) makes it exactly this wide. */
 :root {
   --omni-page-width: 100vw;

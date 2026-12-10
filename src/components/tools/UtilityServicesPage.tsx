@@ -43,14 +43,14 @@ export function UtilityServicesPage({ onClose, onOpen }: { onClose: () => void; 
               onClick={() => setFilter(c.id)}
               aria-pressed={on}
               data-service-filter={c.id}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition ${on ? "border-emerald-600 bg-emerald-600 text-white shadow-sm" : "border-slate-200 bg-white/80 text-slate-600 hover:border-emerald-300 hover:text-emerald-800"}`}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition ${on ? "border-emerald-600 bg-emerald-600 text-white shadow-xs" : "border-slate-200 bg-white/80 text-slate-600 hover:border-emerald-300 hover:text-emerald-800"}`}
             >
               {c.label}
-              <span className={`rounded-full px-1.5 text-[11px] font-extrabold ${on ? "bg-white/25 text-white" : "bg-slate-100 text-slate-500"}`}>{c.n}</span>
+              <span className={`rounded-full px-1.5 text-[0.6875rem] font-extrabold ${on ? "bg-white/25 text-white" : "bg-slate-100 text-slate-500"}`}>{c.n}</span>
             </button>
           );
         })}
-        <span className="ml-auto rounded-full bg-white/70 px-2.5 py-1 text-[11px] font-extrabold tracking-wide text-slate-400 ring-1 ring-slate-200" aria-hidden="true">A – Z</span>
+        <span className="ml-auto rounded-full bg-white/70 px-2.5 py-1 text-[0.6875rem] font-extrabold tracking-wide text-slate-400 ring-1 ring-slate-200" aria-hidden="true">A – Z</span>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2" data-service-grid>
@@ -68,18 +68,18 @@ export function UtilityServicesPage({ onClose, onOpen }: { onClose: () => void; 
               transition={{ delay: Math.min(0.03 * i, 0.5), type: "spring", stiffness: 260, damping: 24 }}
               whileHover={calm ? undefined : { y: -2 }}
               whileTap={calm ? undefined : { scale: 0.98 }}
-              className="group relative flex h-full flex-col gap-2 overflow-hidden rounded-2xl border border-slate-200 bg-white/85 px-3.5 py-3 text-left shadow-sm transition-colors hover:border-slate-300 hover:bg-white hover:shadow-md"
+              className="group relative flex h-full flex-col gap-2 overflow-hidden rounded-2xl border border-slate-200 bg-white/85 px-3.5 py-3 text-left shadow-xs transition-colors hover:border-slate-300 hover:bg-white hover:shadow-md"
             >
               <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 opacity-80 ${t.grad}`} />
               <span className="flex items-start gap-3">
-                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow [&>svg]:h-[18px] [&>svg]:w-[18px] ${t.grad}`}>{c.icon}</span>
+                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm [&>svg]:h-[1.125rem] [&>svg]:w-[1.125rem] ${t.grad}`}>{c.icon}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-bold leading-snug text-slate-900">{c.title}</span>
                   <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-slate-500">{c.text}</span>
                 </span>
                 <ArrowRight size={16} className="mt-1 shrink-0 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-slate-600" />
               </span>
-              <span className="mt-auto flex items-center gap-1.5 pt-0.5 text-[11px]">
+              <span className="mt-auto flex items-center gap-1.5 pt-0.5 text-[0.6875rem]">
                 <span className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 font-extrabold uppercase tracking-wide ${t.soft} ${t.text}`}>Type</span>
                 <code className="min-w-0 truncate rounded-md border border-slate-100 bg-slate-50 px-1.5 py-0.5 font-semibold text-slate-700" data-service-type>{c.type}</code>
                 <CornerDownLeft size={11} className="shrink-0 text-slate-300" aria-hidden="true" />

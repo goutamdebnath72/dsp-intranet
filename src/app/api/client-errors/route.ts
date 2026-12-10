@@ -6,7 +6,8 @@
 // a flood of invented errors makes at most 1,000 browser rows and cannot push a server error out.
 
 import { NextResponse } from "next/server";
-import { clientIp, createLimiter } from "@/lib/security/rateLimit";
+import { clientIp, createLimiter } from "dsp-shared/rateLimit";
+import { sameOrigin } from "dsp-shared/sameOrigin";
 import { errorLogEnabled, keepAlive, productionDeps } from "@/lib/errorLog/serverHook";
 import { reportError } from "@/lib/errorLog/report";
 
@@ -16,10 +17,6 @@ const byAddress = createLimiter({ max: 10, windowMs: 60_000 });
 const inAll = createLimiter({ max: 120, windowMs: 60_000 });
 const MAX_BODY = 8000;
 
-const sameOrigin = (origin: string | null, host: string | null): boolean => {
-  if (!origin) return true;
-  try { return !!host && new URL(origin).host === host; } catch { return false; }
-};
 const done = () => new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 
 export async function POST(request: Request) {

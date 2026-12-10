@@ -15,17 +15,17 @@ export function OmniAdminAsk({ said, onYes, onNo }: { said: "yes" | null; onYes:
         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
         <span>
           The admin pages (Employee, PAX directory, Holiday, Circular and Announcement managers, and the Contact access log) change the plant&rsquo;s data. They are for the HOD of C&amp;IT and the people the HOD has authorised.
-          <strong className="mt-1 block text-[13px]">Are you authorised to access them?</strong>
+          <strong className="mt-1 block text-[0.8125rem]">Are you authorised to access them?</strong>
         </span>
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-2 pl-6">
-        <button type="button" onClick={onYes} aria-pressed={said === "yes"} data-ask-yes className={`rounded-md border px-3 py-1 text-[11px] font-semibold shadow-sm transition ${said === "yes" ? "border-amber-600 bg-amber-600 text-white" : "border-amber-300 bg-white text-amber-900 hover:bg-amber-100"}`}>
+        <button type="button" onClick={onYes} aria-pressed={said === "yes"} data-ask-yes className={`rounded-md border px-3 py-1 text-[0.6875rem] font-semibold shadow-xs transition ${said === "yes" ? "border-amber-600 bg-amber-600 text-white" : "border-amber-300 bg-white text-amber-900 hover:bg-amber-100"}`}>
           Yes, I am authorised
         </button>
-        <button type="button" onClick={onNo} data-ask-no className="rounded-md border border-slate-300 bg-white px-3 py-1 text-[11px] font-semibold text-slate-700 shadow-sm transition hover:bg-slate-100">
+        <button type="button" onClick={onNo} data-ask-no className="rounded-md border border-slate-300 bg-white px-3 py-1 text-[0.6875rem] font-semibold text-slate-700 shadow-xs transition hover:bg-slate-100">
           No
         </button>
-        <span className="text-[11px] text-amber-900/80">Yes: you sign in, and your authority is checked. No: you go back to the ordinary search.</span>
+        <span className="text-[0.6875rem] text-amber-900/80">Yes: you sign in, and your authority is checked. No: you go back to the ordinary search.</span>
       </div>
     </div>
   );

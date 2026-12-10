@@ -38,7 +38,7 @@ export interface ToneStyle {
 export const TONES: Record<Tone, ToneStyle> = {
   sky: {
     grad: "bg-gradient-to-br from-sky-500 via-cyan-500 to-indigo-500",
-    frame: "border-sky-100/80 bg-gradient-to-br from-white via-slate-50 to-sky-50/80 shadow-[0_24px_70px_-28px_rgba(2,132,199,0.45)]",
+    frame: "border-sky-100/80 bg-gradient-to-br from-white via-slate-50 to-sky-50/80 shadow-[0_1.5rem_4.375rem_-1.75rem_rgba(2,132,199,0.45)]",
     light1: "bg-gradient-to-br from-sky-300/40 to-indigo-300/30",
     light2: "bg-gradient-to-tr from-cyan-200/40 to-sky-200/30",
     text: "text-sky-700",
@@ -50,7 +50,7 @@ export const TONES: Record<Tone, ToneStyle> = {
   },
   amber: {
     grad: "bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500",
-    frame: "border-amber-100/80 bg-gradient-to-br from-white via-slate-50 to-amber-50/80 shadow-[0_24px_70px_-28px_rgba(234,88,12,0.45)]",
+    frame: "border-amber-100/80 bg-gradient-to-br from-white via-slate-50 to-amber-50/80 shadow-[0_1.5rem_4.375rem_-1.75rem_rgba(234,88,12,0.45)]",
     light1: "bg-gradient-to-br from-amber-300/40 to-rose-300/30",
     light2: "bg-gradient-to-tr from-orange-200/40 to-amber-200/30",
     text: "text-orange-700",
@@ -62,7 +62,7 @@ export const TONES: Record<Tone, ToneStyle> = {
   },
   emerald: {
     grad: "bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-500",
-    frame: "border-emerald-100/80 bg-gradient-to-br from-white via-slate-50 to-emerald-50/80 shadow-[0_24px_70px_-28px_rgba(13,148,136,0.45)]",
+    frame: "border-emerald-100/80 bg-gradient-to-br from-white via-slate-50 to-emerald-50/80 shadow-[0_1.5rem_4.375rem_-1.75rem_rgba(13,148,136,0.45)]",
     light1: "bg-gradient-to-br from-emerald-300/40 to-cyan-300/30",
     light2: "bg-gradient-to-tr from-teal-200/40 to-emerald-200/30",
     text: "text-emerald-700",
@@ -74,7 +74,7 @@ export const TONES: Record<Tone, ToneStyle> = {
   },
   violet: {
     grad: "bg-gradient-to-br from-violet-500 via-indigo-500 to-sky-500",
-    frame: "border-violet-100/80 bg-gradient-to-br from-white via-slate-50 to-violet-50/80 shadow-[0_24px_70px_-28px_rgba(109,40,217,0.45)]",
+    frame: "border-violet-100/80 bg-gradient-to-br from-white via-slate-50 to-violet-50/80 shadow-[0_1.5rem_4.375rem_-1.75rem_rgba(109,40,217,0.45)]",
     light1: "bg-gradient-to-br from-violet-300/40 to-sky-300/30",
     light2: "bg-gradient-to-tr from-indigo-200/40 to-violet-200/30",
     text: "text-violet-700",
@@ -86,7 +86,7 @@ export const TONES: Record<Tone, ToneStyle> = {
   },
   rose: {
     grad: "bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-500",
-    frame: "border-rose-100/80 bg-gradient-to-br from-white via-slate-50 to-rose-50/80 shadow-[0_24px_70px_-28px_rgba(225,29,72,0.45)]",
+    frame: "border-rose-100/80 bg-gradient-to-br from-white via-slate-50 to-rose-50/80 shadow-[0_1.5rem_4.375rem_-1.75rem_rgba(225,29,72,0.45)]",
     light1: "bg-gradient-to-br from-rose-300/40 to-fuchsia-300/30",
     light2: "bg-gradient-to-tr from-pink-200/40 to-rose-200/30",
     text: "text-rose-700",
@@ -131,7 +131,7 @@ export interface ToolShellProps {
 /** The back button of every page that was opened from a list (the calculators' pages, the management pages): the arrow and "Back", one look everywhere. `label` says where it goes (for the screen reader and the tooltip). */
 export function BackButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} title={label} className="group flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white/80 pl-2.5 pr-3.5 text-xs font-bold text-slate-600 shadow-sm transition hover:border-slate-300 hover:bg-white hover:text-slate-900">
+    <button type="button" onClick={onClick} aria-label={label} title={label} className="group flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white/80 pl-2.5 pr-3.5 text-xs font-bold text-slate-600 shadow-xs transition hover:border-slate-300 hover:bg-white hover:text-slate-900">
       <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-0.5" />
       Back
     </button>
@@ -141,7 +141,7 @@ export function BackButton({ label, onClick }: { label: string; onClick: () => v
 /** The cross of every page that can be closed (the calculators' pages, the management page): one look everywhere. `label` says what it closes (for the screen reader). */
 export function CloseButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-500 shadow-sm transition hover:rotate-90 hover:border-slate-300 hover:text-slate-800">
+    <button type="button" onClick={onClick} aria-label={label} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-500 shadow-xs transition hover:rotate-90 hover:border-slate-300 hover:text-slate-800">
       <X size={16} />
     </button>
   );
@@ -171,7 +171,7 @@ export function ToolShell({ title, subtitle, icon, tone = "sky", instant, badge,
           {subtitle && <p className="text-xs leading-snug text-slate-500">{subtitle}</p>}
         </div>
         {instant && (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 px-2.5 py-1 text-[11px] font-bold text-amber-800 shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 px-2.5 py-1 text-[0.6875rem] font-bold text-amber-800 shadow-xs">
             <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-amber-500" /></span>
             <Zap size={11} aria-hidden="true" /> Instant
           </span>
@@ -277,7 +277,7 @@ interface ListPos {
 type SelectVariant = "kind" | "unit" | "field";
 
 const VARIANT: Record<SelectVariant, { button: string; label: string }> = {
-  kind: { button: "rounded-2xl border border-slate-200 bg-white px-4 py-2.5 shadow-sm hover:border-slate-300", label: "text-base font-bold text-slate-900" },
+  kind: { button: "rounded-2xl border border-slate-200 bg-white px-4 py-2.5 shadow-xs hover:border-slate-300", label: "text-base font-bold text-slate-900" },
   unit: { button: "rounded-b-3xl px-4 py-3", label: "text-sm font-semibold" },
   field: { button: "min-h-[3rem] rounded-2xl border border-slate-200 bg-slate-50/80 px-3.5 py-2 shadow-inner hover:border-slate-300", label: "text-sm text-slate-900" },
 };
@@ -393,7 +393,7 @@ export function ToolSelect({ value, options, onChange, ariaLabel, id, tone = "sk
     <motion.span
       animate={{ rotate: open ? 180 : 0 }}
       transition={calm ? { duration: 0 } : SPRING}
-      className={`ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-xl transition-[box-shadow,transform] group-hover:-translate-y-px ${dark ? "bg-white/15 text-white shadow-inner ring-1 ring-white/30 backdrop-blur group-hover:bg-white/25" : `${t.grad} text-white shadow-lg ${t.glow} ring-2 ring-white/80 group-hover:shadow-xl`}`}
+      className={`ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-xl transition-[box-shadow,transform] group-hover:-translate-y-px ${dark ? "bg-white/15 text-white shadow-inner ring-1 ring-white/30 backdrop-blur-sm group-hover:bg-white/25" : `${t.grad} text-white shadow-lg ${t.glow} ring-2 ring-white/80 group-hover:shadow-xl`}`}
       aria-hidden="true"
     >
       <ChevronDown size={16} strokeWidth={3.25} />
@@ -414,7 +414,7 @@ export function ToolSelect({ value, options, onChange, ariaLabel, id, tone = "sk
         data-value={value}
         onClick={() => (open ? close() : openList())}
         onKeyDown={onKey}
-        className={`group flex w-full items-start gap-2 text-left outline-none transition focus-visible:ring-4 ${dark ? "text-white hover:bg-white/10 focus-visible:ring-white/20" : `${t.ring.replace("focus:", "focus-visible:")}`} ${v.button}`}
+        className={`group flex w-full items-start gap-2 text-left outline-hidden transition focus-visible:ring-4 ${dark ? "text-white hover:bg-white/10 focus-visible:ring-white/20" : `${t.ring.replace("focus:", "focus-visible:")}`} ${v.button}`}
       >
         <Elastic className="min-w-0 flex-1">
           <motion.span key={value} initial={calm ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className={`block break-words leading-snug ${v.label} ${dark ? "text-white" : ""}`}>
@@ -439,12 +439,12 @@ export function ToolSelect({ value, options, onChange, ariaLabel, id, tone = "sk
                 exit={{ opacity: 0, scale: 0.97, transition: { duration: 0.12 } }}
                 transition={SPRING}
                 style={{ transformOrigin: `${alignRight ? "right" : "left"} ${pos.up ? "bottom" : "top"}` }}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white/95 shadow-2xl shadow-slate-900/20 ring-1 ring-black/5 backdrop-blur"
+                className="overflow-hidden rounded-2xl border border-slate-200 bg-white/95 shadow-2xl shadow-slate-900/20 ring-1 ring-black/5 backdrop-blur-sm"
               >
             {searchable && (
                 <div className="relative border-b border-slate-100 p-2">
                   <Search size={14} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-                  <input ref={search} value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={onKey} aria-label={`Search ${ariaLabel}`} placeholder="Type to search…" autoComplete="off" spellCheck={false} className={`h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-8 pr-3 text-sm text-slate-900 outline-none focus:ring-4 ${t.ring}`} />
+                  <input ref={search} value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={onKey} aria-label={`Search ${ariaLabel}`} placeholder="Type to search…" autoComplete="off" spellCheck={false} className={`h-9 w-full rounded-xl border border-slate-200 bg-slate-50 pl-8 pr-3 text-sm text-slate-900 outline-hidden focus:ring-4 ${t.ring}`} />
                 </div>
               )}
               <ul ref={list} id={listId} role="listbox" aria-label={ariaLabel} style={{ maxHeight: Math.max(96, Math.min(320, pos?.room ?? 256) - (searchable ? 56 : 0) - 8) }} className="overflow-auto p-1.5">
@@ -465,7 +465,7 @@ export function ToolSelect({ value, options, onChange, ariaLabel, id, tone = "sk
                       {/* The chosen option: I give it an accent bar down its left edge and a bold tick in the tone's colour, with no tile or circle, so it looks nothing like the arrow tile of the button above. */}
                       {selected && <span aria-hidden="true" className={`absolute bottom-1.5 left-1 top-1.5 w-1 rounded-full ${t.grad}`} />}
                       <span className="min-w-0 flex-1 break-words">{o.label}{o.hint && <span className="block text-xs font-normal text-slate-500">{o.hint}</span>}</span>
-                      {selected && <Check size={18} strokeWidth={3.5} className="mt-px shrink-0 drop-shadow-sm" aria-hidden="true" />}
+                      {selected && <Check size={18} strokeWidth={3.5} className="mt-px shrink-0 drop-shadow-xs" aria-hidden="true" />}
                     </li>
                   );
                 })}

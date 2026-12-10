@@ -84,7 +84,7 @@ export default function Nl2SqlLab() {
         onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask(question); }}
         rows={2}
         placeholder="e.g. GMs in C&IT whose name ends with nath   (Ctrl/Cmd+Enter to ask)"
-        className="w-full rounded-lg border border-slate-300 p-3 text-sm outline-none focus:border-blue-500"
+        className="w-full rounded-lg border border-slate-300 p-3 text-sm outline-hidden focus:border-blue-500"
       />
       <div className="mt-2 flex flex-wrap items-center gap-2">
         <button onClick={() => ask(question)} disabled={busy || !question.trim() || !loggedIn} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50">
@@ -104,7 +104,7 @@ export default function Nl2SqlLab() {
           <div className="font-semibold">{result.kind === "clarify" ? "I need one detail" : result.kind === "unanswerable" ? "This can’t be answered from the data" : result.kind === "out_of_scope" ? "This isn’t a question about employees" : "Something went wrong"}</div>
           <div className="mt-1">{result.message}</div>
           {result.understoodAs && <div className="mt-2 text-xs opacity-80">Understood as: {result.understoodAs}</div>}
-          {result.sql && <pre className="mt-2 overflow-x-auto rounded bg-white/70 p-2 text-xs">{result.sql}</pre>}
+          {result.sql && <pre className="mt-2 overflow-x-auto rounded-sm bg-white/70 p-2 text-xs">{result.sql}</pre>}
         </div>
       )}
 
@@ -130,8 +130,8 @@ export default function Nl2SqlLab() {
                 ) : (
                   <>
                     Is this what you meant?
-                    <button onClick={() => rate("confirm")} className="rounded border border-emerald-300 px-2 py-0.5 text-emerald-700 hover:bg-emerald-50">✓</button>
-                    <button onClick={() => rate("reject")} className="rounded border border-red-300 px-2 py-0.5 text-red-600 hover:bg-red-50">✗</button>
+                    <button onClick={() => rate("confirm")} className="rounded-sm border border-emerald-300 px-2 py-0.5 text-emerald-700 hover:bg-emerald-50">✓</button>
+                    <button onClick={() => rate("reject")} className="rounded-sm border border-red-300 px-2 py-0.5 text-red-600 hover:bg-red-50">✗</button>
                   </>
                 )}
               </div>
@@ -140,7 +140,7 @@ export default function Nl2SqlLab() {
 
           <details className="mt-3 rounded-lg border border-slate-200 p-3 text-sm">
             <summary className="cursor-pointer font-medium text-slate-700">SQL the model wrote</summary>
-            <pre className="mt-2 overflow-x-auto rounded bg-slate-900 p-3 text-xs text-slate-100">{result.sql}</pre>
+            <pre className="mt-2 overflow-x-auto rounded-sm bg-slate-900 p-3 text-xs text-slate-100">{result.sql}</pre>
           </details>
 
           <div className="mt-3 overflow-x-auto rounded-lg border border-slate-200">

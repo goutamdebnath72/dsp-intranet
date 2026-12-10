@@ -52,7 +52,7 @@ function BarEnd({ side, label }: { side: "left" | "right"; label: string }) {
   return (
     <span aria-hidden="true" className={`group/end absolute top-1/2 flex h-4 w-4 -translate-y-1/2 cursor-default items-center justify-center ${side === "left" ? "left-0 -translate-x-1/2" : "right-0 translate-x-1/2"}`}>
       <span className={`h-2.5 w-2.5 rounded-full ring-2 ring-white transition-opacity opacity-0 group-hover/bar:opacity-100 ${side === "left" ? "bg-sky-500" : "bg-amber-500"}`} />
-      <span className="pointer-events-none absolute bottom-full z-10 mb-1 whitespace-nowrap rounded-md bg-slate-800 px-1.5 py-0.5 text-[11px] font-bold text-white opacity-0 shadow transition-opacity group-hover/end:opacity-100">{label}</span>
+      <span className="pointer-events-none absolute bottom-full z-10 mb-1 whitespace-nowrap rounded-md bg-slate-800 px-1.5 py-0.5 text-[0.6875rem] font-bold text-white opacity-0 shadow-sm transition-opacity group-hover/end:opacity-100">{label}</span>
     </span>
   );
 }
@@ -89,11 +89,11 @@ export function WeatherBody({ w }: { w: Weather }) {
           const day = isDaylight(h.time, w);
           // I make each hour its own small card: a firmer border and a soft shadow lift it off the panel, and its tint tells the daytime hours (warm sky) from the night ones (indigo) at a glance.
           return (
-            <li key={h.time} data-hour-card={day ? "day" : "night"} className={`flex flex-col items-center rounded-xl border px-1 py-2 text-center shadow-sm ${day ? "border-sky-200 bg-gradient-to-b from-sky-50 to-white" : "border-indigo-200 bg-gradient-to-b from-indigo-100/70 to-white"}`} title={h.text}>
-              <span className={`text-[11px] font-bold ${day ? "text-sky-800" : "text-indigo-800"}`}>{hourLabel(h.time)}</span>
+            <li key={h.time} data-hour-card={day ? "day" : "night"} className={`flex flex-col items-center rounded-xl border px-1 py-2 text-center shadow-xs ${day ? "border-sky-200 bg-gradient-to-b from-sky-50 to-white" : "border-indigo-200 bg-gradient-to-b from-indigo-100/70 to-white"}`} title={h.text}>
+              <span className={`text-[0.6875rem] font-bold ${day ? "text-sky-800" : "text-indigo-800"}`}>{hourLabel(h.time)}</span>
               <SkyIcon code={h.code} night={!day} size={20} />
               <span className="text-sm font-bold tabular-nums text-slate-900">{deg(h.temp)}</span>
-              <span className="flex items-center gap-0.5 text-[11px] tabular-nums text-sky-700"><Droplets size={10} aria-hidden="true" />{h.rainChance}%</span>
+              <span className="flex items-center gap-0.5 text-[0.6875rem] tabular-nums text-sky-700"><Droplets size={10} aria-hidden="true" />{h.rainChance}%</span>
             </li>
           );
         })}
@@ -102,7 +102,7 @@ export function WeatherBody({ w }: { w: Weather }) {
       <h4 className="mb-1.5 mt-4 text-sm font-extrabold text-slate-800">{w.days.length} days</h4>
       {/* I use ONE grid for the header and every row, with fixed column widths. The one flexible column is the bar from each day's low to its high, drawn on the scale of the whole week, so the width of the card is used by something to read, not by gaps (on a phone the sky's name, the amount and the bar give way). This way each column is a straight line down the card: day, picture, sky, chance of rain, rain, high, low (the figures right-aligned in tabular digits). */}
       <div className="space-y-1" role="table" aria-label="The forecast for the week">
-        <div role="row" className={`${DAY_GRID} px-3 text-[11px] font-bold uppercase tracking-wide text-slate-500`}>
+        <div role="row" className={`${DAY_GRID} px-3 text-[0.6875rem] font-bold uppercase tracking-wide text-slate-500`}>
           <span role="columnheader">Day</span>
           <span role="columnheader" aria-hidden="true" />
           <span role="columnheader" className="sr-only sm:not-sr-only">Sky</span>

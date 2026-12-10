@@ -23,7 +23,7 @@ import { motion } from "framer-motion";
 import { PERF } from "@/lib/perf/switches"; // the speed changes that run are chosen in src/lib/perf/switches.js
 import { HERO_SRC } from "@/lib/perf/heroPicture";
 import { whenIdle } from "@/lib/ui/lazyLoad";
-import { getFriendlyFirstName } from "@/lib/utils/nameHelper"; // Imported my smart name helper
+import { getFriendlyFirstName } from "dsp-shared/nameHelper"; // Imported my smart name helper
 
 // --- 2. ADDED NEW LINK TYPE ---
 type Link = {
@@ -146,7 +146,7 @@ export function HomepageNew({
 
       {/* --- Hero Section --- */}
       <div
-        className="w-full md:w-[var(--content-width)] mx-auto bg-cover bg-center relative h-[455px]"
+        className="w-full md:w-[var(--content-width)] mx-auto bg-cover bg-center relative h-[28.4375rem]"
         style={{ backgroundImage: `url('${HERO_SRC}')` }}
       >
         <div className="absolute inset-0 bg-black/30" />
@@ -197,7 +197,7 @@ export function HomepageNew({
               </div>
               {/* Col 2: Video */}
               <div className="w-[41.66%] relative">
-                <div className="absolute inset-0 top-[-20px] bottom-[-20px] rounded-b-none overflow-hidden shadow-lg">
+                <div className="absolute inset-0 top-[-1.25rem] bottom-[-1.25rem] rounded-b-none overflow-hidden shadow-lg">
                   <video
                     ref={videoRef}
                     src={videoReady ? "/Steel_Plant_Video.mp4" : undefined}
@@ -235,20 +235,20 @@ export function HomepageNew({
               </div>
               {/* Col 3: News Items */}
               <div className="w-[33.33%] relative">
-                <div className="absolute inset-0 top-[-25px] bottom-[-20px] flex flex-col justify-between">
+                <div className="absolute inset-0 top-[-1.5625rem] bottom-[-1.25rem] flex flex-col justify-between">
                   <div className="flex flex-col space-y-1.5 h-full">
                     {newsItems.map((item) => (
                       <a
                         key={item.id}
                         href="#"
-                        className="flex items-center gap-4 p-2 rounded-lg hover:bg-white/50 transition-colors group h-[90px]"
+                        className="flex items-center gap-4 p-2 rounded-lg hover:bg-white/50 transition-colors group h-[5.625rem]"
                       >
                         {PERF.localNewsThumbs ? (
                           // I draw this here and do not fetch it from placehold.co (an outside site: with no internet out of the plant the request hangs)
                           <div
                             role="img"
                             aria-label={item.title}
-                            className="rounded-md w-20 h-20 flex-shrink-0 flex items-center justify-center text-[13px] font-bold tracking-wide"
+                            className="rounded-md w-20 h-20 shrink-0 flex items-center justify-center text-[0.8125rem] font-bold tracking-wide"
                             style={{ backgroundColor: item.tile.bg, color: item.tile.fg }}
                           >
                             {item.tile.label}
@@ -259,7 +259,7 @@ export function HomepageNew({
                             alt={item.title}
                             width={80}
                             height={80}
-                            className="rounded-md w-20 h-20 object-cover flex-shrink-0"
+                            className="rounded-md w-20 h-20 object-cover shrink-0"
                             unoptimized
                           />
                         )}
@@ -275,7 +275,7 @@ export function HomepageNew({
                     ))}
                   </div>
                   <div className="text-right absolute -bottom-10 right-0">
-                    <button className="text-base font-semibold text-neutral-700 bg-neutral-200/80 hover:bg-neutral-300 py-1.5 px-3 rounded-md transition-colors flex items-center gap-1 ml-auto">
+                    <button className="text-base font-semibold text-neutral-700 hover:bg-neutral-300 py-1.5 px-3 rounded-md transition-colors flex items-center gap-1 ml-auto">
                       <span>View More</span> <ArrowRight size={16} />
                     </button>
                   </div>
@@ -308,22 +308,22 @@ export function HomepageNew({
 
       {/* --- SECTION 3: 3-Column Layout Wrapper --- */}
       <div className="w-full md:w-[var(--content-width)] mx-auto bg-white rounded-lg py-4 sm:py-6 lg:py-8 mb-8">
-        <div className="flex flex-col h-[460px] px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col h-[28.75rem] px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 flex-1 min-h-0">
             <div className="flex flex-col min-h-0">
-              <h2 className="text-lg font-semibold font-heading text-neutral-800 mb-4 flex-shrink-0">
+              <h2 className="text-lg font-semibold font-heading text-neutral-800 mb-4 shrink-0">
                 Top Resources
               </h2>
               <TopResources />
             </div>
             <div className="flex flex-col min-h-0">
-              <h2 className="text-lg font-semibold font-heading text-neutral-800 mb-4 flex-shrink-0">
+              <h2 className="text-lg font-semibold font-heading text-neutral-800 mb-4 shrink-0">
                 Announcements & Happenings
               </h2>
               <AnnouncementsFeed />
             </div>
             <div className="flex flex-col min-h-0">
-              <h2 className="text-lg font-semibold font-heading text-neutral-800 mb-4 flex-shrink-0">
+              <h2 className="text-lg font-semibold font-heading text-neutral-800 mb-4 shrink-0">
                 People & Events
               </h2>
               <PeopleAndEvents />

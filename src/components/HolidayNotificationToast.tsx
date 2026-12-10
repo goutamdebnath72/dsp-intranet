@@ -243,7 +243,7 @@ export function HolidayNotificationToast() {
               {state.upcoming.map((h) => (
                 <li key={`${h.date}-${h.name}`} className="flex justify-between text-xs text-neutral-700">
                   <span className="truncate pr-2">{h.name}</span>
-                  <span className="flex-shrink-0 font-medium text-neutral-500">
+                  <span className="shrink-0 font-medium text-neutral-500">
                     {formatDate(h.date)}
                   </span>
                 </li>
@@ -253,7 +253,7 @@ export function HolidayNotificationToast() {
               <button
                 disabled={busy}
                 onClick={() => toggleSuppress(!state.suppressAfterFirstView)}
-                className="flex items-center gap-1 text-[11px] text-neutral-500 hover:text-neutral-700 disabled:opacity-50"
+                className="flex items-center gap-1 text-[0.6875rem] text-neutral-500 hover:text-neutral-700 disabled:opacity-50"
                 title={
                   state.suppressAfterFirstView
                     ? "Currently: only shown once. Click to show every login."
@@ -266,7 +266,7 @@ export function HolidayNotificationToast() {
               <button
                 disabled={busy}
                 onClick={unsubscribe}
-                className="text-[11px] font-medium text-red-500 hover:text-red-700 disabled:opacity-50"
+                className="text-[0.6875rem] font-medium text-red-500 hover:text-red-700 disabled:opacity-50"
               >
                 Unsubscribe
               </button>

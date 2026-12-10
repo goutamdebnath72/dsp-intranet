@@ -5,7 +5,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { DateTime } from "luxon";
-import { IST, nowIso, toDateTime, toIsoInstant } from "./dates";
+import { IST, nowIso, toDateTime, toIsoInstant } from "dsp-shared/dates";
 import { formatCell } from "./nl2sql/display";
 import { isSunday, parsePrintedDate } from "./ingestion/schedule/dates";
 

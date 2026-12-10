@@ -226,8 +226,8 @@ function TableView({ table, onAsk }: { table: HospitalTable; onAsk?: (question: 
   return (
     <div
       className={`omni-noscale overflow-x-auto ${
-        isLargeTable ? "max-h-[500px] overflow-y-auto " : ""
-      }rounded-2xl border border-slate-200/90 bg-white shadow-sm ring-1 ring-slate-900/5`}
+        isLargeTable ? "max-h-[31.25rem] overflow-y-auto " : ""
+      }rounded-2xl border border-slate-200/90 bg-white shadow-xs ring-1 ring-slate-900/5`}
     >
       <table className="w-full table-fixed text-left text-sm sm:text-base border-collapse">
         <thead className="sticky top-0 z-20 border-b border-slate-200 bg-slate-100 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-700 shadow-2xs">
@@ -236,7 +236,7 @@ function TableView({ table, onAsk }: { table: HospitalTable; onAsk?: (question: 
               <th
                 key={i}
                 scope="col"
-                className={`whitespace-nowrap px-4 py-3 sm:px-4.5 sm:py-3.5 font-extrabold text-slate-700 tracking-wider text-xs sm:text-sm ${columnWidthClass(c, table.columns.length)}`}
+                className={`whitespace-nowrap px-4 py-3 sm:py-3.5 font-extrabold text-slate-700 tracking-wider text-xs sm:text-sm ${columnWidthClass(c, table.columns.length)}`}
               >
                 <div className="flex items-center gap-1.5">
                   <ColumnHeaderIcon column={c} />
@@ -255,13 +255,13 @@ function TableView({ table, onAsk }: { table: HospitalTable; onAsk?: (question: 
               {row.map((cell, ci) => (
                 <td
                   key={ci}
-                  className={`px-4 py-3 sm:px-4.5 sm:py-3.5 align-middle ${
-                    keepOnOneLine(cell, ci) ? "whitespace-nowrap " : ""
-                  }`}
+                  className={`px-4 py-3 sm:py-3.5 align-middle ${
+ keepOnOneLine(cell, ci) ? "whitespace-nowrap ": ""
+ }`}
                 >
                   {ci === 0 && onAsk && table.asks?.[ri] ? (
                     // A department of the list: I make pressing its name ask for its own OPD
-                    <button type="button" data-table-ask={table.asks[ri]} title={`Show the OPD of ${cell}`} onClick={() => onAsk(table.asks![ri] as string)} className="rounded-full text-left transition hover:ring-2 hover:ring-blue-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400">
+                    <button type="button" data-table-ask={table.asks[ri]} title={`Show the OPD of ${cell}`} onClick={() => onAsk(table.asks![ri] as string)} className="rounded-full text-left transition hover:ring-2 hover:ring-blue-300 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-blue-400">
                       {renderCell(cell, table.columns[ci], ci)}
                     </button>
                   ) : (
@@ -320,7 +320,7 @@ export function HospitalAnswerCard({ answer, onAsk }: { answer: HospitalAnswer; 
       <div className="flex flex-wrap items-center gap-2">
         <p className={answer.headline ? "text-xs font-semibold text-neutral-500" : "text-sm font-semibold text-neutral-800"} data-title="true">{answer.title}</p>
         {answer.badge && (
-          <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${BADGE[answer.badge.tone]}`} data-badge={answer.badge.tone}>
+          <span className={`rounded-full px-2 py-0.5 text-[0.6875rem] font-bold ${BADGE[answer.badge.tone]}`} data-badge={answer.badge.tone}>
             {answer.badge.text}
           </span>
         )}
@@ -336,7 +336,7 @@ export function HospitalAnswerCard({ answer, onAsk }: { answer: HospitalAnswer; 
             className="flex items-center gap-3 rounded-2xl border border-blue-200/80 bg-slate-100 bg-gradient-to-r from-blue-50/90 via-indigo-50/50 to-slate-100 p-3.5 shadow-xs"
             data-tone="info"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-sm">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-xs">
               <Stethoscope className="h-5 w-5" />
             </div>
             <p className="text-sm sm:text-base font-semibold text-slate-800 flex-1">
@@ -354,7 +354,7 @@ export function HospitalAnswerCard({ answer, onAsk }: { answer: HospitalAnswer; 
       ) : null}
       {answer.highlight && (
         <div className="flex items-start gap-2 rounded-md border border-emerald-300 bg-emerald-50 px-2.5 py-2 text-sm font-semibold text-emerald-900" data-highlight="true">
-          <CalendarCheck size={18} className="mt-0.5 flex-shrink-0" />
+          <CalendarCheck size={18} className="mt-0.5 shrink-0" />
           <span>{answer.highlight}</span>
         </div>
       )}
@@ -383,7 +383,7 @@ export function HospitalAnswerCard({ answer, onAsk }: { answer: HospitalAnswer; 
       ))}
       {suggestion.length > 0 && (
         <div className="flex items-start gap-2 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-2 text-sm text-blue-900" data-suggestion="true">
-          <Ambulance size={16} className="mt-0.5 flex-shrink-0" />
+          <Ambulance size={16} className="mt-0.5 shrink-0" />
           {suggestion.length === 1 ? (
             <span>{suggestion[0]}</span>
           ) : (
@@ -404,7 +404,7 @@ export function HospitalAnswerCard({ answer, onAsk }: { answer: HospitalAnswer; 
       )}
       {answer.prompt && (
         <div className="flex items-start gap-2 rounded-md border border-blue-300 bg-white px-2.5 py-2 text-sm font-semibold text-blue-900" data-prompt="true">
-          <HelpCircle size={18} className="mt-0.5 flex-shrink-0" />
+          <HelpCircle size={18} className="mt-0.5 shrink-0" />
           <span>{answer.prompt}</span>
         </div>
       )}

@@ -12,6 +12,7 @@ import { ADMIN_CHOICE, DOMAINS, EDS_CHOICE, PEOPLE_FACETS, domainById, facetById
 import { AUTO_SELECTION, finderReady } from "@/records/scope";
 import type { DomainId, ScopeId, Selection } from "@/records/types";
 import { ToolSelect, type SelectOption } from "@/components/tools/toolKit";
+import { citName } from "dsp-shared/citName";
 
 const ICONS: Record<ScopeId, LucideIcon> = { auto: Sparkles, people: Users, pax: Phone, hospital: Stethoscope, holidays: CalendarDays, degrees: GraduationCap, documents: FileText, eds: Layers, admin: ShieldCheck };
 
@@ -46,9 +47,9 @@ export interface RecordsScopeBarProps {
 }
 
 const chip = (on: boolean, hinted: boolean) =>
-  `inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+  `inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition focus:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-400 ${
     on
-      ? "border-sky-600 bg-gradient-to-b from-sky-600 to-sky-700 text-white shadow-sm"
+      ? "border-sky-600 bg-gradient-to-b from-sky-600 to-sky-700 text-white shadow-xs"
       : hinted
         ? "border-dashed border-sky-400 bg-sky-50 text-sky-800 hover:bg-sky-100"
         : "border-neutral-200 bg-white text-neutral-600 hover:border-neutral-300 hover:bg-neutral-50"
@@ -59,7 +60,7 @@ export function RecordsScopeBar({ selection, onChange, suggestion, onExample, on
   const domain = domainById(scope);
   const finder = scope === "people" && facet === "roster";
   const { data: lists, error: listsError } = useSWR<Options>(finder ? "/api/records/options" : null, fetchOptions, { revalidateOnFocus: false });
-  const deptOptions = useMemo<SelectOption[]>(() => [{ id: "", label: "Any department" }, ...(lists?.departments ?? []).map((d) => ({ id: String(d.id), label: d.name }))], [lists]);
+  const deptOptions = useMemo<SelectOption[]>(() => [{ id: "", label: "Any department" }, ...(lists?.departments ?? []).map((d) => ({ id: String(d.id), label: citName(d.name) }))], [lists]);
   const gradeOptions = useMemo<SelectOption[]>(() => [{ id: "", label: "Any designation" }, ...(lists?.designations ?? []).map((d) => ({ id: String(d.id), label: d.name }))], [lists]);
   const choose = (s: ScopeId) => onChange({ ...AUTO_SELECTION, scope: s, facet: "find" });
   const facetInfo = facetById(facet);
@@ -71,11 +72,11 @@ export function RecordsScopeBar({ selection, onChange, suggestion, onExample, on
   const label = (id: string, opts: SelectOption[]) => opts.find((o) => o.id === id && o.id !== "")?.label ?? null;
 
   return (
-    <div data-records-bar className="border-b border-neutral-200 bg-gradient-to-b from-white to-neutral-50/60 px-4 pb-2.5 pt-2">
+    <div data-records-bar className="border-b border-neutral-200 bg-gradient-to-b from-white px-4 pb-2.5 pt-2">
       {/* Both rows in one grid: I make the column of labels as wide as the widest label ("More tools"), so no label wraps and the two rows of chips start at the same place (on a phone the labels are left out and the rows stack). */}
       <div className="grid grid-cols-1 gap-y-1.5 sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-x-3">
       <div className="contents">
-        <span className="hidden self-start whitespace-nowrap pt-[0.6em] text-[11px] font-bold uppercase tracking-wider text-neutral-400 sm:inline">Search in</span>
+        <span className="hidden self-start whitespace-nowrap pt-[0.6em] text-[0.6875rem] font-bold uppercase tracking-wider text-neutral-400 sm:inline">Search in</span>
         <div role="radiogroup" aria-label="Search in" title="From the search box, the left and right arrow keys change this choice" className="flex min-w-0 flex-wrap gap-1.5 py-0.5">
           {[{ id: "auto" as ScopeId, label: "Everything" }, ...DOMAINS.map((d) => ({ id: d.id as ScopeId, label: d.label }))].map((c) => {
             const Icon = ICONS[c.id];
@@ -94,7 +95,7 @@ export function RecordsScopeBar({ selection, onChange, suggestion, onExample, on
 
       {/* More tools: I put the choices that are not records on their own row: the Utility Services (opens its page), Executive Deep Search (a different kind of answer, for executives) and Admin (the management pages, for those authorised). */}
       <div data-records-more className="contents">
-        <span className="hidden self-start whitespace-nowrap pt-[0.6em] text-[11px] font-bold uppercase tracking-wider text-neutral-400 sm:inline">More tools</span>
+        <span className="hidden self-start whitespace-nowrap pt-[0.6em] text-[0.6875rem] font-bold uppercase tracking-wider text-neutral-400 sm:inline">More tools</span>
         <div role="radiogroup" aria-label="More tools" className="flex min-w-0 flex-wrap gap-1.5 py-0.5">
           <button type="button" role="radio" aria-checked={utilitiesOpen} data-records-utility onClick={onUtilities} className={chip(utilitiesOpen, false).replace("from-sky-600 to-sky-700", "from-emerald-600 to-emerald-700").replace("border-sky-600", "border-emerald-600")}>
             <Wrench size={13} aria-hidden="true" />
@@ -142,14 +143,14 @@ export function RecordsScopeBar({ selection, onChange, suggestion, onExample, on
             onKeyDown={(e) => { if (e.key === "Enter" && finderReady(selection)) { e.preventDefault(); onRunFinder({ deptName: label(selection.dept, deptOptions), gradeName: label(selection.grade, gradeOptions) }); } }}
             placeholder="Optional: part of a name"
             aria-label="Part of a name (optional)"
-            className="h-11 rounded-2xl border border-slate-200 bg-slate-50/80 px-3.5 text-sm text-slate-900 shadow-inner outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:bg-white"
+            className="h-11 rounded-2xl border border-slate-200 bg-slate-50/80 px-3.5 text-sm text-slate-900 shadow-inner outline-hidden transition placeholder:text-slate-400 focus:border-emerald-400 focus:bg-white"
           />
           <button
             type="button"
             data-records-run
             disabled={!finderReady(selection)}
             onClick={() => onRunFinder({ deptName: label(selection.dept, deptOptions), gradeName: label(selection.grade, gradeOptions) })}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-emerald-600 to-emerald-700 px-4 text-sm font-semibold text-white shadow-sm transition hover:from-emerald-500 hover:to-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-2xl bg-gradient-to-b from-emerald-600 to-emerald-700 px-4 text-sm font-semibold text-white shadow-xs transition hover:from-emerald-500 hover:to-emerald-700 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emerald-400 disabled:cursor-not-allowed disabled:opacity-45"
           >
             <ListFilter size={15} aria-hidden="true" /> List the people
           </button>
@@ -160,9 +161,9 @@ export function RecordsScopeBar({ selection, onChange, suggestion, onExample, on
 
       {!finder && scope !== "auto" && examples.length > 0 && (
         <div data-records-examples className="mt-2 flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Try</span>
+          <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-neutral-400">Try</span>
           {examples.map((e) => (
-            <button key={e} type="button" onClick={() => onExample(e)} className="rounded-full border border-neutral-200 bg-white px-2.5 py-1 text-xs text-neutral-700 transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
+            <button key={e} type="button" onClick={() => onExample(e)} className="rounded-full border border-neutral-200 bg-white px-2.5 py-1 text-xs text-neutral-700 transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-400">
               {e}
             </button>
           ))}

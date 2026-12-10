@@ -27,19 +27,14 @@
 .omni-scale .text-3xl { font-size: calc(1.875rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); line-height: calc(2.25rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
 .omni-scale .text-4xl { font-size: calc(2.25rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); line-height: calc(2.5rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
 
-.omni-scale .text-\[9px\] { font-size: calc(9px * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
-.omni-scale .text-\[10px\] { font-size: calc(10px * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
-.omni-scale .text-\[11px\] { font-size: calc(11px * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
-.omni-scale .text-\[13px\] { font-size: calc(13px * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
-.omni-scale .text-\[15px\] { font-size: calc(15px * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
-.omni-scale .text-\[17px\] { font-size: calc(17px * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
-.omni-scale .text-\[28px\] { font-size: calc(28px * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
-
-/* sizes written in rem (the Kolkata tab, the VIN reader, the railway tabs: a size that follows the reader's text size and the modal's width alike) */
+/* the sizes written as text-[...rem]: every size of the modal's components is rem, so it follows the reader's text size, the page's scale and the modal's width alike */
 .omni-scale .text-\[0\.5625rem\] { font-size: calc(0.5625rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
 .omni-scale .text-\[0\.625rem\] { font-size: calc(0.625rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
 .omni-scale .text-\[0\.6875rem\] { font-size: calc(0.6875rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
 .omni-scale .text-\[0\.8125rem\] { font-size: calc(0.8125rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
+.omni-scale .text-\[0\.9375rem\] { font-size: calc(0.9375rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
+.omni-scale .text-\[1\.0625rem\] { font-size: calc(1.0625rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
+.omni-scale .text-\[1\.75rem\] { font-size: calc(1.75rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
 .omni-scale .text-\[0\.83rem\] { font-size: calc(0.83rem * var(--omni-k, 1) - var(--omni-shrink, 1pt)); }
 
 /* a leading class wins over the line height of a size class (as in Tailwind); these are unitless, so they follow the new font size by themselves */

@@ -23,7 +23,7 @@ import {
   UploadCloud,
   Users,
 } from "lucide-react";
-import { IST } from "@/lib/dates";
+import { IST } from "dsp-shared/dates";
 import type {
   HolidayAdminOpen,
   HolidayAuditView,
@@ -34,9 +34,9 @@ import { NONEXEC_ROW, NonExecutiveChip } from "./facility/NonExecutive";
 
 const GRAD = "bg-gradient-to-br from-amber-500 via-orange-500 to-emerald-500";
 export const FIELD =
-  "h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-4 text-sm text-slate-900 shadow-inner outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-amber-400 focus:bg-white focus:ring-4 focus:ring-amber-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400";
+  "h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-4 text-sm text-slate-900 shadow-inner outline-hidden transition placeholder:text-slate-400 hover:border-slate-300 focus:border-amber-400 focus:bg-white focus:ring-4 focus:ring-amber-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400";
 export const SELECT =
-  "h-12 w-full appearance-none rounded-2xl border border-slate-200 bg-white/95 pl-4 pr-11 text-sm font-bold text-slate-900 shadow-sm outline-none transition hover:border-amber-300 focus:border-amber-400 focus:bg-white focus:ring-4 focus:ring-amber-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400";
+  "h-12 w-full appearance-none rounded-2xl border border-slate-200 bg-white/95 pl-4 pr-11 text-sm font-bold text-slate-900 shadow-xs outline-hidden transition hover:border-amber-300 focus:border-amber-400 focus:bg-white focus:ring-4 focus:ring-amber-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400";
 
 export function YearSelect({
   id,
@@ -78,16 +78,16 @@ export function YearSelect({
 export const PRIMARY =
   "inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-600 via-orange-600 to-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-orange-500/30 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-slate-300 disabled:via-slate-300 disabled:to-slate-300 disabled:shadow-none";
 export const SECONDARY =
-  "inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-amber-300 hover:bg-amber-50/60 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:border-amber-300 hover:bg-amber-50/60 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
 export const DANGER =
   "inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-500/30 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-slate-300 disabled:to-slate-300 disabled:shadow-none";
 export const CONFIRM_INPUT =
-  "h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-4 text-sm text-slate-900 shadow-inner outline-none transition focus:border-rose-400 focus:ring-4 focus:ring-rose-100";
+  "h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-4 text-sm text-slate-900 shadow-inner outline-hidden transition focus:border-rose-400 focus:ring-4 focus:ring-rose-100";
 
 export function HolidayShell({ children }: { children: React.ReactNode }) {
   return (
     <div
-      className="relative isolate overflow-clip rounded-3xl border border-amber-100/80 bg-gradient-to-br from-white via-slate-50 to-amber-50/60 p-4 shadow-[0_24px_70px_-28px_rgba(245,158,11,0.35)] sm:p-5"
+      className="relative isolate overflow-clip rounded-3xl border border-amber-100/80 bg-gradient-to-br from-white via-slate-50 to-amber-50/60 p-4 shadow-[0_1.5rem_4.375rem_-1.75rem_rgba(245,158,11,0.35)] sm:p-5"
       data-holiday-admin="true"
     >
       <span
@@ -125,7 +125,7 @@ export function HolidayAdminHeader({
         </p>
       ) : null}
       <span
-        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-white shadow-sm ${
+        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold text-white shadow-xs ${
           hod ? "bg-gradient-to-r from-amber-500 to-orange-500" : "bg-gradient-to-r from-emerald-500 to-teal-500"
         }`}
         data-role={authority}
@@ -157,7 +157,7 @@ export function HolidayTabs<T extends string>({
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => onTab(t.id)}
-            className={`relative -mb-px inline-flex items-center gap-2 rounded-t-xl border-b-[3px] px-4 py-3 text-sm font-semibold transition ${
+            className={`relative -mb-px inline-flex items-center gap-2 rounded-t-xl border-b-[0.1875rem] px-4 py-3 text-sm font-semibold transition ${
               tab === t.id
                 ? "border-amber-500 bg-gradient-to-t from-amber-50/90 to-transparent text-amber-800"
                 : "border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800"
@@ -183,7 +183,7 @@ export function Notice({
   return (
     <div
       role={tone === "error" ? "alert" : "status"}
-      className={`flex items-start gap-3 rounded-2xl px-4 py-3 text-sm font-medium shadow-sm ring-1 ${
+      className={`flex items-start gap-3 rounded-2xl px-4 py-3 text-sm font-medium shadow-xs ring-1 ${
         ok
           ? "bg-emerald-50 text-emerald-900 ring-emerald-200"
           : warn
@@ -240,7 +240,7 @@ export function StaleCard({
   onRefresh: () => void;
 }) {
   return (
-    <div className="rounded-2xl border border-amber-300 bg-amber-50/90 p-4 shadow-sm ring-1 ring-amber-200">
+    <div className="rounded-2xl border border-amber-300 bg-amber-50/90 p-4 shadow-xs ring-1 ring-amber-200">
       <div className="flex items-start gap-3">
         <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
         <div className="space-y-1">
@@ -280,7 +280,7 @@ export function PersonRow({
   below?: React.ReactNode;
 }) {
   return (
-    <li className={`flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm transition hover:border-slate-300 ${nonExecutive ? NONEXEC_ROW : ""}`}>
+    <li className={`flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs transition hover:border-slate-300 ${nonExecutive ? NONEXEC_ROW : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           <p className="text-sm font-bold text-slate-900">{name}</p>
@@ -304,7 +304,7 @@ export function ConfirmCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-4 shadow-sm ring-1 ring-rose-200">
+    <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-4 shadow-xs ring-1 ring-rose-200">
       <div className="flex items-start gap-3">
         {icon}
         <div className="space-y-2 flex-1">
@@ -326,7 +326,7 @@ export function HistoryList({ history }: { history: HolidayAuditView[] }) {
       {history.map((h, idx) => (
         <li
           key={`${h.at}-${idx}`}
-          className="rounded-2xl border border-slate-200 bg-white p-3.5 text-xs shadow-sm"
+          className="rounded-2xl border border-slate-200 bg-white p-3.5 text-xs shadow-xs"
         >
           <div className="flex flex-wrap items-center justify-between gap-1">
             <span className="font-bold text-slate-800">

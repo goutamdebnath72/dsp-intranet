@@ -6,7 +6,7 @@
 import type { DataSource } from "typeorm";
 import { getSessionTicket } from "@/lib/apiAuth";
 import type { QueryFn } from "../store";
-import { rowsOf } from "./rows";
+import { rowsOf } from "dsp-shared/queryRows";
 import { authorityOf, type Actor, type Authority, type PaxDb } from "./store";
 
 export const typeormPaxDb = (ds: DataSource): PaxDb => ({

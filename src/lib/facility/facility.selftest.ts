@@ -22,7 +22,7 @@ const DB = "facility_kit_selftest";
 async function main() {
   const auth = await import("./authority");
   const audit = await import("./audit");
-  const iso = (await import("@/lib/dates")).toIsoInstant;
+  const iso = (await import("dsp-shared/dates")).toIsoInstant;
   const reg = await import("./registry");
   const a = new Pool({ connectionString: adminUrl, max: 1 });
   await a.query(`DROP DATABASE IF EXISTS ${DB} WITH (FORCE)`);

@@ -17,12 +17,12 @@ export function Pills<T extends string>({ tabs, value, onChange, label, id, grad
     (e.currentTarget.parentElement?.children[to] as HTMLElement | undefined)?.focus();
   };
   return (
-    <div role="tablist" aria-label={label} className="relative inline-flex max-w-full flex-wrap gap-0.5 rounded-2xl border border-slate-200 bg-white/80 p-1 shadow-sm">
+    <div role="tablist" aria-label={label} className="relative inline-flex max-w-full flex-wrap gap-0.5 rounded-2xl border border-slate-200 bg-white/80 p-1 shadow-xs">
       {tabs.map((t, i) => (
         <button key={t.id} type="button" role="tab" aria-selected={value === t.id} tabIndex={value === t.id ? 0 : -1} onKeyDown={(e) => move(e, i)} onClick={() => onChange(t.id)}
           className={`relative rounded-xl px-3.5 py-1.5 text-sm font-bold transition-colors ${value === t.id ? "text-white" : "text-slate-600 hover:text-slate-900"}`}>
           {value === t.id && <motion.span layoutId={`pill-${id}`} transition={calm ? { duration: 0 } : { type: "spring", stiffness: 320, damping: 28 }} className={`absolute inset-0 rounded-xl bg-gradient-to-r shadow-md ${gradient}`} />}
-          <span className="relative inline-flex items-center gap-1.5">{t.swatch && <span aria-hidden="true" data-swatch={t.swatch} className="h-3 w-3 rounded-[3px] ring-1 ring-white/70" style={{ background: t.swatch }} />}{t.text}</span>
+          <span className="relative inline-flex items-center gap-1.5">{t.swatch && <span aria-hidden="true" data-swatch={t.swatch} className="h-3 w-3 rounded-[0.1875rem] ring-1 ring-white/70" style={{ background: t.swatch }} />}{t.text}</span>
         </button>
       ))}
     </div>

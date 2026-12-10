@@ -20,7 +20,7 @@ export function LogoModal({ isOpen, onClose }: LogoModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3, ease: "easeInOut" }}
-          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] flex items-center justify-center p-4"
+          className="fixed inset-0 bg-black/80 backdrop-blur-xs z-[60] flex items-center justify-center p-4"
           onClick={onClose} // I close the modal when the background is clicked
           role="dialog"
           aria-modal="true"

@@ -32,14 +32,14 @@ export function LoanTable({ res, initialView = "year" }: { res: PfLoanResult; in
     : res.schedule.map((r) => [String(r.month), rupees(r.principal + r.interest), rupees(r.principal), rupees(r.interest), rupees(r.closing)]);
   return (
     <div data-loan-table={view} className="mt-3">
-      <div role="group" aria-label="View of the repayment table" className="mb-2 inline-flex rounded-full border border-slate-200 bg-white/80 p-0.5 shadow-sm">
+      <div role="group" aria-label="View of the repayment table" className="mb-2 inline-flex rounded-full border border-slate-200 bg-white/80 p-0.5 shadow-xs">
         {VIEWS.map((v) => (
-          <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => setView(v.id)} className={`rounded-full px-3.5 py-1 text-xs font-bold transition-colors ${view === v.id ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow" : "text-slate-600 hover:text-slate-900"}`}>{v.label}</button>
+          <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => setView(v.id)} className={`rounded-full px-3.5 py-1 text-xs font-bold transition-colors ${view === v.id ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>{v.label}</button>
         ))}
       </div>
-      <div className={`overflow-auto rounded-2xl border border-slate-200 bg-white shadow-sm ${view === "month" ? "max-h-80" : ""}`}>
-        <table className="w-full text-left text-[13px]">
-          <thead className="sticky top-0 bg-slate-100 text-[11px] uppercase tracking-wide text-slate-600">
+      <div className={`overflow-auto rounded-2xl border border-slate-200 bg-white shadow-xs ${view === "month" ? "max-h-80" : ""}`}>
+        <table className="w-full text-left text-[0.8125rem]">
+          <thead className="sticky top-0 bg-slate-100 text-[0.6875rem] uppercase tracking-wide text-slate-600">
             <tr>{head.map((h) => <th key={h} className="px-2.5 py-1.5 font-semibold">{h}</th>)}</tr>
           </thead>
           <tbody>
@@ -73,7 +73,7 @@ export function PfLoanForm({ today }: { today?: YMD }) {
   const ready = amount.trim() !== "" && period.trim() !== "" && retire.trim() !== "";
   return (
     <div data-pf-loan>
-      <p className="mb-3 text-[13px] leading-relaxed text-slate-600">
+      <p className="mb-3 text-[0.8125rem] leading-relaxed text-slate-600">
         For the <strong>refundable</strong> PF loan of DSP. Its interest is always <strong>1% more than the interest your PF deposit earns</strong>, the period is <strong>at most 10 years</strong> and not beyond your service left, and the interest is worked on the balance still owed, month by month.
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -87,11 +87,11 @@ export function PfLoanForm({ today }: { today?: YMD }) {
           </div>
         </Field>
       </div>
-      <div data-pf-loan-rate className="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-[13px] text-emerald-900">
+      <div data-pf-loan-rate className="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-[0.8125rem] text-emerald-900">
         {loanPct === null ? "Enter the deposit interest to see the loan's interest." : <>Interest on the loan: <strong>{loanPct}% a year</strong> = the deposit&apos;s {dep}% + 1%.</>}
       </div>
       <div className="mt-4">
-        {!ready ? <p className="text-[13px] text-slate-500">Enter the loan amount, your retirement date and the period to see the monthly instalment.</p>
+        {!ready ? <p className="text-[0.8125rem] text-slate-500">Enter the loan amount, your retirement date and the period to see the monthly instalment.</p>
           : retire.trim() !== "" && !rd ? <Problem text="Type the retirement date as day/month/year, for example 30/03/2032." />
           : isProblem(res) ? <Problem text={res.error} /> : (
             <div className="space-y-3">

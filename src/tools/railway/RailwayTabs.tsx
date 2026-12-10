@@ -41,7 +41,7 @@ export function RailwayTabs({ start = "dgr", startStation = "HWH" }: { start?: R
           const on = tab === t.id;
           return (
             <button key={t.id} type="button" role="tab" id={`railway-tab-${t.id}`} aria-selected={on} aria-controls={`railway-panel-${t.id}`} tabIndex={on ? 0 : -1} onClick={() => go(t.id)} onKeyDown={onKey} className={`relative flex-auto whitespace-nowrap rounded-full px-3 py-1.5 text-center text-xs font-bold transition sm:text-[0.83rem] ${on ? "text-slate-900" : "text-slate-500 hover:text-slate-800"}`}>
-              {on && <motion.span layoutId="railway-tab-pill" aria-hidden="true" className="absolute inset-0 rounded-full bg-white shadow ring-1 ring-slate-200" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
+              {on && <motion.span layoutId="railway-tab-pill" aria-hidden="true" className="absolute inset-0 rounded-full bg-white shadow-sm ring-1 ring-slate-200" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
               <span className="relative">{t.label}</span>
             </button>
           );

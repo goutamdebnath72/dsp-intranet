@@ -75,7 +75,7 @@ export function ColumnChart({ bars, from, format, valueFormat, color, negativeCo
   return (
     <div className="min-w-0 max-w-full">
       <div className="flex gap-2">
-        <div className="relative h-56 w-11 shrink-0 text-right text-[11px] font-semibold tabular-nums text-slate-500" aria-hidden="true">
+        <div className="relative h-56 w-11 shrink-0 text-right text-[0.6875rem] font-semibold tabular-nums text-slate-500" aria-hidden="true">
           {sc.ticks.map((t) => <span key={t} className="absolute right-0 -translate-y-1/2 whitespace-nowrap" style={{ top: `${pct(t)}%` }}>{format(t)}</span>)}
         </div>
         <div ref={box} className="relative h-56 min-w-0 flex-1 touch-none select-none rounded-xl border border-slate-200 bg-white/80" onPointerMove={(e) => setHover(at(e))} onPointerLeave={() => setHover(null)} role="img" aria-label={ariaLabel} data-column-chart>
@@ -89,7 +89,7 @@ export function ColumnChart({ bars, from, format, valueFormat, color, negativeCo
             return (
               <React.Fragment key={i}>
                 <motion.span
-                  className={`pointer-events-none absolute rounded-t-[3px] ${up ? "" : "rounded-b-[3px] rounded-t-none"}`}
+                  className={`pointer-events-none absolute rounded-t-[0.1875rem] ${up ? "" : "rounded-b-[0.1875rem] rounded-t-none"}`}
                   style={{ left: `${((i + 0.14) / n) * 100}%`, width: `${(0.72 / n) * 100}%`, top: `${top}%`, height: `${height}%`, background: up ? color : negativeColor, opacity: h === null || h === i ? 1 : 0.55, transformOrigin: up ? "bottom" : "top" }}
                   initial={calm ? false : { scaleY: 0 }}
                   animate={{ scaleY: 1 }}
@@ -97,7 +97,7 @@ export function ColumnChart({ bars, from, format, valueFormat, color, negativeCo
                   data-bar={i}
                 />
                 {showValues && (n - 1 - i) % every === 0 && (
-                  <span className="pointer-events-none absolute whitespace-nowrap text-[11px] font-bold tabular-nums text-slate-800" style={{ left: `${((i + 0.5) / n) * 100}%`, top: `${up ? y : pct(b.value)}%`, transform: `translate(-50%, ${up ? "calc(-100% - 2px)" : "2px"})` }}>{(valueFormat ?? format)(b.value)}</span>
+                  <span className="pointer-events-none absolute whitespace-nowrap text-[0.6875rem] font-bold tabular-nums text-slate-800" style={{ left: `${((i + 0.5) / n) * 100}%`, top: `${up ? y : pct(b.value)}%`, transform: `translate(-50%, ${up ? "calc(-100% - 0.125rem)" : "0.125rem"})` }}>{(valueFormat ?? format)(b.value)}</span>
                 )}
               </React.Fragment>
             );
@@ -107,7 +107,7 @@ export function ColumnChart({ bars, from, format, valueFormat, color, negativeCo
           )}
         </div>
       </div>
-      <div className="relative ml-[3.25rem] mt-1 h-4 text-[11px] font-semibold text-slate-500" aria-hidden="true">
+      <div className="relative ml-[3.25rem] mt-1 h-4 text-[0.6875rem] font-semibold text-slate-500" aria-hidden="true">
         {kept.map((i) => <span key={i} className="absolute top-0 -translate-x-1/2 whitespace-nowrap" style={{ left: `${((i + 0.5) / n) * 100}%` }}>{bars[i].axis}</span>)}
       </div>
     </div>

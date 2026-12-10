@@ -63,7 +63,7 @@ export function Thumb({ image, source, onBroken }: { image?: string | null; sour
   // the initial of the paper's own name: "The Hindu" is H, not T ("The" begins half the papers)
   const initial = Array.from(source.trim().replace(/^the\s+/i, ""))[0]?.toUpperCase() ?? "";
   return (
-    <span aria-hidden="true" className="relative h-[84px] w-[126px] shrink-0 self-center overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200/70 sm:h-[120px] sm:w-[180px]">
+    <span aria-hidden="true" className="relative h-[5.25rem] w-[7.875rem] shrink-0 self-center overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200/70 sm:h-[7.5rem] sm:w-[11.25rem]">
       {src && !failed ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt="" width={THUMB_BOX.w} height={THUMB_BOX.h} loading="lazy" decoding="async" draggable={false} onError={() => { setFailed(true); onBroken?.(); }} className="h-full w-full object-cover" />
@@ -245,7 +245,7 @@ export function LiveStories({ items, lang, empty, pictureRequired = true }: { it
             const began = updated ? `first reported by ${it.firstSource ?? "another paper"}${it.firstAt ? ` ${ago(it.firstAt, now)}` : ""}${others.length ? ` · also ${alsoText}` : ""}` : it.also?.length ? `also in ${(it.also ?? []).slice(0, ALSO_NAMED).join(", ")}${(it.also ?? []).length > ALSO_NAMED ? ` and ${(it.also ?? []).length - ALSO_NAMED} more` : ""}` : "";
             return (
               // The slot has a fixed height, so a roll never changes the size of anything around it; it only glides when cards above it come or go.
-              <motion.li key={it.link} layout={calm ? false : "position"} transition={spring} className="relative h-[116px] [perspective:900px] sm:h-[140px]">
+              <motion.li key={it.link} layout={calm ? false : "position"} transition={spring} className="relative h-[7.25rem] [perspective:56.25rem] sm:h-[8.75rem]">
                 {/* The card: a drum that turns about an axis behind it. The slot gives the perspective, so a card at rest is exactly its own size. */}
                 <motion.div
                   custom={delays}
@@ -256,14 +256,14 @@ export function LiveStories({ items, lang, empty, pictureRequired = true }: { it
                   style={calm ? undefined : { originX: 0.5, originY: 0.5, originZ: -DRUM, backfaceVisibility: "hidden" }}
                   className="absolute inset-0"
                 >
-                  <a href={it.link} target="_blank" rel="noopener noreferrer" title={it.title} className={`group relative flex h-full items-start gap-3 overflow-hidden rounded-2xl border bg-white/90 border-slate-200 px-3.5 py-2.5 shadow-sm transition-[border-color,box-shadow] hover:border-slate-300 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500`}>
+                  <a href={it.link} target="_blank" rel="noopener noreferrer" title={it.title} className={`group relative flex h-full items-start gap-3 overflow-hidden rounded-2xl border bg-white/90 border-slate-200 px-3.5 py-2.5 shadow-xs transition-[border-color,box-shadow] hover:border-slate-300 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500`}>
                     {at !== undefined && !calm && <motion.span aria-hidden="true" initial={{ opacity: 0.7 }} animate={{ opacity: 0 }} transition={{ duration: 2.6, ease: "easeOut" }} className="pointer-events-none absolute inset-0 bg-emerald-300/40" />}
                     <Thumb image={it.image} source={it.source} onBroken={() => setBroken((b) => (b.has(it.link) ? b : new Set(b).add(it.link)))} />
                     <span className="relative flex h-full min-w-0 flex-1 flex-col justify-center gap-1.5">
                       <span lang={/[\u0900-\u097F]/.test(it.title) ? "hi" : undefined} className="line-clamp-3 text-sm font-semibold leading-snug text-slate-900 group-hover:underline sm:line-clamp-2">{it.title}</span>
                       <span className="flex min-w-0 flex-nowrap items-center gap-2 overflow-hidden whitespace-nowrap text-xs">
-                        {it.flag && <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white ${FLAG_CHIP[it.flag.kind]}`}>{FLAG_LABEL[it.flag.kind]}</span>}
-                        {it.flag && it.flag.kind !== "record" && <span className="shrink-0 text-[10px] font-bold uppercase tracking-wider text-slate-500">{(it.flag.kind === "visit" ? VISIT_SCOPE_LABEL : SCOPE_LABEL)[it.flag.scope]}</span>}
+                        {it.flag && <span className={`shrink-0 rounded-full px-2 py-0.5 text-[0.625rem] font-extrabold uppercase tracking-wider text-white ${FLAG_CHIP[it.flag.kind]}`}>{FLAG_LABEL[it.flag.kind]}</span>}
+                        {it.flag && it.flag.kind !== "record" && <span className="shrink-0 text-[0.625rem] font-bold uppercase tracking-wider text-slate-500">{(it.flag.kind === "visit" ? VISIT_SCOPE_LABEL : SCOPE_LABEL)[it.flag.scope]}</span>}
                         <span className={`shrink-0 rounded-full px-2 py-0.5 font-bold ${chipOf(it.source)}`}>{it.source}</span>
                         {it.publishedAt && (
                           <span className={`shrink-0 tabular-nums ${recent ? "font-bold text-emerald-700" : "text-slate-500"}`}>
@@ -271,9 +271,9 @@ export function LiveStories({ items, lang, empty, pictureRequired = true }: { it
                             {ago(it.publishedAt, now)}
                           </span>
                         )}
-                        {it.tag && <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-800">{it.tag}</span>}
-                        {updated && <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-800"><RotateCw size={10} aria-hidden="true" />Updated</span>}
-                        {isNew && <span className="shrink-0 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white">New</span>}
+                        {it.tag && <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[0.625rem] font-extrabold uppercase tracking-wider text-amber-800">{it.tag}</span>}
+                        {updated && <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-indigo-100 px-2 py-0.5 text-[0.625rem] font-extrabold uppercase tracking-wider text-indigo-800"><RotateCw size={10} aria-hidden="true" />Updated</span>}
+                        {isNew && <span className="shrink-0 rounded-full bg-emerald-600 px-2 py-0.5 text-[0.625rem] font-extrabold uppercase tracking-wider text-white">New</span>}
                         {began && <span className="min-w-0 truncate text-slate-500">{began}</span>}
                       </span>
                     </span>

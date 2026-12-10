@@ -52,10 +52,10 @@ export function ElapsedTimer({ startedAt, stoppedAt, now: nowForTest }: { starte
       ) : (
         <CheckCircle2 aria-hidden="true" className="h-4 w-4 shrink-0 text-emerald-400" />
       )}
-      <span className={`text-[11px] font-semibold uppercase leading-none tracking-wider ${running ? "text-amber-200/80" : "text-emerald-200/80"}`}>{running ? "Searching" : "Answered in"}</span>
+      <span className={`text-[0.6875rem] font-semibold uppercase leading-none tracking-wider ${running ? "text-amber-200/80" : "text-emerald-200/80"}`}>{running ? "Searching" : "Answered in"}</span>
       <span
-        className={`font-mono text-[15px] font-bold leading-none tabular-nums tracking-[0.12em] ${running ? "text-amber-300" : "text-emerald-300"}`}
-        style={{ textShadow: running ? "0 0 8px rgba(251,191,36,0.55)" : "0 0 8px rgba(52,211,153,0.45)" }}
+        className={`font-mono text-[0.9375rem] font-bold leading-none tabular-nums tracking-[0.12em] ${running ? "text-amber-300" : "text-emerald-300"}`}
+        style={{ textShadow: running ? "0 0 0.5rem rgba(251,191,36,0.55)" : "0 0 0.5rem rgba(52,211,153,0.45)" }}
       >
         {formatElapsed(ms)}
       </span>

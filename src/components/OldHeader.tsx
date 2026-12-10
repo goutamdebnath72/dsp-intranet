@@ -34,7 +34,7 @@ const OldHeader: React.FC = () => {
 
   return (
     // The "boxed" layout classes are now here
-    <header className="w-full md:w-[var(--content-width)] mx-auto bg-neutral-50 text-neutral-800 flex items-center justify-between px-4 sm:px-8 py-3 shadow-sm border-b border-neutral-200 sticky top-0 z-50">
+    <header className="w-full md:w-[var(--content-width)] mx-auto bg-neutral-50 text-neutral-800 flex items-center justify-between px-4 sm:px-8 py-3 shadow-xs border-b border-neutral-200 sticky top-0 z-50">
       <div className="flex items-center gap-3">
         <Image
           src="/logo.svg"
@@ -54,12 +54,12 @@ const OldHeader: React.FC = () => {
         </div>
       </div>
 
-      <div className="relative flex-grow mx-4 sm:mx-8 max-w-lg">
+      <div className="relative grow mx-4 sm:mx-8 max-w-lg">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 h-5 w-5" />
         <input
           type="text"
           placeholder="Search for links, circulars, or people..."
-          className="w-full pl-12 pr-4 py-2.5 rounded-full border border-neutral-400 bg-neutral-100 focus:outline-none focus:border-2 focus:border-neutral-600 transition-colors duration-300"
+          className="w-full pl-12 pr-4 py-2.5 rounded-full border border-neutral-400 bg-neutral-100 focus:outline-hidden focus:border-2 focus:border-neutral-600 transition-colors duration-300"
         />
       </div>
 
@@ -68,7 +68,7 @@ const OldHeader: React.FC = () => {
           <div ref={dropdownRef}>
             <button
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="flex items-center gap-4 focus:outline-none"
+              className="flex items-center gap-4 focus:outline-hidden"
             >
               <span className="hidden sm:inline font-semibold text-right text-neutral-700">
                 {session.user.name}
@@ -103,7 +103,7 @@ const OldHeader: React.FC = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.2, ease: "easeInOut" }}
-                  className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-2xl border border-neutral-200/50 p-2 z-20"
+                  className="absolute right-0 mt-2 w-64 bg-white rounded-lg shadow-2xl border p-2 z-20"
                 >
                   <div className="p-2 border-b border-neutral-200">
                     <p className="font-bold text-neutral-800">
@@ -140,7 +140,7 @@ const OldHeader: React.FC = () => {
         ) : (
           <motion.button
             onClick={openModal}
-            className="relative inline-flex items-center gap-2 overflow-hidden rounded-full py-2 px-4 font-semibold text-xl text-primary-800 focus:outline-none"
+            className="relative inline-flex items-center gap-2 overflow-hidden rounded-full py-2 px-4 font-semibold text-xl text-primary-800 focus:outline-hidden"
             whileHover="hover"
             transition={{ duration: 1.2, ease: "circOut" }}
           >

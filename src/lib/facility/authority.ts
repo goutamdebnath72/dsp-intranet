@@ -5,7 +5,7 @@
 // so a withdrawal takes effect at once.
 
 import { isSuperAdmin } from "@/lib/superAdmin";
-import { toIsoInstant } from "@/lib/dates";
+import { toIsoInstant } from "dsp-shared/dates";
 import { writeAudit } from "./audit";
 import { FACILITIES, lockSql, isFacilityKey, type FacilityKey } from "./registry";
 import type { Actor, Authority, DelegateResult, DelegateView, FacilityDb, QueryFn } from "./types";

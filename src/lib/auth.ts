@@ -6,18 +6,12 @@ import { TypeORMAdapter } from "@auth/typeorm-adapter";
 import { getDb } from "@/lib/db";
 import { User } from "@/lib/db/models";
 import { isSuperAdmin } from "@/lib/superAdmin";
-import { createFailureLock } from "@/lib/security/rateLimit";
+import { callerAddress, createLoginThrottle } from "dsp-shared/loginThrottle";
 
-// I COUNT WRONG PASSWORDS, and a key with too many in 15 minutes is refused without even checking the password (so guessing cannot go on, and a refused try costs no bcrypt work). I use three keys: one ticket from one
-// address (the person typing his own password wrongly: 6), one address (a script trying many tickets: 30), one ticket from anywhere (many addresses at one account: 40). A correct password clears the first.
-// The tables live in one server copy (see src/lib/security/rateLimit.ts for what that can and cannot do).
-const LOGIN_WINDOW = 15 * 60_000;
-const failsPair = createFailureLock({ max: 6, windowMs: LOGIN_WINDOW });
-const failsIp = createFailureLock({ max: 30, windowMs: LOGIN_WINDOW });
-const failsTicket = createFailureLock({ max: 40, windowMs: LOGIN_WINDOW });
+// WRONG PASSWORDS ARE COUNTED by the one rule of all three apps (dsp-shared/loginThrottle): a ticket or an address with too many wrong tries in 15 minutes is refused without even checking the password (so guessing cannot go on, and a refused try costs no bcrypt work).
+const throttle = createLoginThrottle();
 // A real bcrypt hash of a password nobody has. I check an unknown ticket against it so that "no such ticket" and "wrong password" take the same time (no way to find which tickets exist by timing).
 const DUMMY_HASH = "$2a$10$bq9clt5D.7cD33rZO9FHR.c/rWo2N.qLkHqDl5zWqJRbpfLj9fwmS";
-const headerOf = (h: unknown, name: string): string => { const v = (h as Record<string, unknown> | undefined)?.[name]; return Array.isArray(v) ? String(v[0] ?? "") : typeof v === "string" ? v : ""; };
 
 /**
  * Async function that builds AuthOptions matching the TypeORM connection states.
@@ -57,10 +51,9 @@ export async function getAuthOptions(): Promise<AuthOptions> {
           // I trim the ticket number: a stray space (typed, or added by autofill) must not make a correct ticket number "unknown".
           const ticketNo = credentials.ticketNo.trim();
           if (!ticketNo || ticketNo.length > 32 || credentials.password.length > 128) return null;
-          const ip = (headerOf(req?.headers, "x-forwarded-for").split(",")[0] || headerOf(req?.headers, "x-real-ip")).trim() || "unknown";
-          const pairKey = `${ticketNo}|${ip}`;
-          if (!failsPair.blocked(pairKey).ok || !failsIp.blocked(ip).ok || !failsTicket.blocked(ticketNo).ok) return null;
-          const wrong = () => { failsPair.fail(pairKey); failsIp.fail(ip); failsTicket.fail(ticketNo); return null; };
+          const ip = callerAddress(req?.headers);
+          if (throttle.blocked(ticketNo, ip)) return null;
+          const wrong = () => { throttle.fail(ticketNo, ip); return null; };
 
           try {
             // I target the strictly typed TypeORM user entity repository matching the active model layer.
@@ -79,7 +72,7 @@ export async function getAuthOptions(): Promise<AuthOptions> {
               user.password,
             );
             if (!isValid) return wrong();
-            failsPair.reset(pairKey);
+            throttle.succeed(ticketNo, ip);
 
             // I return the matching application payload parameters.
             return {

@@ -39,7 +39,7 @@ export function TyreCard({ start }: { start: string }) {
       <div className="mt-1.5 flex flex-wrap items-center gap-2">
         <input id="tyre-size" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" spellCheck={false} className={`${inputCls} max-w-xs text-lg font-extrabold tracking-wide focus:border-rose-400 focus:ring-rose-100`} />
         <span className="text-xs text-slate-500">try</span>
-        {SAMPLES.map((s) => <button key={s} type="button" onClick={() => setText(s)} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-rose-300 hover:text-rose-700">{s}</button>)}
+        {SAMPLES.map((s) => <button key={s} type="button" onClick={() => setText(s)} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-xs transition hover:-translate-y-0.5 hover:border-rose-300 hover:text-rose-700">{s}</button>)}
       </div>
 
       <AnimatePresence mode="wait" initial={false}>
@@ -53,7 +53,7 @@ export function TyreCard({ start }: { start: string }) {
                   <motion.div key={r.meaning} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i, type: "spring", stiffness: 260, damping: 22 }} className="flex flex-col items-center">
                     <span className={`text-4xl font-extrabold leading-none tracking-wide ${styleOf(r).text}`}>{r.part}</span>
                     <span className={`mt-2 h-1 w-full min-w-[2.5rem] rounded-full ${styleOf(r).bar}`} />
-                    <span className="mt-1.5 text-[10px] font-bold uppercase tracking-widest text-white/70">{SHORT[r.meaning] ?? r.meaning}</span>
+                    <span className="mt-1.5 text-[0.625rem] font-bold uppercase tracking-widest text-white/70">{SHORT[r.meaning] ?? r.meaning}</span>
                   </motion.div>
                 ))}
               </div>
@@ -61,7 +61,7 @@ export function TyreCard({ start }: { start: string }) {
 
             <ul className="mt-3 grid gap-2">
               {reading.rows.map((r) => (
-                <li key={r.meaning} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white/90 px-3.5 py-2.5 shadow-sm">
+                <li key={r.meaning} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white/90 px-3.5 py-2.5 shadow-xs">
                   <span className={`mt-0.5 inline-flex min-w-[2.75rem] justify-center rounded-lg px-2 py-1 text-sm font-extrabold ${styleOf(r).chip}`}>{r.part}</span>
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-slate-900">{r.meaning}</div>
@@ -73,8 +73,8 @@ export function TyreCard({ start }: { start: string }) {
 
             <dl className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {reading.facts.map((f, i) => (
-                <div key={f.label} className="rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 px-3.5 py-2.5 shadow-sm">
-                  <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500"><span className="text-rose-500">{FACT_ICON[i % 4]}</span>{f.label}</dt>
+                <div key={f.label} className="rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 px-3.5 py-2.5 shadow-xs">
+                  <dt className="flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-slate-500"><span className="text-rose-500">{FACT_ICON[i % 4]}</span>{f.label}</dt>
                   <dd className="mt-0.5 text-base font-extrabold leading-tight text-slate-900">{f.value}</dd>
                 </div>
               ))}
@@ -88,20 +88,20 @@ export function TyreCard({ start }: { start: string }) {
         )}
       </AnimatePresence>
 
-      <button type="button" onClick={() => setShowTables((v) => !v)} className="mt-3 rounded-full border border-rose-200 bg-white px-3.5 py-1.5 text-xs font-bold text-rose-700 shadow-sm transition hover:bg-rose-50">{showTables ? "Hide the load and speed tables" : "Show the load-index and speed-symbol tables"}</button>
+      <button type="button" onClick={() => setShowTables((v) => !v)} className="mt-3 rounded-full border border-rose-200 bg-white px-3.5 py-1.5 text-xs font-bold text-rose-700 shadow-xs transition hover:bg-rose-50">{showTables ? "Hide the load and speed tables" : "Show the load-index and speed-symbol tables"}</button>
       <AnimatePresence initial={false}>
         {showTables && (
           <motion.div key="tables" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <div className="max-h-56 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-                <table className="w-full text-left text-xs"><thead className="sticky top-0 bg-slate-100 text-[11px] uppercase text-slate-600"><tr><th className="px-3 py-1.5">Load index</th><th className="px-3 py-1.5">kg a tyre</th></tr></thead>
+              <div className="max-h-56 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+                <table className="w-full text-left text-xs"><thead className="sticky top-0 bg-slate-100 text-[0.6875rem] uppercase text-slate-600"><tr><th className="px-3 py-1.5">Load index</th><th className="px-3 py-1.5">kg a tyre</th></tr></thead>
                   <tbody>{Object.entries(LOAD_INDEX_KG).map(([k, v]) => <tr key={k} className="border-t border-slate-100"><td className="px-3 py-1 font-semibold">{k}</td><td className="px-3 py-1">{v}</td></tr>)}</tbody></table>
               </div>
-              <div className="max-h-56 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-                <table className="w-full text-left text-xs"><thead className="sticky top-0 bg-slate-100 text-[11px] uppercase text-slate-600"><tr><th className="px-3 py-1.5">Speed symbol</th><th className="px-3 py-1.5">Up to</th></tr></thead>
+              <div className="max-h-56 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+                <table className="w-full text-left text-xs"><thead className="sticky top-0 bg-slate-100 text-[0.6875rem] uppercase text-slate-600"><tr><th className="px-3 py-1.5">Speed symbol</th><th className="px-3 py-1.5">Up to</th></tr></thead>
                   <tbody>{Object.entries(SPEED_KMH).map(([k, v]) => <tr key={k} className="border-t border-slate-100"><td className="px-3 py-1 font-semibold">{k}</td><td className="px-3 py-1">{v.over ? "over " : ""}{v.kmh} km/h</td></tr>)}</tbody></table>
               </div>
-              <p className="text-[11px] text-slate-500 sm:col-span-2">Standard (ETRTO / ISO) values. Charts that circulate as pictures often carry garbled figures: trust the tyre&apos;s own sidewall and the vehicle&apos;s manual.</p>
+              <p className="text-[0.6875rem] text-slate-500 sm:col-span-2">Standard (ETRTO / ISO) values. Charts that circulate as pictures often carry garbled figures: trust the tyre&apos;s own sidewall and the vehicle&apos;s manual.</p>
             </div>
           </motion.div>
         )}

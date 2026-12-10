@@ -33,7 +33,7 @@ import {
   X,
 } from "lucide-react";
 import { DateTime } from "luxon";
-import { IST } from "@/lib/dates";
+import { IST } from "dsp-shared/dates";
 import type {
   AccessLogAdminOpen,
   AccessLogAuditView,
@@ -584,28 +584,28 @@ export function AccessLogAdminPanel({ open }: { open: AccessLogAdminOpen }) {
                 <button
                   type="button"
                   onClick={() => applyPreset("today")}
-                  className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[0.6875rem] font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
                 >
                   Today
                 </button>
                 <button
                   type="button"
                   onClick={() => applyPreset("week")}
-                  className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[0.6875rem] font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
                 >
                   Last 7 Days
                 </button>
                 <button
                   type="button"
                   onClick={() => applyPreset("month")}
-                  className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[0.6875rem] font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
                 >
                   Last 30 Days
                 </button>
                 <button
                   type="button"
                   onClick={() => applyPreset("all")}
-                  className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                  className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[0.6875rem] font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
                 >
                   All
                 </button>
@@ -704,13 +704,13 @@ export function AccessLogAdminPanel({ open }: { open: AccessLogAdminOpen }) {
                 placeholder="Type executive name or 6-digit ticket (e.g. 4xxxxx)…"
                 value={personSearch}
                 onChange={(e) => setPersonSearch(e.target.value)}
-                className={`${FIELD} pl-9.5`}
+                className={`${FIELD}`}
               />
             </div>
 
             {/* Found People */}
             {peopleFound.length > 0 && (
-              <ul className="divide-y divide-slate-100 rounded-2xl border border-slate-200/90 bg-white shadow-sm overflow-hidden">
+              <ul className="divide-y divide-slate-100 rounded-2xl border border-slate-200/90 bg-white shadow-xs overflow-hidden">
                 {peopleFound.map((p) => (
                   <PersonRow
                     key={p.ticket}
@@ -718,7 +718,7 @@ export function AccessLogAdminPanel({ open }: { open: AccessLogAdminOpen }) {
                     nonExecutive={p.nonExecutive}
                     action={
                       p.nonExecutive ? (
-                        <span className="text-[11px] font-semibold text-rose-600 italic">
+                        <span className="text-[0.6875rem] font-semibold text-rose-600 italic">
                           Non-executive (restricted)
                         </span>
                       ) : (
@@ -765,7 +765,7 @@ export function AccessLogAdminPanel({ open }: { open: AccessLogAdminOpen }) {
             {delegates.length === 0 ? (
               <p className="text-xs text-slate-500">No delegates currently authorised. Only the HOD can view the contact access log.</p>
             ) : (
-              <ul className="divide-y divide-slate-100 rounded-2xl border border-slate-200/90 bg-white shadow-sm overflow-hidden">
+              <ul className="divide-y divide-slate-100 rounded-2xl border border-slate-200/90 bg-white shadow-xs overflow-hidden">
                 {delegates.map((d) => (
                   <PersonRow
                     key={d.ticket}

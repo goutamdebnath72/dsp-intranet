@@ -39,7 +39,7 @@ export function nextDue(latest: string): { month: string; day: string } {
 function Figure({ title, big, sub, tone }: { title: string; big: string; sub: React.ReactNode; tone: string }) {
   return (
     <div className={`rounded-2xl border px-3 py-2.5 ${tone}`}>
-      <p className="text-[11px] font-extrabold uppercase tracking-widest text-slate-600">{title}</p>
+      <p className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-600">{title}</p>
       <p className="text-2xl font-extrabold leading-tight tabular-nums text-slate-900">{big}</p>
       <p className="text-xs leading-snug text-slate-600">{sub}</p>
     </div>
@@ -103,7 +103,7 @@ export function AicpiBody({ data, today = DateTime.now().setZone(ZONE), basic = 
       <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200 bg-white/80">
         <table className="w-full min-w-[34rem] text-sm" aria-label="The dearness allowance of each quarter">
           <thead>
-            <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-slate-500">
+            <tr className="text-left text-[0.6875rem] font-bold uppercase tracking-wide text-slate-500">
               <th scope="col" className="px-3 py-2">From</th><th scope="col" className="px-3 py-2">Months averaged</th><th scope="col" className="px-3 py-2 text-right">Average</th><th scope="col" className="px-3 py-2 text-right">× {LINKING_FACTOR}</th><th scope="col" className="px-3 py-2 text-right">DA</th><th scope="col" className="px-3 py-2">DPE order</th>
             </tr>
           </thead>
@@ -112,7 +112,7 @@ export function AicpiBody({ data, today = DateTime.now().setZone(ZONE), basic = 
               const a = announcementFor(w.startsOn, orders);
               return (
                 <tr key={w.startsOn} className={w.startsOn === startsOn ? "bg-emerald-50/70 font-semibold" : ""}>
-                  <td className="px-3 py-1.5">{dayText(w.startsOn)}{w.known < 3 ? <span className="ml-1 rounded-full bg-violet-100 px-1.5 text-[11px] font-bold text-violet-800">expected</span> : null}</td>
+                  <td className="px-3 py-1.5">{dayText(w.startsOn)}{w.known < 3 ? <span className="ml-1 rounded-full bg-violet-100 px-1.5 text-[0.6875rem] font-bold text-violet-800">expected</span> : null}</td>
                   <td className="px-3 py-1.5">{rangeText(w)}</td>
                   <td className="px-3 py-1.5 text-right tabular-nums">{f2(w.average)}</td>
                   <td className="px-3 py-1.5 text-right tabular-nums">{f2(w.linked)}</td>
@@ -153,7 +153,7 @@ export function AicpiBody({ data, today = DateTime.now().setZone(ZONE), basic = 
         <label htmlFor="aicpi-basic" className="text-sm font-bold text-slate-800">Your DA on a basic pay</label>
         <div className="mt-1.5 flex flex-wrap items-center gap-2">
           <span className="text-sm font-semibold text-slate-600">Basic pay ₹</span>
-          <input id="aicpi-basic" inputMode="numeric" autoComplete="off" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="for example 56100" className="w-44 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold tabular-nums text-slate-900 outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-200" />
+          <input id="aicpi-basic" inputMode="numeric" autoComplete="off" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="for example 56100" className="w-44 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold tabular-nums text-slate-900 outline-hidden focus:border-amber-400 focus:ring-2 focus:ring-amber-200" />
         </div>
         {validPay ? (
           <table className="mt-3 w-full text-sm" aria-label="Dearness allowance on the basic pay">

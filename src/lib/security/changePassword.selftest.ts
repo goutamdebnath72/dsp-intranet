@@ -2,7 +2,7 @@
 // What I test here: a person changes his own password, by the rules, with a fake database and real bcrypt. The HOD's own is not changed while the app is in its development phase.
 import { readFileSync } from "node:fs";
 import bcrypt from "bcryptjs";
-import { createFailureLock } from "./rateLimit";
+import { createFailureLock } from "dsp-shared/rateLimit";
 import { changePassword, checkNewPassword, HOD_LOCKED_MESSAGE, isProductionPhase, mayChange, type ChangeDeps } from "./changePassword";
 import { REUSED_MESSAGE, SAME_AS_CURRENT_MESSAGE } from "./passwordPolicy";
 

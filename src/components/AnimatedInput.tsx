@@ -41,7 +41,7 @@ export const AnimatedInput = ({
                 autoFocus={autoFocus}
                 onFocus={selectOnFocus ? (e) => e.currentTarget.select() : undefined}
                 // I changed the read-only:* styles to disabled:*
-                className="w-full bg-transparent px-2 py-1 text-lg tracking-wide text-neutral-800 font-mono border-b-2 border-neutral-400 focus:outline-none focus:border-primary-600 focus:bg-primary-100/50 disabled:bg-neutral-100 disabled:border-neutral-200 disabled:cursor-not-allowed"
+                className="w-full bg-transparent px-2 py-1 text-lg tracking-wide text-neutral-800 font-mono border-b-2 border-neutral-400 focus:outline-hidden focus:border-primary-600 disabled:bg-neutral-100 disabled:border-neutral-200 disabled:cursor-not-allowed"
             />
         </div>
     );

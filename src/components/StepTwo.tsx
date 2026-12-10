@@ -20,7 +20,7 @@ export const StepTwo = ({ ticketNo, password, setPassword, onSubmit, error, isLo
       key="step2"
       initial={{ x: '50%', opacity: 0 }}
       animate={{ x: '0%', opacity: 1 }}
-      className="flex flex-col flex-grow p-8"
+      className="flex flex-col grow p-8"
     >
       <div>
         <h2 className="mb-2 text-2xl font-bold font-heading text-neutral-800">Enter Password</h2>

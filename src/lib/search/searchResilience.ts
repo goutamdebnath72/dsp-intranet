@@ -10,7 +10,7 @@
 //   2. If it still fails, I use the title-only search as a degraded answer -- if it finds something, that is shown.
 //   3. If it finds NOTHING, the search has FAILED and must not pretend there are no results: I throw SearchUnavailableError, the
 //      route answers 503 and the screen shows its red "Failed to perform search. Please try again." banner.
-import { isTransientDbError, withDbRetry } from "../db/resilience";
+import { isTransientDbError, withDbRetry } from "dsp-shared/dbResilience";
 
 export class SearchUnavailableError extends Error {
   readonly reason: "database" | "search-service";

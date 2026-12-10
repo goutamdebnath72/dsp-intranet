@@ -33,7 +33,7 @@ export function highlightAnnouncementHtml(
   }
 
   const MARK_OPEN =
-    '<mark class="bg-yellow-300 text-yellow-900 font-extrabold px-1 rounded-sm shadow-sm">';
+    '<mark class="bg-yellow-300 text-yellow-900 font-extrabold px-1 rounded-xs shadow-xs">';
   const MARK_CLOSE = "</mark>";
 
   // I split the HTML into tags and text. Odd segments (tags) are passed through

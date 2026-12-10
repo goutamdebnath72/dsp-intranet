@@ -8,7 +8,7 @@
 // Limits: 30 records a minute from this server copy, whatever happens (an outage cannot flood the table), the model asked at most 20 times an hour (report.ts). On Vercel I hand the write to the platform's
 // waitUntil when it is there, so the function is not frozen before the record is saved.
 
-import { createLimiter } from "@/lib/security/rateLimit";
+import { createLimiter } from "dsp-shared/rateLimit";
 import { fromDataSource } from "./adapter";
 import { isReporting, reportError, type Deps, type RawError } from "./report";
 import { sendAlert } from "./alert";

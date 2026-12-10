@@ -12,7 +12,8 @@ const sticky = read("src/lib/ui/stickyToast.tsx");
 const circular = read("src/components/CircularAdminPanel.tsx");
 const announcement = read("src/components/AnnouncementAdminPanel.tsx");
 const modal = read("src/components/CircularsModal.tsx");
-const tailwind = read("tailwind.config.js");
+// Tailwind v4 finds the classes in every file under the project on its own (src/lib/ui, src/lib/utils, src/tools included); the stylesheet only adds the shared package, which lives in node_modules.
+const stylesheet = read("src/app/globals.css");
 
 check("the root layout mounts the toaster (without a container no toast can be seen anywhere)", /import AppToaster from "@\/components\/AppToaster"/.test(layout) && /<AppToaster \/>/.test(layout));
 check("the toaster is at the top centre of the screen", /position="top-center"/.test(toaster));
@@ -24,8 +25,8 @@ check("a published announcement shows the sticky toast", /stickySuccess\(`✅ An
 check("an updated announcement shows the sticky toast", /stickySuccess\("✅ Announcement updated successfully!"\)/.test(announcement));
 check("a deleted circular shows the sticky toast (not the 2-second one)", /stickySuccess\("✅ Circular and associated files deleted\."\)/.test(modal) && !/toast\.success\("Circular and associated files deleted/.test(modal));
 check("a failed delete is still an error toast", /toast\.error\(/.test(modal));
-check("Tailwind scans src/lib/ui (the sticky toast's classes, e.g. -mr-3, exist only there: without it the cross is drawn unstyled / in the wrong place)", /src\/lib\/ui\/\*\*/.test(tailwind) && /className="[^"]*-mr-3/.test(sticky));
-check("Tailwind scans every folder under src/lib whose files carry classes", (() => { const dirs = ["src/lib/ui", "src/lib/utils"]; return dirs.every((d) => new RegExp(d.replace(/\//g, "\\/") + "\\/\\*\\*").test(tailwind)); })());
+check("Tailwind scans src/lib/ui (the sticky toast's classes, e.g. -mr-3, exist only there: without it the cross is drawn unstyled / in the wrong place): v4 scans the whole project, and the stylesheet does not narrow it", /@import "tailwindcss";/.test(stylesheet) && !/source\(none\)|@import "tailwindcss" source\(/.test(stylesheet) && /className="[^"]*-mr-3/.test(sticky));
+check("Tailwind also scans the shared package (its classes live in node_modules/dsp-shared/src)", /@source "\.\.\/\.\.\/node_modules\/dsp-shared\/src";/.test(stylesheet));
 check("the toasts are shown only on success (an error never says ✅)", !/stickySuccess\([^)]*(Failed|failed|error)/.test(circular + announcement));
 
 console.log(`sticky toast selftest: ${passed} passed, ${failed} failed`);

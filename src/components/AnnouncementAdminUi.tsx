@@ -27,7 +27,7 @@ import {
   Trash2,
   Users,
 } from "lucide-react";
-import { IST } from "@/lib/dates";
+import { IST } from "dsp-shared/dates";
 import { MAX_PDF_BYTES, formatBytes, type AnnouncementFileInfo } from "@/lib/announcements/attachment";
 import type {
   AnnouncementAdminOpen,
@@ -39,11 +39,11 @@ import { NONEXEC_ROW, NonExecutiveChip } from "./facility/NonExecutive";
 
 const GRAD = "bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-600";
 export const FIELD =
-  "h-12 w-full rounded-2xl border border-slate-200 bg-white/95 px-4 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-blue-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400";
+  "h-12 w-full rounded-2xl border border-slate-200 bg-white/95 px-4 text-sm text-slate-900 shadow-xs outline-hidden transition placeholder:text-slate-400 hover:border-blue-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400";
 export const PRIMARY =
   "inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-slate-300 disabled:via-slate-300 disabled:to-slate-300 disabled:shadow-none";
 export const SECONDARY =
-  "inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50/50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:border-blue-300 hover:bg-blue-50/50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
 export const DANGER =
   "inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-500/30 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-slate-300 disabled:via-slate-300 disabled:to-slate-300 disabled:shadow-none";
 
@@ -81,7 +81,7 @@ export function AnnouncementAdminHeader({
           </p>
         ) : null}
         <span
-          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-white shadow-sm ${
+          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold text-white shadow-xs ${
             isHod ? "bg-gradient-to-r from-amber-500 to-orange-500" : "bg-gradient-to-r from-emerald-500 to-teal-500"
           }`}
           data-role={authority}
@@ -90,7 +90,7 @@ export function AnnouncementAdminHeader({
           {isHod ? "HOD of C&IT" : "Authorised delegate"}
         </span>
       </div>
-      <p className="text-xs font-medium text-slate-500 pl-13">
+      <p className="text-xs font-medium text-slate-500">
         Official plant announcements, notices, and instant broadcasts
       </p>
     </div>
@@ -172,10 +172,10 @@ export function AnnouncementCard({
   const formattedDate = DateTime.fromISO(item.date).setZone(IST).toFormat("dd MMM yyyy, hh:mm a");
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm transition hover:border-blue-300 hover:shadow-md">
+    <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs transition hover:border-blue-300 hover:shadow-md">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
         <div className="flex items-center gap-2">
-          <span className="rounded-lg bg-indigo-100 px-2.5 py-0.5 text-[11px] font-bold text-indigo-800">
+          <span className="rounded-lg bg-indigo-100 px-2.5 py-0.5 text-[0.6875rem] font-bold text-indigo-800">
             {formattedDate}
           </span>
           <span className="text-xs text-slate-500">
@@ -186,7 +186,7 @@ export function AnnouncementCard({
         {item.canEdit && (
           <div className="flex items-center gap-1.5">
             {item.hoursLeft > 0 && (
-              <span className="text-[10px] text-slate-400 font-medium mr-1">
+              <span className="text-[0.625rem] text-slate-400 font-medium mr-1">
                 {item.hoursLeft}h left to edit
               </span>
             )}
@@ -227,7 +227,7 @@ export function AnnouncementCard({
           <p className="text-xs text-slate-600 line-clamp-3">{item.contentText}</p>
         ) : null}
         {item.file && (
-          <p data-card-pdf className="inline-flex items-center gap-1.5 rounded-lg bg-red-50 px-2 py-1 text-[11px] font-semibold text-red-700">
+          <p data-card-pdf className="inline-flex items-center gap-1.5 rounded-lg bg-red-50 px-2 py-1 text-[0.6875rem] font-semibold text-red-700">
             <FileText className="h-3.5 w-3.5" aria-hidden="true" /> PDF: {item.file.name} · {formatBytes(item.file.bytes)}
           </p>
         )}
@@ -264,7 +264,7 @@ export function PdfPicker({
   return (
     <div data-pdf-picker>
       <span className="mb-1 block text-xs font-bold text-slate-700">PDF (Optional)</span>
-      <p className="mb-2 text-[11px] leading-snug text-slate-500">
+      <p className="mb-2 text-[0.6875rem] leading-snug text-slate-500">
         Attach one PDF, up to {MAX_PDF_BYTES / (1024 * 1024)} MB. A title and a PDF alone is enough: the content above may stay empty.
       </p>
 
@@ -304,7 +304,7 @@ export function PdfPicker({
         <div data-pdf-chosen className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-slate-700">
           <FileText className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />
           <span className="min-w-0 flex-1 truncate font-semibold">{chosen.name} · {formatBytes(chosen.size)}</span>
-          {current && <span className="text-[11px] text-amber-700">replaces {current.name}</span>}
+          {current && <span className="text-[0.6875rem] text-amber-700">replaces {current.name}</span>}
           <button type="button" disabled={disabled} onClick={onClear} className="rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50">
             Take it off
           </button>
@@ -315,7 +315,7 @@ export function PdfPicker({
           disabled={disabled}
           onClick={() => input.current?.click()}
           data-pdf-choose
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-sm hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 shadow-xs hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
         >
           <FileText className="h-4 w-4" aria-hidden="true" /> {current && !removeCurrent ? "Replace with another PDF" : "Choose a PDF"}
         </button>
@@ -366,7 +366,7 @@ export function ConfirmCard({
   busy?: boolean;
 }) {
   return (
-    <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-4 shadow-sm">
+    <div className="rounded-2xl border border-rose-200 bg-rose-50/70 p-4 shadow-xs">
       <h4 className="text-sm font-bold text-rose-950">{title}</h4>
       <div className="mt-1 text-xs text-rose-800">{body}</div>
       <div className="mt-3 flex items-center justify-end gap-2">
@@ -404,11 +404,11 @@ export function HistoryList({ history }: { history: AnnouncementAuditView[] }) {
         return (
           <li
             key={`${row.at}-${row.actorTicket}-${idx}`}
-            className="rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-sm text-xs text-slate-700 space-y-1"
+            className="rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-xs text-xs text-slate-700 space-y-1"
           >
             <div className="flex items-center justify-between">
               <span className="font-bold text-slate-900 capitalize">{actionLabel}</span>
-              <span className="text-[11px] text-slate-500">{time}</span>
+              <span className="text-[0.6875rem] text-slate-500">{time}</span>
             </div>
             <p>
               Actor: <span className="font-semibold text-slate-800">{row.actorName} ({row.actorTicket})</span> [{row.actorRole}]
@@ -432,7 +432,7 @@ export function PdfSearchState({ item, onReindex, busy }: { item: AnnouncementIt
   if (!item.file && !bodyFailed) return null;
   const pdfOk = !!item.file && pdf?.status === "ready";
   const button = onReindex ? (
-    <button type="button" disabled={busy} onClick={() => onReindex(item)} data-pdf-reindex className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 hover:!text-amber-900 disabled:opacity-50 cursor-pointer">
+    <button type="button" disabled={busy} onClick={() => onReindex(item)} data-pdf-reindex className="rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 text-[0.6875rem] font-semibold text-amber-800 hover:!text-amber-900 disabled:opacity-50 cursor-pointer">
       Index again
     </button>
   ) : null;
@@ -440,20 +440,20 @@ export function PdfSearchState({ item, onReindex, busy }: { item: AnnouncementIt
   if (item.file && pdf?.status === "ready") {
     const how = pdf.ocrPages ? `: ${pdf.textPages ?? 0} from its own text, ${pdf.ocrPages} read by AI` : "";
     lines.push(
-      <p key="pdf" data-pdf-search="ready" className="text-[11px] font-semibold text-emerald-700">
+      <p key="pdf" data-pdf-search="ready" className="text-[0.6875rem] font-semibold text-emerald-700">
         Searchable inside: the search bar finds words in this PDF{pdf.pages ? ` (${pdf.pages} page${pdf.pages === 1 ? "" : "s"} read${how})` : ""}.{pdf.note ? ` ${pdf.note}` : ""}
       </p>,
     );
   } else if (item.file) {
     lines.push(
-      <p key="pdf" data-pdf-search={pdf ? "failed" : "unread"} className="text-[11px] font-semibold text-amber-700">
+      <p key="pdf" data-pdf-search={pdf ? "failed" : "unread"} className="text-[0.6875rem] font-semibold text-amber-700">
         {pdf ? `Not searchable inside: ${pdf.note || "the PDF could not be read"}.` : "Not prepared for the search bar yet (only its title is searchable)."}
       </p>,
     );
   }
   if (bodyFailed) {
     lines.push(
-      <p key="body" data-body-search="failed" className="text-[11px] font-semibold text-amber-700">
+      <p key="body" data-body-search="failed" className="text-[0.6875rem] font-semibold text-amber-700">
         The text was not indexed for the search bar: {body?.note || "it could not be done"} (its words are still found literally).
       </p>,
     );

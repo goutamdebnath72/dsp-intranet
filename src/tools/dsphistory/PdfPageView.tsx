@@ -69,7 +69,7 @@ export function PdfPageView({ doc, page, quotes, onLoaded }: { doc: string; page
       const pieces = tc.items.filter((i: any) => typeof i.str === "string").map((i: any) => pieceOf(i, vp.transform, vp.scale));
       // I take the share of a line that comes before and inside the quote from the widths of those words in an ordinary sans-serif face (better than counting characters, which are not all as wide)
       const mctx = document.createElement("canvas").getContext("2d");
-      if (mctx) mctx.font = "100px Arial, Helvetica, sans-serif";
+      if (mctx) mctx.font = "6.25rem Arial, Helvetica, sans-serif";
       const measure = mctx ? (t: string) => mctx.measureText(t).width : undefined;
       const found = asked ? asked.split("\n").flatMap((q) => findQuote(pieces, q, measure)) : [];
       setSize({ w: vp.width, h: vp.height });
@@ -85,10 +85,10 @@ export function PdfPageView({ doc, page, quotes, onLoaded }: { doc: string; page
 
   return (
     <div ref={room} data-doc-page-view data-doc-page={page} className="absolute inset-0 overflow-auto bg-[#282828] py-3">
-      <div className="relative mx-auto bg-white shadow-2xl" style={size ? { width: size.w, height: size.h } : { width: "min(980px, 94%)", minHeight: 240 }}>
+      <div className="relative mx-auto bg-white shadow-2xl" style={size ? { width: size.w, height: size.h } : { width: "min(61.25rem, 94%)", minHeight: 240 }}>
         <canvas ref={canvas} className="block" />
         {rects.map((r, i) => (
-          <span key={i} data-doc-mark aria-hidden="true" className="pointer-events-none absolute rounded-[3px] bg-yellow-300/55 mix-blend-multiply ring-1 ring-yellow-500/40" style={{ left: r.x - 2, top: r.y - 1, width: r.w + 4, height: r.h + 2 }} />
+          <span key={i} data-doc-mark aria-hidden="true" className="pointer-events-none absolute rounded-[0.1875rem] bg-yellow-300/55 mix-blend-multiply ring-1 ring-yellow-500/40" style={{ left: r.x - 2, top: r.y - 1, width: r.w + 4, height: r.h + 2 }} />
         ))}
         {status === "loading" && <div className="absolute inset-0 flex items-center justify-center"><LoadingMessage compact label={`Opening page ${page}`} /></div>}
         {status === "error" && <p role="alert" className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm font-semibold text-slate-700">This page could not be drawn just now. Use &ldquo;Open the whole document&rdquo; above, or try again.</p>}

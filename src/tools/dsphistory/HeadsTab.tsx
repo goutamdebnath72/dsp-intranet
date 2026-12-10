@@ -47,7 +47,7 @@ function Oval({ head }: { head: MdHead }) {
           <ImageLightbox picture={big ? { src, alt: label, title: head.name, tag: `${head.from.slice(0, 4)} – ${head.to ? head.to.slice(0, 4) : "now"}` } : null} onClose={() => setBig(false)} />
         </>
       )}
-      <span data-head-no className="absolute -left-1 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-zinc-700 via-zinc-900 to-black ring-2 ring-amber-400 shadow-[0_0_0_3px_rgba(251,191,36,0.25),0_6px_14px_rgba(0,0,0,0.35)]">
+      <span data-head-no className="absolute -left-1 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-zinc-700 via-zinc-900 to-black ring-2 ring-amber-400 shadow-[0_0_0_0.1875rem_rgba(251,191,36,0.25),0_0.375rem_0.875rem_rgba(0,0,0,0.35)]">
         <span className="sr-only">Number </span>
         <span aria-hidden="true" className="bg-gradient-to-b from-amber-200 via-yellow-400 to-amber-600 bg-clip-text text-base font-black leading-none tabular-nums text-transparent">{numberOf(HEADS, head.id)}</span>
       </span>
@@ -60,14 +60,14 @@ function Tenure({ head }: { head: MdHead }) {
   return (
     <div className="mt-2 space-y-1.5" data-head-tenure>
       <div className="flex flex-wrap items-center gap-1.5">
-        <span data-tenure-from className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-extrabold text-emerald-900"><span className="mr-1 text-[10px] uppercase tracking-widest text-emerald-700">From</span>{dayText(head.from)}</span>
+        <span data-tenure-from className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-extrabold text-emerald-900"><span className="mr-1 text-[0.625rem] uppercase tracking-widest text-emerald-700">From</span>{dayText(head.from)}</span>
         {head.to
-          ? <span data-tenure-to className="rounded-full bg-rose-100 px-2.5 py-1 text-xs font-extrabold text-rose-900"><span className="mr-1 text-[10px] uppercase tracking-widest text-rose-700">To</span>{dayText(head.to)}</span>
-          : <span data-tenure-to className="rounded-full bg-teal-100 px-2.5 py-1 text-xs font-extrabold text-teal-900"><span className="mr-1 text-[10px] uppercase tracking-widest text-teal-700">To</span>now, in charge</span>}
+          ? <span data-tenure-to className="rounded-full bg-rose-100 px-2.5 py-1 text-xs font-extrabold text-rose-900"><span className="mr-1 text-[0.625rem] uppercase tracking-widest text-rose-700">To</span>{dayText(head.to)}</span>
+          : <span data-tenure-to className="rounded-full bg-teal-100 px-2.5 py-1 text-xs font-extrabold text-teal-900"><span className="mr-1 text-[0.625rem] uppercase tracking-widest text-teal-700">To</span>now, in charge</span>}
       </div>
       <div className="flex flex-wrap items-center gap-1.5">
-        {length && <span data-tenure-length className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-extrabold text-sky-900">{length} in the chair</span>}
-        {again(HEADS, head.id) && <span data-tenure-again className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-900">second time in charge</span>}
+        {length && <span data-tenure-length className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[0.6875rem] font-extrabold text-sky-900">{length} in the chair</span>}
+        {again(HEADS, head.id) && <span data-tenure-again className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[0.6875rem] font-extrabold text-amber-900">second time in charge</span>}
       </div>
     </div>
   );
@@ -86,13 +86,13 @@ export function HeadsTab() {
       <ol className="grid gap-3 lg:grid-cols-2" data-heads>
         {HEADS.map((h) => (
           <li key={h.id}>
-            <article data-head={h.id} className="flex h-full items-center gap-4 rounded-3xl border border-slate-200 bg-white/85 p-3 pl-4 shadow-sm">
+            <article data-head={h.id} className="flex h-full items-center gap-4 rounded-3xl border border-slate-200 bg-white/85 p-3 pl-4 shadow-xs">
               <Oval head={h} />
               <div className="min-w-0">
                 <h4 className="text-lg font-extrabold leading-snug text-slate-900">{h.name}</h4>
-                {h.aka && <p className="text-[11px] italic text-slate-500">{h.aka}</p>}
+                {h.aka && <p className="text-[0.6875rem] italic text-slate-500">{h.aka}</p>}
                 <Tenure head={h} />
-                {h.note && <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">{h.note}</p>}
+                {h.note && <p className="mt-1.5 text-[0.6875rem] leading-relaxed text-slate-500">{h.note}</p>}
               </div>
             </article>
           </li>

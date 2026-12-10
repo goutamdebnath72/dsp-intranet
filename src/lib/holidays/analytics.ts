@@ -11,7 +11,7 @@
 // BOTH RH and FH) are counted/listed AS-IS, no dedup. I confirmed this
 // as intentional, not a bug to design around.
 
-import { toDateTime } from "../dates";
+import { toDateTime } from "dsp-shared/dates";
 import { DateTime } from "luxon";
 import { getDb } from "@/lib/db";
 import { HolidayType } from "@/lib/db/models/holiday-master.model";

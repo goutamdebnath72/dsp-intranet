@@ -310,7 +310,7 @@ export function renderEnterpriseTableCell(cell: string, colIndex: number, colNam
   const notAppPattern = /^(?:not\s+(?:applicable|permitted|allowed|stated)|n\/?a|nil|none|-)/i;
   if (notAppPattern.test(trimmed)) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-slate-100/90 px-2.5 py-0.5 text-[11px] font-medium text-slate-600 shadow-xs">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-slate-100/90 px-2.5 py-0.5 text-[0.6875rem] font-medium text-slate-600 shadow-xs">
         <span className="h-1.5 w-1.5 rounded-full bg-slate-400 shrink-0" />
         <span>{trimmed}</span>
       </span>
@@ -330,20 +330,20 @@ export function renderEnterpriseTableCell(cell: string, colIndex: number, colNam
           {rate}
         </span>
         {isAuthority ? (
-          <div className="flex items-center gap-1 text-[11px] text-slate-600">
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-50/90 px-2 py-0.5 text-[11px] font-semibold text-amber-900 border border-amber-200/80 shadow-xs">
+          <div className="flex items-center gap-1 text-[0.6875rem] text-slate-600">
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-50/90 px-2 py-0.5 text-[0.6875rem] font-semibold text-amber-900 border border-amber-200/80 shadow-xs">
               <UserCheck size={12} className="text-amber-700 shrink-0" />
               <span>{authority}</span>
             </span>
           </div>
         ) : authority ? (
-          <div className="flex items-start gap-1 text-[11px] leading-snug text-slate-500">
+          <div className="flex items-start gap-1 text-[0.6875rem] leading-snug text-slate-500">
             <Info size={12} className="mt-px shrink-0 text-slate-400" />
             <span>{authority}</span>
           </div>
         ) : null}
         {condition && (
-          <div className="flex items-start gap-1 text-[11px] leading-snug text-slate-500">
+          <div className="flex items-start gap-1 text-[0.6875rem] leading-snug text-slate-500">
             <Info size={12} className="mt-px shrink-0 text-slate-400" />
             <span>{condition}</span>
           </div>
@@ -396,9 +396,9 @@ function ChartTooltip({
 }: any) {
   if (!active || !payload || payload.length === 0) return null;
   return (
-    <div className="min-w-[190px] rounded-lg border border-amber-200 bg-white/95 px-3 py-2 shadow-lg backdrop-blur-sm">
+    <div className="min-w-[11.875rem] rounded-lg border border-amber-200 bg-white/95 px-3 py-2 shadow-lg backdrop-blur-xs">
       {label != null && (
-        <div className="mb-1.5 text-[11px] font-extrabold uppercase tracking-wide text-slate-500">
+        <div className="mb-1.5 text-[0.6875rem] font-extrabold uppercase tracking-wide text-slate-500">
           {label}
         </div>
       )}
@@ -410,7 +410,7 @@ function ChartTooltip({
           >
             <div className="flex items-center gap-2 min-w-0">
               <span
-                className="h-2.5 w-2.5 rounded-sm shrink-0"
+                className="h-2.5 w-2.5 rounded-xs shrink-0"
                 style={{ background: p.color || p.fill }}
               />
               <span className="truncate text-slate-600">{p.name}:</span>
@@ -452,7 +452,7 @@ function PieViz({ chart }: { chart: SynthesisChart }) {
   // centre gives the whole. I use my own list instead of the chart library's legend because it also keeps the chart free of the measuring loop of that legend.
   return (
     <div className="flex w-full flex-col items-center gap-3 md:flex-row md:items-center">
-      <div className="relative h-[240px] w-full md:w-[46%]">
+      <div className="relative h-[15rem] w-full md:w-[46%]">
         <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={CHART_HEIGHT - 20} debounce={50}>
           <PieChart>
             <Pie
@@ -480,7 +480,7 @@ function PieViz({ chart }: { chart: SynthesisChart }) {
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total</span>
+          <span className="text-[0.625rem] font-bold uppercase tracking-wider text-slate-400">Total</span>
           <span className="text-sm font-extrabold tabular-nums text-slate-900">{formatValue(total, chart.unit, chartDecimals({ items: [...chart.items, { value: total }] }))}</span>
         </div>
       </div>
@@ -511,7 +511,7 @@ function BarViz({ chart }: { chart: SynthesisChart }) {
     b: it.secondaryValue,
   }));
   return (
-    <div className="w-full h-[260px] relative">
+    <div className="w-full h-[16.25rem] relative">
       <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={CHART_HEIGHT} debounce={50}>
         <BarChart data={data} margin={{ top: 22, right: 16, left: 4, bottom: 4 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
@@ -598,7 +598,7 @@ function LineViz({ chart }: { chart: SynthesisChart }) {
     detail: it.detail,
   }));
   return (
-    <div className="w-full h-[260px] relative">
+    <div className="w-full h-[16.25rem] relative">
       <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={CHART_HEIGHT} debounce={50}>
         <LineChart data={data} margin={{ top: 22, right: 18, left: 4, bottom: 4 }}>
           <defs>
@@ -660,7 +660,7 @@ function ScatterViz({ chart }: { chart: SynthesisChart }) {
     name: it.label,
   }));
   return (
-    <div className="w-full h-[260px] relative">
+    <div className="w-full h-[16.25rem] relative">
       <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={CHART_HEIGHT} debounce={50}>
         <ScatterChart margin={{ top: 16, right: 18, left: 0, bottom: 8 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
@@ -714,7 +714,7 @@ function ScatterViz({ chart }: { chart: SynthesisChart }) {
 function TimelineViz({ chart }: { chart: SynthesisChart }) {
   return (
     <div className="relative py-2 pl-2">
-      <div className="absolute left-[13px] top-3 bottom-3 w-0.5 bg-gradient-to-b from-amber-400 via-orange-400 to-amber-200" />
+      <div className="absolute left-[0.8125rem] top-3 bottom-3 w-0.5 bg-gradient-to-b from-amber-400 via-orange-400 to-amber-200" />
       <ol className="space-y-4">
         {chart.items.map((it, i) => (
           <motion.li
@@ -724,7 +724,7 @@ function TimelineViz({ chart }: { chart: SynthesisChart }) {
             transition={{ delay: i * 0.06 }}
             className="relative flex gap-4"
           >
-            <span className="relative z-10 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-amber-500 to-orange-500 text-[10px] font-black text-white shadow-md">
+            <span className="relative z-10 mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-amber-500 to-orange-500 text-[0.625rem] font-black text-white shadow-md">
               {i + 1}
             </span>
             <div className="flex-1 pb-1">
@@ -751,16 +751,16 @@ function KpiViz({ chart }: { chart: SynthesisChart }) {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.05 }}
-          className="rounded-xl border border-amber-100 bg-gradient-to-br from-amber-50 to-orange-50/50 p-3.5 shadow-sm"
+          className="rounded-xl border border-amber-100 bg-gradient-to-br from-amber-50 to-orange-50/50 p-3.5 shadow-xs"
         >
           <div className="text-2xl font-black tracking-tight text-amber-900">
             {formatValue(it.value, chart.unit, chartDecimals(chart))}
           </div>
-          <div className="mt-1 text-[11px] font-semibold uppercase tracking-wide text-amber-700/80">
+          <div className="mt-1 text-[0.6875rem] font-semibold uppercase tracking-wide text-amber-700/80">
             {it.label}
           </div>
           {it.detail && (
-            <div className="mt-1 text-[11px] leading-snug text-slate-500">
+            <div className="mt-1 text-[0.6875rem] leading-snug text-slate-500">
               {it.detail}
             </div>
           )}
@@ -804,7 +804,7 @@ function ChartCard({
   }
 
   return (
-    <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-sm">
+    <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-xs">
       <div className="mb-3 flex items-start justify-between gap-3">
         <div className="flex items-start gap-2.5 min-w-0">
           <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-amber-100 text-amber-700">
@@ -815,14 +815,14 @@ function ChartCard({
               {chart.title}
             </div>
             {chart.subtitle && (
-              <div className="text-[11px] font-medium text-slate-500">
+              <div className="text-[0.6875rem] font-medium text-slate-500">
                 {chart.subtitle}
               </div>
             )}
           </div>
         </div>
         {chart.unit && chart.type !== "timeline" && (
-          <span className="shrink-0 rounded-md border border-amber-200/80 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+          <span className="shrink-0 rounded-md border border-amber-200/80 bg-amber-50 px-2 py-0.5 text-[0.6875rem] font-semibold text-amber-800">
             Metric: {chart.unit}
           </span>
         )}
@@ -847,7 +847,7 @@ function SourceRow({
   if (known.length === 0) return null;
   return (
     <div className="mt-2 flex flex-wrap items-center gap-1 border-t border-slate-100 pt-2">
-      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Source</span>
+      <span className="text-[0.625rem] font-bold uppercase tracking-wider text-slate-400">Source</span>
       <CitationChips ids={known} citations={citations} onOpenCircular={onOpenCircular} />
     </div>
   );
@@ -899,7 +899,7 @@ function renderInlineMarkdown(input: unknown): React.ReactNode[] {
       nodes.push(
         <code
           key={key++}
-          className="rounded bg-slate-100 px-1 py-0.5 text-[0.85em] font-medium text-slate-800"
+          className="rounded-sm bg-slate-100 px-1 py-0.5 text-[0.85em] font-medium text-slate-800"
         >
           {m[3]}
         </code>,
@@ -937,7 +937,7 @@ function CitationChips({
             type="button"
             onClick={() => onOpenCircular?.(id)}
             title={formatCircularTitle(c.headline)}
-            className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-700 transition-colors hover:border-amber-400 hover:bg-amber-100 hover:text-amber-900"
+            className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[0.625rem] font-bold text-amber-700 transition-colors hover:border-amber-400 hover:bg-amber-100 hover:text-amber-900"
           >
             {isAnnouncementSourceId(id) ? <Megaphone size={10} data-source-kind="announcement" /> : <FileText size={10} />}
             {c.label
@@ -970,12 +970,12 @@ function TableBlock({
   return (
     <div>
       {table.title && (
-        <div className="mb-1.5 flex items-center gap-1.5 px-1 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+        <div className="mb-1.5 flex items-center gap-1.5 px-1 text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500">
           <span className="h-1.5 w-1.5 rounded-full bg-amber-500 shrink-0" />
           {table.title}
         </div>
       )}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm ring-1 ring-slate-900/5">
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs ring-1 ring-slate-900/5">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left">
             <thead className="border-b border-slate-200 bg-gradient-to-r from-slate-100 via-slate-50 to-slate-100">
@@ -985,7 +985,7 @@ function TableBlock({
                     key={i}
                     // I give the first column 28% and let the others share the rest equally (2 value columns = 36% each, 3 = 24% each).
                     style={{ width: i === 0 ? "28%" : `${72 / Math.max(1, table.columns.length - 1)}%` }}
-                    className={`px-4 py-2.5 text-left text-[11px] font-bold uppercase tracking-wider ${
+                    className={`px-4 py-2.5 text-left text-[0.6875rem] font-bold uppercase tracking-wider ${
                       i === 0 ? "text-slate-600" : "text-slate-800"
                     }`}
                   >
@@ -1051,15 +1051,15 @@ export function ExecutiveBriefing({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="mb-6 overflow-hidden rounded-2xl border border-amber-200/70 bg-gradient-to-br from-amber-50/70 via-white to-orange-50/40 shadow-[0_8px_30px_rgba(245,158,11,0.10)]"
+      className="mb-6 overflow-hidden rounded-2xl border border-amber-200/70 bg-gradient-to-br from-amber-50/70 via-white to-orange-50/40 shadow-[0_0.5rem_1.875rem_rgba(245,158,11,0.10)]"
     >
       {/* Header band */}
       <div className="flex items-center gap-2.5 border-b border-amber-100 bg-gradient-to-r from-amber-500/10 via-orange-400/5 to-transparent px-5 py-3">
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-sm">
+        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-xs">
           <Sparkles size={15} />
         </span>
         <div className="min-w-0">
-          <div className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-600">
+          <div className="text-[0.625rem] font-black uppercase tracking-[0.18em] text-amber-600">
             Executive Deep Synthesis
           </div>
           {headline && (
@@ -1089,7 +1089,7 @@ export function ExecutiveBriefing({
         {/* Key findings */}
         {keyFindings.length > 0 && (
           <div>
-            <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <div className="mb-2 text-[0.6875rem] font-bold uppercase tracking-wider text-slate-400">
               Key Findings
             </div>
             <ul className="space-y-2">
@@ -1143,7 +1143,7 @@ export function ExecutiveBriefing({
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-amber-100 pt-3">
             {citations.length > 0 ? (
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <span className="text-[0.625rem] font-bold uppercase tracking-wider text-slate-400">
                   Sources
                 </span>
                 {citations.map((c) => (
@@ -1152,7 +1152,7 @@ export function ExecutiveBriefing({
                     type="button"
                     onClick={() => onOpenCircular?.(c.id)}
                     title={formatCircularTitle(c.headline)}
-                    className="inline-flex max-w-[340px] items-start gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1 text-left text-[11px] font-medium text-slate-600 shadow-sm transition-all hover:-translate-y-0.5 hover:border-amber-300 hover:text-primary-600 hover:shadow"
+                    className="inline-flex max-w-[21.25rem] items-start gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1 text-left text-[0.6875rem] font-medium text-slate-600 shadow-xs transition-all hover:-translate-y-0.5 hover:border-amber-300 hover:text-primary-600 hover:shadow-sm"
                   >
                     {isAnnouncementSourceId(c.id) ? <Megaphone size={11} data-source-kind="announcement" className="mt-0.5 shrink-0 text-orange-500" /> : <FileText size={11} className="mt-0.5 shrink-0 text-amber-500" />}
                     <span className="line-clamp-2 leading-snug">
@@ -1168,13 +1168,13 @@ export function ExecutiveBriefing({
 
             {abbreviations.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-0.5">
+                <span className="text-[0.625rem] font-bold uppercase tracking-wider text-slate-400 mr-0.5">
                   Abbreviations:
                 </span>
                 {abbreviations.map(([abbr, full]) => (
                   <span
                     key={abbr}
-                    className="inline-flex items-center gap-1 rounded border border-slate-200/90 bg-slate-50/90 px-2 py-0.5 text-[11px] font-medium text-slate-600 shadow-2xs"
+                    className="inline-flex items-center gap-1 rounded-sm border border-slate-200/90 bg-slate-50/90 px-2 py-0.5 text-[0.6875rem] font-medium text-slate-600 shadow-2xs"
                   >
                     <span className="font-bold text-slate-800">{abbr}</span>
                     <span className="text-slate-400">:</span>

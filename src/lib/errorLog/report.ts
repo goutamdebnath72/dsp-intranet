@@ -5,7 +5,7 @@
 // limit what reaches here, and the model is asked once per distinct error and at most 20 times an hour.
 
 import { createHash } from "node:crypto";
-import { createLimiter } from "@/lib/security/rateLimit";
+import { createLimiter } from "dsp-shared/rateLimit";
 import { pathOnly, fingerprintSource, scrubText } from "./scrub";
 import { aiVerdict, ruleVerdict, type ErrorFacts } from "./triage";
 import { claimAlert, ensureTables, record, setTriage, type Query } from "./store";

@@ -207,7 +207,7 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
 
   return (
     <div
-      className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4"
       onClick={onClose}
     >
       <motion.div
@@ -224,19 +224,19 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
         >
           <X size={28} />
         </button>
-        <header className="p-6 border-b border-neutral-200/80 flex-shrink-0">
+        <header className="p-6 border-b shrink-0">
           <h2 className="text-2xl font-bold text-neutral-800">
             Circulars Archive
           </h2>
           <p className="text-neutral-500 mt-1">Browse circulars by year</p>
         </header>
-        <nav className="p-4 border-b border-neutral-200/80 flex-shrink-0">
+        <nav className="p-4 border-b shrink-0">
           <div className="flex items-center space-x-2">
             {recentYears.map((year) => (
               <button
                 key={year}
                 onClick={() => handleYearSelect(year)}
-                className={`relative px-4 py-1.5 rounded-md text-sm font-semibold transition-colors duration-200 ${selectedYear === year ? "text-white" : "text-neutral-600 hover:bg-neutral-200/60"}`}
+                className={`relative px-4 py-1.5 rounded-md text-sm font-semibold transition-colors duration-200 ${selectedYear === year ? "text-white": "text-neutral-600 "}`}
               >
                 {selectedYear === year && (
                   <motion.div
@@ -252,7 +252,7 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
               <div className="relative" ref={archiveButtonRef}>
                 <button
                   onClick={() => setIsArchiveOpen(!isArchiveOpen)}
-                  className={`relative flex items-center space-x-1 px-4 py-1.5 rounded-md text-sm font-semibold transition-colors duration-200 ${isArchiveSelected ? "text-white" : "text-neutral-600 hover:bg-neutral-200/60"}`}
+                  className={`relative flex items-center space-x-1 px-4 py-1.5 rounded-md text-sm font-semibold transition-colors duration-200 ${isArchiveSelected ? "text-white": "text-neutral-600 "}`}
                 >
                   {isArchiveSelected && (
                     <motion.div
@@ -286,7 +286,7 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
                           <li key={year}>
                             <button
                               onClick={() => handleYearSelect(year)}
-                              className="w-full text-left px-4 py-2 text-sm text-neutral-700 hover:bg-primary-100/50"
+                              className="w-full text-left px-4 py-2 text-sm text-neutral-700"
                             >
                               {year}
                             </button>
@@ -319,10 +319,10 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
                   <motion.li key={circular.id} variants={itemVariants}>
                     <div
                       className={`relative w-full text-left flex items-center p-4 rounded-lg border transition-all group overflow-hidden ${
-                        unreadIds.has(circular.id)
-                          ? "bg-primary-50/60 border-primary-200 hover:bg-primary-50"
-                          : "bg-white/50 border-transparent hover:border-primary-300 hover:bg-white"
-                      }`}
+ unreadIds.has(circular.id)
+ ? "border-primary-200 hover:bg-primary-50"
+ : "bg-white/50 border-transparent hover:border-primary-300 hover:bg-white"
+ }`}
                     >
                       {/* Unread accent bar (left edge) */}
                       <span
@@ -351,7 +351,7 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
                           {/* Unread dot (space reserved so nothing shifts) */}
                           <span
                             aria-hidden
-                            className={`mr-2 inline-block h-2 w-2 flex-shrink-0 rounded-full ${
+                            className={`mr-2 inline-block h-2 w-2 shrink-0 rounded-full ${
                               unreadIds.has(circular.id)
                                 ? "bg-primary-600"
                                 : "bg-transparent"
@@ -387,7 +387,7 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
                         </div>
                       )}
 
-                      <ExternalLink className="h-4 w-4 text-neutral-400 group-hover:text-primary-600 transition-all ml-4 flex-shrink-0" />
+                      <ExternalLink className="h-4 w-4 text-neutral-400 group-hover:text-primary-600 transition-all ml-4 shrink-0" />
                     </div>
                   </motion.li>
                 ))

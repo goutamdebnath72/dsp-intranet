@@ -13,8 +13,8 @@ const SECTION_TONE: Record<string, string> = { WMI: "from-sky-500 to-cyan-500", 
 
 function Block({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white/90 p-3.5 shadow-sm">
-      <h4 className="flex items-center gap-2 text-sm font-extrabold text-slate-900"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow">{icon}</span>{title}</h4>
+    <div className="rounded-2xl border border-slate-200 bg-white/90 p-3.5 shadow-xs">
+      <h4 className="flex items-center gap-2 text-sm font-extrabold text-slate-900"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 text-white shadow-sm">{icon}</span>{title}</h4>
       <div className="mt-2 text-sm leading-relaxed text-slate-700">{children}</div>
     </div>
   );
@@ -52,7 +52,7 @@ export function VinGuide({ yearCode }: { yearCode: string | null }) {
         <Block icon={<Factory size={16} />} title="The three sections">
           <div className="grid gap-2 sm:grid-cols-3">
             {SECTIONS.map((s) => (
-              <div key={s.id} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+              <div key={s.id} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
                 <div className={`bg-gradient-to-r px-3 py-1.5 text-white ${SECTION_TONE[s.id]}`}>
                   <span className="text-sm font-extrabold">{s.id}</span> <span className="text-xs font-semibold text-white/90">positions {s.from}–{s.to}</span>
                 </div>
@@ -79,7 +79,7 @@ export function VinGuide({ yearCode }: { yearCode: string | null }) {
               const y = yearsFor(c)!;
               const on = yearCode === c;
               return (
-                <div key={c} className={`flex items-center gap-2 rounded-lg border px-2 py-1 text-xs ${on ? "border-violet-400 bg-violet-100 font-bold text-violet-900 shadow" : "border-slate-200 bg-white text-slate-700"}`}>
+                <div key={c} className={`flex items-center gap-2 rounded-lg border px-2 py-1 text-xs ${on ? "border-violet-400 bg-violet-100 font-bold text-violet-900 shadow-sm" : "border-slate-200 bg-white text-slate-700"}`}>
                   <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-sm font-extrabold ${on ? "bg-violet-600 text-white" : "bg-slate-100 text-slate-900"}`}>{c}</span>
                   <span className="leading-tight">{y[1]}<span className="text-slate-400"> · {y[0]}</span></span>
                 </div>
@@ -97,7 +97,7 @@ export function VinGuide({ yearCode }: { yearCode: string | null }) {
         <Block icon={<Factory size={16} />} title="Indian numbers, and the month">
           <p>This guide covers twenty makers whose cars are sold in India, each by the manufacturer code it uses <b>in India</b>: the five Indian makers <b>Hyundai Motor India</b> (MAL, and MB2 for its SUVs), <b>Kia India</b> (MZB), <b>Maruti Suzuki</b> (MA3), <b>Tata Motors</b> (MAT) and <b>Mahindra &amp; Mahindra</b> (MA1), and <b>Honda Cars India</b> (MAK), <b>Toyota Kirloskar Motor</b> (MBJ), <b>Nissan Motor India</b> (MDH), <b>Škoda Auto Volkswagen India</b> (MEX, for Volkswagen and Škoda alike), <b>Renault India</b> (MEE) <b>Citroën India</b> (MZZ), <b>Jeep</b> (MCA, the code of FCA India Automobiles, which the list names for Fiat as well) <b>Mercedes-Benz India</b> (MBR), <b>Fiat India Automobiles</b> (MAH) and <b>Ford India</b> (MAJ). Fiat and Ford no longer sell new cars in India (Ford stopped making vehicles here in 2021 to 2022; no Fiat return has been announced), but their cars are on the road and their numbers can be read. <b>Audi, BMW, Volvo and BYD are different</b>: no source I could read gives a manufacturer code for their cars made or sold in India, so for these four the reader uses the maker's <b>international</b> code (Audi WAU and WA1, BMW WBA, WBS, WBX and WBY, Volvo YV1 and YV4, BYD LGX and LC0). Such a number may be a car assembled in India, an import or a car built elsewhere, and the code cannot say which; the country shown is the code's, not the car's. Hyundai and Kia are shown apart because they are two companies with two manufacturer codes, and I found no document saying that their positions 4 to 8 follow one code; Volkswagen and Škoda are shown apart but share one code, so the code alone cannot tell the two brands apart. A car imported ready-built carries its foreign maker's code, not these. All follow the same 17-character layout. The ISO standard does not put the <b>month</b> of manufacture in the VIN; some makers record it themselves. <b>Hyundai</b> stamps it after the VIN on the chassis plate as <b>*</b> and a letter, so that the full stamped chassis number is 19 characters (for example <b>…*L</b>). Its letters run A January, B February, C March, D April, E May, F June, G July, H August, J September, K October, L November, M December (there is no I). The reader decodes that suffix for Hyundai only (it is how Indian car guides and owners describe the plate; I found no Hyundai Motor India document that publishes it, so an authorised dealer can confirm a month); for the other makers it makes no guess, because their month codes are their own. For all of them, positions 4 to 8 are the maker's own code, which no maker publishes, so the reader explains what the standard fixes and says plainly that the rest is the maker's. Dealer guides that read a month or a model from fixed positions for Volkswagen, Tata or Mahindra I could not confirm from a maker, so I leave them out.</p>
           <p className="mt-2"><b>Month and year of manufacture, in short.</b> <b>Year: yes</b>, where position 10 is a year code, the standard puts the <b>model year</b> there (the maker&apos;s own designation, so it can differ from the year the vehicle was built). <b>Month: no</b>, the standard has no month field and I found no maker document that puts one in its VIN; the one month this reader reads is <b>Hyundai&apos;s plate stamp</b> after the VIN (<b>*L</b>), as Indian car guides describe it. The authentic month and year are on the manufacturer&apos;s plate and on the registration certificate, which prints the <b>month and year of manufacture</b>. Every reading says YES or NO for both, in bold.</p>
-          <button type="button" onClick={() => setShowMakers((v) => !v)} aria-expanded={showMakers} className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-white px-3.5 py-1.5 text-xs font-bold text-violet-800 shadow-sm transition hover:bg-violet-50">
+          <button type="button" onClick={() => setShowMakers((v) => !v)} aria-expanded={showMakers} className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-white px-3.5 py-1.5 text-xs font-bold text-violet-800 shadow-xs transition hover:bg-violet-50">
             <ChevronDown size={14} className={`transition-transform ${showMakers ? "rotate-180" : ""}`} />{showMakers ? "Hide" : "Show"} the manufacturer codes covered here
           </button>
           <AnimatePresence initial={false}>
@@ -105,18 +105,18 @@ export function VinGuide({ yearCode }: { yearCode: string | null }) {
               <motion.div key="makers" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
                 <div className="mt-3 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
                   {makers.map(([code, v]) => (
-                    <div key={code} className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs shadow-sm">
+                    <div key={code} className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs shadow-xs">
                       <span className="rounded-md bg-sky-100 px-1.5 py-0.5 text-sm font-extrabold tracking-wider text-sky-800">{code}</span>
-                      <span className="min-w-0 flex-1"><span className="block font-semibold text-slate-800">{v.maker}</span><span className={`block text-[10px] font-bold uppercase tracking-wide ${v.basis === "maker" ? "text-emerald-700" : "text-slate-500"}`}>{v.basis === "maker" ? "named on the maker's own page" : "named in compiled code lists"}</span></span>
+                      <span className="min-w-0 flex-1"><span className="block font-semibold text-slate-800">{v.maker}</span><span className={`block text-[0.625rem] font-bold uppercase tracking-wide ${v.basis === "maker" ? "text-emerald-700" : "text-slate-500"}`}>{v.basis === "maker" ? "named on the maker's own page" : "named in compiled code lists"}</span></span>
                     </div>
                   ))}
                 </div>
                 <p className="mt-3 text-xs font-bold uppercase tracking-wide text-slate-600">International codes (not issued for India)</p>
                 <div className="mt-1.5 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
                   {international.map(([code, v]) => (
-                    <div key={code} className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50/60 px-2.5 py-1.5 text-xs shadow-sm">
+                    <div key={code} className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50/60 px-2.5 py-1.5 text-xs shadow-xs">
                       <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-sm font-extrabold tracking-wider text-amber-900">{code}</span>
-                      <span className="min-w-0 flex-1"><span className="block font-semibold text-slate-800">{v.maker}</span><span className="block text-[10px] font-bold uppercase tracking-wide text-slate-500">{v.country} · named in compiled code lists and by NHTSA vPIC</span></span>
+                      <span className="min-w-0 flex-1"><span className="block font-semibold text-slate-800">{v.maker}</span><span className="block text-[0.625rem] font-bold uppercase tracking-wide text-slate-500">{v.country} · named in compiled code lists and by NHTSA vPIC</span></span>
                     </div>
                   ))}
                 </div>

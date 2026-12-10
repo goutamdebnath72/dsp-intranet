@@ -26,7 +26,7 @@ const BATTERY_PRESETS = [
 
 function Terms({ title, items }: { title: string; items: Array<{ term: string; meaning: string }> }) {
   return (
-    <details className="group mt-3 rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 shadow-sm open:shadow-md">
+    <details className="group mt-3 rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 shadow-xs open:shadow-md">
       <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-bold text-slate-900">
         <ChevronRight size={16} className="text-emerald-600 transition-transform duration-300 group-open:rotate-90" />{title}
       </summary>
@@ -40,7 +40,7 @@ function Terms({ title, items }: { title: string; items: Array<{ term: string; m
 /** A short choice of one among a few. I made it a radio group, not tabs, because nothing below it is a page of its own. */
 function Segmented<T extends string>({ options, value, onChange, label }: { options: Array<{ id: T; text: string }>; value: T; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="radiogroup" aria-label={label} data-ev-band className="inline-flex max-w-full flex-wrap gap-0.5 rounded-2xl border border-slate-200 bg-white/80 p-1 shadow-sm">
+    <div role="radiogroup" aria-label={label} data-ev-band className="inline-flex max-w-full flex-wrap gap-0.5 rounded-2xl border border-slate-200 bg-white/80 p-1 shadow-xs">
       {options.map((o) => (
         <button key={o.id} type="button" role="radio" aria-checked={value === o.id} onClick={() => onChange(o.id)}
           className={`rounded-xl px-3 py-1.5 text-sm font-bold transition-colors ${value === o.id ? "bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/30" : "text-slate-600 hover:text-slate-900"}`}>
@@ -58,12 +58,12 @@ function RateChart({ band, own }: { band: Band; own: boolean }) {
     { kind: "DC", name: "DC (fast)", sub: "30 kW and above" },
   ];
   return (
-    <div data-ev-chart className="mt-4 rounded-2xl border border-amber-200 bg-white/90 px-4 py-3 shadow-sm">
+    <div data-ev-chart className="mt-4 rounded-2xl border border-amber-200 bg-white/90 px-4 py-3 shadow-xs">
       <p className="flex items-center gap-2 text-sm font-bold text-slate-900"><IndianRupee size={16} className="text-orange-600" /> Rate chart: the highest price per unit (kWh) at a public charger in West Bengal</p>
       <div className="mt-2 overflow-x-auto">
         <table className="w-full min-w-[34rem] border-separate border-spacing-0 text-left text-sm">
           <thead>
-            <tr className="text-[11px] font-bold uppercase tracking-wide text-slate-500">
+            <tr className="text-[0.6875rem] font-bold uppercase tracking-wide text-slate-500">
               <th className="px-2 py-1.5">Charger</th>
               {BANDS.map((b) => <th key={b.id} data-ev-chart-band={b.id} className={`px-2 py-1.5 ${!own && b.id === band ? "rounded-t-xl bg-amber-100 text-orange-900" : ""}`}>{b.label.replace(" · ", " ")}</th>)}
             </tr>
@@ -71,26 +71,26 @@ function RateChart({ band, own }: { band: Band; own: boolean }) {
           <tbody>
             {kinds.map((k) => (
               <tr key={k.kind} data-ev-chart-row={k.kind} className="border-t border-slate-100">
-                <th scope="row" className="border-t border-slate-100 px-2 py-2 align-top"><span className="block font-bold text-slate-900">{k.name}</span><span className="block text-[11px] font-normal text-slate-500">{k.sub}</span></th>
+                <th scope="row" className="border-t border-slate-100 px-2 py-2 align-top"><span className="block font-bold text-slate-900">{k.name}</span><span className="block text-[0.6875rem] font-normal text-slate-500">{k.sub}</span></th>
                 {BANDS.map((b) => {
                   const p = unitPrice(k.kind, b.id);
                   return (
                     <td key={b.id} className={`border-t border-slate-100 px-2 py-2 align-top ${!own && b.id === band ? "bg-amber-50" : ""}`}>
                       <span className="block text-base font-extrabold text-orange-900">{ratePerUnit(p.total)}</span>
-                      <span className="block text-[11px] leading-snug text-slate-500">{ratePerUnit(p.supply).replace("₹ ", "")} electricity + {ratePerUnit(p.service).replace("₹ ", "")} service</span>
+                      <span className="block text-[0.6875rem] leading-snug text-slate-500">{ratePerUnit(p.supply).replace("₹ ", "")} electricity + {ratePerUnit(p.service).replace("₹ ", "")} service</span>
                     </td>
                   );
                 })}
               </tr>
             ))}
             <tr data-ev-chart-row="home">
-              <th scope="row" className="border-t border-slate-100 px-2 py-2 align-top"><span className="block font-bold text-slate-900">At home</span><span className="block text-[11px] font-normal text-slate-500">your own meter</span></th>
+              <th scope="row" className="border-t border-slate-100 px-2 py-2 align-top"><span className="block font-bold text-slate-900">At home</span><span className="block text-[0.6875rem] font-normal text-slate-500">your own meter</span></th>
               <td colSpan={3} className="border-t border-slate-100 px-2 py-2 text-xs leading-snug text-slate-600">The domestic electricity rate of your household applies (Ministry of Power guidelines, clause 15(4)). It depends on your slab, so type the rate on your bill in the box above.</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-[11px] leading-snug text-slate-500">
+      <p className="mt-2 text-[0.6875rem] leading-snug text-slate-500">
         Before GST and land cost; a station may charge less. Electricity: the WBSEDCL tariff for charging stations, tariff year {TARIFF_YEAR} (₹ 6.00 in the peak hours 5 to 11 pm, ₹ 5.50 otherwise). Service charge: the Ministry of Power&apos;s ceiling, valid till {SERVICE_VALID_TO} and reviewed every year (solar hours 9 am to 4 pm are cheaper). The hour from 4 to 5 pm is priced as night. The rules fix one ceiling for all AC chargers and one for all DC chargers, whatever their kW.
       </p>
     </div>
@@ -146,12 +146,12 @@ function ChargeTime() {
         {problem ? <Problem text={problem.error} /> : (
           <>
             {added && (
-              <div className="mb-3 flex flex-wrap items-center gap-2 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 px-4 py-2.5 text-sm text-emerald-950 shadow-sm">
+              <div className="mb-3 flex flex-wrap items-center gap-2 rounded-2xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50 px-4 py-2.5 text-sm text-emerald-950 shadow-xs">
                 <BatteryCharging size={18} className="text-emerald-600" />
                 <span>Going from <strong>{input.fromPct}%</strong> to <strong>{input.toPct}%</strong> adds about <strong>{added.addedKwh.toFixed(1)} kWh</strong>{added.addedKm > 0 ? <> (roughly <strong>{Math.round(added.addedKm)} km</strong> of driving)</> : null}.</span>
               </div>
             )}
-            <div data-ev-cost-panel className="mb-3 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 px-4 py-3 shadow-sm">
+            <div data-ev-cost-panel className="mb-3 rounded-2xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 px-4 py-3 shadow-xs">
               <p className="flex items-center gap-2 text-sm font-bold text-amber-950"><IndianRupee size={16} className="text-orange-600" /> What it costs</p>
               <div className="mt-2 flex flex-wrap items-end gap-x-4 gap-y-2">
                 {myRate === null && (
@@ -175,7 +175,7 @@ function ChargeTime() {
                 const hours = isEvProblem(r.e) ? 0 : r.e.hours;
                 const pct = longest > 0 ? Math.max(4, (hours / longest) * 100) : 0;
                 return (
-                  <motion.li key={r.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.03 * i, type: "spring", stiffness: 260, damping: 24 }} className="rounded-2xl border border-slate-200 bg-white/90 px-3.5 py-2.5 shadow-sm">
+                  <motion.li key={r.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.03 * i, type: "spring", stiffness: 260, damping: 24 }} className="rounded-2xl border border-slate-200 bg-white/90 px-3.5 py-2.5 shadow-xs">
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                       <span className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-extrabold ${r.kind === "DC" ? "bg-gradient-to-r from-amber-100 to-orange-100 text-orange-900" : "bg-gradient-to-r from-sky-100 to-cyan-100 text-sky-900"}`}>{r.kind === "DC" ? <Zap size={12} /> : <PlugZap size={12} />}{r.kind}</span>
                       <span className="text-sm font-bold text-slate-900">{r.label.replace(/^(AC|DC) /, "")}</span>

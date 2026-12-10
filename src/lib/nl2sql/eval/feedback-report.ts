@@ -11,7 +11,7 @@
 // Read-only. Writes nl2sql-eval-feedback.md (git-ignored). Important: it contains the questions people typed,
 // which can include names; read it before sharing it.
 
-import { nowIso } from "../../dates";
+import { nowIso } from "dsp-shared/dates";
 import { Client } from "pg";
 import { writeFileSync } from "fs";
 import type { SqlClient } from "../types";

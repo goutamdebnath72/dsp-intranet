@@ -32,7 +32,7 @@ import { OMNIBAR_PREFILL_EVENT, OPEN_GUIDE_EVENT } from "@/lib/help/sampleQuesti
 import { offerLoginTicket, settleArrival } from "@/lib/launch";
 import { clearPending, readPending } from "@/lib/tabLive";
 import { HolidayNotificationToast } from "./HolidayNotificationToast";
-import { getFriendlyFirstName, getInitials } from "@/lib/utils/nameHelper";
+import { getFriendlyFirstName, getInitials } from "dsp-shared/nameHelper";
 
 // The search window and the guide are the two biggest pieces of the page and nobody sees them before a click, so I fetch them AFTER the page is interactive (the search window once the browser is idle, the guide when the pointer reaches its button)
 const loadOmnibar = () => import("./OmnibarModal");
@@ -123,17 +123,17 @@ const TopBarSearch: React.FC<{ onClick: () => void }> = ({ onClick }) => {
       />
       <button
         onClick={onClick}
-        className={`w-full flex items-center justify-between gap-3 pl-12 pr-3 py-1.5 rounded-full border text-left focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all duration-300 overflow-hidden ${
+        className={`w-full flex items-center justify-between gap-3 pl-12 pr-3 py-1.5 rounded-full border text-left focus:outline-hidden focus:ring-2 focus:ring-primary-500 transition-all duration-300 overflow-hidden ${
           isHovered
             ? "bg-neutral-600 border-neutral-500"
             : "bg-neutral-700 border-neutral-600"
         }`}
       >
         <div className="flex items-center gap-1.5 overflow-hidden whitespace-nowrap text-sm h-6">
-          <span className="text-neutral-400 font-medium leading-none mt-[2px]">
+          <span className="text-neutral-400 font-medium leading-none mt-[0.125rem]">
             Search for
           </span>
-          <div className="relative h-full flex-1 min-w-[150px]">
+          <div className="relative h-full flex-1 min-w-[9.375rem]">
             <AnimatePresence mode="popLayout">
               <motion.span
                 key={searchCategories[currentIndex]}
@@ -141,7 +141,7 @@ const TopBarSearch: React.FC<{ onClick: () => void }> = ({ onClick }) => {
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: -20, opacity: 0 }}
                 transition={{ duration: 0.4, ease: "circOut" }}
-                className="absolute inset-y-0 left-0 flex items-center text-white font-medium tracking-wide mt-[2.1px]"
+                className="absolute inset-y-0 left-0 flex items-center text-white font-medium tracking-wide mt-[0.1313rem]"
               >
                 {searchCategories[currentIndex]}...
               </motion.span>
@@ -157,13 +157,13 @@ const TopBarSearch: React.FC<{ onClick: () => void }> = ({ onClick }) => {
                 animate={{ opacity: 1, width: "auto" }}
                 exit={{ opacity: 0, width: 0 }}
                 transition={{ duration: 0.3, delay: 0.1 }}
-                className="text-sm font-medium leading-none text-neutral-300 whitespace-nowrap overflow-hidden mt-[2px]"
+                className="text-sm font-medium leading-none text-neutral-300 whitespace-nowrap overflow-hidden mt-[0.125rem]"
               >
                 Powered by AI Search
               </motion.span>
             )}
           </AnimatePresence>
-          <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-[11px] font-semibold tracking-wider text-neutral-400 bg-neutral-800 rounded border border-neutral-600 shrink-0">
+          <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wider text-neutral-400 bg-neutral-800 rounded-sm border border-neutral-600 shrink-0">
             Ctrl + K
           </kbd>
         </div>
@@ -294,7 +294,7 @@ export function TopBar() {
   return (
     <>
       <div className="bg-[#1a1a1a] text-white px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-        <div className="flex-shrink-0">
+        <div className="shrink-0">
           <DspLogoVibrant onClick={openLogoModal} />
         </div>
 
@@ -302,7 +302,7 @@ export function TopBar() {
           <TopBarSearch onClick={() => setIsOmnibarOpen(true)} />
         </div>
 
-        <div className="flex-shrink-0 flex items-center gap-4">
+        <div className="shrink-0 flex items-center gap-4">
           <button
             className="p-1 hover:bg-gray-700 rounded-full"
             aria-label="Settings"
@@ -328,7 +328,7 @@ export function TopBar() {
                 onClick={choose}
                 title={picture ? "Change your picture" : "Choose your picture"}
                 aria-label={picture ? "Change your picture" : "Choose your picture"}
-                className="relative w-10 h-10 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-blue-500"
+                className="relative w-10 h-10 rounded-full focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-blue-500"
               >
                 {picture ? (
                   // eslint-disable-next-line @next/next/no-img-element -- a local blob of the person's own picture; the image optimiser cannot carry the session
@@ -352,7 +352,7 @@ export function TopBar() {
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                 aria-label="Account menu"
                 aria-expanded={isDropdownOpen}
-                className="grid h-8 w-6 place-items-center rounded-full hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="grid h-8 w-6 place-items-center rounded-full hover:bg-gray-700 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               >
                 <ChevronDown size={16} />
               </button>
@@ -363,7 +363,7 @@ export function TopBar() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.2, ease: "easeInOut" }}
-                    className="absolute right-0 top-full mt-2 w-64 bg-white rounded-lg shadow-2xl border border-neutral-200/50 p-2 z-20"
+                    className="absolute right-0 top-full mt-2 w-64 bg-white rounded-lg shadow-2xl border p-2 z-20"
                   >
                     <div className="p-2 border-b border-neutral-200">
                       <p className="font-bold text-neutral-800">

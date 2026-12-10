@@ -50,8 +50,8 @@ export function buildRows(cities: CityFuel[], subsidy: number): Array<{ title: s
 }
 
 function Delta({ change }: { change: number }) {
-  if (!change) return <span className="text-[11px] font-semibold text-slate-400">no change</span>;
-  return <span className={`text-[11px] font-bold ${change > 0 ? "text-rose-600" : "text-emerald-600"}`}>{change > 0 ? "▲" : "▼"} {Math.abs(change).toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>;
+  if (!change) return <span className="text-[0.6875rem] font-semibold text-slate-400">no change</span>;
+  return <span className={`text-[0.6875rem] font-bold ${change > 0 ? "text-rose-600" : "text-emerald-600"}`}>{change > 0 ? "▲" : "▼"} {Math.abs(change).toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>;
 }
 
 export function FuelBody({ cities }: { cities: CityFuel[] }) {
@@ -60,7 +60,7 @@ export function FuelBody({ cities }: { cities: CityFuel[] }) {
   let n = 0;
   return (
     <div>
-      <div className="overflow-x-auto rounded-3xl border border-slate-200 bg-white/80 shadow-sm">
+      <div className="overflow-x-auto rounded-3xl border border-slate-200 bg-white/80 shadow-xs">
         <table className="w-full min-w-[34rem] border-collapse text-left">
           <thead>
             <tr className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white">
@@ -103,7 +103,7 @@ export function FuelBody({ cities }: { cities: CityFuel[] }) {
         <label htmlFor="lpg-subsidy" className="font-bold">Ujjwala subsidy on the 14.2 kg cylinder</label>
         <span className="relative">
           <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500">₹</span>
-          <input id="lpg-subsidy" inputMode="decimal" autoComplete="off" value={subsidyText} onChange={(e) => setSubsidyText(e.target.value)} className="h-9 w-24 rounded-xl border border-emerald-300 bg-white pl-7 pr-2 text-sm font-bold text-slate-900 outline-none focus:ring-4 focus:ring-emerald-100" />
+          <input id="lpg-subsidy" inputMode="decimal" autoComplete="off" value={subsidyText} onChange={(e) => setSubsidyText(e.target.value)} className="h-9 w-24 rounded-xl border border-emerald-300 bg-white pl-7 pr-2 text-sm font-bold text-slate-900 outline-hidden focus:ring-4 focus:ring-emerald-100" />
         </span>
         <span className="text-xs text-emerald-900/80">Editable: the government sets it and may change it (₹300 was the amount for 2025-26); confirm the current figure with your distributor. General households get no subsidy and pay the listed price.</span>
       </div>

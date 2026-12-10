@@ -26,7 +26,7 @@ export const PHOTO_HINT = "Provide a coloured, high-resolution, passport-size ph
 /** Returns the picture the ID card should show, if any. */
 export const photoUrlOf = (s: PhotoUiState): string | null => (s.kind === "ready" ? s.previewUrl : s.kind === "saved" ? s.url : null);
 
-const BTN = "inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:opacity-50";
+const BTN = "inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-xs transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 focus:outline-hidden focus:ring-4 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:opacity-50";
 
 export interface PhotoFieldProps { id: string; state: PhotoUiState; onPick: (file: File) => void; onRemove: () => void; disabled?: boolean }
 
@@ -51,7 +51,7 @@ export function PhotoField({ id, state, onPick, onRemove, disabled = false }: Ph
         ) : state.kind === "error" ? (
           <div className={`${tile} bg-white ring-1 ring-rose-200`}><TriangleAlert className="h-8 w-8 text-rose-500" aria-hidden="true" /></div>
         ) : (
-          <button type="button" onClick={choose} disabled={disabled} aria-label="Choose a photo" className={`${tile} bg-white text-indigo-400 ring-1 ring-indigo-200 transition hover:text-indigo-600 hover:ring-indigo-300 focus:outline-none focus:ring-4 focus:ring-indigo-100`}><Camera className="h-9 w-9" aria-hidden="true" /></button>
+          <button type="button" onClick={choose} disabled={disabled} aria-label="Choose a photo" className={`${tile} bg-white text-indigo-400 ring-1 ring-indigo-200 transition hover:text-indigo-600 hover:ring-indigo-300 focus:outline-hidden focus:ring-4 focus:ring-indigo-100`}><Camera className="h-9 w-9" aria-hidden="true" /></button>
         )}
 
         <div className="min-w-[14rem] flex-1 space-y-2">

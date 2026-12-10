@@ -6,7 +6,7 @@
 import { PERF } from "@/lib/perf/switches";
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
-import { rowsOf } from "@/lib/pax/admin/rows";
+import { rowsOf } from "dsp-shared/queryRows";
 import { handlePeopleEvents } from "@/lib/peopleEvents/api";
 
 export const dynamic = "force-dynamic";

@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
-const DEFAULT_EDITOR_MIN_HEIGHT = "160px";
+const DEFAULT_EDITOR_MIN_HEIGHT = "10rem";
 
 type Props = {
   /** The current HTML value; the editor is controlled. */
@@ -55,7 +55,7 @@ function ToolbarButton({
         e.preventDefault();
         onClick();
       }}
-      className={`flex h-8 w-8 items-center justify-center rounded transition-colors ${
+      className={`flex h-8 w-8 items-center justify-center rounded-sm transition-colors ${
         active
           ? "bg-primary-600 text-white"
           : "text-slate-600 hover:bg-slate-200"
@@ -115,7 +115,7 @@ function Toolbar({ editor, pdfLinkAvailable }: { editor: Editor; pdfLinkAvailabl
           e.preventDefault();
           if (pdfLinkAvailable) togglePdfLink();
         }}
-        className={`flex h-8 items-center gap-1 rounded px-2 text-xs font-semibold transition-colors ${
+        className={`flex h-8 items-center gap-1 rounded-sm px-2 text-xs font-semibold transition-colors ${
           !pdfLinkAvailable
             ? "cursor-not-allowed text-slate-300"
             : inPdfLink
@@ -160,7 +160,7 @@ function Toolbar({ editor, pdfLinkAvailable }: { editor: Editor; pdfLinkAvailabl
                   c.value === ""
                     ? "linear-gradient(45deg, #e2e8f0 25%, transparent 25%, transparent 75%, #e2e8f0 75%)"
                     : undefined,
-                backgroundSize: c.value === "" ? "8px 8px" : undefined,
+                backgroundSize: c.value === "" ? "0.5rem 0.5rem" : undefined,
               }}
             />
           );
@@ -194,7 +194,7 @@ export default function RichTextEditor({
       transformPastedHTML: stripPastedColours,
       attributes: {
         class:
-          "prose prose-sm max-w-none px-3 py-2 focus:outline-none text-slate-800",
+          "prose prose-sm max-w-none px-3 py-2 focus:outline-hidden text-slate-800",
         style: `min-height:${minHeight}`,
         "data-placeholder": placeholder || "",
       },
@@ -223,7 +223,7 @@ export default function RichTextEditor({
   if (!editor) {
     return (
       <div className="rounded-md border border-slate-500 shadow-md">
-        <div className="flex items-center justify-center bg-slate-50" style={{ height: `calc(${minHeight} + 41px)` }}>
+        <div className="flex items-center justify-center bg-slate-50" style={{ height: `calc(${minHeight} + 2.5625rem)` }}>
           <LoadingMessage compact label="Opening the editor" />
         </div>
       </div>

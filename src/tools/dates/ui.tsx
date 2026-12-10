@@ -27,7 +27,7 @@ export const datesUi: TopicUi = {
       const a = hit.answer;
       return (
         <ToolShell title={a.title} subtitle="Appears as you type" tone="violet" icon={<CalendarRange size={20} />} instant notice={{ typing: true }}>
-          <div className="flex items-start gap-3 rounded-3xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
+          <div className="flex items-start gap-3 rounded-3xl border border-slate-200 bg-white px-5 py-4 shadow-xs">
             <div className="min-w-0 flex-1">
               <div className={`break-words bg-gradient-to-r from-violet-700 via-indigo-600 to-sky-600 bg-clip-text font-extrabold leading-tight text-transparent ${fitSize(a.headline, "big").replace("text-2xl", "text-3xl")}`}>{a.headline}</div>
               <dl className="mt-3 grid gap-2 sm:grid-cols-2">

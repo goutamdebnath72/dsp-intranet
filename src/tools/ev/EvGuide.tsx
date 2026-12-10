@@ -21,7 +21,7 @@ const TONE: Record<GuideSection["tone"], { card: string; badge: string; chip: st
 function Section({ s }: { s: GuideSection }) {
   const t = TONE[s.tone];
   return (
-    <section id={`ev-guide-${s.id}`} aria-labelledby={`ev-guide-h-${s.id}`} data-guide-section={s.id} className={`scroll-mt-4 rounded-3xl border p-4 shadow-sm ${t.card}`}>
+    <section id={`ev-guide-${s.id}`} aria-labelledby={`ev-guide-h-${s.id}`} data-guide-section={s.id} className={`scroll-mt-4 rounded-3xl border p-4 shadow-xs ${t.card}`}>
       <div className="flex items-start gap-3">
         <span aria-hidden="true" className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-extrabold text-white ${t.badge}`}>{s.no}</span>
         <div className="min-w-0">
@@ -32,16 +32,16 @@ function Section({ s }: { s: GuideSection }) {
       <p className="mt-2 text-sm leading-relaxed text-slate-700">{s.intro}</p>
       <dl className="mt-3 grid gap-2.5 sm:grid-cols-2">
         {s.terms.map((x) => (
-          <div key={x.term} className="rounded-2xl bg-white/90 px-3 py-2.5 shadow-sm" data-guide-term>
+          <div key={x.term} className="rounded-2xl bg-white/90 px-3 py-2.5 shadow-xs" data-guide-term>
             <dt className={`inline-block rounded-lg px-2 py-0.5 text-xs font-extrabold ${t.chip}`}>{x.term}</dt>
-            <dd className="mt-1.5 text-[13px] leading-relaxed text-slate-700">{x.plain}</dd>
+            <dd className="mt-1.5 text-[0.8125rem] leading-relaxed text-slate-700">{x.plain}</dd>
             {x.tip && <dd className="mt-1 text-xs font-semibold leading-snug text-slate-600"><span className="text-slate-400">Remember: </span>{x.tip}</dd>}
           </div>
         ))}
       </dl>
       {s.watch && <p className="mt-3 flex items-start gap-2 rounded-xl border border-white/80 bg-white/80 px-3 py-2 text-xs font-semibold leading-snug text-slate-700" data-guide-watch><Eye size={14} className="mt-px shrink-0 text-slate-500" aria-hidden="true" />{s.watch}</p>}
       {s.sources && (
-        <div className="mt-3 text-[11px] leading-relaxed text-slate-500" data-guide-sources>
+        <div className="mt-3 text-[0.6875rem] leading-relaxed text-slate-500" data-guide-sources>
           <span className="font-semibold">Where this comes from:</span>
           <ul className="mt-0.5 space-y-0.5">
             {s.sources.map((x) => (
@@ -67,12 +67,12 @@ export function Example() {
     ["Home charger (AC)", `${e.acKw} kW`, isEvProblem(ac) ? "" : `adds ${ac.addedKwh.toFixed(0)} kWh from 10% to 90% in about ${hoursText(ac.hours)}`],
   ];
   return (
-    <section aria-label="A worked example" data-guide-example className="rounded-3xl border border-slate-200 bg-white/90 p-4 shadow-sm">
+    <section aria-label="A worked example" data-guide-example className="rounded-3xl border border-slate-200 bg-white/90 p-4 shadow-xs">
       <h3 className="flex items-center gap-2 text-base font-extrabold text-slate-900"><Gauge size={17} className="text-emerald-600" aria-hidden="true" /> Putting it together: a made-up car</h3>
       <p className="mt-1 text-xs text-slate-500">An illustration with round numbers, not a real car: read your own car&apos;s figures the same way.</p>
       <ul className="mt-2 divide-y divide-slate-100 text-sm">
         {rows.map(([k, v, m]) => (
-          <li key={k} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-2"><span className="w-36 shrink-0 font-bold text-slate-800">{k}</span><span className="rounded-lg bg-emerald-100 px-2 py-0.5 text-sm font-extrabold tabular-nums text-emerald-900">{v}</span><span className="min-w-0 flex-1 text-[13px] text-slate-600">{m}</span></li>
+          <li key={k} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-2"><span className="w-36 shrink-0 font-bold text-slate-800">{k}</span><span className="rounded-lg bg-emerald-100 px-2 py-0.5 text-sm font-extrabold tabular-nums text-emerald-900">{v}</span><span className="min-w-0 flex-1 text-[0.8125rem] text-slate-600">{m}</span></li>
         ))}
       </ul>
     </section>
@@ -85,15 +85,15 @@ export function EvGuide() {
       <p className="text-sm leading-relaxed text-slate-700">{GUIDE_LEAD}</p>
       <div className="grid gap-2.5 sm:grid-cols-2" data-two-numbers>
         {([TWO_NUMBERS.kwh, TWO_NUMBERS.kw]).map((n, i) => (
-          <div key={n.unit} className={`rounded-3xl border p-3.5 shadow-sm ${i === 0 ? "border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50" : "border-sky-200 bg-gradient-to-br from-sky-50 to-indigo-50"}`}>
+          <div key={n.unit} className={`rounded-3xl border p-3.5 shadow-xs ${i === 0 ? "border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-50" : "border-sky-200 bg-gradient-to-br from-sky-50 to-indigo-50"}`}>
             <div className="flex items-center gap-2"><Zap size={16} className={i === 0 ? "text-emerald-600" : "text-sky-600"} aria-hidden="true" /><span className="text-2xl font-extrabold text-slate-900">{n.unit}</span><span className="text-xs font-bold uppercase tracking-wide text-slate-500">{n.name}</span></div>
             <p className="mt-1 text-sm font-bold text-slate-800">is like {n.picture}</p>
-            <p className="text-[13px] leading-snug text-slate-600">It says {n.says}.</p>
+            <p className="text-[0.8125rem] leading-snug text-slate-600">It says {n.says}.</p>
           </div>
         ))}
       </div>
       <nav aria-label="Sections of this guide" className="flex flex-wrap gap-1.5" data-guide-jump>
-        {GUIDE.map((s) => <a key={s.id} href={`#ev-guide-${s.id}`} className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${TONE[s.tone].chip}`}>{s.no}. {s.title}</a>)}
+        {GUIDE.map((s) => <a key={s.id} href={`#ev-guide-${s.id}`} className={`rounded-full px-2.5 py-1 text-[0.6875rem] font-bold ${TONE[s.tone].chip}`}>{s.no}. {s.title}</a>)}
       </nav>
       {GUIDE.map((s) => <Section key={s.id} s={s} />)}
       <Example />

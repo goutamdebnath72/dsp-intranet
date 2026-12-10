@@ -186,7 +186,7 @@ const ResourceLink: React.FC<{ link: (typeof links)[0]; color: string }> = ({
       transition={{ type: "spring", stiffness: 300 }}
     >
       <div
-        className={`flex-shrink-0 ${
+        className={`shrink-0 ${
           link.icon === "/blast-furnace.png" ? "w-8 h-8" : "w-8 h-6"
         } flex items-center justify-center`}
       >
@@ -286,7 +286,7 @@ export function TopResources() {
     // I replaced h-full with flex-1 min-h-0
     <div className="flex flex-col flex-1 min-h-0 bg-gray-100 rounded-lg border">
       {/* Step 1: tab navigation, sticky inside the grey container */}
-      <div className="flex border-b border-neutral-300 flex-shrink-0 sticky top-0 bg-gray-100 z-10">
+      <div className="flex border-b border-neutral-300 shrink-0 sticky top-0 bg-gray-100 z-10">
         {tabs.map((tab) => (
           <button
             key={tab.name}

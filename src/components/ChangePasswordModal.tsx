@@ -119,12 +119,12 @@ export function ChangePasswordModal({ isOpen, onClose, required = false, onChang
   const finish = () => { onChanged?.(); onClose(); };
 
   if (!mounted) return null;
-  const input = "w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-800 outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200";
+  const input = "w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-800 outline-hidden focus:border-primary-500 focus:ring-2 focus:ring-primary-200";
   const days = s?.validDays ?? 180;
   return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <motion.div data-change-password data-password-required={required ? "true" : undefined} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm" onClick={required ? undefined : onClose}>
+        <motion.div data-change-password data-password-required={required ? "true" : undefined} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs" onClick={required ? undefined : onClose}>
           <motion.div role="dialog" aria-modal="true" aria-label="Change password" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-xl bg-white p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="mb-4 flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-lg font-bold text-neutral-800"><KeyRound size={20} className="text-primary-600" />{required ? "Set a new password" : "Change password"}</h3>

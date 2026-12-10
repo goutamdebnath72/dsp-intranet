@@ -102,12 +102,12 @@ const QuickLinks: React.FC<QuickLinksProps> = ({
 
   return (
     <motion.div
-      className="bg-white/30 backdrop-blur-lg p-6 rounded-lg shadow-lg border border-white/20 h-[370px] flex flex-col"
+      className="bg-white/30 backdrop-blur-lg p-6 rounded-lg shadow-lg border border-white/20 h-[23.125rem] flex flex-col"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.2 }}
     >
-      <h2 className="text-xl font-bold font-heading text-neutral-800 mb-4 flex-shrink-0">
+      <h2 className="text-xl font-bold font-heading text-neutral-800 mb-4 shrink-0">
         Quick Links
       </h2>
 
@@ -128,7 +128,7 @@ const QuickLinks: React.FC<QuickLinksProps> = ({
                 <li key={link.title}>
                   <button
                     onClick={onCircularsClick}
-                    className="w-full flex items-center gap-3 p-2 rounded-md text-neutral-700 font-medium transition-colors duration-200 hover:bg-primary-100/50 text-left group"
+                    className="w-full flex items-center gap-3 p-2 rounded-md text-neutral-700 font-medium transition-colors duration-200 text-left group"
                   >
                     {IconComponent ? (
                       <IconComponent className="h-5 w-5 text-neutral-500 group-hover:text-primary-600" />
@@ -160,7 +160,7 @@ const QuickLinks: React.FC<QuickLinksProps> = ({
                   href={link.href}
                   target={link.href.startsWith("http") ? "_blank" : "_self"}
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-2 rounded-md text-neutral-700 font-medium transition-colors duration-200 hover:bg-primary-100/50 group"
+                  className="flex items-center gap-3 p-2 rounded-md text-neutral-700 font-medium transition-colors duration-200 group"
                 >
                   {IconComponent ? (
                     <IconComponent className="h-5 w-5 text-neutral-500 group-hover:text-primary-600" />

@@ -7,6 +7,7 @@
 // left out are kept in a list with the reason (the other station it touches), so that I can see what the rule removed, and nothing is hidden without being counted.
 // The times are the times AT THE STARTING STATION, and the days are the days it leaves there (the train starts here, so nothing is moved on by a day). Nothing is guessed: a train whose first halt has no readable departure is not
 // drawn, and a train with no fare says why (the reservation system does not sell it, or it sold none, or it was not collected).
+import { toDateTime, toIsoInstant } from "dsp-shared/dates";
 import { DAYS, labelOf, type Day, type Train } from "./railway";
 
 /** The four starting stations, in the order I named them. `name` is the short name used in words, `full` the station's own name. */
@@ -123,7 +124,7 @@ export function buildKolkata(rows: KolRow[], fares: Map<string, FareSummary>, co
   const per = STARTS.map((s) => ({ code: s.code, ...stationTrains(rows, fares, s.code) }));
   const mine = per.find((p) => p.code === code)!;
   const express = mine.trains.filter((t) => t.kind !== "local"), local = mine.trains.filter((t) => t.kind === "local");
-  const at = (iso: string) => new Date(iso).getTime();
+  const at = (iso: string) => toDateTime(iso).toMillis();
   const shown = new Set(mine.trains.map((t) => t.number));
   const savedTimes = rows.filter((r) => shown.has(r.number)).map((r) => at(r.fetchedAt)).filter(Number.isFinite);
   const fareTimes = mine.trains.filter((t) => t.fare === "saved").map((t) => fares.get(t.number)?.receivedAt).filter((x): x is string => !!x).map(at).filter(Number.isFinite);
@@ -133,8 +134,8 @@ export function buildKolkata(rows: KolRow[], fares: Map<string, FareSummary>, co
     express,
     local,
     leftOut: mine.leftOut,
-    savedAt: savedTimes.length ? new Date(Math.min(...savedTimes)).toISOString() : "",
-    fareAt: fareTimes.length ? new Date(Math.min(...fareTimes)).toISOString() : null,
+    savedAt: savedTimes.length ? (toIsoInstant(Math.min(...savedTimes)) ?? "") : "",
+    fareAt: fareTimes.length ? toIsoInstant(Math.min(...fareTimes)) : null,
     withFares: mine.trains.filter((t) => t.fare === "saved").length,
   };
 }

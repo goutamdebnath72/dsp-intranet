@@ -52,16 +52,16 @@ function Photo({ id, className = "" }: { id: PhotoId; className?: string }) {
   const p = PHOTOS[id];
   const [big, setBig] = useState(false);
   return (
-    <figure className={`overflow-hidden rounded-2xl bg-white shadow-sm ${className}`} data-photo={id}>
+    <figure className={`overflow-hidden rounded-2xl bg-white shadow-xs ${className}`} data-photo={id}>
       <button type="button" onClick={() => setBig(true)} aria-label={`${p.caption}: view the picture larger`} data-photo-open={id} className={`group relative block w-full overflow-hidden bg-slate-100 text-left ${p.portrait ? "" : "aspect-[4/3]"}`}>
         {/* Important: no pale strip round a picture. The frame used to have a 1 px pale border; on a half pixel it smeared into a two-pixel, almost white strip against a dark picture (the Queen's picture, at its right edge). Now the picture reaches the frame's outer edge, with no border, and I draw a faint dark ring (data-photo-edge) INSIDE the picture's edge. I also lay a landscape picture one pixel LARGER than its frame on every side and let the frame clip the excess, so that no background can show at any zoom. A portrait is drawn whole. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={photoSrc(id)} alt={p.caption} loading="lazy" decoding="async" data-photo-img={p.portrait ? "whole" : "overscan"} className={p.portrait ? "mx-auto h-72 w-auto max-w-full object-contain" : "absolute inset-[-1px] h-[calc(100%+2px)] w-[calc(100%+2px)] max-w-none object-cover"} />
+        <img src={photoSrc(id)} alt={p.caption} loading="lazy" decoding="async" data-photo-img={p.portrait ? "whole" : "overscan"} className={p.portrait ? "mx-auto h-72 w-auto max-w-full object-contain" : "absolute inset-[-1px] h-[calc(100%+0.125rem)] w-[calc(100%+0.125rem)] max-w-none object-cover"} />
         <span aria-hidden="true" data-photo-edge className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/10" />
-        <span aria-hidden="true" className="absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-bold text-white opacity-90 transition group-hover:bg-black/80"><Maximize2 size={11} /> Enlarge</span>
+        <span aria-hidden="true" className="absolute bottom-1.5 right-1.5 inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 text-[0.6875rem] font-bold text-white opacity-90 transition group-hover:bg-black/80"><Maximize2 size={11} /> Enlarge</span>
       </button>
       <figcaption className="px-3 py-2 text-xs leading-snug text-slate-600">
-        {p.date && <span className="mr-1.5 rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-extrabold text-rose-800">{p.date}</span>}
+        {p.date && <span className="mr-1.5 rounded-full bg-rose-100 px-2 py-0.5 text-[0.6875rem] font-extrabold text-rose-800">{p.date}</span>}
         {p.caption}
       </figcaption>
       <ImageLightbox picture={big ? { src: photoSrc(id), alt: p.caption, title: p.caption, tag: p.date, credit: p.credit } : null} onClose={() => setBig(false)} />
@@ -106,7 +106,7 @@ function Sources({ sources, label = "Source", differsAt }: { sources: Source[]; 
   if (shown.length === 0) return null;
   const differ = shown.length > 1;
   return (
-    <div className="text-[11px] leading-relaxed text-slate-500" data-sources {...(differ ? { "data-sources-differ": "true" } : {})}>
+    <div className="text-[0.6875rem] leading-relaxed text-slate-500" data-sources {...(differ ? { "data-sources-differ": "true" } : {})}>
       <span className="font-semibold">{differ ? "Sources (they differ, so each side is given)" : label}:</span>
       <ul className="mt-0.5 space-y-0.5">
         {shown.map((s, i) => <li key={`${s.name}|${s.page ?? ""}|${i}`}><SourceLine s={s} quote={i === 0} /></li>)}
@@ -132,8 +132,8 @@ function StoryTab() {
           <div key={d.when} className={`relative overflow-hidden rounded-3xl bg-gradient-to-br p-3 text-white shadow-md ${grads[i % grads.length]}`}>
             <span aria-hidden="true" className="pointer-events-none absolute -right-6 -top-8 h-20 w-20 rounded-full bg-white/30 blur-2xl" />
             <div className="relative text-xs font-extrabold uppercase tracking-widest opacity-90">{d.when}</div>
-            <div className="relative mt-0.5 text-[15px] font-extrabold leading-tight">{d.what}</div>
-            <div className="relative mt-1 text-[11px] font-semibold leading-snug opacity-90">{d.note}</div>
+            <div className="relative mt-0.5 text-[0.9375rem] font-extrabold leading-tight">{d.what}</div>
+            <div className="relative mt-1 text-[0.6875rem] font-semibold leading-snug opacity-90">{d.note}</div>
           </div>
         ))}
       </div>
@@ -146,9 +146,9 @@ function StoryTab() {
       <div className="grid gap-2 sm:grid-cols-2" data-facts>
         {FACTS.map((f) => (
           <div key={f.label} className="rounded-2xl border border-rose-100 bg-white/80 px-3 py-2">
-            <div className="text-[11px] font-extrabold uppercase tracking-widest text-rose-700">{f.label}</div>
+            <div className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-rose-700">{f.label}</div>
             <div className="text-sm font-semibold text-slate-800">{f.value}</div>
-            {f.note && <p className="mt-1 rounded-lg border border-amber-200 bg-amber-50 px-2 py-1 text-[11px] text-amber-900" data-differ>{f.note}</p>}
+            {f.note && <p className="mt-1 rounded-lg border border-amber-200 bg-amber-50 px-2 py-1 text-[0.6875rem] text-amber-900" data-differ>{f.note}</p>}
             <div className="mt-1"><Sources sources={f.sources} differsAt={f.differsAt} /></div>
           </div>
         ))}
@@ -159,12 +159,12 @@ function StoryTab() {
       <ol className="relative space-y-3 border-l-2 border-rose-200 pl-4" data-timeline>
         {EVENTS.map((e) => (
           <li key={e.id} data-event={e.id} className="relative">
-            <span aria-hidden="true" className="absolute -left-[23px] top-3 h-3 w-3 rounded-full border-2 border-white bg-gradient-to-br from-rose-600 to-orange-600 shadow" />
-            <div className="rounded-3xl border border-slate-200 bg-white/85 p-3 shadow-sm">
-              <div className={`grid gap-3 ${e.photo ? "sm:grid-cols-[1fr,240px]" : ""}`}>
+            <span aria-hidden="true" className="absolute -left-[1.4375rem] top-3 h-3 w-3 rounded-full border-2 border-white bg-gradient-to-br from-rose-600 to-orange-600 shadow-sm" />
+            <div className="rounded-3xl border border-slate-200 bg-white/85 p-3 shadow-xs">
+              <div className={`grid gap-3 ${e.photo ? "sm:grid-cols-[1fr,15rem]" : ""}`}>
                 <div>
                   <span className="rounded-full bg-gradient-to-r from-rose-600 to-orange-600 px-2.5 py-0.5 text-xs font-extrabold text-white">{e.when}</span>
-                  <h4 className="mt-1.5 text-[15px] font-extrabold leading-snug text-slate-900">{e.title}</h4>
+                  <h4 className="mt-1.5 text-[0.9375rem] font-extrabold leading-snug text-slate-900">{e.title}</h4>
                   <p className="mt-1 text-sm leading-relaxed text-slate-700">{e.text}</p>
                   {e.note && <p className="mt-1.5 rounded-xl border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-xs text-amber-900" data-differ>{e.note}</p>}
                   <div className="mt-1.5"><Sources sources={e.sources} differsAt={e.differsAt} /></div>
@@ -189,7 +189,7 @@ function MakersTab() {
         Why Durgapur was built, who built it, and the people who made it happen: a Prime Minister&apos;s dream, a Chief Minister&apos;s persistence, a British consortium, and the visits that marked each step.
       </Band>
       {MAKERS.map((m, i) => (
-        <section key={m.id} data-maker={m.id} aria-label={m.title} className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white/85 p-4 pt-5 shadow-sm">
+        <section key={m.id} data-maker={m.id} aria-label={m.title} className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white/85 p-4 pt-5 shadow-xs">
           <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${accent[i % accent.length]}`} />
           <h4 className="text-base font-extrabold text-slate-900">{m.title}</h4>
           <p className="mt-1 text-sm font-semibold text-slate-700">{m.lead}</p>
@@ -214,7 +214,7 @@ function FirstTab() {
       </Band>
       <ol className="space-y-3" data-first>
         {FIRST_ITEMS.map((f, i) => (
-          <li key={f.what} data-first-item className="rounded-3xl border border-slate-200 bg-white/85 p-3 shadow-sm">
+          <li key={f.what} data-first-item className="rounded-3xl border border-slate-200 bg-white/85 p-3 shadow-xs">
             <div className="flex flex-wrap items-center gap-2">
               <span className={`rounded-full bg-gradient-to-r px-2.5 py-0.5 text-xs font-extrabold text-white ${chip[i % chip.length]}`}>{f.when}</span>
               <h4 className="text-base font-extrabold text-slate-900">{f.what}</h4>
@@ -246,16 +246,16 @@ const kindColor: Record<string, string> = { "Integrated steel plant": "from-sky-
 /** I draw one unit of SAIL as a card. */
 function UnitArticle({ u, className = "" }: { u: Unit; className?: string }) {
   return (
-    <article data-unit={u.id} className={`relative overflow-hidden rounded-3xl border bg-white/85 p-4 pt-5 shadow-sm ${u.dsp ? "border-rose-300 ring-2 ring-rose-200" : "border-slate-200"} ${className}`}>
+    <article data-unit={u.id} className={`relative overflow-hidden rounded-3xl border bg-white/85 p-4 pt-5 shadow-xs ${u.dsp ? "border-rose-300 ring-2 ring-rose-200" : "border-slate-200"} ${className}`}>
         <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${kindColor[u.kind]}`} />
         <div className="flex flex-wrap items-center justify-between gap-1.5">
-          <h4 className="text-base font-extrabold text-slate-900">{u.name} <span data-short className="font-bold text-sky-700">({u.short})</span>{u.dsp && <span className="ml-2 rounded-full bg-rose-600 px-2 py-0.5 text-[11px] font-extrabold text-white">this plant</span>}</h4>
+          <h4 className="text-base font-extrabold text-slate-900">{u.name} <span data-short className="font-bold text-sky-700">({u.short})</span>{u.dsp && <span className="ml-2 rounded-full bg-rose-600 px-2 py-0.5 text-[0.6875rem] font-extrabold text-white">this plant</span>}</h4>
           <span className="text-xs font-bold text-slate-500">{u.town ? `${u.town}, ${u.where}` : u.where}</span>
         </div>
         <div className="mt-1 flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold text-slate-700">{u.kind}</span>
-          {u.also && <span data-also className="rounded-full bg-sky-50 px-2 py-0.5 text-[11px] font-bold text-sky-800">SAIL also writes {u.also}</span>}
-          {u.partner && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-extrabold text-amber-900" data-partner>{u.partner}</span>}
+          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[0.6875rem] font-extrabold text-slate-700">{u.kind}</span>
+          {u.also && <span data-also className="rounded-full bg-sky-50 px-2 py-0.5 text-[0.6875rem] font-bold text-sky-800">SAIL also writes {u.also}</span>}
+          {u.partner && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[0.6875rem] font-extrabold text-amber-900" data-partner>{u.partner}</span>}
         </div>
         <dl className="mt-2 space-y-1 text-xs text-slate-600">
           <div><dt className="inline font-extrabold uppercase tracking-widest text-slate-500">Began </dt><dd className="inline">{u.began}</dd></div>
@@ -285,12 +285,12 @@ function SailTab() {
       <Band icon={<Landmark size={15} className="mt-px shrink-0" aria-hidden="true" />} tone="rose">
         How Hindustan Steel became SAIL, and the plants of the family Durgapur belongs to. Three of the first plants, three countries: Rourkela with German help, Bhilai with Soviet help, Durgapur with British help.
       </Band>
-      <section aria-label="The foundation of SAIL" className="rounded-3xl border border-slate-200 bg-white/85 p-4 shadow-sm" data-sail-story>
+      <section aria-label="The foundation of SAIL" className="rounded-3xl border border-slate-200 bg-white/85 p-4 shadow-xs" data-sail-story>
         <h4 className="text-base font-extrabold text-slate-900">From Hindustan Steel to SAIL</h4>
         <ol className="relative mt-2 space-y-2 border-l-2 border-emerald-200 pl-4">
           {SAIL_STORY.map((s) => (
             <li key={s.when} className="relative">
-              <span aria-hidden="true" className="absolute -left-[22px] top-1.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
+              <span aria-hidden="true" className="absolute -left-[1.375rem] top-1.5 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
               <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-extrabold text-emerald-800">{s.when}</span>
               <p className="mt-0.5 text-sm leading-relaxed text-slate-700">{s.what}</p>
               <Sources sources={s.source} />
@@ -315,7 +315,7 @@ function SailTab() {
           {OTHER_BODIES.map((b) => (
             <li key={b.name} data-body={b.name}>
               <strong className="text-slate-900">{b.name}{b.short && <span data-short className="text-sky-700"> ({b.short})</span>}</strong>{" "}
-              <span data-body-where className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-900">{b.where}</span>: {b.detail}
+              <span data-body-where className="rounded-full bg-emerald-100 px-2 py-0.5 text-[0.6875rem] font-bold text-emerald-900">{b.where}</span>: {b.detail}
               <div className="mt-0.5"><Sources sources={b.source} /></div>
             </li>
           ))}
@@ -337,7 +337,7 @@ export function DspHistoryCard({ initialTab = "story" }: { initialTab?: DspHisto
     <div data-dsphistory-card>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <Pills<DspHistoryTab> id="dsphistory-tabs" label="Durgapur Steel Plant" gradient={PILL} value={tab} onChange={setTab} tabs={TABS} />
-        <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500"><Info size={13} aria-hidden="true" /> Durgapur Steel Plant (DSP) history, with its photographs · saved, not live</p>
+        <p className="inline-flex items-center gap-1.5 text-[0.6875rem] font-semibold text-slate-500"><Info size={13} aria-hidden="true" /> Durgapur Steel Plant (DSP) history, with its photographs · saved, not live</p>
       </div>
       <div id="dsphistory-tabs" className="sr-only">Durgapur Steel Plant</div>
       {tab === "story" && <StoryTab />}

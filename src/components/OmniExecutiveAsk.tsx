@@ -19,17 +19,17 @@ export function OmniExecutiveAsk({ ask, onYes, onNo }: { ask: ExecutiveAsk; onYe
           {chosen
             ? "Executive Deep Search (EDS) builds one written summary from several circulars read together, with its sources. It is for executives."
             : "This is a deep question: the answer has to be built from several circulars into one written summary, with sources (Executive Deep Search, EDS)."}
-          <strong className="mt-1 block text-[13px]">Are you an executive?</strong>
+          <strong className="mt-1 block text-[0.8125rem]">Are you an executive?</strong>
         </span>
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-2 pl-6">
-        <button type="button" onClick={onYes} aria-pressed={ask.said === "yes"} data-ask-yes className={`rounded-md border px-3 py-1 text-[11px] font-semibold shadow-sm transition ${ask.said === "yes" ? "border-violet-600 bg-violet-600 text-white" : "border-violet-300 bg-white text-violet-900 hover:bg-violet-100"}`}>
+        <button type="button" onClick={onYes} aria-pressed={ask.said === "yes"} data-ask-yes className={`rounded-md border px-3 py-1 text-[0.6875rem] font-semibold shadow-xs transition ${ask.said === "yes" ? "border-violet-600 bg-violet-600 text-white" : "border-violet-300 bg-white text-violet-900 hover:bg-violet-100"}`}>
           Yes, I am an executive
         </button>
-        <button type="button" onClick={onNo} data-ask-no className="rounded-md border border-slate-300 bg-white px-3 py-1 text-[11px] font-semibold text-slate-700 shadow-sm transition hover:bg-slate-100">
+        <button type="button" onClick={onNo} data-ask-no className="rounded-md border border-slate-300 bg-white px-3 py-1 text-[0.6875rem] font-semibold text-slate-700 shadow-xs transition hover:bg-slate-100">
           No
         </button>
-        <span className="text-[11px] text-violet-800/80">{chosen ? "No: you go back to the ordinary search." : "No: you get the simple answer."}</span>
+        <span className="text-[0.6875rem] text-violet-800/80">{chosen ? "No: you go back to the ordinary search." : "No: you get the simple answer."}</span>
       </div>
     </div>
   );

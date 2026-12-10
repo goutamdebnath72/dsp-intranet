@@ -2,8 +2,8 @@
 import "reflect-metadata"; // TypeORM needs this core decorator metadata initialization step first
 import { DataSource, DataSourceOptions } from "typeorm";
 import { getOracleConfig } from "./config/oracle.config";
-import { TRANSIENT_DB_ERROR, retireDataSource, sleep } from "./resilience";
-import { hasExactMetadata, installDevEntityNameFallback } from "./hmrEntities";
+import { TRANSIENT_DB_ERROR, retireDataSource, sleep } from "dsp-shared/dbResilience";
+import { hasExactMetadata, installDevEntityNameFallback } from "dsp-shared/hmrEntities";
 
 // --- IMPORT TYPEORM ENTITIES ---
 import { Account } from "./models/account.model";
@@ -65,7 +65,7 @@ if (!global.cachedTypeORMInitPromise) {
   global.cachedTypeORMInitPromise = null;
 }
 
-// Transient-error detection, retry and graceful pool retirement live in ./resilience, where they can be tested on their own.
+// Transient-error detection, retry and graceful pool retirement live in dsp-shared/dbResilience, where they can be tested on their own.
 
 // Detects whether the app is running under a production deployment compression phase
 const isBuildPhase =

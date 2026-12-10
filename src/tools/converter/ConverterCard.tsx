@@ -47,7 +47,7 @@ function BigInput({ label, value, onChange, dark }: { label: string; value: stri
       spellCheck={false}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={`w-full min-w-0 bg-transparent font-extrabold tabular-nums leading-tight outline-none transition-[font-size] duration-300 ${fitSize(value)} ${dark ? "text-white placeholder:text-white/40" : "text-slate-900 placeholder:text-slate-300"}`}
+      className={`w-full min-w-0 bg-transparent font-extrabold tabular-nums leading-tight outline-hidden transition-[font-size] duration-300 ${fitSize(value)} ${dark ? "text-white placeholder:text-white/40" : "text-slate-900 placeholder:text-slate-300"}`}
     />
   );
 }
@@ -122,7 +122,7 @@ export function ConverterCard({ start, rates, ratesState, tone = "sky" }: { star
           <p className="mt-2 text-center text-xs text-slate-500">The same power gives the largest number in PS, then bhp, then kW.</p>
           <dl className="mt-3 grid gap-3 sm:grid-cols-3">
             {ENGINE_UNITS.map((e) => (
-              <div key={e.id} className={`rounded-2xl border border-slate-200 bg-white/80 p-3 shadow-sm ${e.id === "ps" ? "border-t-4 border-t-orange-400" : e.id === "hp" ? "border-t-4 border-t-sky-500" : "border-t-4 border-t-emerald-500"}`}>
+              <div key={e.id} className={`rounded-2xl border border-slate-200 bg-white/80 p-3 shadow-xs ${e.id === "ps" ? "border-t-4 border-t-orange-400" : e.id === "hp" ? "border-t-4 border-t-sky-500" : "border-t-4 border-t-emerald-500"}`}>
                 <dt className="text-sm font-bold leading-snug text-slate-900">{e.short} <span className="font-semibold text-slate-600">— {e.name}</span></dt>
                 <dd className="mt-1 text-xs leading-relaxed text-slate-600">{e.meaning}</dd>
               </div>
@@ -135,9 +135,9 @@ export function ConverterCard({ start, rates, ratesState, tone = "sky" }: { star
             className="mt-4 grid grid-cols-1 items-stretch gap-3 transition-[grid-template-columns] duration-500 ease-out sm:[grid-template-columns:var(--cols)]"
             style={{ "--cols": `${wl}fr auto ${wr}fr` } as React.CSSProperties}
           >
-            <div className="relative min-w-0 rounded-3xl border border-slate-200 bg-white shadow-sm">
+            <div className="relative min-w-0 rounded-3xl border border-slate-200 bg-white shadow-xs">
               <div className="px-4 pt-3 pb-2">
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">From</span>
+                <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-slate-400">From</span>
                 <BigInput label="Value to convert" value={leftText} onChange={(x) => { setTyped(x); setSide("left"); }} />
               </div>
               <div className="border-t border-slate-100">
@@ -159,7 +159,7 @@ export function ConverterCard({ start, rates, ratesState, tone = "sky" }: { star
               </span>
               <div className="relative px-4 pt-3 pb-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-sky-300">Result</span>
+                  <span className="text-[0.625rem] font-extrabold uppercase tracking-widest text-sky-300">Result</span>
                   {rightText && !waiting && <CopyButton dark text={rightText} />}
                 </div>
                 {waiting ? (

@@ -24,7 +24,7 @@ export function LoadingMessage({ label = "Loading", compact = false, className =
 /** The same message over the whole screen, for a WINDOW that has been asked for (the search window, the guide) and whose code has not arrived yet: a dim backdrop and the message in a small white card in the middle. */
 export function LoadingOverlay({ label = "Loading" }: { label?: string }) {
   return (
-    <div data-loading-overlay className="fixed inset-0 z-[130] flex items-center justify-center bg-neutral-900/40 p-4 backdrop-blur-[2px]">
+    <div data-loading-overlay className="fixed inset-0 z-[130] flex items-center justify-center p-4 backdrop-blur-[0.125rem]">
       <div className="rounded-2xl bg-white px-8 py-4 shadow-2xl">
         <LoadingMessage compact label={label} className="text-base" />
       </div>

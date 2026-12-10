@@ -31,7 +31,7 @@
 // band is strictly rank-monotonic so any downstream similarity sort preserves
 // this engine's order.
 
-import { toDateTime } from "../dates";
+import { toDateTime } from "dsp-shared/dates";
 import { DataSource } from "typeorm";
 import { generateEmbedding, normalizeVector } from "@/lib/ai/embedding.service";
 import { hybridWithFallback } from "./searchResilience";

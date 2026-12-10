@@ -41,7 +41,7 @@ export function ViewerShell({
       onKeyDown={(e) => e.key === "Escape" && onClose()}
     >
       {/* Top Bar Header */}
-      <header className="flex-shrink-0 bg-black/50 text-white flex items-center p-4 space-x-4 border-b border-white/10">
+      <header className="shrink-0 bg-black/50 text-white flex items-center p-4 space-x-4 border-b border-white/10">
         <button
           type="button"
           onClick={onClose}

@@ -103,7 +103,7 @@ function KeyButton({ b, onPress, off }: { b: Btn; onPress: (k: Key) => void; off
       aria-pressed={b.lit ? true : undefined}
       onClick={() => onPress(b.key)}
       style={{ fontSize: `calc(var(--calc-d) * ${labelScale(b)})` }}
-      className={`flex h-full w-full select-none items-center justify-center rounded-full font-medium leading-none outline-none ring-white/60 transition duration-100 focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-30 disabled:active:scale-100 disabled:active:brightness-100 active:scale-95 active:brightness-125 ${lit ? "bg-white !text-[#ff9f0a] hover:bg-white" : KIND[b.kind]}`}
+      className={`flex h-full w-full select-none items-center justify-center rounded-full font-medium leading-none outline-hidden ring-white/60 transition duration-100 focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-30 disabled:active:scale-100 disabled:active:brightness-100 active:scale-95 active:brightness-125 ${lit ? "bg-white !text-[#ff9f0a] hover:bg-white" : KIND[b.kind]}`}
     >
       {b.label}
     </button>
@@ -150,7 +150,7 @@ export function CalculatorCard({ start = "basic", startBase, startValue, autoFoc
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <div role="tablist" aria-label="Calculator type" className="relative flex rounded-full border border-slate-200 bg-white/80 p-1 shadow-sm">
+        <div role="tablist" aria-label="Calculator type" className="relative flex rounded-full border border-slate-200 bg-white/80 p-1 shadow-xs">
           {MODES.map(([m, label]) => (
             <button key={m} type="button" role="tab" aria-selected={s.mode === m} onClick={() => setS((p) => setMode(p, m))} className={`relative rounded-full px-4 py-1.5 text-sm font-bold transition-colors ${s.mode === m ? "text-white" : "text-slate-600 hover:text-slate-900"}`}>
               {s.mode === m && <motion.span layoutId="calc-mode-pill" transition={{ type: "spring", stiffness: 320, damping: 28 }} className="absolute inset-0 -z-0 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 shadow-md shadow-violet-500/30" />}
@@ -159,7 +159,7 @@ export function CalculatorCard({ start = "basic", startBase, startValue, autoFoc
           ))}
         </div>
         {sci && (
-          <div role="tablist" aria-label="Number base" data-calc-base className="relative flex rounded-full border border-slate-200 bg-white/80 p-1 shadow-sm">
+          <div role="tablist" aria-label="Number base" data-calc-base className="relative flex rounded-full border border-slate-200 bg-white/80 p-1 shadow-xs">
             {BASES.map(([b, label, name]) => (
               <button key={b} type="button" role="tab" aria-selected={s.base === b} aria-label={`${name[0].toUpperCase()}${name.slice(1)}`} title={`Write the number in ${name}`} onClick={() => { setS((p) => setBase(p, b)); panel.current?.focus({ preventScroll: true }); }} className={`relative rounded-full px-3 py-1.5 text-xs font-bold tracking-wide transition-colors ${s.base === b ? "text-white" : "text-slate-600 hover:text-slate-900"}`}>
                 {s.base === b && <motion.span layoutId="calc-base-pill" transition={{ type: "spring", stiffness: 320, damping: 28 }} className="absolute inset-0 -z-0 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 shadow-md shadow-violet-500/30" />}
@@ -168,7 +168,7 @@ export function CalculatorCard({ start = "basic", startBase, startValue, autoFoc
             ))}
           </div>
         )}
-        <button type="button" onClick={() => setShowHistory((v) => !v)} aria-pressed={showHistory} className={`ml-auto inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold shadow-sm transition ${showHistory ? "border-violet-300 bg-violet-50 text-violet-800" : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"}`}>
+        <button type="button" onClick={() => setShowHistory((v) => !v)} aria-pressed={showHistory} className={`ml-auto inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold shadow-xs transition ${showHistory ? "border-violet-300 bg-violet-50 text-violet-800" : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"}`}>
           <History size={14} /> History{s.history.length ? ` (${s.history.length})` : ""}
         </button>
       </div>
@@ -196,14 +196,14 @@ export function CalculatorCard({ start = "basic", startBase, startValue, autoFoc
             } as React.CSSProperties
           }
           // overflow-hidden: while the panel widens (basic to scientific) or narrows, no key may show outside its edge. I hold the grid to the RIGHT edge (self-end below), so the four basic columns stay where they are and the scientific columns are uncovered from the left as the panel grows.
-          className="mx-auto flex flex-col overflow-hidden bg-gradient-to-b from-[#2d2d30] to-[#1f1f21] shadow-2xl shadow-black/30 outline-none ring-1 ring-white/10 transition-[width] duration-500 ease-out [--calc-h:29rem] [max-width:100%] focus-visible:ring-2 focus-visible:ring-violet-400/60 supports-[width:1cqw]:[--calc-h:min(29rem,60cqw)]"
+          className="mx-auto flex flex-col overflow-hidden bg-gradient-to-b from-[#2d2d30] to-[#1f1f21] shadow-2xl shadow-black/30 outline-hidden ring-1 ring-white/10 transition-[width] duration-500 ease-out [--calc-h:29rem] [max-width:100%] focus-visible:ring-2 focus-visible:ring-violet-400/60 supports-[width:1cqw]:[--calc-h:min(29rem,60cqw)]"
         >
           <div className="relative flex flex-col justify-end px-2 pb-2 pt-1" style={{ height: "var(--calc-disp)" }}>
             <div className="flex min-h-[1.25rem] items-center justify-between gap-2">
               <span className="flex gap-1.5">
-                {s.memory !== 0 && <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-orange-300">M</span>}
-                {sci && s.base !== 10 && <span data-calc-base-badge className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-emerald-300">{BASES.find((x) => x[0] === s.base)?.[1]}</span>}
-                {sci && !s.deg && <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-sky-300">Rad</span>}
+                {s.memory !== 0 && <span className="rounded-full bg-white/10 px-2 py-0.5 text-[0.625rem] font-bold text-orange-300">M</span>}
+                {sci && s.base !== 10 && <span data-calc-base-badge className="rounded-full bg-white/10 px-2 py-0.5 text-[0.625rem] font-bold text-emerald-300">{BASES.find((x) => x[0] === s.base)?.[1]}</span>}
+                {sci && !s.deg && <span className="rounded-full bg-white/10 px-2 py-0.5 text-[0.625rem] font-bold text-sky-300">Rad</span>}
               </span>
               <span className="min-w-0 truncate text-xs text-zinc-400" aria-live="off">{pending}</span>
             </div>
@@ -229,7 +229,7 @@ export function CalculatorCard({ start = "basic", startBase, startValue, autoFoc
       <AnimatePresence initial={false}>
         {showHistory && (
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
-            <div className="mx-auto mt-3 max-w-3xl rounded-2xl border border-slate-200 bg-white/90 p-3 shadow-sm">
+            <div className="mx-auto mt-3 max-w-3xl rounded-2xl border border-slate-200 bg-white/90 p-3 shadow-xs">
               <div className="mb-2 flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wide text-slate-500">History (this window only)</span>
                 {s.history.length > 0 && <button type="button" onClick={() => setS((p) => ({ ...p, history: [] }))} className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:underline"><Trash2 size={12} /> Clear</button>}

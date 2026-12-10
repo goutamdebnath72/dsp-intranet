@@ -14,12 +14,13 @@ import { authorityForTicket, sessionActor } from "@/lib/circulars/admin/access";
 import { isSameOrigin } from "@/lib/circulars/admin/api";
 import { begin, Forbidden } from "@/lib/facility/authority";
 import { writeAudit } from "@/lib/facility/audit";
-import { IST } from "@/lib/dates";
+import { IST } from "dsp-shared/dates";
 import { createRosterProbe } from "@/lib/ingestion/schedule/rosterProbe";
 import { checkRowsFor, savePageChecks } from "@/lib/search/pageChecks";
 import { combineChecks, twinChecksFor } from "@/lib/ingestion/crossCheck";
 import { slotChecksFor } from "@/lib/ingestion/currency";
 import { applyScheduleStage, logIngest, runScheduleStage, stageDetail, type IngestKind, type IngestStatus, type ScheduleStage, type Sql } from "@/lib/ingestion/schedule/ingest";
+import { pdfActiveContent } from "dsp-shared/pdfSafety";
 
 // This route reads every page with Gemini (two models per page, a primary and a checker) plus an embedding call per ~200-word chunk, so a
 // multi-page circular can easily take well past Vercel's default function
@@ -252,6 +253,11 @@ export async function POST(req: Request) {
       (file.type === "image/jpeg" && fileBytes.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff])));
     if (!magicOk) {
       return NextResponse.json({ error: "The file content does not match its type." }, { status: 400 });
+    }
+    // A PDF that carries a script or a launch action is refused (dsp-shared/pdfSafety); a circular never needs one.
+    if (file.type === "application/pdf") {
+      const active = pdfActiveContent(fileBytes);
+      if (active) return NextResponse.json({ error: `The PDF contains active content (${active}) and cannot be accepted. Please print the document to a new PDF and upload that.` }, { status: 400 });
     }
     const fileUrls: string[] = [];
     let ocrAccumulatedText = "";

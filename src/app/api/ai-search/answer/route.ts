@@ -9,7 +9,7 @@
 
 import { summariseFromPassages } from "@/lib/search/documentSummary";
 import { announcementAnswerChunks } from "@/lib/announcements/searchIndex/answerChunks";
-import { toIsoInstant } from "@/lib/dates";
+import { toIsoInstant } from "dsp-shared/dates";
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { chatLlm } from "@/lib/nl2sql/llm";

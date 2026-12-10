@@ -26,7 +26,7 @@ export function EncashmentForm() {
         <Field id="le-div" label="A month's pay is divided by" hint="30 days by the usual rule."><TextInput id="le-div" value={div} onChange={setDiv} suffix="days" /></Field>
       </div>
       <div className="mt-4">
-        {!touched ? <p className="text-[13px] text-slate-500">Enter the pay and the days of leave to see the amount.</p> : isProblem(res) ? <Problem text={res.error} /> : (
+        {!touched ? <p className="text-[0.8125rem] text-slate-500">Enter the pay and the days of leave to see the amount.</p> : isProblem(res) ? <Problem text={res.error} /> : (
           <div className="space-y-3">
             <div className="grid gap-2 sm:grid-cols-3">
               <Stat label="Leave encashment" value={rupees(res.amount)} big tone="emerald" />

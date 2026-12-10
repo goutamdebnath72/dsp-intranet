@@ -4,13 +4,15 @@ import { readFileSync, existsSync } from "node:fs";
 
 let pass = 0, fail = 0;
 const ok = (n: string, c: boolean, extra = "") => { if (c) pass++; else { fail++; console.log("FAIL", n, extra); } };
-const route = readFileSync("src/app/developers/[[...path]]/route.ts", "utf8");
+const app = readFileSync("src/app/developers/[[...path]]/route.ts", "utf8");
+// the shared half (dsp-shared/developerDocsRoute.ts) is tested by behaviour in dsp-shared; its source is read here to pin that the intranet really uses it as before
+const route = readFileSync("node_modules/dsp-shared/src/developerDocsRoute.ts", "utf8");
 const top = readFileSync("src/components/TopBar.tsx", "utf8");
 const cfg = readFileSync("next.config.js", "utf8");
 
-ok("only a signed-in user is served: the login session is asked first, an unsigned request gets 401 and no file", /getSessionTicket\(\)/.test(route) && /status: 401|, 401\)/.test(route) && route.indexOf("getSessionTicket") < route.indexOf("readFile("));
-ok("a path cannot leave the folder: it is normalised, '..' is refused and the file must start with the folder", /normalize\(path\.join/.test(route) && /rel\.startsWith\("\.\."\)/.test(route) && /file\.startsWith\(ROOT \+ sep\)/.test(route));
-ok("only known file types are served (html, js, css, json, svg)", /TYPES\[extname\(file\)\]/.test(route) && !/\.map|\.ts/.test(route.slice(route.indexOf("const TYPES"), route.indexOf("const gate"))));
+ok("only a signed-in user is served: the login session is asked first, an unsigned request gets 401 and no file", /getSessionTicket\(\)/.test(app) && /dsp-shared\/developerDocsRoute/.test(app) && /signedIn\(\)/.test(route) && /, 401\)/.test(route) && route.indexOf("signedIn()") < route.indexOf("readFile("));
+ok("a path cannot leave the folder: it is normalised, '..' is refused and the file must start with the folder", /normalize\(path\.join/.test(route) && /rel\.startsWith\("\.\."\)/.test(route) && /file\.startsWith\(root \+ sep\)/.test(route));
+ok("only known file types are served (html, js, css, json, svg)", /TYPES\[extname\(file\)\]/.test(route) && !/\.map|\.ts/.test(route.slice(route.indexOf("const TYPES"), route.indexOf("const notFound"))));
 ok("DEV_DOCS_ACCESS=off switches it off (404), and /developers goes to /developers/index.html so its relative files load", /DEV_DOCS_ACCESS/.test(route) && /\/developers\/index\.html/.test(route));
 ok("the deployed route carries the folder (outputFileTracingIncludes)", /"\/developers\/\[\[\.\.\.path\]\]": \["\.\/developer-docs\/\*\*\/\*"\]/.test(cfg));
 ok("the user menu has the link, a plain anchor to /developers in a new tab, just above Logout and after Change password", /href="\/developers"/.test(top) && top.indexOf('href="/developers"') > top.indexOf("Change password") && top.indexOf('href="/developers"') < top.indexOf("<span className=\"text-sm\">Logout</span>"));

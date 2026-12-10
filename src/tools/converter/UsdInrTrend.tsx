@@ -52,7 +52,7 @@ export function UsdInrTrendBody({ trend }: { trend: UsdInrTrend }) {
 export function UsdInrTrendCard() {
   const { state, env, error, reload } = useLive<UsdInrTrend>("/api/live/usd-inr");
   return (
-    <section aria-label="US dollar in rupees over the last year" className="mt-5 rounded-3xl border border-slate-200 bg-white/70 p-4 shadow-sm">
+    <section aria-label="US dollar in rupees over the last year" className="mt-5 rounded-3xl border border-slate-200 bg-white/70 p-4 shadow-xs">
       <h3 className="text-base font-extrabold text-slate-900">US dollar in rupees: the last year</h3>
       <p className="mb-3 text-xs text-slate-500">The rate a year ago, the highest, the lowest, and the latest.</p>
       <LiveGate state={state} error={error} reload={reload} what="the dollar-rupee history">

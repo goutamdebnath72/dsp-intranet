@@ -75,12 +75,10 @@ for (const id of ids) {
 }
 ok("a topic imports only its own folder, the shared libraries and the contract, apart from the declared tyre/rim dependency", reach.length === 0, reach.join("\n"));
 
-// The stylesheet is built only from the folders that tailwind.config.js lists, so a topic folder outside them would be drawn unstyled (this once happened when the topics were moved into src/tools).
-const tw = readFileSync("tailwind.config.js", "utf8");
-const globs = [...tw.matchAll(/"\.\/(src\/[^*"]+)\/\*\*/g)].map((m) => m[1]);
+// Tailwind v4 builds the stylesheet from every file of the project (a folder outside src is the only thing it could miss), narrowed only by `source(...)`: so a topic folder anywhere under src is drawn styled. The stylesheet must not narrow it.
+const css = readFileSync("src/app/globals.css", "utf8");
 const withClasses = files("src").filter((f) => /\.tsx$/.test(f) && !/selftest/.test(f) && /className=/.test(readFileSync(f, "utf8")));
-const uncovered = withClasses.filter((f) => !globs.some((g) => f.startsWith(g + "/")));
-ok("every file that draws markup with Tailwind classes is inside a folder that tailwind.config.js scans", uncovered.length === 0 && globs.includes("src/tools"), uncovered.join("\n"));
+ok("every file that draws markup with Tailwind classes is inside the scanned tree (src, with nothing narrowing it), and src/tools is part of it", /@import "tailwindcss";/.test(css) && !/source\(none\)|@import "tailwindcss" source\(/.test(css) && withClasses.some((f) => f.startsWith("src/tools/")) && withClasses.every((f) => f.startsWith("src/")));
 
 // I want every topic to say what it is (title, one sentence, words), so that the search box can find it from a line that uses none of its keywords (src/lib/tools/intent.ts).
 const noIntent = (TOPICS as readonly { id: string; intent?: { title: string; about: string; words: string[] } }[]).filter((t) => !t.intent || t.intent.title.length < 4 || t.intent.about.length < 30 || t.intent.words.length < 4);

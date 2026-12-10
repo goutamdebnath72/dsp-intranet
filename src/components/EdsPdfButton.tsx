@@ -34,7 +34,7 @@ export function EdsPdfButton({ data, question, abbreviations }: { data: Synthesi
       disabled={busy}
       aria-busy={busy}
       title="Download this reply as a PDF"
-      className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-amber-800 shadow-sm transition-colors hover:border-amber-400 hover:bg-amber-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 disabled:cursor-wait disabled:opacity-70"
+      className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-[0.6875rem] font-bold uppercase tracking-wide text-amber-800 shadow-xs transition-colors hover:border-amber-400 hover:bg-amber-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400 disabled:cursor-wait disabled:opacity-70"
     >
       {busy ? <Loader2 size={13} className="animate-spin" aria-hidden /> : <FileDown size={13} aria-hidden />}
       {busy ? "Preparing PDF…" : "Download PDF"}

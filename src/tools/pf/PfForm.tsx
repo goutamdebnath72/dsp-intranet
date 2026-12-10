@@ -19,10 +19,10 @@ const filled = (r: Row) => r.emp.trim() !== "" && r.comp.trim() !== "" && r.vpf.
 function PageRow({ id, label, value, onChange }: { id: string; label: string; value: Row; onChange: (r: Row) => void }) {
   return (
     <>
-      <div className="col-span-3 mt-1 text-[13px] font-semibold leading-snug text-slate-800 lg:col-span-1 lg:mt-0 lg:whitespace-nowrap lg:pt-3" data-page-row-label>{label}</div>
+      <div className="col-span-3 mt-1 text-[0.8125rem] font-semibold leading-snug text-slate-800 lg:col-span-1 lg:mt-0 lg:whitespace-nowrap lg:pt-3" data-page-row-label>{label}</div>
       {([["emp", "PF (Emp)"], ["comp", "PF (Comp)"], ["vpf", "V.P.F"]] as const).map(([k, h]) => (
         <div key={k} className="min-w-0">
-          <label htmlFor={`${id}-${k}`} className="mb-0.5 block text-[11px] font-semibold uppercase tracking-wide text-slate-500 lg:sr-only">{h}</label>
+          <label htmlFor={`${id}-${k}`} className="mb-0.5 block text-[0.6875rem] font-semibold uppercase tracking-wide text-slate-500 lg:sr-only">{h}</label>
           <TextInput id={`${id}-${k}`} value={value[k]} onChange={(v) => onChange({ ...value, [k]: v })} suffix="₹" />
         </div>
       ))}
@@ -35,7 +35,7 @@ function PageGrid({ children }: { children: React.ReactNode }) {
   return (
     <div className="mt-3 grid grid-cols-3 gap-x-3 gap-y-2.5 lg:grid-cols-[max-content_repeat(3,minmax(0,14rem))] lg:items-start" data-page-grid>
       <span className="hidden lg:block" aria-hidden="true" />
-      {["PF (Emp)", "PF (Comp)", "V.P.F"].map((h) => <span key={h} className="hidden text-[11px] font-semibold uppercase tracking-wide text-slate-500 lg:block" aria-hidden="true">{h}</span>)}
+      {["PF (Emp)", "PF (Comp)", "V.P.F"].map((h) => <span key={h} className="hidden text-[0.6875rem] font-semibold uppercase tracking-wide text-slate-500 lg:block" aria-hidden="true">{h}</span>)}
       {children}
     </div>
   );
@@ -44,7 +44,7 @@ function PageGrid({ children }: { children: React.ReactNode }) {
 function Section({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-2xl border border-slate-200 bg-white/70 p-3.5">
-      <h4 className="mb-2.5 flex items-center gap-2 text-[13px] font-extrabold text-slate-800"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[11px] text-white">{n}</span>{title}</h4>
+      <h4 className="mb-2.5 flex items-center gap-2 text-[0.8125rem] font-extrabold text-slate-800"><span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-[0.6875rem] text-white">{n}</span>{title}</h4>
       {children}
     </section>
   );
@@ -70,13 +70,13 @@ export function PfChart({ now, nowLabel, years }: { now: Trio; nowLabel: string;
   return (
     <figure className="m-0" data-pf-chart aria-label="PF balance today and at the close of each financial year">
       <figcaption className="mb-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">PF balance today and at the end of each financial year</span>
-        <span className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-slate-600">
-          {SEG.map((s) => <span key={s.key} className="inline-flex items-center gap-1" data-pf-legend><span className={`inline-block h-2.5 w-2.5 rounded-sm ${s.cls}`} aria-hidden="true" />{s.label}</span>)}
+        <span className="text-[0.6875rem] font-semibold uppercase tracking-wide text-slate-500">PF balance today and at the end of each financial year</span>
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[0.6875rem] text-slate-600">
+          {SEG.map((s) => <span key={s.key} className="inline-flex items-center gap-1" data-pf-legend><span className={`inline-block h-2.5 w-2.5 rounded-xs ${s.cls}`} aria-hidden="true" />{s.label}</span>)}
         </span>
       </figcaption>
       <div className="flex gap-2">
-        <div className="relative h-52 w-[4.5rem] shrink-0 text-[11px] leading-none text-slate-500" aria-hidden="true">
+        <div className="relative h-52 w-[4.5rem] shrink-0 text-[0.6875rem] leading-none text-slate-500" aria-hidden="true">
           {ticks.map((k) => <span key={k} className="absolute right-0 -translate-y-1/2 whitespace-nowrap" style={{ bottom: `${k * 82}%` }}>{k === 0 ? "₹ 0" : rupeesShort(max * k)}</span>)}
         </div>
         <div className="relative min-w-0 flex-1">
@@ -89,12 +89,12 @@ export function PfChart({ now, nowLabel, years }: { now: Trio; nowLabel: string;
               return (
                 <div key={c.key} className="flex min-w-0 max-w-[6rem] flex-1 flex-col items-center" data-pf-col={c.key} title={`${c.label}: ${rupees(tot)} (PF (Emp) ${rupees(c.t.emp)}, PF (Comp) ${rupees(c.t.comp)}, V.P.F ${rupees(c.t.vpf)})`}>
                   <div className="flex h-52 w-full flex-col items-center justify-end">
-                    <span className="mb-1 whitespace-nowrap text-[11px] font-bold text-slate-800" data-pf-value>{shown(i) ? rupeesShort(tot) : "\u00a0"}</span>
+                    <span className="mb-1 whitespace-nowrap text-[0.6875rem] font-bold text-slate-800" data-pf-value>{shown(i) ? rupeesShort(tot) : "\u00a0"}</span>
                     <div className="flex w-full flex-col-reverse overflow-hidden rounded-t-md" style={{ height: `${(tot / max) * 82}%` }}>
                       {SEG.map((s) => <div key={s.key} className={s.cls} style={{ height: `${tot > 0 ? (c.t[s.key] / tot) * 100 : 0}%` }} />)}
                     </div>
                   </div>
-                  <div className="mt-1 whitespace-nowrap text-center text-[11px] font-semibold leading-tight text-slate-700" data-pf-year>{shown(i) ? c.label : "\u00a0"}</div>
+                  <div className="mt-1 whitespace-nowrap text-center text-[0.6875rem] font-semibold leading-tight text-slate-700" data-pf-year>{shown(i) ? c.label : "\u00a0"}</div>
                 </div>
               );
             })}
@@ -155,7 +155,7 @@ export function PfForm() {
           <PageRow id="pf-e" label="(e) Monthly contributions (current financial year)" value={contrib} onChange={setContrib} />
           <PageRow id="pf-f" label="(f) Interest on monthly contributions" value={cInt} onChange={setCInt} />
         </PageGrid>
-        <p className="mt-2 text-[11px] leading-snug text-slate-500">Rows (e) and (f) are the page's own figures up to the month above. The page's &ldquo;(b) Interest on O.B&rdquo; is worked out here (the opening balance × the rate × the months posted ÷ 12), so you do not type it.</p>
+        <p className="mt-2 text-[0.6875rem] leading-snug text-slate-500">Rows (e) and (f) are the page's own figures up to the month above. The page's &ldquo;(b) Interest on O.B&rdquo; is worked out here (the opening balance × the rate × the months posted ÷ 12), so you do not type it.</p>
       </Section>
 
       <Section n={2} title="From your payslip: what goes into the PF every month">
@@ -187,7 +187,7 @@ export function PfForm() {
       </Section>
 
       <div>
-        {!ready ? <p className="text-[13px] text-slate-500">Fill in the PF page figures, your monthly PF and your retirement date to see the probable PF on that day.</p>
+        {!ready ? <p className="text-[0.8125rem] text-slate-500">Fill in the PF page figures, your monthly PF and your retirement date to see the probable PF on that day.</p>
           : !pm ? <Problem text="Type the month the PF page is posted up to as month/year, for example 10/2026." />
           : !rd ? <Problem text="Type the retirement date as day/month/year, for example 30/03/2032." />
           : !res ? null : isProblem(res) ? <Problem text={res.error} /> : (
@@ -207,7 +207,7 @@ export function PfForm() {
               <Stat label="Interest still to come" value={rupees(res.futureInterest)} tone="amber" />
               <Stat label="TDS on interest" value={rupees(res.tdsTotal)} />
             </div>
-            <p className="text-[13px] leading-snug text-slate-700" data-pf-check>
+            <p className="text-[0.8125rem] leading-snug text-slate-700" data-pf-check>
               Your PF page now: {rupees(res.now.emp)} (Emp) + {rupees(res.now.comp)} (Comp) + {rupees(res.now.vpf)} (VPF) = <strong>{rupees(res.nowTotal)}</strong>. Compare it with the page&apos;s <em>Closing Balance</em>: the two should agree to within a rupee or two; if not, a figure above was typed differently from the page.
             </p>
             <PfChart now={res.now} nowLabel={pm ? `${String(pm.month).padStart(2, "0")}/${pm.year}` : ""} years={res.years} />
@@ -219,10 +219,10 @@ export function PfForm() {
             />
             {grid && (
               <div>
-                <div className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">What if: the probable PF for other yearly rises and rates</div>
-                <div className="overflow-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-                  <table className="w-full text-left text-[13px]" data-pf-whatif>
-                    <thead className="bg-slate-100 text-[11px] uppercase tracking-wide text-slate-600">
+                <div className="mb-1 text-[0.6875rem] font-semibold uppercase tracking-wide text-slate-500">What if: the probable PF for other yearly rises and rates</div>
+                <div className="overflow-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+                  <table className="w-full text-left text-[0.8125rem]" data-pf-whatif>
+                    <thead className="bg-slate-100 text-[0.6875rem] uppercase tracking-wide text-slate-600">
                       <tr><th className="px-2.5 py-1.5 font-semibold">Rise in pay a year</th>{grid.rates.map((r) => <th key={r} className="px-2.5 py-1.5 font-semibold">At {r}%</th>)}</tr>
                     </thead>
                     <tbody>

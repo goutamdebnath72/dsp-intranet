@@ -49,11 +49,11 @@ function ChangePill({ direction, text, large }: { direction: CompareDirection; t
 
 function YearTile({ year, unit, swatch }: { year: HolidayCompareYear; unit: string; swatch: string }) {
   return (
-    <div className="flex-1 rounded-xl border border-neutral-200 bg-white px-4 py-3 text-center shadow-sm">
+    <div className="flex-1 rounded-xl border border-neutral-200 bg-white px-4 py-3 text-center shadow-xs">
       <div className="flex items-center justify-center gap-1.5">
-        <span className={`inline-block h-2.5 w-2.5 rounded-sm ${swatch}`} aria-hidden />
+        <span className={`inline-block h-2.5 w-2.5 rounded-xs ${swatch}`} aria-hidden />
         <span className="text-sm font-semibold text-neutral-700">{year.year}</span>
-        {year.caption && <span className="text-[11px] text-neutral-400">{year.caption}</span>}
+        {year.caption && <span className="text-[0.6875rem] text-neutral-400">{year.caption}</span>}
       </div>
       <div className="mt-1 text-4xl font-bold leading-none text-blue-900">{year.total.toLocaleString()}</div>
       <div className="mt-1 text-xs text-neutral-500">{unit}</div>
@@ -64,11 +64,11 @@ function YearTile({ year, unit, swatch }: { year: HolidayCompareYear; unit: stri
 function Bar({ year, value, max, color }: { year: number; value: number; max: number; color: string }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="w-9 flex-shrink-0 text-[11px] text-neutral-400">{year}</span>
+      <span className="w-9 shrink-0 text-[0.6875rem] text-neutral-400">{year}</span>
       <div className="h-2 flex-1 rounded-full bg-neutral-100" aria-hidden>
         <div className={`h-2 rounded-full ${color}`} style={{ width: `${Math.max(value > 0 ? 3 : 0, (value / max) * 100)}%` }} />
       </div>
-      <span className="w-7 flex-shrink-0 text-right text-xs font-medium tabular-nums text-neutral-700">{value}</span>
+      <span className="w-7 shrink-0 text-right text-xs font-medium tabular-nums text-neutral-700">{value}</span>
     </div>
   );
 }
@@ -80,7 +80,7 @@ export function HolidayCompareCard({ view }: { view: HolidayCompareView }) {
 
   return (
     <div className="rounded-lg border border-blue-100 bg-white/80 p-4">
-      <h4 className="text-[15px] font-semibold text-neutral-900">{view.title}</h4>
+      <h4 className="text-[0.9375rem] font-semibold text-neutral-900">{view.title}</h4>
 
       <div className="mt-3 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
         <YearTile year={a} unit={view.unit} swatch={YEAR_A} />
@@ -92,7 +92,7 @@ export function HolidayCompareCard({ view }: { view: HolidayCompareView }) {
 
       {rows.length > 0 && (
         <div className="mt-4">
-          <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">By type</div>
+          <div className="mb-1.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-neutral-400">By type</div>
           <ul className="divide-y divide-neutral-100">
             {rows.map((r) => (
               <li key={r.type} className="grid grid-cols-1 items-center gap-x-4 gap-y-1.5 py-2 sm:grid-cols-[7.5rem_1fr_10rem]">
@@ -115,7 +115,7 @@ export function HolidayCompareCard({ view }: { view: HolidayCompareView }) {
 
       {view.footnote && (
         <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-neutral-500">
-          <Info size={13} className="mt-0.5 flex-shrink-0" aria-hidden />
+          <Info size={13} className="mt-0.5 shrink-0" aria-hidden />
           <span>{view.footnote}</span>
         </p>
       )}

@@ -10,8 +10,8 @@ import bcrypt from "bcryptjs";
 import { getDb } from "@/lib/db";
 import { getSessionTicket } from "@/lib/apiAuth";
 import { isSuperAdmin } from "@/lib/superAdmin";
-import { createFailureLock, createLimiter, retryHeaders } from "@/lib/security/rateLimit";
-import { sameOrigin } from "@/lib/security/sameOrigin";
+import { createFailureLock, createLimiter, retryHeaders } from "dsp-shared/rateLimit";
+import { sameOrigin } from "dsp-shared/sameOrigin";
 import { changePassword, isProductionPhase, passwordStatus, type ChangeDeps } from "@/lib/security/changePassword";
 import { readMeta, recordChange, startClock } from "@/lib/security/passwordStore";
 import { config, destinationOf, otpDeps, query, tablesReady } from "@/lib/security/passwordRuntime";
@@ -21,7 +21,7 @@ import { PASSWORD_MODULE_ENABLED } from "@/lib/security/passwordModule";
 export const dynamic = "force-dynamic";
 export const fetchCache = "force-no-store";
 
-// I lock this ticket's password changes for a while after five wrong current passwords in 15 minutes, and allow at most 10 requests a minute per ticket (see src/lib/security/rateLimit.ts for what a limit in one server copy can do).
+// I lock this ticket's password changes for a while after five wrong current passwords in 15 minutes, and allow at most 10 requests a minute per ticket (see dsp-shared/src/rateLimit.ts for what a limit in one server copy can do).
 const lock = createFailureLock({ max: 5, windowMs: 15 * 60_000 });
 const pace = createLimiter({ max: 10, windowMs: 60_000 });
 const NO_STORE = { "Cache-Control": "no-store" };

@@ -43,7 +43,7 @@ export function DatesForm() {
   return (
     <div>
       <div role="tablist" className="mb-4 flex flex-wrap gap-2">
-        {tabs.map(([id, label]) => <button key={id} role="tab" aria-selected={mode === id} type="button" onClick={() => setMode(id)} className={`rounded-full px-4 py-1.5 text-[13px] font-bold transition ${mode === id ? "bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md shadow-violet-500/30" : "border border-slate-200 bg-white text-slate-600 hover:border-violet-300 hover:text-violet-700"}`}>{label}</button>)}
+        {tabs.map(([id, label]) => <button key={id} role="tab" aria-selected={mode === id} type="button" onClick={() => setMode(id)} className={`rounded-full px-4 py-1.5 text-[0.8125rem] font-bold transition ${mode === id ? "bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md shadow-violet-500/30" : "border border-slate-200 bg-white text-slate-600 hover:border-violet-300 hover:text-violet-700"}`}>{label}</button>)}
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
         <Field id="dt-1" label={mode === "age" || mode === "retire" ? "Date of birth" : mode === "between" ? "From" : "Starting date"}><DateField id="dt-1" label="First date calendar" value={d1} onChange={setD1} className={inputCls} /></Field>
@@ -61,17 +61,17 @@ export function DatesForm() {
           retire ? (
             <div className="space-y-2">
               <Stat label={`Retirement date (age ${Math.round(num(retAge))})`} value={fmtDate(retire.r.retires)} big tone="sky" />
-              <p className="text-[13px] text-slate-700">Completes {Math.round(num(retAge))} on {fmtDate(retire.r.birthday)}.{retire.left ? ` Time left from today: ${retire.left.years} years, ${retire.left.months} months, ${retire.left.days} days.` : " This date has passed."}</p>
+              <p className="text-[0.8125rem] text-slate-700">Completes {Math.round(num(retAge))} on {fmtDate(retire.r.birthday)}.{retire.left ? ` Time left from today: ${retire.left.years} years, ${retire.left.months} months, ${retire.left.days} days.` : " This date has passed."}</p>
               <p className="text-xs text-slate-500">Rule used: the last day of the month in which the birthday falls (the previous month if born on the 1st). Check the rule that applies to you with HR.</p>
             </div>
-          ) : <p className="text-[13px] text-slate-500">Enter the date of birth.</p>
+          ) : <p className="text-[0.8125rem] text-slate-500">Enter the date of birth.</p>
         ) : answer ? (
           <div className="space-y-2">
             <Stat label={answer.title} value={answer.headline} big tone="sky" />
-            <dl className="grid gap-x-4 gap-y-1 text-[13px] sm:grid-cols-2">{answer.lines.map((l) => <div key={l.label} className="flex justify-between gap-3 border-b border-slate-100 py-0.5"><dt className="text-slate-500">{l.label}</dt><dd className="text-right font-medium text-slate-800">{l.value}</dd></div>)}</dl>
+            <dl className="grid gap-x-4 gap-y-1 text-[0.8125rem] sm:grid-cols-2">{answer.lines.map((l) => <div key={l.label} className="flex justify-between gap-3 border-b border-slate-100 py-0.5"><dt className="text-slate-500">{l.label}</dt><dd className="text-right font-medium text-slate-800">{l.value}</dd></div>)}</dl>
             {answer.notes.map((t) => <p key={t} className="text-xs text-slate-500">{t}</p>)}
           </div>
-        ) : <p className="text-[13px] text-slate-500">Fill in the dates to see the answer.</p>}
+        ) : <p className="text-[0.8125rem] text-slate-500">Fill in the dates to see the answer.</p>}
       </div>
     </div>
   );

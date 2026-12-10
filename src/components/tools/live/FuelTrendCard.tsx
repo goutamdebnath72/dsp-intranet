@@ -73,7 +73,7 @@ export function FuelTrendBody({ trend }: { trend: FuelTrend }) {
                 onKeyDown={onTabKey}
                 className={`relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition ${sel ? "text-slate-900" : "text-slate-500 hover:text-slate-800"}`}
               >
-                {sel && <motion.span layoutId="fuel-tab-pill" aria-hidden="true" className="absolute inset-0 rounded-full bg-white shadow ring-1 ring-slate-200" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
+                {sel && <motion.span layoutId="fuel-tab-pill" aria-hidden="true" className="absolute inset-0 rounded-full bg-white shadow-sm ring-1 ring-slate-200" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
                 <span className="relative h-2.5 w-2.5 rounded-full" style={{ background: FUEL_META[f].color }} aria-hidden="true" />
                 <span className="relative">{FUEL_META[f].name}</span>
                 <span className="relative font-semibold text-slate-500">{rs(now)}</span>
@@ -111,7 +111,7 @@ export function FuelTrendBody({ trend }: { trend: FuelTrend }) {
 export function FuelTrendCard() {
   const { state, env, error, reload } = useLive<FuelTrend>("/api/live/fuel-trend");
   return (
-    <section aria-label="Kolkata fuel prices over the last year" className="mt-5 rounded-3xl border border-slate-200 bg-white/70 p-4 shadow-sm">
+    <section aria-label="Kolkata fuel prices over the last year" className="mt-5 rounded-3xl border border-slate-200 bg-white/70 p-4 shadow-xs">
       <h3 className="text-base font-extrabold text-slate-900">Kolkata: the price over the last year</h3>
       <p className="mb-3 text-xs text-slate-500">Petrol, diesel and LPG: the price a year ago, the highest, the lowest, and today&apos;s.</p>
       <LiveGate state={state} error={error} reload={reload} what="The fuel price history">

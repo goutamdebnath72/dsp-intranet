@@ -60,13 +60,13 @@ export function RimGuide({ start, tyre, standalone }: { start: string; tyre?: Ty
           <input id="rim-size" value={text} onChange={(e) => setText(e.target.value)} autoComplete="off" spellCheck={false} className={`${inputCls} max-w-xs text-lg font-extrabold tracking-wide focus:border-emerald-400 focus:ring-emerald-100`} />
           <span className="text-xs text-slate-500">try</span>
           {SAMPLES.map((s) => (
-            <button key={s} type="button" onClick={() => setText(s)} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:text-emerald-800">{s}</button>
+            <button key={s} type="button" onClick={() => setText(s)} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-xs transition hover:-translate-y-0.5 hover:border-emerald-300 hover:text-emerald-800">{s}</button>
           ))}
         </div>
       </div>
 
       {want && (
-        <div className="relative mt-3 rounded-2xl border border-emerald-200 bg-white/80 px-3.5 py-2.5 text-sm leading-snug text-slate-700 shadow-sm">
+        <div className="relative mt-3 rounded-2xl border border-emerald-200 bg-white/80 px-3.5 py-2.5 text-sm leading-snug text-slate-700 shadow-xs">
           <span className="font-bold text-emerald-800">For the tyre above</span> ({tyre!.width}/{tyre!.aspect} R{tyre!.rim}): it needs a <b>{want.diameter}-inch</b> wheel, usually <b>{inch(want.lo)}{want.hi !== want.lo ? ` to ${inch(want.hi)}` : ""} inches</b> wide. Try{" "}
           {widths.map((w, i) => (
             <React.Fragment key={w}>
@@ -89,7 +89,7 @@ export function RimGuide({ start, tyre, standalone }: { start: string; tyre?: Ty
                   <motion.div key={r.meaning} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 * i, type: "spring", stiffness: 260, damping: 22 }} className="flex flex-col items-center">
                     <span className={`text-4xl font-extrabold leading-none tracking-wide ${styleOf(r).text}`}>{r.part}</span>
                     <span className={`mt-2 h-1 w-full min-w-[2.5rem] rounded-full ${styleOf(r).bar}`} />
-                    <span className="mt-1.5 text-[10px] font-bold uppercase tracking-widest text-white/70">{SHORT[r.meaning] ?? r.meaning}</span>
+                    <span className="mt-1.5 text-[0.625rem] font-bold uppercase tracking-widest text-white/70">{SHORT[r.meaning] ?? r.meaning}</span>
                   </motion.div>
                 ))}
               </div>
@@ -97,7 +97,7 @@ export function RimGuide({ start, tyre, standalone }: { start: string; tyre?: Ty
 
             <ul className="mt-3 grid gap-2">
               {reading.rows.map((r) => (
-                <li key={r.meaning} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white/90 px-3.5 py-2.5 shadow-sm">
+                <li key={r.meaning} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white/90 px-3.5 py-2.5 shadow-xs">
                   <span className={`mt-0.5 inline-flex min-w-[2.75rem] justify-center rounded-lg px-2 py-1 text-sm font-extrabold ${styleOf(r).chip}`}>{r.part}</span>
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-slate-900">{r.meaning}</div>
@@ -109,19 +109,19 @@ export function RimGuide({ start, tyre, standalone }: { start: string; tyre?: Ty
 
             <dl className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {reading.facts.map((f, i) => (
-                <div key={f.label} className="rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 px-3.5 py-2.5 shadow-sm">
-                  <dt className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500"><span className="text-emerald-600">{FACT_ICON[i % 4]}</span>{f.label}</dt>
+                <div key={f.label} className="rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 px-3.5 py-2.5 shadow-xs">
+                  <dt className="flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-slate-500"><span className="text-emerald-600">{FACT_ICON[i % 4]}</span>{f.label}</dt>
                   <dd className="mt-0.5 text-base font-extrabold leading-tight text-slate-900">{f.value}</dd>
                 </div>
               ))}
             </dl>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-2xl border border-emerald-200 bg-white/90 p-3.5 shadow-sm">
+              <div className="rounded-2xl border border-emerald-200 bg-white/90 p-3.5 shadow-xs">
                 <h4 className="flex items-center gap-1.5 text-sm font-extrabold text-emerald-900"><ShieldCheck size={16} />Tyre fitment</h4>
                 <p className="mt-1 text-sm leading-snug text-slate-700">A {inch(spec.width)}-inch wide rim generally works best with tyre widths of <b>{reading.tyre.bestMin} to {reading.tyre.bestMax} mm</b>, and the range stretches from {reading.tyre.min} mm up to {reading.tyre.max} mm on taller SUV profiles. A tyre that is too narrow or too wide for the rim can compromise handling and safety.</p>
               </div>
-              <div className="rounded-2xl border border-teal-200 bg-white/90 p-3.5 shadow-sm">
+              <div className="rounded-2xl border border-teal-200 bg-white/90 p-3.5 shadow-xs">
                 <h4 className="flex items-center gap-1.5 text-sm font-extrabold text-teal-900"><Wrench size={16} />Vehicle clearance</h4>
                 <p className="mt-1 text-sm leading-snug text-slate-700">The size alone does not say that a wheel will fit a car. Check also the <b>offset (ET)</b>, the <b>bolt pattern (PCD)</b> and the <b>centre bore</b>, so that the wheel bolts onto the hub and clears the brakes and the arches.</p>
               </div>
@@ -135,7 +135,7 @@ export function RimGuide({ start, tyre, standalone }: { start: string; tyre?: Ty
         )}
       </AnimatePresence>
 
-      <div className="relative mt-4 rounded-2xl border border-slate-200 bg-white/80 p-3.5 shadow-sm">
+      <div className="relative mt-4 rounded-2xl border border-slate-200 bg-white/80 p-3.5 shadow-xs">
         <h4 className="text-sm font-extrabold text-slate-900">Three more figures decide whether a wheel fits a car</h4>
         <dl className="mt-2 grid gap-2 sm:grid-cols-3">
           {FIT_TERMS.map((t) => (

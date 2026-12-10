@@ -16,7 +16,7 @@
 import { randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { DateTime } from "luxon";
-import { IST, toIsoInstant } from "@/lib/dates";
+import { IST, toIsoInstant } from "dsp-shared/dates";
 import { isSuperAdmin } from "@/lib/superAdmin";
 import type { QueryFn } from "@/lib/pax/store";
 import type { AcknowledgeKind, Authority, AuditView, ChangeView, DelegateView, DepartmentRef, EmployeeConflict, EmployeeRecord, FieldErrors, GradeRef, Lookups, LastChange } from "./types";

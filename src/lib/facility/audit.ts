@@ -3,7 +3,7 @@
 // THE HISTORY, in one place: I keep one append-only table (public.facility_audit) for every tool. A tool writes a line with `writeAudit`, reads its recent lines with `recentAuditRows` and the last add or change of one
 // record with `lastChangeOf`. How a line is turned into a sentence is the tool's own business (it knows its fields).
 
-import { toIsoInstant } from "@/lib/dates";
+import { toIsoInstant } from "dsp-shared/dates";
 import type { FacilityKey } from "./registry";
 import type { Actor, AuditRow, Authority, FacilityDb, LastChange, QueryFn } from "./types";
 

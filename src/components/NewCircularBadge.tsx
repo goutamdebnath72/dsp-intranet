@@ -142,14 +142,14 @@ export function NewCircularBadge({ count, fontFamily = BADGE_FONT }: { count: nu
         className="relative flex items-center justify-center rounded-full text-white"
         style={{
           backgroundColor: NEW_BADGE_COLOR,
-          height: "20px",
-          width: isWide ? "auto" : "20px",
-          minWidth: "20px",
-          padding: isWide ? "0 6px" : "0",
+          height: "1.25rem",
+          width: isWide ? "auto" : "1.25rem",
+          minWidth: "1.25rem",
+          padding: isWide ? "0 0.375rem" : "0",
           fontFamily,
-          fontSize: "12px",
+          fontSize: "0.75rem",
           fontWeight: 500,
-          lineHeight: "20px",
+          lineHeight: "1.25rem",
           textAlign: "center",
         }}
       >

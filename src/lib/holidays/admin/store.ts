@@ -15,7 +15,7 @@ import { begin, authorityOf, grantDelegate, revokeDelegate, listDelegates } from
 import { writeAudit, recentAuditRows, lastChangeOf } from "@/lib/facility/audit";
 import { guardRecord } from "@/lib/facility/guard";
 import { versionOf } from "@/lib/concurrency/version";
-import { toIsoInstant } from "@/lib/dates";
+import { toIsoInstant } from "dsp-shared/dates";
 import { buildPolicyChunkRows, writePolicyChunkRows, type PolicyChunkRow, type PolicyNoteInput, type ReclassificationInput } from "@/lib/holidays/policyChunks";
 import type { Actor, Authority, FacilityDb, QueryFn } from "@/lib/facility/types";
 import type { HolidayYearView } from "./types";

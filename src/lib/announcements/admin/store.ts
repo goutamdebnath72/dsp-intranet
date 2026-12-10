@@ -14,7 +14,7 @@ import { begin, authorityOf, grantDelegate, revokeDelegate, listDelegates } from
 import { writeAudit, recentAuditRows, lastChangeOf } from "@/lib/facility/audit";
 import { guardRecord, type Guarded } from "@/lib/facility/guard";
 import { versionOf } from "@/lib/concurrency/version";
-import { toIsoInstant, toDateTime, nowIso, IST } from "@/lib/dates";
+import { toIsoInstant, toDateTime, nowIso, IST } from "dsp-shared/dates";
 import { EDIT_DELETE_WINDOW_HOURS } from "@/lib/constants";
 import { sanitizeAnnouncementHtml, htmlToPlainText } from "@/lib/announcements/contentProcessing";
 import { embedAnnouncement } from "@/lib/announcements/embedAnnouncement";

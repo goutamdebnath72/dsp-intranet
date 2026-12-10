@@ -68,7 +68,7 @@ ok("the producers table has seven rows with India marked (164.9 in 2025, +10.4%)
 // ---- no question marks, no Bengali, only the text sizes the search window has a rule for
 const all = [prices, dsp, comp, sail, india];
 ok("no tab has a question-mark badge or Bengali letters", all.every((x) => !/>\?</.test(x) && !/[ঀ-৿]/.test(x)));
-ok("the card uses only the text sizes that have a rule in the search window's stylesheet (xs to 4xl and 9, 10, 11, 13, 15, 17, 28 px) and no fixed leading", all.every((x) => !/text-\[(?!9px|10px|11px|13px|15px|17px|28px)\d/.test(x)) && !/leading-\[/.test(readFileSync("src/tools/steel/SteelCard.tsx", "utf8")));
+ok("the card uses only the text sizes that have a rule in the search window's stylesheet (xs to 4xl and the rem forms of 9, 10, 11, 13, 15, 17, 28 px) and no fixed leading", all.every((x) => !/text-\[(?!0\.5625rem|0\.625rem|0\.6875rem|0\.8125rem|0\.9375rem|1\.0625rem|1\.75rem)\d/.test(x)) && !/leading-\[/.test(readFileSync("src/tools/steel/SteelCard.tsx", "utf8")));
 
 // ---- the words
 const said = (q: string) => { const t = detectTool(q) as (Record<string, unknown> & { kind: string }) | null; return t && t.kind === "live" ? `${t.topic}:${t.lang ?? ""}` : t ? t.kind : "nothing"; };

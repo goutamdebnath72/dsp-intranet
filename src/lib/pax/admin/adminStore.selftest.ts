@@ -250,7 +250,7 @@ async function main() {
 
   // ---- the requests (api.ts): who is asking comes from the login, never from the request ----
   const { handlePaxAdmin, isSameOrigin, findPeopleToAuthorise, errorReply } = await import("./api");
-  const { rowsOf } = await import("./rows");
+  const { rowsOf } = await import("dsp-shared/queryRows");
   const DIRECTORY = [
     { id: "u0", ticketNo: "400001", name: "HOD C&IT (invented)", designation: "General Manager (C&IT)", department: "C&IT" },
     { id: "u1", ticketNo: "412345", name: "RAKESH OJHA", designation: "Chief Manager", department: "C&IT" }, { id: "u2", ticketNo: "498301", name: "ANIL DAS", designation: "Sr. Manager", department: "Civil" },

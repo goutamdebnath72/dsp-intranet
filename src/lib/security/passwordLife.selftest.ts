@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import bcrypt from "bcryptjs";
 import { DateTime } from "luxon";
-import { createFailureLock } from "./rateLimit";
+import { createFailureLock } from "dsp-shared/rateLimit";
 import { changePassword, passwordStatus, HOD_LOCKED_MESSAGE, type ChangeDeps, type StatusDeps } from "./changePassword";
 import { ageStatus, destinationFor, expiredMessage, HISTORY_KEEP, maskDestination, otpConfig, PASSWORD_VALID_DAYS, REUSED_MESSAGE } from "./passwordPolicy";
 import { OTP_MAX_PER_HOUR, OTP_MAX_TRIES, OTP_RESEND_SEC, OTP_TTL_SEC, sendOtp, verifyOtp, type OtpDeps, type OtpRow, type OtpStore } from "./otp";

@@ -109,7 +109,7 @@ export default function AnnouncementModal({
           <X size={24} />
         </button>
 
-        <div className="p-6 pr-14 border-b flex-shrink-0">
+        <div className="p-6 pr-14 border-b shrink-0">
           {/* I always show this as plain text: the PDF opens full screen by the card's own button (or by words of the body linked to it), never by the title. */}
           <h2 className="text-xl font-semibold text-gray-800">{announcement.title}</h2>
           <p className="text-sm text-gray-500 mt-1">

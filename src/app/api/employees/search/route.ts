@@ -10,7 +10,7 @@ import {
 import { findSailDepartmentInText } from "@/lib/employees/sailDepartments";
 import { normTerm } from "@/lib/employees/parser";
 import { getSessionTicket } from "@/lib/apiAuth";
-import { clientIp, createLimiter, retryHeaders } from "@/lib/security/rateLimit";
+import { clientIp, createLimiter, retryHeaders } from "dsp-shared/rateLimit";
 import { VISITOR_CUT_ENABLED, visitorView } from "@/lib/security/visitorView";
 import { maskAnswer } from "@/lib/security/sensitiveFields";
 import { lookupNeedsSignIn, numberLookupSignIn } from "@/lib/search/signInNeeded";
@@ -30,7 +30,7 @@ export const fetchCache = "force-no-store";
  * I mask the contact fields in the results; /reveal returns full values and logs access.
  */
 // A directory that answers anybody must not be copyable in a loop, so I allow 240 searches a minute from one address (a whole department behind one gateway still fits; typing a ticket sends one search per pause),
-// and 120 a minute for one signed-in ticket. See src/lib/security/rateLimit.ts for what a limit held in one server copy can and cannot do.
+// and 120 a minute for one signed-in ticket. See dsp-shared/src/rateLimit.ts for what a limit held in one server copy can and cannot do.
 const byAddress = createLimiter({ max: 240, windowMs: 60_000 });
 const byTicket = createLimiter({ max: 120, windowMs: 60_000 });
 

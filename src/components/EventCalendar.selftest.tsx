@@ -33,7 +33,7 @@ ok("No chevrons are imported or rendered on Month and Year",
 );
 
 ok("Month and Year buttons look completely flat with cursor-pointer as the only hover cue",
-  src.includes('className="text-lg font-bold text-neutral-800 font-heading cursor-pointer bg-transparent border-none p-0 focus:outline-none"')
+  src.includes('className="text-lg font-bold text-neutral-800 font-heading cursor-pointer bg-transparent border-none p-0 focus:outline-hidden"')
 );
 
 ok("EventCalendar defines FULL_MONTH_NAMES with all 12 months",

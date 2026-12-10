@@ -16,7 +16,7 @@
 // cleanly and tells you the exact command to continue later with --resume (wordings that already got a
 // real answer are not asked again). Only the read-only nlq_reader role touches your data.
 
-import { nowIso } from "../../dates";
+import { nowIso } from "dsp-shared/dates";
 import { Client } from "pg";
 import { existsSync, readFileSync, writeFileSync } from "fs";
 

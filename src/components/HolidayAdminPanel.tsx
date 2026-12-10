@@ -404,12 +404,12 @@ export function HolidayAdminPanel({ open }: { open: HolidayAdminOpen }) {
             </div>
             <div className="flex flex-col justify-end">
               {yearLoading ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-sm">
+                <div className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-xs">
                   <LoadingMessage compact label={`Loading database records for ${selectedYear}`} />
                 </div>
               ) : yearView && yearView.totalHolidays > 0 ? (
-                <div className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-sm">
-                  <p className="mb-1 text-[11px] font-bold text-slate-500">Currently in Database ({selectedYear}):</p>
+                <div className="rounded-2xl border border-slate-200 bg-white p-2.5 shadow-xs">
+                  <p className="mb-1 text-[0.6875rem] font-bold text-slate-500">Currently in Database ({selectedYear}):</p>
                   <YearBadge view={yearView} />
                 </div>
               ) : (
@@ -454,7 +454,7 @@ export function HolidayAdminPanel({ open }: { open: HolidayAdminOpen }) {
               value={rawText}
               onChange={(e) => { setRawText(e.target.value); setNotice(null); }}
               placeholder='{ "year": 2026, "holidays": [ ... ], "rhQuota": [ ... ], "policyNotes": [ ... ] }'
-              className="w-full rounded-2xl border border-slate-200 bg-slate-50/80 p-3 font-mono text-xs text-slate-900 shadow-inner outline-none transition hover:border-slate-300 focus:border-amber-400 focus:bg-white"
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50/80 p-3 font-mono text-xs text-slate-900 shadow-inner outline-hidden transition hover:border-slate-300 focus:border-amber-400 focus:bg-white"
             />
           </div>
 
@@ -502,7 +502,7 @@ export function HolidayAdminPanel({ open }: { open: HolidayAdminOpen }) {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
             <TypedConfirm
               id="confirm-holiday-year-clear"
               label={`Type CLEAR to confirm clearing holidays for year ${selectedYear}`}
@@ -588,7 +588,7 @@ export function HolidayAdminPanel({ open }: { open: HolidayAdminOpen }) {
           </div>
 
           {/* Authorise New Person */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
             <p className="text-sm font-bold text-slate-800">Authorise Delegate</p>
             <div className="mt-2 flex flex-wrap items-end gap-2">
               <div className="min-w-[12rem] flex-1">

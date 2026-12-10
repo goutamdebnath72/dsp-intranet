@@ -5,6 +5,8 @@
 // address stays on the server: the browser only ever uses our own route, GET /api/announcements/<id>/file, which is open to whoever may read the announcements (they are public on the home page).
 // What the database holds about the file is in public.announcement_file (src/lib/nl2sql/sql/28_announcement_file.sql); the writing is in admin/files.ts and admin/store.ts.
 
+import { pdfActiveContent } from "dsp-shared/pdfSafety";
+
 /** The largest PDF I accept: the circulars' upload allows 15 MB, but an announcement's PDF is a notice or a policy, so I allow less. */
 export const MAX_PDF_BYTES = 10 * 1024 * 1024;
 
@@ -45,6 +47,8 @@ export function checkPdf(file: UploadedPdf | null | undefined): PdfCheck {
   if (file.bytes.length > MAX_PDF_BYTES) return { ok: false, reason: `The PDF is larger than ${MAX_PDF_BYTES / (1024 * 1024)} MB.` };
   const head = file.bytes.subarray(0, 1024).toString("latin1");
   if (!head.includes("%PDF-")) return { ok: false, reason: "The file is not a PDF." };
+  const active = pdfActiveContent(file.bytes);
+  if (active) return { ok: false, reason: `The PDF contains active content (${active}: a script or an action that runs when it is opened), which notices do not need. Please print the document to a new PDF and attach that.` };
   if (!/\.pdf$/i.test(String(file.name ?? ""))) return { ok: false, reason: "Only a file whose name ends in .pdf can be attached." };
   return { ok: true, name: cleanFileName(file.name) };
 }

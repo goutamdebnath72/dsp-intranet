@@ -57,7 +57,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
       left = tCenter - bubbleW / 2; // bubble centre == trigger centre
     }
 
-    const top = trigger.top + window.scrollY - 40; // 40px above trigger
+    const top = trigger.top + window.scrollY - 40; // 40 pixels above the trigger (page coordinates, measured by the program)
     setCoords({ top, left });
   }, [isHovered, align, content]);
 
@@ -78,7 +78,7 @@ export const Tooltip: React.FC<TooltipProps> = ({
             transform: "translateY(-100%)",
             zIndex: 9999,
           }}
-          className="whitespace-nowrap rounded-md bg-black/50 backdrop-blur-sm px-3 py-1.5 text-base font-bold text-white shadow-lg pointer-events-none"
+          className="whitespace-nowrap rounded-md bg-black/50 backdrop-blur-xs px-3 py-1.5 text-base font-bold text-white shadow-lg pointer-events-none"
         >
           {content}
         </motion.div>

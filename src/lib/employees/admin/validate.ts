@@ -12,7 +12,7 @@
 // I use Luxon only.
 
 import { DateTime } from "luxon";
-import { IST } from "@/lib/dates";
+import { IST } from "dsp-shared/dates";
 import { isMtTicket, minJoiningAge, parseDay, retirementDate, jubileeDate, ZONE } from "@/lib/peopleEvents/rules";
 import { CUG_RE, CUG_RULE, MOBILE_RE, NIC_DOMAIN, WEBMAIL_DOMAIN, endsWithDomain, isEmail, normalizeMobile } from "./contact";
 import type { Cohort, DepartmentRef, EmployeeInput, FieldErrors, GradeRef, Lookups } from "./types";

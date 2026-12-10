@@ -676,7 +676,7 @@ export async function answerOmnibar(q: string, userKey: string | null, retry: Re
       // The date of birth / date of joining of an employee: ONLY the HOD of C&IT (step 65b, src/lib/peopleEvents/datesLookup.ts). `ticket` is the LOGIN's (the route ignores the one in the URL); the sentence is read first,
       // and I ask the people directory and the dates only for a sentence that IS such a question, with the application's own connection (never the model's).
       const { answerDates, readDates } = await import("@/lib/peopleEvents/datesLookup");
-      const { rowsOf } = await import("@/lib/pax/admin/rows");
+      const { rowsOf } = await import("dsp-shared/queryRows");
       const { getDb } = await import("@/lib/db");
       const { isSuperAdmin } = await import("@/lib/superAdmin");
       const { searchEmployeesById, searchEmployeesByName } = await import("@/lib/search/employeeSearch");

@@ -163,7 +163,7 @@ export function CircularViewerLightbox({
           >
             {/* Absolute Centered Loader */}
             {isLoading && (
-              <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+              <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/40 backdrop-blur-xs">
                 <LoadingMessage label="Rendering the circular pages" className="text-lg text-white" />
               </div>
             )}
@@ -198,7 +198,7 @@ export function CircularViewerLightbox({
                         onError={() => markLoaded(index)}
                         className={`w-full rounded-md bg-white ${
                           isMatch
-                            ? "shadow-[0_0_0_2px_rgba(250,204,21,0.9)] shadow-2xl"
+                            ? "shadow-[0_0_0_0.125rem_rgba(250,204,21,0.9)] shadow-2xl"
                             : "shadow-2xl"
                         }`}
                       />
@@ -210,7 +210,7 @@ export function CircularViewerLightbox({
                            */}
                           <span className="pointer-events-none absolute left-0 top-0 h-full w-1.5 rounded-l-md bg-yellow-400" />
                           {/* I pin the "Match" tab to the page's top-left corner. */}
-                          <span className="pointer-events-none absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-yellow-400 px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-yellow-950 shadow-lg">
+                          <span className="pointer-events-none absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-yellow-400 px-2.5 py-1 text-[0.6875rem] font-black uppercase tracking-wider text-yellow-950 shadow-lg">
                             <Sparkles size={12} strokeWidth={2.5} />
                             Match
                           </span>

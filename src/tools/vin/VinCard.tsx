@@ -30,7 +30,7 @@ const partAt = (parts: VinPart[], pos: number): VinPart | undefined => parts.fin
 /** The four makers that have a chip of their own, and the rest (Mahindra first), who are in the dropdown of the fifth chip. */
 const CHIPS = MAKERS.filter((m) => !m.more);
 const MORE = MAKERS.filter((m) => m.more);
-const CHIP_CLS = (on: boolean) => `inline-flex flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[0.8125rem] font-semibold shadow-sm transition hover:-translate-y-0.5 xl:px-4 xl:py-2 xl:text-sm ${on ? "border-amber-400 bg-amber-100 text-amber-900" : "border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:bg-amber-50"}`;
+const CHIP_CLS = (on: boolean) => `inline-flex flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[0.8125rem] font-semibold shadow-xs transition hover:-translate-y-0.5 xl:px-4 xl:py-2 xl:text-sm ${on ? "border-amber-400 bg-amber-100 text-amber-900" : "border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:bg-amber-50"}`;
 const WMI_CLS = (on: boolean) => `rounded-md px-1.5 py-0.5 text-[0.6875rem] font-extrabold tracking-wider xl:text-xs ${on ? "bg-amber-200 text-amber-900" : "bg-slate-100 text-slate-500"}`;
 
 /**
@@ -79,7 +79,7 @@ function MoreMakers({ chosen, activeSample, onPick }: { chosen: string; activeSa
   const lit = on || open;
   return (
     <div ref={root} className="relative flex-auto">
-      <div ref={pill} className={`flex w-full items-stretch overflow-hidden rounded-full border text-[0.8125rem] font-semibold shadow-sm transition hover:-translate-y-0.5 xl:text-sm ${lit ? "border-amber-400 bg-amber-100 text-amber-900" : "border-slate-200 bg-white text-slate-700 hover:border-amber-300"}`}>
+      <div ref={pill} className={`flex w-full items-stretch overflow-hidden rounded-full border text-[0.8125rem] font-semibold shadow-xs transition hover:-translate-y-0.5 xl:text-sm ${lit ? "border-amber-400 bg-amber-100 text-amber-900" : "border-slate-200 bg-white text-slate-700 hover:border-amber-300"}`}>
         <button type="button" aria-pressed={on} onClick={() => onPick(maker.id)} title={`${maker.maker}: ${maker.sample} (a made-up number, not a real vehicle's)`} className={`inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap py-1.5 pl-3.5 pr-2.5 transition xl:py-2 xl:pl-4 ${lit ? "" : "hover:bg-amber-50"}`}>
           {maker.button}<span className={WMI_CLS(on)}>{maker.wmi}</span>
         </button>
@@ -92,7 +92,7 @@ function MoreMakers({ chosen, activeSample, onPick }: { chosen: string; activeSa
           <motion.ul role="listbox" aria-label="More makers" onKeyDown={keys} initial={{ opacity: 0, y: -4, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.12 }} style={{ maxWidth: place.maxW }} className={`absolute top-full z-30 mt-1.5 max-h-[min(26rem,70vh)] w-max min-w-[min(16rem,100%)] overflow-y-auto overflow-x-hidden rounded-2xl border border-slate-200 bg-white p-1 shadow-xl ring-1 ring-black/5 ${place.right ? "right-0" : "left-0"}`}>
             {MORE.map((m, i) => (
               <li key={m.id} role="presentation">
-                <button ref={(el) => { items.current[i] = el; }} type="button" role="option" aria-selected={m.id === maker.id} tabIndex={i === cursor ? 0 : -1} onClick={() => { onPick(m.id); setOpen(false); chev.current?.focus(); }} className={`flex w-full items-center gap-3 rounded-xl px-2.5 py-1.5 text-left text-[0.8125rem] transition hover:bg-amber-50 focus-visible:bg-amber-50 focus-visible:outline-none ${m.id === maker.id ? "bg-amber-100 font-bold text-amber-900" : "text-slate-700"}`}>
+                <button ref={(el) => { items.current[i] = el; }} type="button" role="option" aria-selected={m.id === maker.id} tabIndex={i === cursor ? 0 : -1} onClick={() => { onPick(m.id); setOpen(false); chev.current?.focus(); }} className={`flex w-full items-center gap-3 rounded-xl px-2.5 py-1.5 text-left text-[0.8125rem] transition hover:bg-amber-50 focus-visible:bg-amber-50 focus-visible:outline-hidden ${m.id === maker.id ? "bg-amber-100 font-bold text-amber-900" : "text-slate-700"}`}>
                   <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-slate-900">{m.button}</span><span className="block text-[0.6875rem] leading-snug text-slate-500">{m.maker}</span>{m.remark && <span className="mt-0.5 block text-[0.6875rem] font-extrabold leading-snug text-rose-700">No new cars sold in India now</span>}</span>
                   <span className="shrink-0 rounded-md bg-slate-100 px-1.5 py-0.5 text-[0.625rem] font-extrabold tracking-wider text-slate-600">{m.wmi}</span>
                 </button>
@@ -178,7 +178,7 @@ export function VinCard({ start }: { start: string }) {
               <h3 className="text-xs font-extrabold uppercase tracking-wide text-slate-600">Month and year of manufacture: is it in this number?</h3>
               <div className="mt-1.5 grid gap-2 sm:grid-cols-2">
                 {([r.made.year, r.made.month] as const).map((d) => (
-                  <div key={d.head} className={`rounded-2xl border-2 px-3.5 py-2.5 shadow-sm ${d.state === "yes" ? "border-emerald-300 bg-emerald-50" : "border-rose-300 bg-rose-50"}`}>
+                  <div key={d.head} className={`rounded-2xl border-2 px-3.5 py-2.5 shadow-xs ${d.state === "yes" ? "border-emerald-300 bg-emerald-50" : "border-rose-300 bg-rose-50"}`}>
                     <p className={`flex items-start gap-2 text-base font-extrabold leading-snug ${d.state === "yes" ? "text-emerald-900" : "text-rose-900"}`}>
                       <span aria-hidden="true" className={`mt-0.5 inline-flex shrink-0 rounded-md px-1.5 py-0.5 text-xs tracking-wider text-white ${d.state === "yes" ? "bg-emerald-600" : "bg-rose-600"}`}>{d.state === "yes" ? "YES" : "NO"}</span>
                       <span>{d.head}</span>
@@ -192,7 +192,7 @@ export function VinCard({ start }: { start: string }) {
 
             <ul className="mt-3 grid gap-2">
               {r.parts.map((p) => (
-                <li key={p.id} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white/90 px-3.5 py-2.5 shadow-sm">
+                <li key={p.id} className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-white/90 px-3.5 py-2.5 shadow-xs">
                   <span className={`mt-0.5 inline-flex w-[5.5rem] shrink-0 justify-center whitespace-nowrap rounded-lg px-2 py-1 text-sm font-extrabold tracking-wider ${PART_STYLE[p.id].chip}`}>{p.text}</span>
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-slate-900">{p.meaning} <span className="text-xs font-semibold text-slate-400">· {p.id === "month" ? "after the VIN" : p.from === p.to ? `position ${p.from}` : `positions ${p.from}–${p.to}`}</span></div>
@@ -204,7 +204,7 @@ export function VinCard({ start }: { start: string }) {
 
             <dl className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {r.facts.map((f, i) => (
-                <div key={f.label} className="rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 px-3.5 py-2.5 shadow-sm">
+                <div key={f.label} className="rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 px-3.5 py-2.5 shadow-xs">
                   <dt className="flex items-center gap-1.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-slate-500"><span className="text-amber-500">{FACT_ICON[i % 4]}</span>{f.label}</dt>
                   <dd className="mt-0.5 text-base font-extrabold leading-tight text-slate-900">{f.value}</dd>
                 </div>
@@ -213,11 +213,11 @@ export function VinCard({ start }: { start: string }) {
             {r.warnings.map((w) => <p key={w} className="mt-2 flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-snug text-amber-900"><AlertTriangle size={14} className="mt-0.5 shrink-0" />{w}</p>)}
             {r.notes.map((n) => <p key={n} className="mt-2 text-xs leading-snug text-slate-500">{n}</p>)}
 
-            <button type="button" onClick={() => setShowSteps((v) => !v)} className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-white px-3.5 py-1.5 text-xs font-bold text-amber-800 shadow-sm transition hover:bg-amber-50"><Calculator size={14} />{showSteps ? "Hide the check-digit working" : "Show how the check digit is worked out for this number"}</button>
+            <button type="button" onClick={() => setShowSteps((v) => !v)} className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-white px-3.5 py-1.5 text-xs font-bold text-amber-800 shadow-xs transition hover:bg-amber-50"><Calculator size={14} />{showSteps ? "Hide the check-digit working" : "Show how the check digit is worked out for this number"}</button>
             <AnimatePresence initial={false}>
               {showSteps && steps && (
                 <motion.div key="steps" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden">
-                  <div className="mt-3 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+                  <div className="mt-3 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
                     <table className="w-full min-w-[34rem] text-center text-xs">
                       <tbody>
                         <tr className="bg-slate-100 text-[0.6875rem] font-bold uppercase text-slate-600"><th className="px-2 py-1.5 text-left">Position</th>{steps.steps.map((s) => <td key={s.pos} className="px-1 py-1.5">{s.pos}</td>)}</tr>

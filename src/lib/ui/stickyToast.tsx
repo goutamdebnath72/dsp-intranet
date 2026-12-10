@@ -19,7 +19,7 @@ export function stickySuccess(message: string): string {
           onClick={() => toast.dismiss(t.id)}
           aria-label="Close this message"
           title="Close"
-          className="-mr-3 ml-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+          className="-mr-3 ml-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-neutral-400"
         >
           <X size={14} strokeWidth={2.5} aria-hidden />
         </button>

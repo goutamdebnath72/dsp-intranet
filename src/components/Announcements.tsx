@@ -64,19 +64,19 @@ export default function Announcements() {
   return (
     <>
       <motion.div
-        className="relative group h-[370px] rounded-lg shadow-lg p-6 flex flex-col
+        className="relative group h-[23.125rem] rounded-lg shadow-lg p-6 flex flex-col
                    before:absolute before:inset-0 before:bg-white/30 before:backdrop-blur-lg before:rounded-lg before:border before:border-white/20"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.1 }}
       >
         <div className="relative z-10 flex flex-col h-full">
-          <h2 className="text-xl font-bold font-heading text-neutral-800 mb-4 flex-shrink-0">
+          <h2 className="text-xl font-bold font-heading text-neutral-800 mb-4 shrink-0">
             Announcements & Happenings
           </h2>
 
           <div
-            className="space-y-4 flex-grow overflow-y-auto"
+            className="space-y-4 grow overflow-y-auto"
             onMouseEnter={() => setIsHovering(true)}
             onMouseLeave={() => setIsHovering(false)}
             style={{
@@ -112,7 +112,7 @@ export default function Announcements() {
                   return (
                     <div
                       key={item.id}
-                      className="border-b border-neutral-200/50 last:border-b-0 pb-4 last:pb-0"
+                      className="border-b last:border-b-0 pb-4 last:pb-0"
                     >
                       <div className="flex items-center justify-between">
                         {(() => {
@@ -126,9 +126,9 @@ export default function Announcements() {
                                 className="text-left font-medium text-primary-600 hover:text-primary-800 hover:underline flex items-center gap-2"
                               >
                                 {item.file && !item.content ? (
-                                  <FileText size={16} className="opacity-70 flex-shrink-0 text-red-600" aria-label="PDF" />
+                                  <FileText size={16} className="opacity-70 shrink-0 text-red-600" aria-label="PDF" />
                                 ) : (
-                                  <MessageSquareText size={16} className="opacity-70 flex-shrink-0" />
+                                  <MessageSquareText size={16} className="opacity-70 shrink-0" />
                                 )}
                                 <span>{item.title}</span>
                               </button>

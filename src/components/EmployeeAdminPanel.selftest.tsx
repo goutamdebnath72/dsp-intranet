@@ -80,7 +80,7 @@ ok("everything typed is escaped", !form({ ...EMPTY_FORM, ticketNo: "412345", nam
 
 // ---- the live card ----
 const card = h(<EmployeePreviewCard values={{ ...EMPTY_FORM, name: "  rakesh   ojha ", ticketNo: "412345" }} gradeTitle="Chief General Manager" departmentName="C & IT" />);
-ok("the live card: capitals, initials, designation, department and the origin", card.includes("RAKESH OJHA") && card.includes(">RO<") && card.includes("Chief General Manager") && card.includes("C &amp; IT") && card.includes("promoted"));
+ok("the live card: capitals, initials, designation, department and the origin", card.includes("RAKESH OJHA") && card.includes(">RO<") && card.includes("Chief General Manager") && card.includes("C&amp;IT") && !card.includes("C &amp; IT") && card.includes("promoted"));
 ok("an empty card shows placeholders; initials: one letter for one word, a question mark for none", h(<EmployeePreviewCard values={EMPTY_FORM} gradeTitle="" departmentName="" />).includes(">NAME<") && initialsOf("Madonna") === "M" && initialsOf("") === "?" && initialsOf("MOHD ANWAR ULLAH") === "MU");
 
 // ---- the review step ----

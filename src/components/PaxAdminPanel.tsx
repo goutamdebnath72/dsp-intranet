@@ -14,7 +14,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { DateTime } from "luxon";
-import { IST } from "@/lib/dates";
+import { IST } from "dsp-shared/dates";
 import { useSessionName } from "@/hooks/useSessionName";
 import { AlertTriangle, History, Pencil, PhoneOff, Plus, ShieldCheck, Trash2, Users } from "lucide-react";
 import type { Acknowledge, PaxAdminOpen, PaxAuditView, PaxConflict, PaxDelegateView, PaxEntryView, PaxLastChange } from "@/lib/pax/admin/types";
@@ -465,7 +465,7 @@ export function PaxAdminPanel({ open, initialDepartments }: { open: PaxAdminOpen
             <p className="text-sm font-bold text-slate-800">Authorise</p>
             <div className="flex flex-wrap items-end gap-2">
               <div className="min-w-[12rem] flex-1">
-                <IconField id="pax-admin-who" label="Name or ticket number" icon={<Users className="h-[18px] w-[18px]" aria-hidden="true" />}>
+                <IconField id="pax-admin-who" label="Name or ticket number" icon={<Users className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />}>
                   <input id="pax-admin-who" type="text" value={who} onChange={(e) => setWho(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); void searchPeople(); } }} placeholder="For example Rakesh Ojha or 412345" autoComplete="off" className={FIELD} />
                 </IconField>
               </div>

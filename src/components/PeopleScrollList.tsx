@@ -13,6 +13,7 @@ import { DateTime } from "luxon";
 import { DIRECTION, SCROLL_CONFIG, type Direction } from "@/lib/SCROLL_CONFIG";
 import { ZONE } from "@/lib/peopleEvents/rules";
 import type { PersonEvent } from "@/lib/peopleEvents/query";
+import { citName } from "dsp-shared/citName";
 
 export type CardKind = "birthday" | "retirement" | "jubilee";
 
@@ -26,16 +27,16 @@ export const initialsOf = (name: string): string => {
   return (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase();
 };
 
-const PHOTO_STYLE: React.CSSProperties = { width: "64px", height: "80px", objectFit: "cover", borderRadius: "0.125rem" };
+const PHOTO_STYLE: React.CSSProperties = { width: "4rem", height: "5rem", objectFit: "cover", borderRadius: "0.125rem" };
 
 export function Avatar({ person }: { person: Pick<PersonEvent, "name" | "imageUrl"> }) {
   const [broken, setBroken] = useState(false);
   if (person.imageUrl && !broken) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={person.imageUrl} alt={person.name} style={PHOTO_STYLE} className="flex-shrink-0" loading="lazy" onError={() => setBroken(true)} />;
+    return <img src={person.imageUrl} alt={person.name} style={PHOTO_STYLE} className="shrink-0" loading="lazy" onError={() => setBroken(true)} />;
   }
   return (
-    <div style={PHOTO_STYLE} className="flex flex-shrink-0 items-center justify-center bg-gradient-to-br from-slate-200 to-slate-300 text-lg font-bold text-slate-600" role="img" aria-label={person.name} data-avatar="initials">
+    <div style={PHOTO_STYLE} className="flex shrink-0 items-center justify-center bg-gradient-to-br from-slate-200 to-slate-300 text-lg font-bold text-slate-600" role="img" aria-label={person.name} data-avatar="initials">
       {initialsOf(person.name)}
     </div>
   );
@@ -43,12 +44,12 @@ export function Avatar({ person }: { person: Pick<PersonEvent, "name" | "imageUr
 
 export function PersonCard({ person, kind }: { person: PersonEvent; kind: CardKind }) {
   return (
-    <div className="flex items-center gap-3 p-2 bg-white rounded-md border border-neutral-200/80 shadow-sm" data-person-card={kind}>
+    <div className="flex items-center gap-3 p-2 bg-white rounded-md border shadow-xs" data-person-card={kind}>
       <Avatar person={person} />
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold text-neutral-800 truncate">{person.name}</p>
         <p className="text-xs text-neutral-600 truncate">{person.designation}</p>
-        <p className="text-xs text-neutral-500 truncate">{person.department}</p>
+        <p className="text-xs text-neutral-500 truncate">{citName(person.department)}</p>
         {kind === "retirement" && person.on && <p className="text-xs text-red-500 font-medium">Retiring: {dayText(person.on)}</p>}
         {kind === "jubilee" && person.on && <p className="text-xs text-amber-600 font-medium">25 years: {dayText(person.on)}</p>}
       </div>
@@ -112,7 +113,7 @@ export function PeopleScrollList({ people, direction, kind, emptyText }: { peopl
 
   if (people.length === 0) {
     return (
-      <div className="flex h-full min-h-[160px] items-center justify-center px-4 text-center text-sm text-neutral-500" data-empty={kind}>
+      <div className="flex h-full min-h-[10rem] items-center justify-center px-4 text-center text-sm text-neutral-500" data-empty={kind}>
         {emptyText}
       </div>
     );

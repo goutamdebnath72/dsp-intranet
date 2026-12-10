@@ -64,7 +64,7 @@ export function AppDrawer({ isOpen, onClose }: AppDrawerProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[60]"
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs z-[60]"
             onClick={onClose}
             aria-hidden="true"
           />
@@ -81,7 +81,7 @@ export function AppDrawer({ isOpen, onClose }: AppDrawerProps) {
             aria-labelledby="app-drawer-title"
           >
             {/* 2a. Drawer Header */}
-            <div className="flex items-center justify-between p-4 border-b border-neutral-200 flex-shrink-0">
+            <div className="flex items-center justify-between p-4 border-b border-neutral-200 shrink-0">
               <h2
                 id="app-drawer-title"
                 className="text-xl font-bold font-heading text-neutral-800"

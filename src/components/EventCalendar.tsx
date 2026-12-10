@@ -223,7 +223,7 @@ export function EventCalendar({
               setIsMonthOpen((prev) => !prev);
               setIsYearOpen(false);
             }}
-            className="text-lg font-bold text-neutral-800 font-heading cursor-pointer bg-transparent border-none p-0 focus:outline-none"
+            className="text-lg font-bold text-neutral-800 font-heading cursor-pointer bg-transparent border-none p-0 focus:outline-hidden"
             aria-label="Select month"
             aria-expanded={isMonthOpen}
           >
@@ -258,7 +258,7 @@ export function EventCalendar({
                   >
                     <span>{name}</span>
                     {isSelected && (
-                      <Check size={14} className="text-primary-600 flex-shrink-0" />
+                      <Check size={14} className="text-primary-600 shrink-0" />
                     )}
                   </button>
                 );
@@ -276,7 +276,7 @@ export function EventCalendar({
               setIsYearOpen((prev) => !prev);
               setIsMonthOpen(false);
             }}
-            className="text-lg font-bold text-neutral-800 font-heading cursor-pointer bg-transparent border-none p-0 focus:outline-none"
+            className="text-lg font-bold text-neutral-800 font-heading cursor-pointer bg-transparent border-none p-0 focus:outline-hidden"
             aria-label="Select year"
             aria-expanded={isYearOpen}
           >
@@ -338,7 +338,7 @@ export function EventCalendar({
   };
 
   const classNames: React.ComponentProps<typeof DayPicker>["classNames"] = {
-    root: "bg-white p-4 rounded-lg shadow border border-neutral-200 w-full",
+    root: "bg-white p-4 rounded-lg shadow-sm border border-neutral-200 w-full",
     caption: "flex items-center justify-between mb-3 px-1 relative h-10",
     caption_label: "text-lg font-bold text-neutral-800 font-heading",
     nav: "flex items-center space-x-1",
@@ -368,18 +368,18 @@ export function EventCalendar({
       position: relative;
     }
     .holiday-dot-closed:not(.rdp-day_outside)::after {
-      content: ''; position: absolute; bottom: 4px; left: 50%;
-      transform: translateX(-50%); width: 5px; height: 5px;
+      content: ''; position: absolute; bottom: 0.25rem; left: 50%;
+      transform: translateX(-50%); width: 0.3125rem; height: 0.3125rem;
       border-radius: 50%; background-color: #ef4444; /* Red */
     }
     .holiday-dot-festival:not(.rdp-day_outside)::after {
-      content: ''; position: absolute; bottom: 4px; left: 50%;
-      transform: translateX(-50%); width: 5px; height: 5px;
+      content: ''; position: absolute; bottom: 0.25rem; left: 50%;
+      transform: translateX(-50%); width: 0.3125rem; height: 0.3125rem;
       border-radius: 50%; background-color: #3b82f6; /* Blue */
     }
     .holiday-dot-restricted:not(.rdp-day_outside)::after {
-      content: ''; position: absolute; bottom: 4px; left: 50%;
-      transform: translateX(-50%); width: 5px; height: 5px;
+      content: ''; position: absolute; bottom: 0.25rem; left: 50%;
+      transform: translateX(-50%); width: 0.3125rem; height: 0.3125rem;
       border-radius: 50%; 
       background-color: #9333ea; /* Purple */
     }
@@ -454,10 +454,10 @@ export function EventCalendar({
               selectedMonthHolidays.map((holiday) => (
                 <div
                   key={holiday.id}
-                  className="flex items-center gap-2 text-xs p-1.5 bg-white rounded border border-neutral-200/60 shadow-sm"
+                  className="flex items-center gap-2 text-xs p-1.5 bg-white rounded-sm border shadow-xs"
                 >
                   <span
-                    className={`font-semibold w-8 text-center flex-shrink-0 ${
+                    className={`font-semibold w-8 text-center shrink-0 ${
                       holidayColorMap[holiday.type]?.text || "text-neutral-500" // <-- This now works (e.g., holidayColorMap["CH"])
                     }`}
                   >

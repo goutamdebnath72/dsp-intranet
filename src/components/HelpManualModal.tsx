@@ -89,7 +89,7 @@ function QuestionText({ q }: { q: string }) {
     <>
       {splitBlanks(q).map((p, i) =>
         p.blank ? (
-          <span key={i} className="rounded bg-amber-100 px-1 font-medium text-amber-800">
+          <span key={i} className="rounded-sm bg-amber-100 px-1 font-medium text-amber-800">
             {p.text}
           </span>
         ) : (
@@ -103,11 +103,11 @@ function QuestionText({ q }: { q: string }) {
 /** Shows how a question is run: it appears as you type, or it waits for the Enter key. I say it on every question, in the same two marks. */
 function RunBadge({ instant }: { instant?: boolean }) {
   return instant ? (
-    <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800" title="The result appears as you type. No Enter needed.">
+    <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[0.6875rem] font-bold text-amber-800" title="The result appears as you type. No Enter needed.">
       <Zap size={11} /> Appears as you type · no Enter
     </span>
   ) : (
-    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700" title="Type the whole question, then press the Enter key.">
+    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[0.6875rem] font-bold text-slate-700" title="Type the whole question, then press the Enter key.">
       <CornerDownLeft size={11} /> Press Enter
     </span>
   );
@@ -128,10 +128,10 @@ function QuestionRow({ q, note, instant, onTry }: { q: string; note?: string; in
   return (
     <li className="group flex items-start gap-2 rounded-lg border border-slate-100 bg-white px-3 py-2 hover:border-sky-200 hover:bg-sky-50/40">
       <div className="min-w-0 flex-1">
-        <p className="text-[13.5px] leading-snug text-slate-800">
+        <p className="text-[0.8438rem] leading-snug text-slate-800">
           <QuestionText q={q} />
         </p>
-        <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-snug text-slate-500">
+        <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.75rem] leading-snug text-slate-500">
           <RunBadge instant={instant} />
           {note && <span>{note}</span>}
         </p>
@@ -150,7 +150,7 @@ function QuestionRow({ q, note, instant, onTry }: { q: string; note?: string; in
           <button
             type="button"
             onClick={() => onTry(q)}
-            className="inline-flex items-center gap-1 rounded-md bg-sky-600 px-2.5 py-1 text-[12px] font-semibold text-white hover:bg-sky-700"
+            className="inline-flex items-center gap-1 rounded-md bg-sky-600 px-2.5 py-1 text-[0.75rem] font-semibold text-white hover:bg-sky-700"
             title="Put this question in the search bar"
           >
             Try it <ArrowRight size={12} />
@@ -169,21 +169,21 @@ function SampleBlock({ s, open, onToggle, onTry }: { s: SampleSection; open: boo
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-center gap-2.5 px-4 py-3 text-left hover:bg-slate-50">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-700">{SECTION_ICONS[s.icon]}</span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[15px] font-bold text-slate-800">{s.title}</span>
-          <span className="block text-[12px] text-slate-500">{count} sample questions{s.choice && <> · <span data-choice-chip className="rounded-full bg-sky-50 px-2 py-0.5 font-semibold text-sky-700">{s.choice}</span></>}</span>
+          <span className="block text-[0.9375rem] font-bold text-slate-800">{s.title}</span>
+          <span className="block text-[0.75rem] text-slate-500">{count} sample questions{s.choice && <> · <span data-choice-chip className="rounded-full bg-sky-50 px-2 py-0.5 font-semibold text-sky-700">{s.choice}</span></>}</span>
         </span>
         <ChevronDown size={18} className={`shrink-0 text-slate-400 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
         <div className="space-y-3 border-t border-slate-100 bg-slate-50/50 px-4 py-4">
-          <p className="text-[13px] leading-relaxed text-slate-600">{s.covers}</p>
+          <p className="text-[0.8125rem] leading-relaxed text-slate-600">{s.covers}</p>
           {s.choose && (
-            <p data-choose className="flex items-start gap-2 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-[13px] leading-snug text-sky-950">
+            <p data-choose className="flex items-start gap-2 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-[0.8125rem] leading-snug text-sky-950">
               <MousePointerClick size={15} className="mt-0.5 shrink-0 text-sky-700" />
               <span><span className="mr-1 font-bold uppercase tracking-wide text-sky-700">Where to look:</span>{s.choose}</span>
             </p>
           )}
-          <p className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[13px] font-semibold leading-snug text-amber-900">
+          <p className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[0.8125rem] font-semibold leading-snug text-amber-900">
             <Zap size={15} className="mt-0.5 shrink-0" />
             <span>
               <span className="mr-1 uppercase tracking-wide text-amber-700">How to run it:</span>
@@ -191,8 +191,8 @@ function SampleBlock({ s, open, onToggle, onTry }: { s: SampleSection; open: boo
             </span>
           </p>
           <div>
-            <p className="mb-1 text-[12px] font-bold uppercase tracking-wide text-slate-500">How to ask well</p>
-            <ul className="list-disc space-y-1 pl-5 text-[13px] leading-relaxed text-slate-600">
+            <p className="mb-1 text-[0.75rem] font-bold uppercase tracking-wide text-slate-500">How to ask well</p>
+            <ul className="list-disc space-y-1 pl-5 text-[0.8125rem] leading-relaxed text-slate-600">
               {s.tips.map((t) => (
                 <li key={t}>{t}</li>
               ))}
@@ -200,7 +200,7 @@ function SampleBlock({ s, open, onToggle, onTry }: { s: SampleSection; open: boo
           </div>
           {(s.patterns?.length ?? 0) > 0 && (
             <div>
-              <p className="mb-1 text-[12px] font-bold uppercase tracking-wide text-slate-500">Fill in the blanks</p>
+              <p className="mb-1 text-[0.75rem] font-bold uppercase tracking-wide text-slate-500">Fill in the blanks</p>
               <ul className="space-y-1.5">
                 {s.patterns!.map((p) => (
                   <QuestionRow key={p} q={p} onTry={onTry} />
@@ -210,7 +210,7 @@ function SampleBlock({ s, open, onToggle, onTry }: { s: SampleSection; open: boo
           )}
           {s.questions.length > 0 && (
             <div>
-              <p className="mb-1 flex items-center gap-2 text-[12px] font-bold uppercase tracking-wide text-slate-500"><span className="rounded bg-sky-600 px-1.5 py-0.5 text-[10.5px] text-white">SAMPLES</span> Questions to try, in the shape our search handles</p>
+              <p className="mb-1 flex items-center gap-2 text-[0.75rem] font-bold uppercase tracking-wide text-slate-500"><span className="rounded-sm bg-sky-600 px-1.5 py-0.5 text-[0.6562rem] text-white">SAMPLES</span> Questions to try, in the shape our search handles</p>
               <ul className="space-y-1.5">
                 {s.questions.map((x) => (
                   <QuestionRow key={x.q} q={x.q} note={x.note} instant={x.instant} onTry={onTry} />
@@ -246,18 +246,18 @@ function SamplesTab({ onTry, onOpenUtility, onOpenEds }: { onTry?: (q: string) =
   return (
     <div className="space-y-4">
       <SearchBarIntro onOpenUtility={onOpenUtility} onOpenEds={onOpenEds} />
-      <div className="overflow-hidden rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 p-[2px] shadow-md">
-        <div className="rounded-[10px] bg-white px-4 py-3.5">
-          <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.14em] text-orange-600">
+      <div className="overflow-hidden rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 p-[0.125rem] shadow-md">
+        <div className="rounded-[0.625rem] bg-white px-4 py-3.5">
+          <p className="flex items-center gap-2 text-[0.75rem] font-extrabold uppercase tracking-[0.14em] text-orange-600">
             <Sparkles size={15} /> Sample questions
           </p>
-          <p className="mt-1 text-[15px] font-bold leading-snug text-slate-900">
-            Everything on this page is a <span className="rounded bg-orange-100 px-1.5 text-orange-700">sample</span> — it shows the kind of question our search engine can handle.
+          <p className="mt-1 text-[0.9375rem] font-bold leading-snug text-slate-900">
+            Everything on this page is a <span className="rounded-sm bg-orange-100 px-1.5 text-orange-700">sample</span> — it shows the kind of question our search engine can handle.
           </p>
-          <p className="mt-1 text-[13px] leading-relaxed text-slate-600">
-            The areas stand in the order of the buttons under the box. Read how each one is worded, press <strong>Try it</strong> to put it in the search bar (change any <span className="rounded bg-amber-100 px-1 text-amber-800">[blank]</span>), then ask your own question in the same shape.
+          <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600">
+            The areas stand in the order of the buttons under the box. Read how each one is worded, press <strong>Try it</strong> to put it in the search bar (change any <span className="rounded-sm bg-amber-100 px-1 text-amber-800">[blank]</span>), then ask your own question in the same shape.
           </p>
-          <p className="mt-2.5 flex flex-wrap items-center gap-2 text-[12.5px] text-slate-700">
+          <p className="mt-2.5 flex flex-wrap items-center gap-2 text-[0.7812rem] text-slate-700">
             <span className="font-semibold">Every question is marked:</span>
             <RunBadge instant />
             <span className="text-slate-500">the result shows by itself</span>
@@ -268,22 +268,22 @@ function SamplesTab({ onTry, onOpenUtility, onOpenEds }: { onTry?: (q: string) =
       </div>
 
       <div className="rounded-xl bg-sky-50 p-4">
-        <p className="mb-2 flex items-center gap-2 text-[14px] font-bold text-sky-900">
+        <p className="mb-2 flex items-center gap-2 text-[0.875rem] font-bold text-sky-900">
           <Lightbulb size={16} /> How to ask a good question
         </p>
-        <ol className="list-decimal space-y-1 pl-5 text-[13px] leading-relaxed text-slate-700">
+        <ol className="list-decimal space-y-1 pl-5 text-[0.8125rem] leading-relaxed text-slate-700">
           {RECIPE.map((r) => (
             <li key={r}>{r}</li>
           ))}
         </ol>
-        <p className="mb-1 mt-3 text-[12px] font-bold uppercase tracking-wide text-sky-800">Thin and good</p>
-        <ul className="space-y-1.5 text-[13px]">
+        <p className="mb-1 mt-3 text-[0.75rem] font-bold uppercase tracking-wide text-sky-800">Thin and good</p>
+        <ul className="space-y-1.5 text-[0.8125rem]">
           {WEAK_VS_GOOD.map((p) => (
             <li key={p.weak} className="rounded-lg bg-white/70 px-3 py-1.5">
               <span className="text-slate-400 line-through">{p.weak}</span>
               <span className="mx-1.5 text-slate-400">→</span>
               <span className="font-medium text-slate-800">{p.good}</span>
-              <span className="block text-[12px] text-slate-500">{p.why}</span>
+              <span className="block text-[0.75rem] text-slate-500">{p.why}</span>
             </li>
           ))}
         </ul>
@@ -297,7 +297,7 @@ function SamplesTab({ onTry, onOpenUtility, onOpenEds }: { onTry?: (q: string) =
           onChange={(e) => setText(e.target.value)}
           placeholder="Find a sample question: doctor, holiday, deadline, compare…"
           aria-label="Find a sample question"
-          className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-slate-800 placeholder-slate-400 focus:border-sky-400 focus:outline-none focus:ring-2 focus:ring-sky-100"
+          className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-slate-800 placeholder-slate-400 focus:border-sky-400 focus:outline-hidden focus:ring-2 focus:ring-sky-100"
         />
       </div>
 
@@ -313,7 +313,7 @@ function SamplesTab({ onTry, onOpenUtility, onOpenEds }: { onTry?: (q: string) =
         </div>
       )}
       {!searching && (
-        <p className="text-center text-[12px] text-slate-400">
+        <p className="text-center text-[0.75rem] text-slate-400">
           {SAMPLE_SECTIONS.length} areas · answers cite their sources; check the circular before acting on a figure.
         </p>
       )}
@@ -339,7 +339,7 @@ function Section({
         </span>
         <h3 className="text-base font-bold text-slate-800">{title}</h3>
       </div>
-      <div className="space-y-2 pl-[42px] text-sm leading-relaxed text-slate-600">
+      <div className="space-y-2 pl-[2.625rem] text-sm leading-relaxed text-slate-600">
         {children}
       </div>
     </section>
@@ -348,7 +348,7 @@ function Section({
 
 function Pill({ children }: { children: React.ReactNode }) {
   return (
-    <span className="mx-0.5 inline-block rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[12px] text-slate-700">
+    <span className="mx-0.5 inline-block rounded-sm bg-slate-100 px-1.5 py-0.5 font-mono text-[0.75rem] text-slate-700">
       {children}
     </span>
   );
@@ -382,7 +382,7 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[120] flex items-start justify-center overflow-y-auto bg-black/60 p-4 py-10 backdrop-blur-sm"
+          className="fixed inset-0 z-[120] flex items-start justify-center overflow-y-auto bg-black/60 p-4 py-10 backdrop-blur-xs"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

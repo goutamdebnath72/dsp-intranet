@@ -2,7 +2,7 @@
 // Here I check the security hardening of 21 Nov 2026, one assertion each: the limiters behave; the login counts wrong passwords and checks unknown tickets in the same time; no other sign-in provider exists; the session is
 // 24 hours; the model route is limited; a reveal has a cap; the headers are set; the status page and the old debug route are closed; no raw error text goes to the browser.
 import { readFileSync, existsSync } from "node:fs";
-import { createFailureLock, createLimiter, clientIp } from "./rateLimit";
+import { createFailureLock, createLimiter, clientIp } from "dsp-shared/rateLimit";
 import { accessesInLastHour, mayReveal, REVEALS_PER_HOUR } from "./revealCap";
 
 let pass = 0, fail = 0;
@@ -25,11 +25,12 @@ async function main() {
 
   // ---- the login
   const auth = src("src/lib/auth.ts");
+  const shared = src("node_modules/dsp-shared/src/loginThrottle.ts");
   ok("NO other sign-in provider exists: the GitHub provider is gone (anybody with a GitHub account could have signed in and passed every check that only asks for a session)", !/GitHubProvider|providers\/github|GITHUB_/.test(auth) && /CredentialsProvider\(/.test(auth));
   ok("a session lasts 24 hours (not the library's 30 days)", /session: \{ strategy: "jwt", maxAge: 24 \* 60 \* 60 \}/.test(auth));
-  ok("wrong passwords are counted by three keys (ticket+address 6, address 30, ticket 40 in 15 minutes) and a locked key is refused BEFORE the database or bcrypt is touched", /createFailureLock\(\{ max: 6, windowMs: LOGIN_WINDOW \}\)/.test(auth) && /max: 30/.test(auth) && /max: 40/.test(auth) && auth.indexOf("failsPair.blocked(pairKey)") < auth.indexOf("userRepository.findOne"));
+  ok("wrong passwords are counted by the shared rule (dsp-shared/loginThrottle: ticket+address 6, address 30, ticket 40 in 15 minutes) and a locked key is refused BEFORE the database or bcrypt is touched", /createLoginThrottle\(\)/.test(auth) && /from "dsp-shared\/loginThrottle"/.test(auth) && auth.indexOf("throttle.blocked(ticketNo, ip)") > 0 && auth.indexOf("throttle.blocked(ticketNo, ip)") < auth.indexOf("userRepository.findOne") && /max: 6/.test(shared) && /max: 30/.test(shared) && /max: 40/.test(shared));
   ok("an unknown ticket is checked against a real bcrypt hash (same time as a wrong password: tickets cannot be told apart by timing), and counts as a wrong try", /await bcrypt\.compare\(credentials\.password, DUMMY_HASH\)/.test(auth) && /DUMMY_HASH = "\$2[aby]\$10\$/.test(auth) && /return wrong\(\);\s*\}\s*const isValid/.test(auth));
-  ok("a correct password clears the ticket+address count; absurd lengths are refused outright", /failsPair\.reset\(pairKey\)/.test(auth) && /ticketNo\.length > 32 \|\| credentials\.password\.length > 128/.test(auth));
+  ok("a correct password clears the ticket+address count; absurd lengths are refused outright", /throttle\.succeed\(ticketNo, ip\)/.test(auth) && /ticketNo\.length > 32 \|\| credentials\.password\.length > 128/.test(auth));
 
   // ---- the model route
   const ai = src("src/app/api/ai-search/route.ts");

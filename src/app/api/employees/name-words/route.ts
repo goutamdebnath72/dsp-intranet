@@ -9,7 +9,7 @@
 import { NextResponse } from "next/server";
 import { withDefaultClient } from "@/lib/nl2sql/db";
 import { directoryNameWords } from "@/lib/nl2sql/nameSpelling";
-import { clientIp, createLimiter, retryHeaders } from "@/lib/security/rateLimit";
+import { clientIp, createLimiter, retryHeaders } from "dsp-shared/rateLimit";
 
 export const dynamic = "force-dynamic";
 

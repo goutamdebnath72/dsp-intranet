@@ -20,6 +20,7 @@ import { OriginSwitch, TicketText } from "@/components/OriginSwitch";
 import { useOriginTint } from "@/lib/ui/originTint";
 import { SignInAnswer } from "@/components/SignInNotice";
 import { SHOW_MORE_NOTE, SHOW_MORE_SIGN_IN } from "@/lib/search/signInNeeded";
+import { citName } from "dsp-shared/citName";
 
 const VIEW_META: Record<ViewKind, { label: string; Icon: typeof Table2 }> = {
   cards: { label: "Cards", Icon: LayoutList },
@@ -30,7 +31,7 @@ const VIEW_META: Record<ViewKind, { label: string; Icon: typeof Table2 }> = {
 function Pill({ yes }: { yes: boolean }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold ${
         yes ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200" : "bg-slate-100 text-slate-500 ring-1 ring-slate-200"
       }`}
     >
@@ -44,13 +45,13 @@ function Cell({ value, col, tint = false }: { value: unknown; col: DisplayColumn
   if (typeof value === "boolean") return <Pill yes={value} />;
   if (col.kind === "code") {
     return (
-      <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700">
+      <span className="rounded-sm bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700">
         {isTicketColumn(col) ? <TicketText ticket={String(value)} tint={tint} /> : String(value)}
       </span>
     );
   }
   const text = formatCell(value, col.kind);
-  return <>{isDesignationColumn(col) ? tidyDesignation(text) : text}</>;
+  return <>{isDesignationColumn(col) ? tidyDesignation(text) : citName(text)}</>;
 }
 
 export function ResultTable({ table, columns, authenticated }: { table: Nl2SqlTable; columns: DisplayColumn[]; authenticated: boolean }) {
@@ -113,7 +114,7 @@ export function ResultTable({ table, columns, authenticated }: { table: Nl2SqlTa
               placeholder="Filter rows (e.g. GM, DGM, AGM)"
               title="Type a name, a code, or designations such as GM, DGM, AGM, Sr. Mgr, Dy. Mgr (capitals and dots do not matter; separate several with commas)"
               aria-label="Filter rows"
-              className="w-60 rounded-lg border border-slate-200 bg-white py-1 pl-7 pr-2 text-xs text-slate-700 outline-none focus:border-blue-400"
+              className="w-60 rounded-lg border border-slate-200 bg-white py-1 pl-7 pr-2 text-xs text-slate-700 outline-hidden focus:border-blue-400"
             />
           </label>
         )}
@@ -140,9 +141,9 @@ export function ResultTable({ table, columns, authenticated }: { table: Nl2SqlTa
         </span>
       </div>
 
-      <div className="max-h-96 overflow-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="max-h-96 overflow-auto rounded-xl border border-slate-200 bg-white shadow-xs">
         <table className="min-w-full text-left text-sm">
-          <thead className="sticky top-0 z-10 bg-slate-50/95 backdrop-blur">
+          <thead className="sticky top-0 z-10 bg-slate-50/95 backdrop-blur-sm">
             <tr>
               {columns.map((c) => {
                 const active = sortKey === c.key;
@@ -152,7 +153,7 @@ export function ResultTable({ table, columns, authenticated }: { table: Nl2SqlTa
                     key={c.key}
                     scope="col"
                     aria-sort={active ? (dir === "asc" ? "ascending" : "descending") : "none"}
-                    className={`whitespace-nowrap px-3 py-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500 ${c.kind === "number" || c.kind === "percent" ? "text-right" : ""}`}
+                    className={`whitespace-nowrap px-3 py-2 text-[0.6875rem] font-semibold uppercase tracking-wide text-slate-500 ${c.kind === "number" || c.kind === "percent" ? "text-right" : ""}`}
                   >
                     <button type="button" onClick={() => toggleSort(c.key)} className="inline-flex items-center gap-1 hover:text-slate-800">
                       {c.label}
@@ -201,8 +202,8 @@ export function BarChartView({ table, columns, bar }: { table: Nl2SqlTable; colu
   }));
   const max = Math.max(1, ...items.map((i) => i.value));
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
-      <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+    <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-xs">
+      <p className="mb-2 text-[0.6875rem] font-semibold uppercase tracking-wide text-slate-400">
         {valueCol?.label ?? "Value"} by {(labelCol?.label ?? "group").toLowerCase()}
       </p>
       {/* I set role="list" on purpose: with list-style removed, Safari's screen reader stops announcing this as a list unless the role is explicit. */}
@@ -237,7 +238,7 @@ export function ShowMore({ more }: { more: MoreState }) {
         type="button"
         onClick={more.onMore}
         disabled={more.loading}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-xs transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {more.loading ? <Loader2 size={15} className="animate-spin" aria-hidden="true" /> : <ChevronDown size={15} aria-hidden="true" />}
         {more.loading ? "Loading\u2026" : p.label}
@@ -310,7 +311,7 @@ export function AnswerResult({
                     aria-selected={on}
                     onClick={() => setView(v)}
                     className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-                      on ? "bg-white text-slate-800 shadow-sm" : "text-slate-500 hover:text-slate-700"
+                      on ? "bg-white text-slate-800 shadow-xs" : "text-slate-500 hover:text-slate-700"
                     }`}
                   >
                     <Icon size={13} aria-hidden="true" /> {label}

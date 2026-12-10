@@ -10,7 +10,7 @@ import type { DataSource } from "typeorm";
 import { getDb } from "@/lib/db";
 import { grantDelegate, revokeDelegate, listDelegates } from "@/lib/facility/authority";
 import { recentAuditRows } from "@/lib/facility/audit";
-import { toIsoInstant } from "@/lib/dates";
+import { toIsoInstant } from "dsp-shared/dates";
 import type { Actor, FacilityDb, QueryFn } from "@/lib/facility/types";
 import type { RecentCircularView } from "./types";
 

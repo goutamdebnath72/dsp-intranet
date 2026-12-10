@@ -3,7 +3,7 @@
 // Needs any scratch/dev Postgres in which it may CREATE and DROP a table named zz_hmr_probe. It skips itself if TEST_DATABASE_URL is unset.
 import "reflect-metadata";
 import { Column, DataSource, Entity, PrimaryGeneratedColumn } from "typeorm";
-import { hasExactMetadata, installDevEntityNameFallback } from "./hmrEntities";
+import { hasExactMetadata, installDevEntityNameFallback } from "dsp-shared/hmrEntities";
 
 const url = process.env.TEST_DATABASE_URL;
 if (!url) {

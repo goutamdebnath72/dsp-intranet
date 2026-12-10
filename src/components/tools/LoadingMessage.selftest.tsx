@@ -38,7 +38,7 @@ ok("no utility draws a pulsing grey box or a spinner for a wait any more (the on
 
 // ---- the rest of the app: windows, lazy pieces, PDF frames
 const overlay = renderToStaticMarkup(<LoadingOverlay label="Opening the guide" />);
-ok("the overlay is the message over the whole screen: fixed, dim backdrop, a white card in the middle, above the modals (z-[130]), labelled", /fixed inset-0/.test(overlay) && /z-\[130\]/.test(overlay) && /bg-neutral-900\/40/.test(overlay) && /bg-white/.test(overlay) && /aria-label="Opening the guide"/.test(overlay) && text(overlay) === "Loading . . .");
+ok("the overlay is the message over the whole screen: fixed, a blurred backdrop (its dimming class was a no-op under Tailwind 3, and is left out so the look stays exactly as it was), a white card in the middle, above the modals (z-[130]), labelled", /fixed inset-0/.test(overlay) && /z-\[130\]/.test(overlay) && /backdrop-blur/.test(overlay) && /bg-white/.test(overlay) && /aria-label="Opening the guide"/.test(overlay) && text(overlay) === "Loading . . .");
 const frame = renderToStaticMarkup(<div className="relative"><LoadingFrame label="Opening the PDF" title="t" src="/x.pdf" className="h-full w-full" /></div>);
 ok("a PDF frame says Loading in the middle of its box, and its page is hidden (opacity-0) until it has loaded", /data-frame-loading/.test(frame) && /aria-label="Opening the PDF"/.test(frame) && /<iframe[^>]*class="[^"]*opacity-0/.test(frame) && /src="\/x\.pdf"/.test(frame));
 const Window = lazyComponent(() => Promise.resolve({ Win: (_: { isOpen?: boolean }) => <p>WINDOW</p> }), "Win", "pointer", { openProp: "isOpen", label: "Opening the thing" });

@@ -11,13 +11,14 @@
 import React from "react";
 import { DateTime } from "luxon";
 import { AlertCircle, AlertTriangle, ArrowRight, AtSign, BadgeCheck, Briefcase, Building2, CalendarCheck, CalendarDays, Check, CheckCircle2, History, Info, Lock, Mail, MapPin, Pencil, Phone, ShieldCheck, Sparkles, Stethoscope, Trash2, User, UserPlus, Users, Hash } from "lucide-react";
-import { IST } from "@/lib/dates";
+import { IST } from "dsp-shared/dates";
 import DateField from "dsp-shared/DateField";
 import { MOBILE_HINT_EXECUTIVE, MOBILE_HINT_NONEXECUTIVE, NIC_DOMAIN, WEBMAIL_DOMAIN } from "@/lib/employees/admin/contact";
 import { cohortOfTicket, departmentFitsCohort, describeDates, gradeFitsCohort, isTicket } from "@/lib/employees/admin/validate";
 import type { AuditView, Authority, EmployeeConflict, EmployeeRecord, FieldErrors, GradeRef, Lookups } from "@/lib/employees/admin/types";
 import { PhotoField, photoUrlOf, type PhotoUiState } from "./facility/PhotoField";
 import { ORIGIN_TEXT, gradeLabel, initialsOf, resolveDepartment, type FormValues, type Unlocked } from "./employeeFormModel";
+import { citName } from "dsp-shared/citName";
 
 export type Tab = "add" | "modify" | "delete" | "people" | "history";
 
@@ -31,7 +32,7 @@ export const DROPDOWN_STYLE: React.CSSProperties = { backgroundImage: CHEVRON, b
 const NATIVE_INDICATOR_AS_CLICK_AREA = "[&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-y-0 [&::-webkit-calendar-picker-indicator]:right-0 [&::-webkit-calendar-picker-indicator]:h-auto [&::-webkit-calendar-picker-indicator]:w-11 [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0";
 
 const INPUT =
-  "h-11 w-full rounded-xl border border-slate-200 bg-white/90 pl-10 pr-10 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100/70 disabled:text-slate-400";
+  "h-11 w-full rounded-xl border border-slate-200 bg-white/90 pl-10 pr-10 text-sm text-slate-900 shadow-xs outline-hidden transition placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100/70 disabled:text-slate-400";
 export const FIELD = INPUT;
 const INPUT_BAD = "border-rose-300 hover:border-rose-300 focus:border-rose-400 focus:ring-rose-100";
 const INPUT_OK = "border-emerald-200 hover:border-emerald-300";
@@ -41,7 +42,7 @@ const emptyDateStyle = (value: string): React.CSSProperties | undefined => (valu
 export const PRIMARY =
   "inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/30 transition hover:brightness-110 hover:shadow-xl active:scale-[0.98] disabled:cursor-not-allowed disabled:from-slate-300 disabled:via-slate-300 disabled:to-slate-300 disabled:shadow-none disabled:hover:brightness-100";
 export const SECONDARY =
-  "inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:border-slate-300 hover:bg-slate-50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
 export const DANGER =
   "inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-500/30 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-slate-300 disabled:to-slate-300 disabled:shadow-none";
 
@@ -50,7 +51,7 @@ const GRADIENT_AVATAR = "bg-gradient-to-br from-indigo-500 via-violet-500 to-fuc
 /** A round avatar with the initials; I use the same gradient as the ID card. */
 export function Avatar({ name, size = "md" }: { name: string; size?: "sm" | "md" }) {
   return (
-    <span className={`flex shrink-0 items-center justify-center rounded-full font-bold text-white shadow-sm ${GRADIENT_AVATAR} ${size === "sm" ? "h-8 w-8 text-xs" : "h-10 w-10 text-sm"}`} aria-hidden="true">
+    <span className={`flex shrink-0 items-center justify-center rounded-full font-bold text-white shadow-xs ${GRADIENT_AVATAR} ${size === "sm" ? "h-8 w-8 text-xs" : "h-10 w-10 text-sm"}`} aria-hidden="true">
       {initialsOf(name)}
     </span>
   );
@@ -59,7 +60,7 @@ export function Avatar({ name, size = "md" }: { name: string; size?: "sm" | "md"
 /** I draw the frame of the whole manager as a soft gradient with two blurred lights behind it. */
 export function PanelShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative isolate overflow-clip rounded-3xl border border-indigo-100/80 bg-gradient-to-br from-white via-slate-50 to-indigo-50/80 p-4 shadow-[0_24px_70px_-28px_rgba(79,70,229,0.45)] sm:p-5" data-emp-panel="true">
+    <div className="relative isolate overflow-clip rounded-3xl border border-indigo-100/80 bg-gradient-to-br from-white via-slate-50 to-indigo-50/80 p-4 shadow-[0_1.5rem_4.375rem_-1.75rem_rgba(79,70,229,0.45)] sm:p-5" data-emp-panel="true">
       <span aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 -z-10 h-72 w-72 rounded-full bg-gradient-to-br from-indigo-300/40 to-fuchsia-300/30 blur-3xl" />
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-24 -z-10 h-72 w-72 rounded-full bg-gradient-to-tr from-sky-200/40 to-violet-200/30 blur-3xl" />
       <div className="space-y-4">{children}</div>
@@ -71,7 +72,7 @@ export function PanelShell({ children }: { children: React.ReactNode }) {
 export function Banner({ tone, children }: { tone: "ok" | "warn" | "error"; children: React.ReactNode }) {
   const ok = tone === "ok", warn = tone === "warn";
   return (
-    <div className={`flex items-start gap-3 rounded-2xl px-4 py-3 text-sm font-medium shadow-sm ring-1 ${ok ? "bg-emerald-50 text-emerald-900 ring-emerald-200" : warn ? "bg-amber-50 text-amber-950 ring-amber-200" : "bg-rose-50 text-rose-900 ring-rose-200"}`} role={tone === "error" ? "alert" : "status"} data-emp-message={tone}>
+    <div className={`flex items-start gap-3 rounded-2xl px-4 py-3 text-sm font-medium shadow-xs ring-1 ${ok ? "bg-emerald-50 text-emerald-900 ring-emerald-200" : warn ? "bg-amber-50 text-amber-950 ring-amber-200" : "bg-rose-50 text-rose-900 ring-rose-200"}`} role={tone === "error" ? "alert" : "status"} data-emp-message={tone}>
       {ok ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" /> : warn ? <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" /> : <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" aria-hidden="true" />}
       <p>{children}</p>
     </div>
@@ -86,7 +87,7 @@ export function Banner({ tone, children }: { tone: "ok" | "warn" | "error"; chil
 export function StaleCard(props: { who: { name: string; ticket: string; at: string } | null; changes: Array<{ label: string; from: string; to: string }>; busy: boolean; onTheirs: () => void; onMine: () => void }) {
   const when = props.who ? DateTime.fromISO(props.who.at).setZone(IST).setLocale("en-IN").toLocaleString({ dateStyle: "medium", timeStyle: "short" }) : "";
   return (
-    <div role="alert" className="overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white text-sm text-amber-950 shadow-[0_18px_44px_-22px_rgba(217,119,6,0.5)]" data-emp-stale="true">
+    <div role="alert" className="overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white text-sm text-amber-950 shadow-[0_1.125rem_2.75rem_-1.375rem_rgba(217,119,6,0.5)]" data-emp-stale="true">
       <div className="flex items-center gap-3 border-b border-amber-100 bg-amber-100/50 px-5 py-3"><AlertTriangle className="h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" /><p className="font-bold">Somebody else changed this record while you were editing it.</p></div>
       <div className="space-y-3 p-5">
         <p>{props.who ? <>{props.who.name} ({props.who.ticket}) saved a change on {when}.</> : "It was changed after you opened it."} <span className="font-semibold">Nothing of yours has been saved.</span></p>
@@ -124,7 +125,7 @@ export function EmployeeAdminHeader({ authority, name }: { authority: Authority;
       </span>
       <p className="text-base font-bold text-slate-900" data-emp-title="true">Employee manager</p>
       {name ? <p className="inline-flex items-center text-sm font-semibold text-slate-600 translate-y-px" data-emp-actor="true">{name}</p> : null}
-      <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-white shadow-sm ${hod ? "bg-gradient-to-r from-amber-400 to-orange-500" : "bg-gradient-to-r from-sky-500 to-indigo-500"}`} data-role={authority}>
+      <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold text-white shadow-xs ${hod ? "bg-gradient-to-r from-amber-400 to-orange-500" : "bg-gradient-to-r from-sky-500 to-indigo-500"}`} data-role={authority}>
         <Sparkles className="h-3 w-3" aria-hidden="true" />
         {hod ? "HOD of C&IT" : "Authorised executive"}
       </span>
@@ -163,12 +164,12 @@ const COHORT_CHIP = (ticketNo: string): string => {
 export function EmployeePreviewCard({ values, gradeTitle, departmentName, photoUrl = null }: { values: FormValues; gradeTitle: string; departmentName: string; photoUrl?: string | null }) {
   const name = values.name.trim().replace(/\s+/g, " ").toUpperCase();
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-5 text-white shadow-[0_28px_60px_-22px_rgba(99,102,241,0.75)]" data-emp-preview="true">
+    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-5 text-white shadow-[0_1.75rem_3.75rem_-1.375rem_rgba(99,102,241,0.75)]" data-emp-preview="true">
       <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-white/10" />
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-fuchsia-300/25 blur-2xl" />
-      <div className="relative flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">
+      <div className="relative flex items-center justify-between gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-white/80">
         <span className="whitespace-nowrap">Employee</span>
-        <span className="whitespace-nowrap rounded-full bg-white/20 px-2.5 py-1 normal-case tracking-normal backdrop-blur">{COHORT_CHIP(values.ticketNo)}</span>
+        <span className="whitespace-nowrap rounded-full bg-white/20 px-2.5 py-1 normal-case tracking-normal backdrop-blur-sm">{COHORT_CHIP(values.ticketNo)}</span>
       </div>
       <div className="relative mt-5 flex items-center gap-4">
         {photoUrl ? (
@@ -180,15 +181,15 @@ export function EmployeePreviewCard({ values, gradeTitle, departmentName, photoU
         <div className="min-w-0">
           <p className={`truncate text-lg font-extrabold leading-tight ${name ? "" : "text-white/50"}`}>{name || "NAME"}</p>
           <p className={`truncate text-sm ${gradeTitle ? "text-white/95" : "text-white/50"}`}>{gradeTitle || "Designation"}</p>
-          <p className={`truncate text-xs ${departmentName ? "text-white/80" : "text-white/50"}`}>{departmentName || "Department"}</p>
+          <p className={`truncate text-xs ${departmentName ? "text-white/80" : "text-white/50"}`}>{citName(departmentName) || "Department"}</p>
         </div>
       </div>
       <div className="relative mt-6 flex items-end justify-between gap-3">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60">Ticket</p>
+          <p className="text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-white/60">Ticket</p>
           <p className="font-mono text-base font-bold tracking-[0.3em]">{values.ticketNo.trim() || "••••••"}</p>
         </div>
-        <span aria-hidden="true" className="h-8 w-24 rounded-sm opacity-80" style={{ backgroundImage: "repeating-linear-gradient(90deg, rgba(255,255,255,0.9) 0 2px, transparent 2px 4px, rgba(255,255,255,0.9) 4px 5px, transparent 5px 8px, rgba(255,255,255,0.9) 8px 11px, transparent 11px 13px)" }} />
+        <span aria-hidden="true" className="h-8 w-24 rounded-xs opacity-80" style={{ backgroundImage: "repeating-linear-gradient(90deg, rgba(255,255,255,0.9) 0 0.125rem, transparent 0.125rem 0.25rem, rgba(255,255,255,0.9) 0.25rem 0.3125rem, transparent 0.3125rem 0.5rem, rgba(255,255,255,0.9) 0.5rem 0.6875rem, transparent 0.6875rem 0.8125rem)" }} />
       </div>
     </div>
   );
@@ -203,7 +204,7 @@ function Guide({ cohort }: { cohort: "executive" | "nonexecutive" | null }) {
         ? ["Any other ticket of 6 digits is a non-executive.", "One e-mail, any address, and an optional mobile."]
         : ["A ticket has 6 digits and never starts with 0.", "Fill the sections from the top: each one opens when the one above is complete."];
   return (
-    <div className="rounded-2xl border border-indigo-100 bg-white/70 p-4 shadow-sm backdrop-blur" data-emp-guide="true">
+    <div className="rounded-2xl border border-indigo-100 bg-white/70 p-4 shadow-xs backdrop-blur-sm" data-emp-guide="true">
       <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600"><Info className="h-4 w-4" aria-hidden="true" />At a glance</p>
       <ul className="space-y-1.5 text-xs text-slate-600">
         {lines.map((l) => <li key={l} className="flex gap-2"><span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-300" />{l}</li>)}
@@ -222,7 +223,7 @@ function ProgressRail({ steps }: { steps: Array<{ label: string; state: StepStat
   const done = steps.filter((s) => s.state === "done").length;
   const all = done === steps.length;
   return (
-    <div className={`rounded-2xl border p-3.5 shadow-sm backdrop-blur transition-colors duration-500 ${all ? "border-emerald-200 bg-gradient-to-r from-emerald-50 to-white" : "border-white/70 bg-white/70"}`} data-emp-progress="true">
+    <div className={`rounded-2xl border p-3.5 shadow-xs backdrop-blur-sm transition-colors duration-500 ${all ? "border-emerald-200 bg-gradient-to-r from-emerald-50 to-white" : "border-white/70 bg-white/70"}`} data-emp-progress="true">
       <div className="mb-2.5 flex items-center justify-between text-xs">
         <span className="font-bold uppercase tracking-wider text-slate-500">Progress</span>
         <span className={`inline-flex items-center gap-1.5 font-semibold ${all ? "text-emerald-700" : "text-indigo-600"}`}>{all ? <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> : null}{done} of {steps.length} sections complete{all ? " · ready to review" : ""}</span>
@@ -250,11 +251,11 @@ function StepCard({ n, title, note, state, chip, notYours, children }: { n: numb
   const locked = state === "locked";
   const frame =
     notYours
-      ? "border-slate-200 bg-slate-50/80 shadow-sm"
+      ? "border-slate-200 bg-slate-50/80 shadow-xs"
       : state === "current"
-      ? "border-indigo-200 bg-white shadow-[0_16px_44px_-18px_rgba(79,70,229,0.5)] ring-1 ring-indigo-100"
+      ? "border-indigo-200 bg-white shadow-[0_1rem_2.75rem_-1.125rem_rgba(79,70,229,0.5)] ring-1 ring-indigo-100"
       : state === "done"
-        ? "border-emerald-200/80 bg-white/90 shadow-sm"
+        ? "border-emerald-200/80 bg-white/90 shadow-xs"
         : "border-dashed border-slate-300 bg-slate-50/70";
   return (
     <section className={`relative rounded-2xl border p-4 transition-all duration-500 ${frame} ${locked ? "opacity-70" : ""}`} data-emp-section={title} data-emp-locked={locked ? "true" : undefined} data-emp-state={state}>
@@ -267,7 +268,7 @@ function StepCard({ n, title, note, state, chip, notYours, children }: { n: numb
           <h3 className={`text-sm font-bold ${locked ? "text-slate-500" : "text-slate-900"}`}>{title}</h3>
           {note ? <p className="text-xs text-slate-500">{note}</p> : null}
         </div>
-        <span className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ${notYours ? "bg-slate-200/80 text-slate-600" : state === "done" ? "bg-emerald-50 text-emerald-700" : state === "current" ? "bg-indigo-50 text-indigo-700" : "bg-slate-200/70 text-slate-500"}`}>
+        <span className={`shrink-0 rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold ${notYours ? "bg-slate-200/80 text-slate-600" : state === "done" ? "bg-emerald-50 text-emerald-700" : state === "current" ? "bg-indigo-50 text-indigo-700" : "bg-slate-200/70 text-slate-500"}`}>
           {chip ?? (state === "done" ? "Complete" : state === "current" ? "In progress" : "Locked")}
         </span>
       </header>
@@ -291,7 +292,7 @@ function Field(props: { id: string; label: string; hint?: string; error?: string
   );
 }
 
-const ico = "h-[18px] w-[18px]";
+const ico = "h-[1.125rem] w-[1.125rem]";
 
 export interface EmployeeFormProps {
   /** The photo of the employee (optional): its state and what to do when a file is chosen or the photo is removed. Without it I draw no photo field in the form (and the ID card shows the initials). */
@@ -400,7 +401,7 @@ export function EmployeeForm(p: EmployeeFormProps) {
                   ))}
                 </select>
               </Field>
-              <Field id={id("departmentCode")} label="Department code" error={errors.departmentId} hint={dept ? dept.name : posting ? "Choose a code from the list." : lockedHint} icon={<Building2 className={ico} />}>
+              <Field id={id("departmentCode")} label="Department code" error={errors.departmentId} hint={dept ? citName(dept.name) : posting ? "Choose a code from the list." : lockedHint} icon={<Building2 className={ico} />}>
                 <input id={id("departmentCode")} data-emp-field="departmentCode" list={posting ? id("departments") : undefined} className={`${DROPDOWN} ${errors.departmentId ? INPUT_BAD : ""}`} style={DROPDOWN_STYLE} value={v.departmentCode} onChange={set("departmentCode")} disabled={!posting} inputMode="numeric" maxLength={6} placeholder={posting ? "Code" : "—"} autoComplete="off" aria-invalid={errors.departmentId ? true : undefined} />
                 {posting && (
                   <datalist id={id("departments")}>
@@ -412,7 +413,7 @@ export function EmployeeForm(p: EmployeeFormProps) {
             {executive && (
               <label className={`mt-2 flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-2.5 text-xs ${posting ? "cursor-pointer text-slate-700" : "cursor-not-allowed text-slate-400"}`}>
                 <input type="checkbox" className="peer sr-only" data-emp-field="doctor" checked={v.doctor} onChange={(e) => p.onChange({ ...v, doctor: e.target.checked }, "doctor")} disabled={!posting} />
-                <span aria-hidden="true" className="relative h-6 w-11 shrink-0 rounded-full bg-slate-300 transition peer-checked:bg-indigo-500 peer-focus-visible:ring-4 peer-focus-visible:ring-indigo-100 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition after:content-[''] peer-checked:after:translate-x-5" />
+                <span aria-hidden="true" className="relative h-6 w-11 shrink-0 rounded-full bg-slate-300 transition peer-checked:bg-indigo-500 peer-focus-visible:ring-4 peer-focus-visible:ring-indigo-100 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow-sm after:transition after:content-[''] peer-checked:after:translate-x-5" />
                 <span className="flex items-center gap-1.5"><Stethoscope className="h-4 w-4" aria-hidden="true" />A doctor who holds an ordinary managerial designation</span>
               </label>
             )}
@@ -468,7 +469,7 @@ export function EmployeeForm(p: EmployeeFormProps) {
       </div>
       {errors.form && <p className="text-xs font-semibold text-rose-700" role="alert">{errors.form}</p>}
       {/* My decision (23 Nov 2026): the action bar is docked, not floating. It is solid white, square, with a rule and a soft upward shadow, flush with the bottom of the scrolling area (-bottom-2 cancels the 0.5rem padding of that area, so nothing of the form shows beneath it); the form scrolls above it */}
-      <div className="sticky -bottom-2 z-10 -mx-4 -mb-4 flex flex-wrap items-center gap-3 border-t border-slate-200 bg-white px-4 py-3 shadow-[0_-10px_14px_-12px_rgba(15,23,42,0.35)] sm:-mx-5 sm:-mb-5 sm:px-5" data-emp-actions="true">
+      <div className="sticky -bottom-2 z-10 -mx-4 -mb-4 flex flex-wrap items-center gap-3 border-t border-slate-200 bg-white px-4 py-3 shadow-[0_-0.625rem_0.875rem_-0.75rem_rgba(15,23,42,0.35)] sm:-mx-5 sm:-mb-5 sm:px-5" data-emp-actions="true">
         <button type="button" data-emp-submit={p.mode} className={PRIMARY} disabled={p.busy || p.submitDisabled} onClick={p.onSubmit} aria-describedby={p.submitDisabled && p.submitHint ? `${idPrefix}-submit-hint` : undefined}>
           {p.submitLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -489,9 +490,9 @@ export function EmployeeForm(p: EmployeeFormProps) {
 export function ReviewView(props: { mode: "add" | "modify"; title: string; changes: Array<{ label: string; from: string; to: string }>; summary: Array<[string, string]>; warnings: string[]; conflicts: EmployeeConflict[]; busy: boolean; onConfirm: (acknowledge: boolean) => void; onBack: () => void }) {
   const conflict = props.conflicts.length > 0;
   return (
-    <div className="overflow-hidden rounded-3xl border border-indigo-100 bg-white shadow-[0_24px_60px_-28px_rgba(79,70,229,0.5)]" data-emp-review={props.mode}>
+    <div className="overflow-hidden rounded-3xl border border-indigo-100 bg-white shadow-[0_1.5rem_3.75rem_-1.75rem_rgba(79,70,229,0.5)]" data-emp-review={props.mode}>
       <div className="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-5 py-4 text-white">
-        <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80"><Sparkles className="h-4 w-4" aria-hidden="true" />Last look before saving</p>
+        <p className="flex items-center gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-white/80"><Sparkles className="h-4 w-4" aria-hidden="true" />Last look before saving</p>
         <p className="mt-1 text-base font-extrabold">{props.title}</p>
       </div>
       <div className="space-y-4 p-5">
@@ -535,19 +536,19 @@ export function ReviewView(props: { mode: "add" | "modify"; title: string; chang
 export function EmployeeList({ employees, onEdit, onDelete, canDelete }: { employees: EmployeeRecord[]; onEdit: (e: EmployeeRecord) => void; onDelete: (e: EmployeeRecord) => void; canDelete: boolean }) {
   if (employees.length === 0) return <p className="rounded-2xl border border-dashed border-slate-300 bg-white/60 px-4 py-6 text-center text-sm text-slate-500" data-emp-empty="true">No employee matches.</p>;
   return (
-    <div className="max-h-80 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-sm" data-emp-results="true">
+    <div className="max-h-80 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-xs" data-emp-results="true">
       <table className="min-w-full text-left text-sm">
-        <thead className="sticky top-0 bg-slate-50/95 text-xs uppercase tracking-wide text-slate-500 backdrop-blur"><tr><th className="px-4 py-2.5 font-semibold">Name</th><th className="px-3 py-2.5 font-semibold">Ticket</th><th className="px-3 py-2.5 font-semibold">Designation</th><th className="px-3 py-2.5 font-semibold">Department</th><th className="px-3 py-2.5" /></tr></thead>
+        <thead className="sticky top-0 bg-slate-50/95 text-xs uppercase tracking-wide text-slate-500 backdrop-blur-sm"><tr><th className="px-4 py-2.5 font-semibold">Name</th><th className="px-3 py-2.5 font-semibold">Ticket</th><th className="px-3 py-2.5 font-semibold">Designation</th><th className="px-3 py-2.5 font-semibold">Department</th><th className="px-3 py-2.5" /></tr></thead>
         <tbody>
           {employees.map((e) => (
             <tr key={e.id} className="border-t border-slate-100 transition hover:bg-indigo-50/50">
               <td className="px-4 py-2"><span className="flex items-center gap-3"><Avatar name={e.name} size="sm" /><span className="font-semibold text-slate-900">{e.name}</span></span></td>
               <td className="whitespace-nowrap px-3 py-2 font-mono text-xs text-slate-600">{e.ticketNo}</td>
               <td className="px-3 py-2 text-slate-700">{e.gradeTitle}</td>
-              <td className="px-3 py-2 text-slate-700">{e.departmentName}</td>
+              <td className="px-3 py-2 text-slate-700">{citName(e.departmentName)}</td>
               <td className="whitespace-nowrap px-3 py-2 text-right">
-                <button type="button" data-emp-edit={e.id} className="mr-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-700 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50" onClick={() => onEdit(e)}>Modify</button>
-                {canDelete && <button type="button" data-emp-delete={e.id} className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-rose-700" onClick={() => onDelete(e)}>Delete</button>}
+                <button type="button" data-emp-edit={e.id} className="mr-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-700 shadow-xs transition hover:border-indigo-300 hover:bg-indigo-50" onClick={() => onEdit(e)}>Modify</button>
+                {canDelete && <button type="button" data-emp-delete={e.id} className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-rose-700" onClick={() => onDelete(e)}>Delete</button>}
               </td>
             </tr>
           ))}
@@ -562,9 +563,9 @@ const ACTION_DOT: Record<AuditView["action"], string> = { add: "bg-emerald-500 r
 export function EmployeeHistory({ history }: { history: AuditView[] }) {
   if (history.length === 0) return <p className="rounded-2xl border border-dashed border-slate-300 bg-white/60 px-4 py-6 text-center text-sm text-slate-500">No change has been made from this manager yet.</p>;
   return (
-    <div className="max-h-96 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-sm" data-emp-history="true">
+    <div className="max-h-96 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-xs" data-emp-history="true">
       <table className="min-w-full text-left text-xs sm:text-sm">
-        <thead className="sticky top-0 bg-slate-50/95 text-slate-500 backdrop-blur"><tr><th className="whitespace-nowrap px-4 py-2.5 font-semibold">When</th><th className="px-3 py-2.5 font-semibold">What</th><th className="px-3 py-2.5 font-semibold">Details</th><th className="px-3 py-2.5 font-semibold">Done by</th></tr></thead>
+        <thead className="sticky top-0 bg-slate-50/95 text-slate-500 backdrop-blur-sm"><tr><th className="whitespace-nowrap px-4 py-2.5 font-semibold">When</th><th className="px-3 py-2.5 font-semibold">What</th><th className="px-3 py-2.5 font-semibold">Details</th><th className="px-3 py-2.5 font-semibold">Done by</th></tr></thead>
         <tbody>
           {history.map((h, i) => (
             <tr key={i} className="border-t border-slate-100 align-top transition hover:bg-slate-50/70">

@@ -36,7 +36,7 @@ export function LogoViewerModal({ isOpen, onClose }: LogoViewerModalProps) {
             >
               <X size={20} />
             </button>
-            <div className="w-[400px] h-[400px] relative">
+            <div className="w-[25rem] h-[25rem] relative">
               <Image
                 src="/vibrant-logo.webp"
                 alt="DSP Intranet Logo - Large"

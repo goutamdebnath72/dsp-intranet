@@ -15,7 +15,7 @@ import { MegaMenuItem } from "./MegaMenuItem";
 // --- 2. Modify MainMenu to use the new data ---
 const MainMenu: React.FC = () => {
   return (
-    <nav className="flex flex-grow items-center justify-end gap-6 lg-custom:gap-10">
+    <nav className="flex grow items-center justify-end gap-6 lg-custom:gap-10">
       {menuData.map((item) => {
         // A menu item with no columns I render as a simple button.
         if (item.columns.length === 0) {
@@ -48,7 +48,7 @@ export default function Header() {
           <div className="flex items-center gap-3 lg-custom:gap-4">
             <button
               onClick={() => setIsLogoModalOpen(true)}
-              className="transition-transform duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 rounded-md"
+              className="transition-transform duration-300 hover:scale-110 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 rounded-md"
               aria-label="View larger logo"
             >
               <Image

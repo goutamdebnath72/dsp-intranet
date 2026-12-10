@@ -11,7 +11,7 @@
 import React from "react";
 import { DateTime } from "luxon";
 import { AlertCircle, AlertTriangle, ArrowRight, Building2, Check, CheckCircle2, Info, MapPin, Phone, Radio, Search, Sparkles } from "lucide-react";
-import { IST } from "@/lib/dates";
+import { IST } from "dsp-shared/dates";
 import type { Acknowledge, PaxAdminOpen, PaxAuditView, PaxConflict, PaxEntryView } from "@/lib/pax/admin/types";
 import { EMPTY_LOCATION } from "@/lib/pax/answer";
 import { describeLine } from "@/lib/pax/admin/conflicts";
@@ -27,29 +27,29 @@ export interface FormValues { department: string; location: string; number: stri
 // ---------------------------------------------------------------------------------------------------------------------------------
 
 const GRAD = "bg-gradient-to-br from-teal-500 via-cyan-500 to-sky-500";
-const INPUT_BASE = "h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/80 pl-11 pr-10 text-sm text-slate-900 shadow-inner outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-teal-400 focus:bg-white focus:ring-4 focus:ring-teal-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400";
+const INPUT_BASE = "h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/80 pl-11 pr-10 text-sm text-slate-900 shadow-inner outline-hidden transition placeholder:text-slate-400 hover:border-slate-300 focus:border-teal-400 focus:bg-white focus:ring-4 focus:ring-teal-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400";
 export const FIELD = INPUT_BASE;
 const INPUT_OK = "border-teal-200 bg-white";
 const INPUT_BAD = "border-rose-300 bg-white";
 export const PRIMARY = "inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-teal-600 via-cyan-600 to-sky-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-teal-500/30 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-slate-300 disabled:via-slate-300 disabled:to-slate-300 disabled:shadow-none disabled:hover:brightness-100";
-export const SECONDARY = "inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-teal-300 hover:bg-teal-50/60 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
+export const SECONDARY = "inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:border-teal-300 hover:bg-teal-50/60 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
 /** This is the box of the typed confirmation of a deletion (shared component src/components/facility/TypedConfirm.tsx), drawn in the PAX editor's colours. */
-export const CONFIRM_INPUT = "h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-3 text-sm text-slate-900 shadow-inner outline-none transition focus:border-rose-400 focus:ring-4 focus:ring-rose-100";
+export const CONFIRM_INPUT = "h-12 w-full rounded-2xl border border-slate-200 bg-slate-50/80 px-3 text-sm text-slate-900 shadow-inner outline-hidden transition focus:border-rose-400 focus:ring-4 focus:ring-rose-100";
 
 export const DANGER = "inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-500/30 transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:from-slate-300 disabled:to-slate-300 disabled:shadow-none";
-const ROW_ACTION = "rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-teal-700 shadow-sm transition hover:border-teal-300 hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-50";
-const ROW_DANGER = "rounded-xl bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50";
+const ROW_ACTION = "rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-teal-700 shadow-xs transition hover:border-teal-300 hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-50";
+const ROW_DANGER = "rounded-xl bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50";
 
 /** Draws a round avatar with the initials of a name, in the family gradient. */
 export function Avatar({ name }: { name: string }) {
   const initials = name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase() || "?";
-  return <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white shadow-sm ${GRAD}`} aria-hidden="true">{initials}</span>;
+  return <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white shadow-xs ${GRAD}`} aria-hidden="true">{initials}</span>;
 }
 
 /** The frame of the whole editor: a soft gradient with two blurred lights behind it. I use overflow-clip so that the sticky action bar can stick. */
 export function PaxShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative isolate overflow-clip rounded-3xl border border-teal-100/80 bg-gradient-to-br from-white via-slate-50 to-teal-50/80 p-4 shadow-[0_24px_70px_-28px_rgba(13,148,136,0.45)] sm:p-5" data-pax-admin="true">
+    <div className="relative isolate overflow-clip rounded-3xl border border-teal-100/80 bg-gradient-to-br from-white via-slate-50 to-teal-50/80 p-4 shadow-[0_1.5rem_4.375rem_-1.75rem_rgba(13,148,136,0.45)] sm:p-5" data-pax-admin="true">
       <span aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 -z-10 h-72 w-72 rounded-full bg-gradient-to-br from-teal-300/40 to-sky-300/30 blur-3xl" />
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-24 -z-10 h-72 w-72 rounded-full bg-gradient-to-tr from-emerald-200/40 to-cyan-200/30 blur-3xl" />
       <div className="space-y-4">{children}</div>
@@ -68,7 +68,7 @@ export function PaxAdminHeader({ authority, name }: { authority: PaxAdminOpen["r
       <span className={`flex h-10 w-10 items-center justify-center rounded-full text-white shadow-lg shadow-teal-500/30 ${GRAD}`}><Phone className="h-5 w-5" aria-hidden="true" /></span>
       <p className="text-base font-bold text-slate-900 [word-spacing:0.14em]" data-pax-title="true">PAX directory editor</p>
       {name ? <p className="inline-flex items-center text-sm font-semibold text-slate-600 translate-y-px" data-pax-actor="true">{name}</p> : null}
-      <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-white shadow-sm ${hod ? "bg-gradient-to-r from-amber-400 to-orange-500" : "bg-gradient-to-r from-sky-500 to-teal-500"}`} data-role={authority}>
+      <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold text-white shadow-xs ${hod ? "bg-gradient-to-r from-amber-400 to-orange-500" : "bg-gradient-to-r from-sky-500 to-teal-500"}`} data-role={authority}>
         <Sparkles className="h-3 w-3" aria-hidden="true" />
         {hod ? "HOD of C&IT" : "Authorised executive"}
       </span>
@@ -82,7 +82,7 @@ export function PaxTabs<T extends string>({ tabs, tab, onTab }: { tabs: Array<{ 
     <div role="tablist" aria-label="PAX directory editor" className="flex flex-wrap gap-x-1 border-b border-slate-200/80">
       {tabs.filter((t) => t.show).map((t) => (
         <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => onTab(t.id)}
-          className={`relative -mb-px inline-flex items-center gap-2 rounded-t-xl border-b-[3px] px-4 py-3 text-sm font-semibold transition ${tab === t.id ? "border-teal-500 bg-gradient-to-t from-teal-50/90 to-transparent text-teal-700" : "border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800"}`}>
+          className={`relative -mb-px inline-flex items-center gap-2 rounded-t-xl border-b-[0.1875rem] px-4 py-3 text-sm font-semibold transition ${tab === t.id ? "border-teal-500 bg-gradient-to-t from-teal-50/90 to-transparent text-teal-700" : "border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800"}`}>
           {t.icon}{t.label}
         </button>
       ))}
@@ -94,7 +94,7 @@ export function PaxTabs<T extends string>({ tabs, tab, onTab }: { tabs: Array<{ 
 export function Notice({ tone, children }: { tone: "ok" | "warn" | "error"; children: React.ReactNode }) {
   const ok = tone === "ok", warn = tone === "warn";
   return (
-    <div role={tone === "error" ? "alert" : "status"} className={`flex items-start gap-3 rounded-2xl px-4 py-3 text-sm font-medium shadow-sm ring-1 ${ok ? "bg-emerald-50 text-emerald-900 ring-emerald-200" : warn ? "bg-amber-50 text-amber-950 ring-amber-200" : "bg-rose-50 text-rose-900 ring-rose-200"}`}>
+    <div role={tone === "error" ? "alert" : "status"} className={`flex items-start gap-3 rounded-2xl px-4 py-3 text-sm font-medium shadow-xs ring-1 ${ok ? "bg-emerald-50 text-emerald-900 ring-emerald-200" : warn ? "bg-amber-50 text-amber-950 ring-amber-200" : "bg-rose-50 text-rose-900 ring-rose-200"}`}>
       {ok ? <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" /> : warn ? <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" /> : <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" aria-hidden="true" />}
       <p>{children}</p>
     </div>
@@ -135,7 +135,7 @@ export function rebaseEntry(base: FormValues, mine: FormValues, theirs: FormValu
 export function StaleCard(props: { who: { name: string; ticket: string; at: string } | null; changes: Array<{ label: string; from: string; to: string }>; busy: boolean; onTheirs: () => void; onMine: () => void }) {
   const when = props.who ? DateTime.fromISO(props.who.at).setZone(IST).setLocale("en-IN").toLocaleString({ dateStyle: "medium", timeStyle: "short" }) : "";
   return (
-    <div role="alert" className="overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white text-sm text-amber-950 shadow-[0_18px_44px_-22px_rgba(217,119,6,0.5)]" data-pax-stale="true">
+    <div role="alert" className="overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white text-sm text-amber-950 shadow-[0_1.125rem_2.75rem_-1.375rem_rgba(217,119,6,0.5)]" data-pax-stale="true">
       <div className="flex items-center gap-3 border-b border-amber-100 bg-amber-100/50 px-5 py-3"><AlertTriangle className="h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" /><p className="font-bold">Somebody else changed this line while you were editing it.</p></div>
       <div className="space-y-3 p-5">
         <p>{props.who ? <>{props.who.name} ({props.who.ticket}) saved a change on {when}.</> : "It was changed after you opened it."} <span className="font-semibold">Nothing of yours has been saved.</span></p>
@@ -176,9 +176,9 @@ export function IconField({ id, label, icon, children }: { id: string; label: st
 /** This is the search I use for a saved line (Change and Delete). */
 export function SearchBar(props: { id: string; label: string; value: string; placeholder: string; busy: boolean; onChange: (v: string) => void; onSearch: () => void }) {
   return (
-    <div className="flex flex-wrap items-end gap-2 rounded-2xl border border-white/70 bg-white/70 p-4 shadow-sm backdrop-blur" data-pax-search="true">
+    <div className="flex flex-wrap items-end gap-2 rounded-2xl border border-white/70 bg-white/70 p-4 shadow-xs backdrop-blur-sm" data-pax-search="true">
       <div className="min-w-[12rem] flex-1">
-        <IconField id={props.id} label={props.label} icon={<Search className="h-[18px] w-[18px]" aria-hidden="true" />}>
+        <IconField id={props.id} label={props.label} icon={<Search className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />}>
           <input id={props.id} type="text" value={props.value} onChange={(e) => props.onChange(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); props.onSearch(); } }} placeholder={props.placeholder} autoComplete="off" className={FIELD} />
         </IconField>
       </div>
@@ -205,7 +205,7 @@ function LineRail({ done }: { done: Done }) {
   const nodes = [{ label: "Department", done: done.department }, { label: "Location", done: done.location, optional: true }, { label: "PAX number", done: done.number }];
   const firstOpen = nodes.findIndex((n) => !n.done && !n.optional);
   return (
-    <ol className="flex items-center rounded-2xl border border-white/70 bg-white/70 p-3 shadow-sm backdrop-blur" data-pax-rail="true">
+    <ol className="flex items-center rounded-2xl border border-white/70 bg-white/70 p-3 shadow-xs backdrop-blur-sm" data-pax-rail="true">
       {nodes.map((n, i) => {
         const current = i === firstOpen;
         return (
@@ -231,26 +231,26 @@ function LinePlate({ values, editing }: { values: FormValues; editing: boolean }
   const department = values.department.trim(), location = values.location.trim(), number = values.number.trim();
   return (
     <div className="space-y-3">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-600 via-cyan-600 to-sky-600 p-5 text-white shadow-[0_28px_60px_-22px_rgba(8,145,178,0.75)]" data-pax-plate="true">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-600 via-cyan-600 to-sky-600 p-5 text-white shadow-[0_1.75rem_3.75rem_-1.375rem_rgba(8,145,178,0.75)]" data-pax-plate="true">
         <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-white/10" />
         <span aria-hidden="true" className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-emerald-300/25 blur-2xl" />
-        <div className="relative flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">
+        <div className="relative flex items-center justify-between text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-white/80">
           <span className="flex items-center gap-1.5"><Radio className="h-3.5 w-3.5" aria-hidden="true" />PAX line</span>
-          <span className="whitespace-nowrap rounded-full bg-white/20 px-2.5 py-1 normal-case tracking-normal backdrop-blur">{editing ? "Editing" : "New line"}</span>
+          <span className="whitespace-nowrap rounded-full bg-white/20 px-2.5 py-1 normal-case tracking-normal backdrop-blur-sm">{editing ? "Editing" : "New line"}</span>
         </div>
         <p className={`relative mt-5 truncate text-lg font-extrabold leading-tight ${department ? "" : "text-white/50"}`}>{department || "Department"}</p>
         <p className={`relative mt-1 flex items-center gap-1.5 text-sm ${location ? "text-white/90" : "text-white/55"}`}><MapPin className="h-4 w-4" aria-hidden="true" />{location || EMPTY_LOCATION}</p>
         <div className="relative mt-6 flex items-end justify-between gap-3">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60">PAX number</p>
+            <p className="text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-white/60">PAX number</p>
             <p className="whitespace-nowrap font-mono text-2xl font-bold tracking-[0.25em]">{number || "4••••"}</p>
           </div>
           <div aria-hidden="true" className="grid grid-cols-3 gap-1.5">{Array.from({ length: 9 }).map((_, i) => <span key={i} className="h-2.5 w-2.5 rounded-full bg-white/70" />)}</div>
         </div>
       </div>
-      <div className="rounded-2xl border border-teal-100 bg-white/80 p-3.5 shadow-sm backdrop-blur" data-pax-readsas="true">
-        <p className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-teal-700"><Info className="h-3.5 w-3.5" aria-hidden="true" />How it will read in the directory</p>
-        <div className="grid grid-cols-[1.4fr_1fr_0.8fr] gap-2 border-b border-slate-100 pb-1 text-[10px] font-bold uppercase tracking-wide text-slate-400"><span>Department</span><span>Location</span><span>PAX</span></div>
+      <div className="rounded-2xl border border-teal-100 bg-white/80 p-3.5 shadow-xs backdrop-blur-sm" data-pax-readsas="true">
+        <p className="mb-2 flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-wider text-teal-700"><Info className="h-3.5 w-3.5" aria-hidden="true" />How it will read in the directory</p>
+        <div className="grid grid-cols-[1.4fr_1fr_0.8fr] gap-2 border-b border-slate-100 pb-1 text-[0.625rem] font-bold uppercase tracking-wide text-slate-400"><span>Department</span><span>Location</span><span>PAX</span></div>
         <div className="grid grid-cols-[1.4fr_1fr_0.8fr] gap-2 pt-1.5 text-xs"><span className="truncate font-semibold text-slate-800">{department || "—"}</span><span className="truncate text-slate-600">{location || EMPTY_LOCATION}</span><span className="font-mono font-bold text-teal-700">{number || "—"}</span></div>
       </div>
     </div>
@@ -319,14 +319,14 @@ export function EntryFormView(props: {
     <div className="space-y-4" data-pax-form={idPrefix}>
       <LineRail done={done} />
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_17.5rem] xl:items-start">
-        <section className="rounded-2xl border border-teal-200 bg-white p-5 shadow-[0_16px_44px_-18px_rgba(13,148,136,0.45)] ring-1 ring-teal-100">
+        <section className="rounded-2xl border border-teal-200 bg-white p-5 shadow-[0_1rem_2.75rem_-1.125rem_rgba(13,148,136,0.45)] ring-1 ring-teal-100">
           <header className="mb-4 flex items-center gap-3">
             <span className={`flex h-9 w-9 items-center justify-center rounded-full text-white ${GRAD}`}><Phone className="h-4 w-4" aria-hidden="true" /></span>
             <div className="min-w-0 flex-1"><h3 className="text-sm font-bold text-slate-900">The line</h3><p className="text-xs text-slate-500">Where it is, and which number reaches it.</p></div>
-            <span className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ${done.all ? "bg-emerald-50 text-emerald-700" : "bg-teal-50 text-teal-700"}`}>{done.all ? "Complete" : "In progress"}</span>
+            <span className={`shrink-0 rounded-full px-2.5 py-1 text-[0.6875rem] font-semibold ${done.all ? "bg-emerald-50 text-emerald-700" : "bg-teal-50 text-teal-700"}`}>{done.all ? "Complete" : "In progress"}</span>
           </header>
           <div className="grid gap-x-4 gap-y-1 sm:grid-cols-2">
-            {departments === undefined ? field("department", "Department", "For example CISF, Weigh Bridge, Fire Service.", <Building2 className="h-[18px] w-[18px]" aria-hidden="true" />, { placeholder: "Department", maxLength: 80 }) : (
+            {departments === undefined ? field("department", "Department", "For example CISF, Weigh Bridge, Fire Service.", <Building2 className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />, { placeholder: "Department", maxLength: 80 }) : (
               <div className="min-w-0" data-pax-department-select>
                 <label htmlFor={`${idPrefix}-department`} className="mb-1.5 block text-xs font-semibold text-slate-700">Department</label>
                 <ToolSelect
@@ -341,9 +341,9 @@ export function EntryFormView(props: {
                 <p className={`mt-1.5 min-h-4 text-xs ${errors.department ? "font-medium text-rose-600" : "text-slate-500"}`} role={errors.department ? "alert" : undefined}>{errors.department ?? "Choose the department from the plant's list."}</p>
               </div>
             )}
-            {field("location", "Location", `Leave empty if there is none: the table then shows ${EMPTY_LOCATION}.`, <MapPin className="h-[18px] w-[18px]" aria-hidden="true" />, { placeholder: "Location (optional)", maxLength: 80 })}
+            {field("location", "Location", `Leave empty if there is none: the table then shows ${EMPTY_LOCATION}.`, <MapPin className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />, { placeholder: "Location (optional)", maxLength: 80 })}
             <div className="sm:col-span-2">
-              {field("number", "PAX number", PAX_NUMBER_RULE, <Phone className="h-[18px] w-[18px]" aria-hidden="true" />, { placeholder: "4xxxx", inputMode: "numeric", maxLength: 5, className: "font-mono text-base font-bold tracking-[0.3em]" })}
+              {field("number", "PAX number", PAX_NUMBER_RULE, <Phone className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />, { placeholder: "4xxxx", inputMode: "numeric", maxLength: 5, className: "font-mono text-base font-bold tracking-[0.3em]" })}
             </div>
           </div>
         </section>
@@ -351,7 +351,7 @@ export function EntryFormView(props: {
       </div>
       {children}
       {/* THE ACTION BAR IS DOCKED, NOT FLOATING (my decision, 23 Nov 2026): solid white, square, with a rule and a soft upward shadow, flush with the bottom of the scrolling area (-bottom-2 cancels the 0.5rem padding of that area, so nothing of the form shows beneath it); the form scrolls above it */}
-      <div className="sticky -bottom-2 z-10 -mx-4 -mb-4 flex flex-wrap items-center gap-3 border-t border-slate-200 bg-white px-4 py-3 shadow-[0_-10px_14px_-12px_rgba(15,23,42,0.35)] sm:-mx-5 sm:-mb-5 sm:px-5" data-pax-actions="true">
+      <div className="sticky -bottom-2 z-10 -mx-4 -mb-4 flex flex-wrap items-center gap-3 border-t border-slate-200 bg-white px-4 py-3 shadow-[0_-0.625rem_0.875rem_-0.75rem_rgba(15,23,42,0.35)] sm:-mx-5 sm:-mb-5 sm:px-5" data-pax-actions="true">
         <button type="button" className={PRIMARY} disabled={busy || submitDisabled} onClick={onSubmit} aria-describedby={submitDisabled && submitHint ? `${idPrefix}-submit-hint` : undefined}>
           {submitLabel}<ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -393,7 +393,7 @@ export function ConflictView(props: {
   const { conflicts, acknowledgeable, entry, busy, onEdit, onFix, onAcknowledge } = props;
   const editable = Array.from(new Map(conflicts.flatMap((c) => c.existing).map((l) => [l.id, l])).values());
   return (
-    <div role="alert" className="overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white text-sm text-amber-950 shadow-[0_18px_44px_-22px_rgba(217,119,6,0.5)]" data-pax-conflict="true">
+    <div role="alert" className="overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white text-sm text-amber-950 shadow-[0_1.125rem_2.75rem_-1.375rem_rgba(217,119,6,0.5)]" data-pax-conflict="true">
       <div className="flex items-center gap-3 border-b border-amber-100 bg-amber-100/50 px-5 py-3"><AlertTriangle className="h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" /><p className="font-bold">This clashes with what is already saved.</p></div>
       <div className="space-y-3 p-5">
         {conflicts.length === 0 && <p>The table already holds a line with this department, location and number.</p>}
@@ -439,9 +439,9 @@ export function EntryList(props: { entries: PaxEntryView[]; actionLabel: string;
   if (entries.length === 0) return <p className="rounded-2xl border border-dashed border-slate-300 bg-white/60 px-4 py-6 text-center text-sm text-slate-500">No saved line matches.</p>;
   return (
     <div className="space-y-1.5">
-      <div className="max-h-72 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="max-h-72 overflow-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
         <table className="min-w-full text-left text-sm">
-          <thead className="sticky top-0 bg-slate-50/95 text-xs uppercase tracking-wide text-slate-500 backdrop-blur">
+          <thead className="sticky top-0 bg-slate-50/95 text-xs uppercase tracking-wide text-slate-500 backdrop-blur-sm">
             <tr>
               <th scope="col" className="px-4 py-2.5 font-semibold">Department</th>
               <th scope="col" className="px-3 py-2.5 font-semibold">Location</th>
@@ -481,9 +481,9 @@ const ACTION_DOT: Record<PaxAuditView["action"], string> = { add: "bg-emerald-50
 export function HistoryList({ history }: { history: PaxAuditView[] }) {
   if (history.length === 0) return <p className="rounded-2xl border border-dashed border-slate-300 bg-white/60 px-4 py-6 text-center text-sm text-slate-500">No change has been made from this panel yet.</p>;
   return (
-    <div className="overflow-auto rounded-2xl border border-slate-200 bg-white shadow-sm" data-pax-history="true">
+    <div className="overflow-auto rounded-2xl border border-slate-200 bg-white shadow-xs" data-pax-history="true">
       <table className="min-w-full text-left text-xs sm:text-sm">
-        <thead className="sticky top-0 bg-slate-50/95 text-slate-500 backdrop-blur">
+        <thead className="sticky top-0 bg-slate-50/95 text-slate-500 backdrop-blur-sm">
           <tr>
             <th scope="col" className="whitespace-nowrap px-4 py-2.5 font-semibold">When</th>
             <th scope="col" className="px-3 py-2.5 font-semibold">What</th>
@@ -527,7 +527,7 @@ export function HistoryList({ history }: { history: PaxAuditView[] }) {
 export function ConfirmCard(props: { kind: "delete" | "revoke"; ariaLabel: string; icon: React.ReactNode; title: string; children: React.ReactNode }) {
   const mark = props.kind === "delete" ? { "data-pax-delete": "true" } : { "data-pax-revoke": "true" };
   return (
-    <div role="alertdialog" aria-label={props.ariaLabel} className="overflow-hidden rounded-3xl border border-rose-200 bg-gradient-to-br from-rose-50 to-white text-sm text-rose-950 shadow-[0_18px_44px_-22px_rgba(225,29,72,0.5)]" {...mark}>
+    <div role="alertdialog" aria-label={props.ariaLabel} className="overflow-hidden rounded-3xl border border-rose-200 bg-gradient-to-br from-rose-50 to-white text-sm text-rose-950 shadow-[0_1.125rem_2.75rem_-1.375rem_rgba(225,29,72,0.5)]" {...mark}>
       <div className="flex items-center gap-3 border-b border-rose-100 bg-rose-100/50 px-5 py-3 text-rose-600">{props.icon}<p className="font-bold text-rose-950">{props.title}</p></div>
       <div className="space-y-3 p-5">{props.children}</div>
     </div>
@@ -549,7 +549,7 @@ export function LineAboutToGo({ entry, hideNumber = false }: { entry: PaxEntryVi
 /** I draw one person in the lists of authorised executives as an avatar, the name, a line under it, and a button. */
 export function PersonRow(props: { name: string; children: React.ReactNode; action: React.ReactNode; nonExecutive?: boolean; below?: React.ReactNode }) {
   return (
-    <li data-pax-person={props.nonExecutive ? "non-executive" : "executive"} className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm shadow-sm ${props.nonExecutive ? NONEXEC_ROW : "border-slate-200 bg-white"}`}>
+    <li data-pax-person={props.nonExecutive ? "non-executive" : "executive"} className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm shadow-xs ${props.nonExecutive ? NONEXEC_ROW : "border-slate-200 bg-white"}`}>
       <span className="flex items-center gap-3"><Avatar name={props.name} /><span><span className="block font-semibold text-slate-900">{props.name}{props.nonExecutive && <NonExecutiveChip />}</span><span className="block text-xs text-slate-500">{props.children}</span></span></span>
       {props.action}
       {props.below}
@@ -559,13 +559,13 @@ export function PersonRow(props: { name: string; children: React.ReactNode; acti
 
 /** I put a card around the "authorise an executive" search. */
 export function AuthoriseCard({ children }: { children: React.ReactNode }) {
-  return <div className="space-y-3 rounded-2xl border border-white/70 bg-white/70 p-4 shadow-sm backdrop-blur">{children}</div>;
+  return <div className="space-y-3 rounded-2xl border border-white/70 bg-white/70 p-4 shadow-xs backdrop-blur-sm">{children}</div>;
 }
 
 /** The "Changing ..." line I put above the form of a saved line. */
 export function ChangingBanner({ line }: { line: PaxEntryView }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl bg-white/80 px-4 py-3 shadow-sm ring-1 ring-teal-100">
+    <div className="flex items-center gap-3 rounded-2xl bg-white/80 px-4 py-3 shadow-xs ring-1 ring-teal-100">
       <Avatar name={line.department} />
       <p className="text-sm text-slate-600">Changing <span className="font-bold text-slate-900">{describeLine(line)}</span></p>
     </div>

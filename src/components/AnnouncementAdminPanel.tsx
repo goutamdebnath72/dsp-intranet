@@ -30,7 +30,7 @@ import {
   X,
 } from "lucide-react";
 import { DateTime } from "luxon";
-import { IST, toIsoInstant } from "@/lib/dates";
+import { IST, toIsoInstant } from "dsp-shared/dates";
 import type {
   AnnouncementAdminOpen,
   AnnouncementAuditView,
@@ -475,7 +475,7 @@ export function AnnouncementAdminPanel({ open }: { open: AnnouncementAdminOpen }
                   onClick={() => {
                     startEdit(staleConflict.current);
                   }}
-                  className="rounded-xl bg-amber-600 px-3 py-1.5 font-bold text-white shadow-sm hover:bg-amber-700 cursor-pointer"
+                  className="rounded-xl bg-amber-600 px-3 py-1.5 font-bold text-white shadow-xs hover:bg-amber-700 cursor-pointer"
                 >
                   Load Latest Version
                 </button>
@@ -519,12 +519,12 @@ export function AnnouncementAdminPanel({ open }: { open: AnnouncementAdminOpen }
               />
             </div>
             {pdfAvailable && (
-              <p data-pdf-link-hint className="mt-1.5 text-[11px] leading-snug text-slate-500">
+              <p data-pdf-link-hint className="mt-1.5 text-[0.6875rem] leading-snug text-slate-500">
                 To make words open the PDF, select them and press <strong>PDF link</strong> in the toolbar. The PDF card is always shown under the text as well, so link words only where it reads naturally (for example “the circular”).
               </p>
             )}
             {!pdfAvailable && hasPdfLinks(content) && (
-              <p data-pdf-link-warning role="status" className="mt-1.5 text-[11px] font-semibold leading-snug text-amber-700">
+              <p data-pdf-link-warning role="status" className="mt-1.5 text-[0.6875rem] font-semibold leading-snug text-amber-700">
                 Some words are linked to a PDF, but no PDF is attached: they will be saved as plain text.
               </p>
             )}
@@ -555,9 +555,9 @@ export function AnnouncementAdminPanel({ open }: { open: AnnouncementAdminOpen }
                 type="date"
                 value={currentDateTime.toISODate() ?? ""}
                 readOnly
-                className="block w-full rounded-2xl border border-slate-200 bg-slate-100 py-3 px-4 text-sm font-mono font-medium text-slate-500 shadow-sm cursor-not-allowed"
+                className="block w-full rounded-2xl border border-slate-200 bg-slate-100 py-3 px-4 text-sm font-mono font-medium text-slate-500 shadow-xs cursor-not-allowed"
               />
-              <span className="rounded-2xl border border-slate-200 bg-slate-100 py-3 px-4 text-sm font-mono font-medium text-slate-500 shadow-sm whitespace-nowrap">
+              <span className="rounded-2xl border border-slate-200 bg-slate-100 py-3 px-4 text-sm font-mono font-medium text-slate-500 shadow-xs whitespace-nowrap">
                 {currentDateTime.setLocale("en-IN").toLocaleString({
                   hour: "2-digit",
                   minute: "2-digit",
@@ -723,7 +723,7 @@ export function AnnouncementAdminPanel({ open }: { open: AnnouncementAdminOpen }
             />
 
             {foundPeople && foundPeople.length > 0 && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+              <div className="rounded-2xl border border-slate-200 bg-white p-2 shadow-xs">
                 <ul className="space-y-1">
                   {foundPeople.map((p) => (
                     <li
@@ -734,7 +734,7 @@ export function AnnouncementAdminPanel({ open }: { open: AnnouncementAdminOpen }
                         <span className="font-bold text-slate-900">{p.name}</span>{" "}
                         <span className="text-slate-500">({p.ticket}) · {p.department}</span>
                         {p.nonExecutive && (
-                          <span className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
+                          <span className="ml-1.5 rounded-sm bg-amber-100 px-1.5 py-0.5 text-[0.625rem] font-bold text-amber-800">
                             Non-executive
                           </span>
                         )}

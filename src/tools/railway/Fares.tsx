@@ -52,14 +52,14 @@ export function ReceivedLine({ receivedAt, frozen, now, hint = false }: { receiv
 }
 
 export function FareDisclaimer() {
-  return <p className="mt-2 text-[11px] text-slate-500" data-fare-disclaimer>Approximate: may differ when you book. Check IRCTC.</p>;
+  return <p className="mt-2 text-[0.6875rem] text-slate-500" data-fare-disclaimer>Approximate: may differ when you book. Check IRCTC.</p>;
 }
 
 /** I give THE SOURCE in the fewest words: where the figures come from, linked (the date they were received is said above the fares) */
 export function FareSource({ reservation = true, table = false }: { reservation?: boolean; table?: boolean }) {
   const link = (href: string, text: string, title?: string) => <a href={href} target="_blank" rel="noopener noreferrer" title={title} className="font-semibold text-slate-600 underline">{text}</a>;
   return (
-    <p className="mt-1 text-[11px] text-slate-500" data-fare-source>
+    <p className="mt-1 text-[0.6875rem] text-slate-500" data-fare-source>
       Source: {reservation && link(RAILRADAR_SITE, "RailRadar", "Fares from the railway's reservation system")}
       {reservation && table && " · "}
       {table && <>{link(ORDINARY_SOURCE.url, "Railway Board fare table", ORDINARY_SOURCE.name)}{!reservation && <> · {link(RAILRADAR_SITE, "RailRadar")} (distance)</>}{reservation && " (local trains)"}</>}
@@ -69,7 +69,7 @@ export function FareSource({ reservation = true, table = false }: { reservation?
 
 /** THE DISCLAIMER OF A HINT (local trains): the fare is worked out from the railway's published table, not looked up; I say where the distance comes from and why a range may be shown */
 export function HintDisclaimer({ number }: { number: string }) {
-  return <p className="mt-2 text-[11px] text-slate-500" data-hint-disclaimer>Estimate, not a lookup: the ticket counter&apos;s fare applies.{!number.startsWith("6") && " An express-numbered MEMU may cost more."}</p>;
+  return <p className="mt-2 text-[0.6875rem] text-slate-500" data-hint-disclaimer>Estimate, not a lookup: the ticket counter&apos;s fare applies.{!number.startsWith("6") && " An express-numbered MEMU may cost more."}</p>;
 }
 
 export function FareTable({ set, now, local = false }: { set: FareSet & { receivedAt?: string; frozen?: boolean }; now?: DateTime; local?: boolean }) {
@@ -83,7 +83,7 @@ export function FareTable({ set, now, local = false }: { set: FareSet & { receiv
         {hint ? "Fare hint" : "Fare"} from {originName(set.from)} to {to.name} ({set.to}){set.distanceKm > 0 && <span className="font-semibold text-slate-500"> · {Math.round(set.distanceKm).toLocaleString("en-IN")} km</span>}
       </p>
       {set.receivedAt && !noHint && <ReceivedLine receivedAt={set.receivedAt} frozen={set.frozen === true} now={now} hint={hint} />}
-      {!hint && <p className="mt-1.5 text-[11px] text-slate-500">Asked for travel on <strong className="text-slate-700">{when(set.journeyDate)}</strong> (a day the train is at {originName(set.from)})</p>}
+      {!hint && <p className="mt-1.5 text-[0.6875rem] text-slate-500">Asked for travel on <strong className="text-slate-700">{when(set.journeyDate)}</strong> (a day the train is at {originName(set.from)})</p>}
       {set.classes.length === 0 ? (
         <p className="mt-2 rounded-lg border border-dashed border-slate-300 bg-white/70 px-3 py-2 text-xs text-slate-700" data-no-fare>
           {local ? "No fare hint for this train: it reverses on its way. Ask at the ticket counter." : "No fare available for this train. Check IRCTC."}
@@ -93,10 +93,10 @@ export function FareTable({ set, now, local = false }: { set: FareSet & { receiv
           {set.classes.map((c) => (
             <li key={c.code} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5" data-fare-class={c.code}>
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-xs font-bold text-slate-800">{c.name} <abbr title={`Class code ${c.code}`} className="text-[10px] font-bold text-slate-400 no-underline">({c.code})</abbr></span>
-                <span className="text-sm font-extrabold tabular-nums text-slate-900" title={c.basis === "table" ? "An estimate from the fare table" : undefined}>{c.basis === "table" && <span className="mr-1 text-[10px] font-bold text-slate-400">about</span>}{rupees(c.total)}{c.high ? `\u2013${c.high.toLocaleString("en-IN")}` : ""}</span>
+                <span className="text-xs font-bold text-slate-800">{c.name} <abbr title={`Class code ${c.code}`} className="text-[0.625rem] font-bold text-slate-400 no-underline">({c.code})</abbr></span>
+                <span className="text-sm font-extrabold tabular-nums text-slate-900" title={c.basis === "table" ? "An estimate from the fare table" : undefined}>{c.basis === "table" && <span className="mr-1 text-[0.625rem] font-bold text-slate-400">about</span>}{rupees(c.total)}{c.high ? `\u2013${c.high.toLocaleString("en-IN")}` : ""}</span>
               </div>
-              <p className="text-[10px] leading-snug text-slate-500">{c.parts.map((p) => `${p.label} ${rupees(p.amount)}`).join(" · ")}</p>
+              <p className="text-[0.625rem] leading-snug text-slate-500">{c.parts.map((p) => `${p.label} ${rupees(p.amount)}`).join(" · ")}</p>
             </li>
           ))}
         </ul>
@@ -122,7 +122,7 @@ export const CLASS_FULL: Record<string, string> = {
 /** I write the short forms in a table out in full under it (a phone has no hover): "SL Sleeper · 3A AC 3 Tier" */
 export function ClassKey({ codes, from = "DGR" }: { codes: string[]; from?: FareFrom }) {
   return (
-    <p className="mt-1.5 text-[11px] leading-snug text-slate-500" data-class-key>
+    <p className="mt-1.5 text-[0.6875rem] leading-snug text-slate-500" data-class-key>
       {codes.map((c, i) => <React.Fragment key={c}>{i > 0 && " · "}<strong className="font-bold text-slate-700">{c}</strong> {CLASS_FULL[c] ?? c}</React.Fragment>)}
       {" · "}<strong className="font-bold text-slate-700">km</strong> distance from {originName(from)}
     </p>
@@ -163,14 +163,14 @@ export function LegsTable({ answer, now, from = "DGR" }: { answer: LegsAnswer; n
   const cell = (l: LegsAnswer["legs"][number], code: string) => {
     const c = l.classes.find((x) => x.code === code);
     if (!c) return <span className="text-slate-300" aria-label="not available">&ndash;</span>;
-    return <>{c.basis === "table" && <span className="mr-0.5 text-[9px] font-bold text-slate-400">about</span>}{rupees(c.total)}{c.high ? `\u2013${c.high.toLocaleString("en-IN")}` : ""}</>;
+    return <>{c.basis === "table" && <span className="mr-0.5 text-[0.5625rem] font-bold text-slate-400">about</span>}{rupees(c.total)}{c.high ? `\u2013${c.high.toLocaleString("en-IN")}` : ""}</>;
   };
   return (
     <div className="min-w-0 max-w-full" data-legs-table>
       <ReceivedLine receivedAt={answer.receivedAt} frozen={answer.frozen} now={now} hint={answer.hint} />
-      <p className="mt-1.5 text-[11px] text-slate-500">{answer.hint ? "Fare hints" : "Fares"} from {originName(from)} to each of the {answer.legs.length} stops after it; a dash: class not available.</p>
+      <p className="mt-1.5 text-[0.6875rem] text-slate-500">{answer.hint ? "Fare hints" : "Fares"} from {originName(from)} to each of the {answer.legs.length} stops after it; a dash: class not available.</p>
       <div className="mt-1.5 max-h-72 overflow-auto rounded-lg border border-slate-200 bg-white">
-        <table className="w-full min-w-max border-collapse text-left text-[11px] tabular-nums">
+        <table className="w-full min-w-max border-collapse text-left text-[0.6875rem] tabular-nums">
           <thead className="sticky top-0 z-20 bg-slate-50 text-slate-500">
             <tr>
               <th scope="col" className="sticky left-0 z-30 bg-slate-50 px-2 py-1 font-bold">Stop</th>
@@ -184,7 +184,7 @@ export function LegsTable({ answer, now, from = "DGR" }: { answer: LegsAnswer; n
               return (
                 <tr key={l.to} className="border-t border-slate-100" data-leg={l.to}>
                   <th scope="row" className="sticky left-0 z-10 bg-white px-2 py-1 font-semibold text-slate-800">
-                    <span className="block max-w-[7.5rem] sm:max-w-none">{st.junction ? <span className="rounded bg-amber-100 px-1 font-bold text-amber-900 ring-1 ring-inset ring-amber-300" title="Junction: several railway lines meet here">{st.name}</span> : st.name} <span className="text-[10px] font-bold text-slate-400">({l.to})</span></span>
+                    <span className="block max-w-[7.5rem] sm:max-w-none">{st.junction ? <span className="rounded-sm bg-amber-100 px-1 font-bold text-amber-900 ring-1 ring-inset ring-amber-300" title="Junction: several railway lines meet here">{st.name}</span> : st.name} <span className="text-[0.625rem] font-bold text-slate-400">({l.to})</span></span>
                   </th>
                   <td className="px-2 py-1 text-right text-slate-500">{Math.round(l.distanceKm).toLocaleString("en-IN")}</td>
                   {cols.map((c) => <td key={c.code} className="px-2 py-1 text-right font-bold text-slate-900">{cell(l, c.code)}</td>)}
@@ -236,7 +236,7 @@ function StopsToggle({ number, from }: { number: string; from: FareFrom }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="mt-2 min-w-0 max-w-full border-t border-slate-200 pt-2">
-      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="rounded-full border border-slate-300 bg-white px-3 py-1 text-[11px] font-bold text-slate-700 hover:border-rose-300 hover:text-rose-700" data-stops-button>{open ? "Hide the stops" : "Fares to every stop on the route"}</button>
+      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="rounded-full border border-slate-300 bg-white px-3 py-1 text-[0.6875rem] font-bold text-slate-700 hover:border-rose-300 hover:text-rose-700" data-stops-button>{open ? "Hide the stops" : "Fares to every stop on the route"}</button>
       {open && <LegsBox number={number} from={from} />}
     </div>
   );

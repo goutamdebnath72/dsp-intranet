@@ -59,7 +59,7 @@ export function BhTaxEstimate() {
           <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm leading-snug text-slate-700">{r.steps.map((s) => <li key={s}>{s}</li>)}</ol>
         </div>
       )}
-      <p className="mt-3 flex items-start gap-2 text-[11px] leading-snug text-emerald-900"><Lock size={12} className="mt-0.5 shrink-0" />Nothing you type here is saved anywhere. Results are approximations: please double-check them, and the exact amount, on the Parivahan portal or with the RTO. A price of exactly ₹10 lakh or ₹20 lakh is placed in the middle band, as the words of the rule read.</p>
+      <p className="mt-3 flex items-start gap-2 text-[0.6875rem] leading-snug text-emerald-900"><Lock size={12} className="mt-0.5 shrink-0" />Nothing you type here is saved anywhere. Results are approximations: please double-check them, and the exact amount, on the Parivahan portal or with the RTO. A price of exactly ₹10 lakh or ₹20 lakh is placed in the middle band, as the words of the rule read.</p>
     </div>
   );
 }

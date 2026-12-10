@@ -31,7 +31,7 @@ export function HolidayAnswerCard({ details }: { details: HolidayDetail[] }) {
       {details.map((d) => (
         <div key={d.name} className="rounded-lg border border-blue-100 bg-white/70 p-3">
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <h4 className="text-[15px] font-semibold text-neutral-900">{d.name}</h4>
+            <h4 className="text-[0.9375rem] font-semibold text-neutral-900">{d.name}</h4>
             {d.aliases.length > 0 && (
               <span className="text-xs text-neutral-400">also called {d.aliases.slice(0, 3).join(", ")}</span>
             )}
@@ -60,8 +60,8 @@ export function HolidayAnswerCard({ details }: { details: HolidayDetail[] }) {
 
           {d.explanation && (
             <div className="mt-3 border-l-2 border-blue-200 pl-3">
-              <div className="text-[11px] font-semibold uppercase tracking-wide text-neutral-400">Why</div>
-              <p className="mt-0.5 text-[13px] leading-relaxed text-neutral-700">{d.explanation}</p>
+              <div className="text-[0.6875rem] font-semibold uppercase tracking-wide text-neutral-400">Why</div>
+              <p className="mt-0.5 text-[0.8125rem] leading-relaxed text-neutral-700">{d.explanation}</p>
             </div>
           )}
 

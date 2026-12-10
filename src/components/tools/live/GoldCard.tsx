@@ -80,7 +80,7 @@ export function GoldBody({ rates, stale = false }: { rates: MetalRates; stale?: 
       </div>
       <p className="mt-2 text-xs text-slate-500">{rates.asOf ? <><strong className="text-slate-700">IBJA closing (PM) rates of {DateTime.fromISO(rates.asOf, { zone: "Asia/Kolkata" }).toFormat("cccc, d LLL yyyy")}</strong>, the last day it published. IBJA&apos;s page says: &ldquo;{rates.notPublished ?? "no rates today"}&rdquo; The change is against the closing rate before it.</> : <>Today&apos;s {rates.session === "AM" ? "opening (AM)" : "closing (PM)"} IBJA rates. The change is against the last closing (PM) rate.</>} Click a metal, or use the tabs over the chart, to see its trend.</p>
 
-      <div className="mt-4 rounded-3xl border border-slate-200 bg-white/70 p-4 shadow-sm">
+      <div className="mt-4 rounded-3xl border border-slate-200 bg-white/70 p-4 shadow-xs">
         <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
           <div role="tablist" aria-label="Metal for the trend" className="inline-flex rounded-full bg-slate-100 p-1 shadow-inner">
             {METALS.map((m) => {
@@ -98,7 +98,7 @@ export function GoldBody({ rates, stale = false }: { rates: MetalRates; stale?: 
                   onKeyDown={onTabKey}
                   className={`relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition ${on ? "text-slate-900" : "text-slate-500 hover:text-slate-800"}`}
                 >
-                  {on && <motion.span layoutId="gold-tab-pill" aria-hidden="true" className="absolute inset-0 rounded-full bg-white shadow ring-1 ring-slate-200" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
+                  {on && <motion.span layoutId="gold-tab-pill" aria-hidden="true" className="absolute inset-0 rounded-full bg-white shadow-sm ring-1 ring-slate-200" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
                   <span className="relative h-2.5 w-2.5 rounded-full" style={{ background: META[m].color }} aria-hidden="true" />
                   <span className="relative">{META[m].name}</span>
                 </button>

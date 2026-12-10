@@ -85,7 +85,7 @@ export const generateSmartSnippet = (text: string, query: string) => {
       return isHit ? (
         <mark
           key={i}
-          className="bg-yellow-300 text-yellow-900 font-extrabold px-1 rounded-sm shadow-sm"
+          className="bg-yellow-300 text-yellow-900 font-extrabold px-1 rounded-xs shadow-xs"
         >
           {part}
         </mark>

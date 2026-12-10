@@ -59,7 +59,7 @@ ok("readLang reads 'tab|search' and falls back to the PIN tab", JSON.stringify(r
 // ---- the rules of the code
 const code = ["PincodeCard.tsx", "pincode.ts", "topic.ts", "ui.tsx"].map((f) => readFileSync(`src/tools/pincode/${f}`, "utf8")).join("\n");
 ok("no 'new Date(' (dates go through Luxon) and no fetch (the data is a file)", !/new Date\(/.test(code) && !/\bfetch\(/.test(code));
-ok("the card uses only the text sizes that have a rule in the search window's stylesheet (xs to 4xl and 9, 10, 11, 13, 15, 17, 28 px) and no fixed leading", !/text-\[(?!9px|10px|11px|13px|15px|17px|28px)[0-9.]+(?:px|rem)\]/.test(code) && !/\bleading-(?:[0-9]+|\[)/.test(code));
+ok("the card uses only the text sizes that have a rule in the search window's stylesheet (xs to 4xl and the rem forms of 9, 10, 11, 13, 15, 17, 28 px) and no fixed leading", !/text-\[(?!0\.5625rem|0\.625rem|0\.6875rem|0\.8125rem|0\.9375rem|1\.0625rem|1\.75rem)[0-9.]+(?:px|rem)\]/.test(code) && !/\bleading-(?:[0-9]+|\[)/.test(code));
 
 // ---- "Bengal Ambuja" is "Ambuja"
 const amb = h(<PincodeCard initialTab="wards" initialQuery="bengal ambuja" />);
@@ -99,7 +99,7 @@ const banbahal = h(<PincodeCard initialTab="police" initialQuery="banbahal" />);
 ok("searching a post's name that no area has ('banbahal') shows the post, draws no station card, and says posts match", /data-units-found/.test(banbahal) && count(banbahal, /data-police-card=/g) === 0 && /No area matches that, but 1 police post does\./.test(text(banbahal)));
 const ambu = h(<PincodeCard initialTab="police" initialQuery="bengal ambuja" />);
 ok("searching 'bengal ambuja' finds both the areas (under their station) and the City Centre post at Bengal Ambuja", /data-units-found/.test(ambu) && /City Centre Investigation Centre/.test(ambu) && count(ambu, /data-police-card=/g) >= 1 && /also Bengal Ambuja/.test(ambu));
-ok("the posts and numbers draw no question mark and no Bengali letters; only the allowed text sizes", !/>\?</.test(police) && !/[\u0980-\u09FF]/.test(police) && !/text-\[(?!9px|10px|11px|13px|15px|17px|28px)\d/.test(police));
+ok("the posts and numbers draw no question mark and no Bengali letters; only the allowed text sizes", !/>\?</.test(police) && !/[\u0980-\u09FF]/.test(police) && !/text-\[(?!0\.5625rem|0\.625rem|0\.6875rem|0\.8125rem|0\.9375rem|1\.0625rem|1\.75rem)\d/.test(police));
 
 ok("while searching, a station's own list of posts is not repeated (the 'Posts that match' panel has them): searching 'waria' draws one post row in the panel and none inside the station cards", count(waria, /data-station-units/g) === 0 && count(waria, /data-unit="/g) === 1);
 console.log(`PincodeCard: ${pass} passed, ${fail} failed`);

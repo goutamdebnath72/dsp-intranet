@@ -113,7 +113,7 @@ const MD_BREAKPOINT_PX = 768; // the point where the page goes from full width t
 /** these are the fields I let a signed-in person reveal on a card, each time they press it (the server logs it): the mobile number, the e-mail, the SAIL P.No. and the ticket number */
 type RevealField = "mobile" | "email" | "ticket" | "sailpno";
 type Revealed = Partial<Record<RevealField, string>>;
-const MASK_BUTTON = "cursor-pointer rounded px-0.5 underline decoration-dotted underline-offset-2 hover:bg-neutral-200 hover:text-emerald-700";
+const MASK_BUTTON = "cursor-pointer rounded-sm px-0.5 underline decoration-dotted underline-offset-2 hover:bg-neutral-200 hover:text-emerald-700";
 
 function PersonRow({
   emp,
@@ -138,7 +138,7 @@ function PersonRow({
   const [tint] = useOriginTint();
   return (
     <div className="flex items-center gap-3 p-3 rounded-lg border border-transparent hover:bg-neutral-100 transition-all duration-200">
-      <div className="p-2 rounded-md bg-emerald-100 text-emerald-700 flex-shrink-0">
+      <div className="p-2 rounded-md bg-emerald-100 text-emerald-700 shrink-0">
         <UserRound size={18} />
       </div>
       <div className="flex-1 min-w-0">
@@ -185,7 +185,7 @@ function PersonRow({
             {emp.extraFields.map((f: { label: string; value: string }) => (
               <span
                 key={f.label}
-                className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-600"
+                className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-1.5 py-0.5 text-[0.6875rem] text-slate-600"
               >
                 <span className="text-slate-400">{f.label}</span>
                 <span className="font-medium text-slate-700">{f.value}</span>
@@ -204,7 +204,7 @@ function PersonRow({
               <Phone size={12} />
               {rev.mobile ? rev.mobile : emp.mobileMasked}
               {!rev.mobile && (
-                <span className="text-[10px] text-neutral-400">reveal</span>
+                <span className="text-[0.625rem] text-neutral-400">reveal</span>
               )}
             </button>
           )}
@@ -218,16 +218,16 @@ function PersonRow({
               <Mail size={12} />
               {rev.email ? rev.email : emp.emailMasked}
               {!rev.email && (
-                <span className="text-[10px] text-neutral-400">reveal</span>
+                <span className="text-[0.625rem] text-neutral-400">reveal</span>
               )}
             </button>
           )}
         </div>
-        {notice && <p role="alert" className="mt-1 text-[11px] text-red-600">{notice}</p>}
+        {notice && <p role="alert" className="mt-1 text-[0.6875rem] text-red-600">{notice}</p>}
       </div>
-      <div className="flex flex-shrink-0 flex-col items-end gap-1 self-start">
+      <div className="flex shrink-0 flex-col items-end gap-1 self-start">
         {emp.matchKind === "name-phonetic" && (
-          <span className="rounded bg-sky-100 px-1.5 py-0.5 text-[10px] font-semibold text-sky-700">
+          <span className="rounded-sm bg-sky-100 px-1.5 py-0.5 text-[0.625rem] font-semibold text-sky-700">
             sounds-like
           </span>
         )}
@@ -1126,7 +1126,7 @@ export function OmnibarModal({
        */}
       <AnimatePresence key={openings}>
         {isOpen && !selectedCircularId && !selectedAnnouncement && (
-          <motion.div exit={{ pointerEvents: "none", transition: { duration: 0 } }} className="fixed inset-0 z-[100] flex items-start justify-center pt-12 sm:pt-14 px-4" style={{ paddingRight: "calc(1rem + var(--scrollbar-comp, 0px))" }}>
+          <motion.div exit={{ pointerEvents: "none", transition: { duration: 0 } }} className="fixed inset-0 z-[100] flex items-start justify-center pt-12 sm:pt-14 px-4" style={{ paddingRight: "calc(1rem + var(--scrollbar-comp, 0rem))" }}>
             {/*
              * The dimming covers the whole screen, but I let the BLUR cover only the page behind the box (same width and centre as the page: --omni-page-width, and the room the
              * scrollbar's lock padding leaves). The box is exactly as wide as the page, so a blur over the whole screen smeared the page's dark edge (the banner) a few pixels
@@ -1138,15 +1138,15 @@ export function OmnibarModal({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={handleCloseAll}
-              className="fixed inset-0 bg-neutral-900/40"
+              className="fixed inset-0"
             />
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={handleCloseAll}
-              className="fixed inset-y-0 left-0 mx-auto backdrop-blur-sm"
-              style={{ right: "var(--scrollbar-comp, 0px)", width: PAGE_WIDTH_VAR, maxWidth: "100%" }}
+              className="fixed inset-y-0 left-0 mx-auto backdrop-blur-xs"
+              style={{ right: "var(--scrollbar-comp, 0rem)", width: PAGE_WIDTH_VAR, maxWidth: "100%" }}
             />
 
             {/*
@@ -1322,7 +1322,7 @@ export function OmnibarModal({
                     }
                   }}
                   placeholder={placeholderText}
-                  className="flex-1 bg-transparent text-sm sm:text-base text-neutral-900 placeholder-neutral-400 focus:outline-none resize-none leading-relaxed overflow-y-auto py-1"
+                  className="flex-1 bg-transparent text-sm sm:text-base text-neutral-900 placeholder-neutral-400 focus:outline-hidden resize-none leading-relaxed overflow-y-auto py-1"
                 />
                 {isLoading && mode !== "intellectual" && (
                   <Loader2 className="h-5 w-5 animate-spin text-primary-600 mt-2 shrink-0" />
@@ -1331,9 +1331,9 @@ export function OmnibarModal({
                   <button
                     type="button"
                     onClick={handleCloseAll}
-                    className="hidden sm:inline-block focus:outline-none group"
+                    className="hidden sm:inline-block focus:outline-hidden group"
                   >
-                    <kbd className="px-2 py-1 text-xs font-semibold text-neutral-500 bg-neutral-100 rounded border border-neutral-300 group-hover:bg-neutral-200 group-hover:text-neutral-700 transition-colors cursor-pointer">
+                    <kbd className="px-2 py-1 text-xs font-semibold text-neutral-500 bg-neutral-100 rounded-sm border border-neutral-300 group-hover:bg-neutral-200 group-hover:text-neutral-700 transition-colors cursor-pointer">
                       ESC
                     </kbd>
                   </button>
@@ -1454,14 +1454,14 @@ export function OmnibarModal({
                     )}
                     {clearHit && !understanding && (
                       <div data-intent-hint className="mb-3 flex items-center gap-2 rounded-2xl border border-dashed border-sky-300 bg-gradient-to-r from-sky-50 to-indigo-50 px-4 py-2.5 text-sm text-sky-900">
-                        <span>Looks like <strong>{intentById(clearHit.id)?.title}</strong>. Press <kbd className="rounded-md border border-sky-300 bg-white px-2 py-0.5 text-xs font-bold shadow-sm">Enter</kbd> to open it.</span>
+                        <span>Looks like <strong>{intentById(clearHit.id)?.title}</strong>. Press <kbd className="rounded-md border border-sky-300 bg-white px-2 py-0.5 text-xs font-bold shadow-xs">Enter</kbd> to open it.</span>
                       </div>
                     )}
                     {nameHint && !clearHit && !understanding && (
                       <div data-name-hint={nameHint.basis} className="mb-3 flex items-center gap-2 rounded-2xl border border-dashed border-emerald-300 bg-gradient-to-r from-emerald-50 to-teal-50 px-4 py-2.5 text-sm text-emerald-900">
                         <UserRound size={16} className="shrink-0 text-emerald-700" aria-hidden="true" />
                         <span>
-                          Looks like a name{nameHint.wordCount === 1 ? " (or part of one)" : ""}. Press <kbd className="rounded-md border border-emerald-300 bg-white px-2 py-0.5 text-xs font-bold shadow-sm">Enter</kbd> to search people.{" "}
+                          Looks like a name{nameHint.wordCount === 1 ? " (or part of one)" : ""}. Press <kbd className="rounded-md border border-emerald-300 bg-white px-2 py-0.5 text-xs font-bold shadow-xs">Enter</kbd> to search people.{" "}
                           <span className="text-xs text-emerald-800/70">
                             {nameHint.basis === "plant" ? "Found in the DSP name list." : nameHint.basis === "builtin" ? "A common Indian name." : `Similar to ${nameHint.similarTo?.took} in the DSP name list.`}
                           </span>
@@ -1475,9 +1475,9 @@ export function OmnibarModal({
                       </div>
                     )}
                     {hubTyped && (
-                      <div data-management-hint className="mb-3 flex items-center gap-3 rounded-2xl border border-dashed border-sky-300 bg-gradient-to-r from-sky-50 to-indigo-50 px-4 py-3 text-sm text-sky-900 shadow-sm">
+                      <div data-management-hint className="mb-3 flex items-center gap-3 rounded-2xl border border-dashed border-sky-300 bg-gradient-to-r from-sky-50 to-indigo-50 px-4 py-3 text-sm text-sky-900 shadow-xs">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-700 to-slate-500 text-white"><ShieldCheck size={16} aria-hidden="true" /></span>
-                        <span>Press <kbd className="rounded-md border border-sky-300 bg-white px-2 py-0.5 text-xs font-bold shadow-sm">Enter</kbd> to open the management page.</span>
+                        <span>Press <kbd className="rounded-md border border-sky-300 bg-white px-2 py-0.5 text-xs font-bold shadow-xs">Enter</kbd> to open the management page.</span>
                       </div>
                     )}
                     <ToolPanel query={routedQuery ?? (selection.scope === "auto" ? query : "")} form={toolForm} onForm={setToolForm} />
@@ -1499,7 +1499,7 @@ export function OmnibarModal({
                       >
                         <div className="flex items-start gap-3">
                           <div
-                            className={`mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg text-white ${
+                            className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white ${
                               analytics.kind === "error" ? "bg-red-600" : "bg-blue-600"
                             }`}
                           >
@@ -1566,7 +1566,7 @@ export function OmnibarModal({
                             )}
                             {analytics.notice && (
                               <p className="mt-2 flex items-start gap-1.5 text-xs text-amber-700">
-                                <AlertTriangle size={13} className="mt-0.5 flex-shrink-0" />
+                                <AlertTriangle size={13} className="mt-0.5 shrink-0" />
                                 <span>{analytics.notice}</span>
                               </p>
                             )}
@@ -1592,12 +1592,12 @@ export function OmnibarModal({
                                   {analytics.typeBreakdown.map((b) => (
                                     <div
                                       key={b.type}
-                                      className="flex min-w-[64px] flex-col items-center rounded-lg border border-blue-100 bg-white px-3 py-1.5"
+                                      className="flex min-w-[4rem] flex-col items-center rounded-lg border border-blue-100 bg-white px-3 py-1.5"
                                     >
                                       <span className="text-base font-bold leading-tight text-blue-900">
                                         {b.count}
                                       </span>
-                                      <span className="text-[10px] font-semibold uppercase tracking-wide text-neutral-500">
+                                      <span className="text-[0.625rem] font-semibold uppercase tracking-wide text-neutral-500">
                                         {b.type}
                                       </span>
                                     </div>
@@ -1619,19 +1619,19 @@ export function OmnibarModal({
                             {analytics.rhQuotaByCategory &&
                               analytics.rhQuotaByCategory.length > 0 && (
                                 <div className="mt-2">
-                                  <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-neutral-400">
+                                  <p className="mb-1 text-[0.625rem] font-semibold uppercase tracking-wide text-neutral-400">
                                     RH Quota by Category
                                   </p>
                                   <div className="flex flex-wrap gap-2">
                                     {analytics.rhQuotaByCategory.map((q) => (
                                       <div
                                         key={q.category}
-                                        className="flex min-w-[52px] flex-col items-center rounded-lg border border-amber-100 bg-amber-50/60 px-3 py-1.5"
+                                        className="flex min-w-[3.25rem] flex-col items-center rounded-lg border border-amber-100 bg-amber-50/60 px-3 py-1.5"
                                       >
                                         <span className="text-base font-bold leading-tight text-amber-800">
                                           {q.quota}
                                         </span>
-                                        <span className="text-[10px] font-semibold uppercase tracking-wide text-neutral-500">
+                                        <span className="text-[0.625rem] font-semibold uppercase tracking-wide text-neutral-500">
                                           Cat {q.category}
                                         </span>
                                       </div>
@@ -1641,7 +1641,7 @@ export function OmnibarModal({
                               )}
                             {analytics.categoryLabels && (
                               <div className="mt-2 space-y-0.5">
-                                <p className="text-[10px] font-semibold uppercase tracking-wide text-neutral-400">
+                                <p className="text-[0.625rem] font-semibold uppercase tracking-wide text-neutral-400">
                                   Category Key
                                 </p>
                                 {Object.entries(analytics.categoryLabels).map(
@@ -1650,7 +1650,7 @@ export function OmnibarModal({
                                       key={letter}
                                       className="flex items-baseline gap-2 text-xs text-neutral-600"
                                     >
-                                      <span className="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded bg-neutral-200 text-[10px] font-bold text-neutral-700">
+                                      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-sm bg-neutral-200 text-[0.625rem] font-bold text-neutral-700">
                                         {letter}
                                       </span>
                                       <span>{desc}</span>
@@ -1683,7 +1683,7 @@ export function OmnibarModal({
                                               <tr className="bg-blue-50/70">
                                                 <td
                                                   colSpan={2}
-                                                  className="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-700"
+                                                  className="px-3 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-blue-700"
                                                 >
                                                   {groupLabel}
                                                 </td>
@@ -1754,7 +1754,7 @@ export function OmnibarModal({
                               : undefined
                           }
                         >
-                          <h4 className="mb-1 px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                          <h4 className="mb-1 px-2 text-[0.6875rem] font-bold uppercase tracking-wider text-slate-400">
                             People
                             {mergedTable
                               ? mergedTable.truncated
@@ -1784,11 +1784,11 @@ export function OmnibarModal({
                             return groups.map((g, gi) => (
                               <div key={`grp-${gi}`} className="flex flex-col gap-1">
                                 <div className="mt-2 flex items-center gap-2 border-b border-slate-200/80 px-2 pb-1 pt-1">
-                                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{g.label}</span>
+                                  <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-slate-500">{g.label}</span>
                                   {g.code && (
-                                    <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-600">{g.code}</span>
+                                    <span className="rounded-sm bg-slate-100 px-1.5 py-0.5 font-mono text-[0.625rem] text-slate-600">{g.code}</span>
                                   )}
-                                  <span className="ml-auto text-[11px] text-slate-400">
+                                  <span className="ml-auto text-[0.6875rem] text-slate-400">
                                     {g.people.length} {g.people.length === 1 ? "person" : "people"}
                                   </span>
                                 </div>
@@ -1890,13 +1890,13 @@ export function OmnibarModal({
 
                         return (
                           <div className="flex flex-col gap-1 p-1 mb-2">
-                            <h4 className="mb-1 px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                            <h4 className="mb-1 px-2 text-[0.6875rem] font-bold uppercase tracking-wider text-slate-400">
                               Holidays
                             </h4>
                             <div className="scrollbar-thin overflow-x-auto overflow-y-visible rounded-lg border border-neutral-200">
                               <table className="w-full text-sm border-collapse">
                                 <thead>
-                                  <tr className="sticky top-0 z-10 bg-neutral-50 text-left text-[11px] uppercase tracking-wider text-neutral-500 shadow-[0_1px_0_0_rgba(0,0,0,0.06)]">
+                                  <tr className="sticky top-0 z-10 bg-neutral-50 text-left text-[0.6875rem] uppercase tracking-wider text-neutral-500 shadow-[0_1px_0_0_rgba(0,0,0,0.06)]">
                                     <th className="px-3 py-2 font-semibold whitespace-nowrap">
                                       Date
                                     </th>
@@ -1974,7 +1974,7 @@ export function OmnibarModal({
                                 </tbody>
                               </table>
                             </div>
-                            <p className="px-2 pt-1 text-[11px] text-neutral-400">
+                            <p className="px-2 pt-1 text-[0.6875rem] text-neutral-400">
                               A–D columns show Closed and Festival holiday
                               eligibility only. Restricted Holidays are a
                               shared pool every category can pick from
@@ -2025,7 +2025,7 @@ export function OmnibarModal({
                             : undefined
                         }
                       >
-                        <h4 className="mb-1 px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        <h4 className="mb-1 px-2 text-[0.6875rem] font-bold uppercase tracking-wider text-slate-400">
                           People
                         </h4>
                         {extraEmployees.map((emp) => (
@@ -2078,15 +2078,15 @@ export function OmnibarModal({
                             </p>
                           )}
                           {mode === "intellectual" ? (
-                            <h4 className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2">
+                            <h4 className="mb-1 text-[0.6875rem] font-bold uppercase tracking-wider text-slate-400 px-2">
                               Primary Sources
                             </h4>
                           ) : employeeResults.length > 0 && looksLikeNameSearch(submittedQuery) ? (
-                            <h4 className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2">
+                            <h4 className="mb-1 text-[0.6875rem] font-bold uppercase tracking-wider text-slate-400 px-2">
                               Mentioned in circulars
                             </h4>
                           ) : answeredKeys.size > 0 && results.some((r) => !answeredKeys.has(`${r.type}-${r.id}`)) ? (
-                            <h4 className="mb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2">
+                            <h4 className="mb-1 text-[0.6875rem] font-bold uppercase tracking-wider text-slate-400 px-2">
                               Other matching circulars
                             </h4>
                           ) : null}
@@ -2118,7 +2118,7 @@ export function OmnibarModal({
                               onClick={(e) => handleResultClick(e, result)}
                               className={`cursor-pointer flex flex-col gap-2 p-3 rounded-lg border transition-all duration-200 group ${
                                 result.isPerfectMatch
-                                  ? "bg-amber-50/50 border-amber-300 shadow-sm"
+                                  ? "bg-amber-50/50 border-amber-300 shadow-xs"
                                   : "border-transparent hover:bg-neutral-100"
                               }`}
                             >
@@ -2148,12 +2148,12 @@ export function OmnibarModal({
                                         {/* Clean Match Percentage Badge */}
                                         {typeof (result as any)
                                           .matchPercentage === "number" ? (
-                                          <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-green-100 text-green-700 whitespace-nowrap">
+                                          <span className="text-[0.625rem] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-sm bg-green-100 text-green-700 whitespace-nowrap">
                                             {(result as any).matchPercentage}%
                                             Match
                                           </span>
                                         ) : result.similarity ? (
-                                          <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-green-100 text-green-700 whitespace-nowrap">
+                                          <span className="text-[0.625rem] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-sm bg-green-100 text-green-700 whitespace-nowrap">
                                             {Math.round(
                                               result.similarity * 100,
                                             )}
@@ -2182,8 +2182,8 @@ export function OmnibarModal({
                                   {result.isPerfectMatch &&
                                     result.chunkText &&
                                     mode === "semantic" && (
-                                      <div className="ml-12 mt-2 text-xs text-neutral-800 bg-yellow-50 p-3 rounded-md border border-yellow-200 leading-relaxed shadow-sm">
-                                        <div className="font-bold text-yellow-800 uppercase tracking-wider text-[10px] flex items-center gap-1 mb-1.5">
+                                      <div className="ml-12 mt-2 text-xs text-neutral-800 bg-yellow-50 p-3 rounded-md border border-yellow-200 leading-relaxed shadow-xs">
+                                        <div className="font-bold text-yellow-800 uppercase tracking-wider text-[0.625rem] flex items-center gap-1 mb-1.5">
                                           <Sparkles
                                             size={12}
                                             className="text-yellow-600"
@@ -2233,12 +2233,12 @@ export function OmnibarModal({
                                         {/* Clean Match Percentage Badge */}
                                         {typeof (result as any)
                                           .matchPercentage === "number" ? (
-                                          <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-green-100 text-green-700 whitespace-nowrap">
+                                          <span className="text-[0.625rem] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-sm bg-green-100 text-green-700 whitespace-nowrap">
                                             {(result as any).matchPercentage}%
                                             Match
                                           </span>
                                         ) : result.similarity ? (
-                                          <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-green-100 text-green-700 whitespace-nowrap">
+                                          <span className="text-[0.625rem] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded-sm bg-green-100 text-green-700 whitespace-nowrap">
                                             {Math.round(
                                               result.similarity * 100,
                                             )}
@@ -2278,7 +2278,7 @@ export function OmnibarModal({
                                       {result.matchPage ? (
                                         // the picture of the page the words are on, as the search index kept it (hidden if there is none)
                                         // eslint-disable-next-line @next/next/no-img-element
-                                        <img src={`/api/announcements/${realSourceId(result.id)}/page/${result.matchPage}`} alt={`Page ${result.matchPage} of the PDF`} data-pdf-page-picture loading="lazy" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} className="h-24 w-auto shrink-0 rounded border border-neutral-200 bg-white object-contain" />
+                                        <img src={`/api/announcements/${realSourceId(result.id)}/page/${result.matchPage}`} alt={`Page ${result.matchPage} of the PDF`} data-pdf-page-picture loading="lazy" onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} className="h-24 w-auto shrink-0 rounded-sm border border-neutral-200 bg-white object-contain" />
                                       ) : null}
                                       <span>&quot;{generateSmartSnippet(result.chunkText, query)}&quot;</span>
                                     </div>
@@ -2286,8 +2286,8 @@ export function OmnibarModal({
                                   {result.isPerfectMatch &&
                                     result.chunkText &&
                                     mode === "semantic" && (
-                                      <div className="ml-12 mt-2 text-xs text-neutral-800 bg-yellow-50 p-3 rounded-md border border-yellow-200 leading-relaxed shadow-sm">
-                                        <div className="font-bold text-yellow-800 uppercase tracking-wider text-[10px] flex items-center gap-1 mb-1.5">
+                                      <div className="ml-12 mt-2 text-xs text-neutral-800 bg-yellow-50 p-3 rounded-md border border-yellow-200 leading-relaxed shadow-xs">
+                                        <div className="font-bold text-yellow-800 uppercase tracking-wider text-[0.625rem] flex items-center gap-1 mb-1.5">
                                           <Sparkles
                                             size={12}
                                             className="text-yellow-600"
@@ -2313,7 +2313,7 @@ export function OmnibarModal({
                                    * two types above.
                                    */}
                                   {result.type === "holiday" && result.chunkText && (
-                                    <div className="ml-12 mt-2 text-xs text-neutral-800 bg-purple-50 p-3 rounded-md border border-purple-200 leading-relaxed shadow-sm">
+                                    <div className="ml-12 mt-2 text-xs text-neutral-800 bg-purple-50 p-3 rounded-md border border-purple-200 leading-relaxed shadow-xs">
                                       {result.chunkText}
                                     </div>
                                   )}
@@ -2327,7 +2327,7 @@ export function OmnibarModal({
                     {/* Intranet Sites: I always show them at the very bottom, below People and circulars */}
                     {!isLoading && siteResults.length > 0 && (
                       <div className="flex flex-col gap-1 p-1 mb-2">
-                        <h4 className="mb-1 px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                        <h4 className="mb-1 px-2 text-[0.6875rem] font-bold uppercase tracking-wider text-slate-400">
                           Intranet Sites
                         </h4>
                         {siteResults.map((site) => (
@@ -2335,7 +2335,7 @@ export function OmnibarModal({
                             key={`site-${site.category}-${site.title}`}
                             className="flex items-center gap-3 p-3 rounded-lg border border-transparent hover:bg-neutral-100 transition-all duration-200 group"
                           >
-                            <div className="p-2 rounded-md bg-sky-100 text-sky-700 flex-shrink-0">
+                            <div className="p-2 rounded-md bg-sky-100 text-sky-700 shrink-0">
                               <Globe size={18} />
                             </div>
                             <div className="flex-1 min-w-0">
@@ -2361,12 +2361,12 @@ export function OmnibarModal({
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()}
-                                className="flex items-center gap-1.5 flex-shrink-0 rounded-md bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-700 transition-colors"
+                                className="flex items-center gap-1.5 shrink-0 rounded-md bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-700 transition-colors"
                               >
                                 Open <ExternalLink size={13} />
                               </a>
                             ) : (
-                              <span className="flex-shrink-0 rounded-md bg-neutral-100 px-3 py-1.5 text-xs font-medium text-neutral-400 italic">
+                              <span className="shrink-0 rounded-md bg-neutral-100 px-3 py-1.5 text-xs font-medium text-neutral-400 italic">
                                 Link not available yet
                               </span>
                             )}
@@ -2403,7 +2403,7 @@ export function OmnibarModal({
 
               {/* Persistent AI disclaimer footer */}
               <div className="border-t border-slate-200/70 bg-white/60 px-4 py-2 text-center">
-                <p className="text-[11px] font-medium text-slate-400">
+                <p className="text-[0.6875rem] font-medium text-slate-400">
                   AI can make mistakes, hence always double-check responses.
                 </p>
               </div>
@@ -2434,7 +2434,7 @@ export function OmnibarModal({
               >
                 <X size={16} strokeWidth={2.5} />
               </button>
-              <div className="font-bold text-amber-900 uppercase tracking-wider text-[11px] flex items-center gap-1.5 mb-1.5">
+              <div className="font-bold text-amber-900 uppercase tracking-wider text-[0.6875rem] flex items-center gap-1.5 mb-1.5">
                 <Sparkles size={13} className="text-amber-600 shrink-0" />
                 {answerQuote ? "The words the answer is taken from:" : "Target Clause Reference:"}
               </div>

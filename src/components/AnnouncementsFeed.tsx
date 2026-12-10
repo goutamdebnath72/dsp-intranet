@@ -200,7 +200,7 @@ export function AnnouncementsFeed() {
           const ClickTarget: React.ElementType = clickable ? "button" : "div";
           const clickProps = clickable ? { type: "button" as const, onClick: onOpen, className: "block w-full rounded-lg text-left" } : { className: "block w-full rounded-lg text-left" };
           const cardProps = {
-            className: `relative w-full bg-white rounded-lg border border-neutral-200/80 shadow-sm text-left ${hasContent || isClickableToMarkRead ? "transition-all duration-300 hover:shadow-md hover:border-neutral-300 hover:bg-neutral-50" : ""}`,
+            className: `relative w-full bg-white rounded-lg border shadow-xs text-left ${hasContent || isClickableToMarkRead ? "transition-all duration-300 hover:shadow-md hover:border-neutral-300 hover:bg-neutral-50": ""}`,
           };
 
           return (
@@ -213,7 +213,7 @@ export function AnnouncementsFeed() {
                 <div {...cardProps}>
                   <ClickTarget {...clickProps}>
                   <div className="flex gap-3 p-4 pr-16 w-full min-w-0">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
+                    <div className="shrink-0 w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center">
                       {item.file && !item.content ? (
                         <FileText size={16} className="text-red-600" aria-label="PDF" />
                       ) : hasContent ? (

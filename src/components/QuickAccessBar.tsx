@@ -108,7 +108,7 @@ const AccessButton: React.FC<{
 
   // Styles shared by the button and the link
   const className =
-    "flex flex-col items-center justify-center gap-2 p-4 h-26 w-full bg-[#333333] text-neutral-200 rounded-lg shadow-md group transition-colors duration-300 hover:bg-primary-700 hover:text-white";
+    "flex flex-col items-center justify-center gap-2 p-4 w-full bg-[#333333] text-neutral-200 rounded-lg shadow-md group transition-colors duration-300 hover:bg-primary-700 hover:text-white";
   // --- Special case 1: the "Circular" button ---
   if (link.title === "Circular") {
     return (

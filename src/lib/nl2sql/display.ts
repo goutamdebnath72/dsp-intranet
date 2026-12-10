@@ -12,7 +12,7 @@
 //   GUARANTEE: every column the SQL returned is shown, exactly once. A hint can reorder and retitle the
 //   columns; it can never hide one.
 
-import { toDateTime } from "../dates";
+import { toDateTime } from "dsp-shared/dates";
 import { alternativeMatches, canonicalTitle, compileAlternative, isDesignationColumn, isTicketColumn, originOfTicket, splitAlternatives, squash } from "./designationFilter";
 
 export type ColumnKind = "number" | "percent" | "boolean" | "code" | "date" | "text";

@@ -5,7 +5,7 @@
 
 import type { DataSource } from "typeorm";
 import { typeormPaxDb } from "@/lib/pax/admin/access";
-import { rowsOf } from "@/lib/pax/admin/rows";
+import { rowsOf } from "dsp-shared/queryRows";
 import type { QueryFn } from "@/lib/pax/store";
 import { authorityOf, type EmpDb } from "./store";
 import type { Authority } from "./types";

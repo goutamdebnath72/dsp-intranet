@@ -37,7 +37,7 @@ export function ManagementHubPanel({ open, onOpen, onPrefetch, onClose }: { open
       icon={<ShieldCheck size={20} />}
       tone="sky"
       notice={false}
-      badge={<span data-hub-role={open.role} className={`rounded-full px-2.5 py-1 text-[11px] font-extrabold ${hod ? "bg-indigo-100 text-indigo-800" : "bg-emerald-100 text-emerald-800"}`}>{hod ? "HOD of C&IT" : "Authorised delegate"}{open.name ? ` · ${open.name}` : ""}</span>}
+      badge={<span data-hub-role={open.role} className={`rounded-full px-2.5 py-1 text-[0.6875rem] font-extrabold ${hod ? "bg-indigo-100 text-indigo-800" : "bg-emerald-100 text-emerald-800"}`}>{hod ? "HOD of C&IT" : "Authorised delegate"}{open.name ? ` · ${open.name}` : ""}</span>}
       closeLabel="Close the management page"
       onClose={onClose}
     >
@@ -52,9 +52,9 @@ export function ManagementHubPanel({ open, onOpen, onPrefetch, onClose }: { open
               onPointerEnter={() => onPrefetch?.(t.phrase)}
               onPointerDown={() => onPrefetch?.(t.phrase)}
               onFocus={() => onPrefetch?.(t.phrase)}
-              className="group flex h-full w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white/80 px-3.5 py-3 text-left shadow-sm transition-colors hover:border-slate-300 hover:bg-white hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500"
+              className="group flex h-full w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white/80 px-3.5 py-3 text-left shadow-xs transition-colors hover:border-slate-300 hover:bg-white hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500"
             >
-              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow ${TILE[t.key]}`}>{ICON[t.key]}</span>
+              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm ${TILE[t.key]}`}>{ICON[t.key]}</span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-bold text-slate-900">{t.label}</span>
                 <span className="block text-xs leading-snug text-slate-500">{t.text}</span>
@@ -93,7 +93,7 @@ export function ManagementGatePanel({ gate, onSignIn, onClose }: { gate: Managem
       closeLabel="Close the management page"
       onClose={onClose}
     >
-      <div data-management-gate={gate.state} role={login ? undefined : "alert"} className={`flex flex-col items-center gap-3 rounded-2xl border bg-white/70 px-5 py-8 text-center shadow-sm ${login ? "border-sky-100" : "border-rose-100"}`}>
+      <div data-management-gate={gate.state} role={login ? undefined : "alert"} className={`flex flex-col items-center gap-3 rounded-2xl border bg-white/70 px-5 py-8 text-center shadow-xs ${login ? "border-sky-100" : "border-rose-100"}`}>
         <span className={`flex h-16 w-16 items-center justify-center rounded-3xl text-white shadow-lg ring-8 ${login ? "bg-gradient-to-br from-sky-500 via-cyan-500 to-indigo-500 ring-sky-100/80 shadow-sky-500/30" : "bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-500 ring-rose-100/80 shadow-rose-500/30"}`}>
           {login ? <LockKeyhole size={28} aria-hidden="true" /> : <ShieldAlert size={28} aria-hidden="true" />}
         </span>

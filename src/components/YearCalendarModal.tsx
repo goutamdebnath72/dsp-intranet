@@ -91,31 +91,31 @@ export function YearCalendarModal({
       day_hidden: "invisible",
       months: "flex flex-wrap gap-4 justify-center",
       month:
-        "space-y-2 border border-neutral-200 rounded-md px-11 py-3 bg-white shadow-sm",
+        "space-y-2 border border-neutral-200 rounded-md px-11 py-3 bg-white shadow-xs",
     };
 
   const modalHolidayDotStyle = `
     .modal-holiday-dot-closed:not(.rdp-day_outside)::after {
       content: ''; position: absolute;
-      bottom: 2px; left: 50%;
+      bottom: 0.125rem; left: 50%;
       transform: translateX(-50%);
-      width: 4px; height: 4px;
+      width: 0.25rem; height: 0.25rem;
       border-radius: 50%;
       background-color: #ef4444; /* Red */
     }
     .modal-holiday-dot-festival:not(.rdp-day_outside)::after {
       content: ''; position: absolute;
-      bottom: 2px; left: 50%;
+      bottom: 0.125rem; left: 50%;
       transform: translateX(-50%);
-      width: 4px; height: 4px;
+      width: 0.25rem; height: 0.25rem;
       border-radius: 50%;
       background-color: #3b82f6; /* Blue */
     }
     .modal-holiday-dot-restricted:not(.rdp-day_outside)::after {
       content: ''; position: absolute;
-      bottom: 2px; left: 50%;
+      bottom: 0.125rem; left: 50%;
       transform: translateX(-50%);
-      width: 4px; height: 4px;
+      width: 0.25rem; height: 0.25rem;
       border-radius: 50%;
       background-color: #9333ea; /* Purple */
     }
@@ -197,7 +197,7 @@ export function YearCalendarModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: "easeInOut" }}
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[80]"
+            className="fixed inset-0 bg-black/70 backdrop-blur-xs z-[80]"
             onClick={onClose}
             aria-hidden="true"
           />
@@ -213,7 +213,7 @@ export function YearCalendarModal({
               }
             }}
           >
-            <div className="bg-gradient-to-br from-white via-neutral-50 to-white rounded-lg p-6 max-w-5xl w-full mx-auto my-8 relative shadow-xl border border-neutral-200/50">
+            <div className="bg-gradient-to-br from-white via-neutral-50 to-white rounded-lg p-6 max-w-5xl w-full mx-auto my-8 relative shadow-xl border">
               <style>{modalHolidayDotStyle}</style>
               <button
                 onClick={onClose}
@@ -267,7 +267,7 @@ export function YearCalendarModal({
                               {holiday.types.map((type) => (
                                 <span
                                   key={type}
-                                  className={`text-[0.65rem] px-1.5 py-0.5 rounded font-bold bg-neutral-100 ${holidayColorMap[type] || "text-neutral-500"}`}
+                                  className={`text-[0.65rem] px-1.5 py-0.5 rounded-sm font-bold bg-neutral-100 ${holidayColorMap[type] || "text-neutral-500"}`}
                                 >
                                   {type}
                                 </span>
@@ -276,7 +276,7 @@ export function YearCalendarModal({
                           </div>
 
                           {/* I keep the date a clean, neutral color. */}
-                          <span className="flex-shrink-0 font-semibold text-neutral-600">
+                          <span className="shrink-0 font-semibold text-neutral-600">
                             {holiday.date.toFormat("LLL dd")}
                           </span>
                         </div>

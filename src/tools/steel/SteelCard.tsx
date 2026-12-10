@@ -70,7 +70,7 @@ function Band({ icon, tone, children }: { icon: React.ReactNode; tone: "sky" | "
 function hostNote(url: string): React.ReactNode {
   const host = (/^https?:\/\/([^/]+)/.exec(url)?.[1] ?? "").replace(/^www\./, "");
   const copy = /tijorifinance|links\.sgx/.test(host);
-  return copy ? <span className="text-[11px] font-normal text-slate-500"> (a copy of the filing, {host})</span> : null;
+  return copy ? <span className="text-[0.6875rem] font-normal text-slate-500"> (a copy of the filing, {host})</span> : null;
 }
 
 function ExtLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -111,7 +111,7 @@ function PricesTab() {
           const ch = retailChange(p.id), on = p.id === id;
           return (
             <button key={p.id} type="button" onClick={() => setId(p.id)} aria-pressed={on} data-product={p.id}
-              className={`relative overflow-hidden rounded-3xl bg-gradient-to-br p-4 text-left text-white shadow-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${p.gradient} ${on ? "ring-2 ring-slate-900/30 ring-offset-2" : "opacity-85 hover:opacity-100"}`}>
+              className={`relative overflow-hidden rounded-3xl bg-gradient-to-br p-4 text-left text-white shadow-md transition focus:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-400 ${p.gradient} ${on ? "ring-2 ring-slate-900/30 ring-offset-2" : "opacity-85 hover:opacity-100"}`}>
               <span aria-hidden="true" className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-white/30 blur-2xl" />
               <div className="relative text-xs font-extrabold uppercase tracking-widest opacity-90">{p.name} · {p.spec}</div>
               <div className="relative mt-1 text-3xl font-extrabold leading-tight tabular-nums">{inr(last[p.id])}</div>
@@ -124,7 +124,7 @@ function PricesTab() {
         })}
       </div>
       <p className="text-xs text-slate-500">{meta.name} ({meta.spec}): {meta.use}. Press a product to chart it.</p>
-      <div className="rounded-3xl border border-slate-200 bg-white/70 p-4 shadow-sm">
+      <div className="rounded-3xl border border-slate-200 bg-white/70 p-4 shadow-xs">
         <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">Month-end retail price, Mumbai · {monthLabel(RETAIL[0].month)} to {monthLabel(last.month)}</span>
         </div>
@@ -132,18 +132,18 @@ function PricesTab() {
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-2xl border border-slate-200 bg-white/80 px-3 py-2.5">
-          <div className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">Highest and lowest</div>
+          <div className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-500">Highest and lowest</div>
           <div className="text-sm font-bold text-slate-900">{inr(range.hi[id])} <span className="font-semibold text-slate-500">({monthLabel(range.hi.month)})</span></div>
           <div className="text-sm font-bold text-slate-900">{inr(range.lo[id])} <span className="font-semibold text-slate-500">({monthLabel(range.lo.month)})</span></div>
         </div>
         <div className="rounded-2xl border border-slate-200 bg-white/80 px-3 py-2.5" data-premium>
-          <div className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">Flat against long</div>
+          <div className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-500">Flat against long</div>
           <div className="text-sm font-bold text-slate-900">HR coil is {Math.abs(flatPremium(last)).toFixed(1)}% {flatPremium(last) >= 0 ? "dearer" : "cheaper"} than TMT bar</div>
           <div className="text-xs text-slate-600">in {monthLabel(last.month)}; it was {flatPremium(first).toFixed(1)}% in {monthLabel(first.month)}</div>
         </div>
         {iron && (
           <div className="rounded-2xl border border-slate-200 bg-white/80 px-3 py-2.5" data-iron>
-            <div className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">Iron ore (the raw material)</div>
+            <div className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-500">Iron ore (the raw material)</div>
             <div className="text-sm font-bold text-slate-900">{inr(iron.lumps)} per tonne</div>
             <div className="text-xs text-slate-600">NMDC lumps (6-40 mm, Fe 65.5%), {monthLabel(iron.month)}; {IRON_ORE.filter((x) => x.lumps !== null).length} months in the record</div>
           </div>
@@ -152,13 +152,13 @@ function PricesTab() {
       <details className="rounded-2xl border border-slate-200 bg-white/80 px-3 py-2">
         <summary className="cursor-pointer text-xs font-bold text-slate-700 hover:text-slate-900">The figures, month by month</summary>
         <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[420px] text-left text-sm" data-prices-table>
-            <thead><tr className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-3">Month-end</th>{PRODUCTS.map((p) => <th key={p.id} className="py-1 pr-3 text-right">{p.name} {p.spec}</th>)}</tr></thead>
+          <table className="w-full min-w-[26.25rem] text-left text-sm" data-prices-table>
+            <thead><tr className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-3">Month-end</th>{PRODUCTS.map((p) => <th key={p.id} className="py-1 pr-3 text-right">{p.name} {p.spec}</th>)}</tr></thead>
             <tbody>
               {[...RETAIL].reverse().map((r, i, a) => (
                 <tr key={r.month} className="border-t border-slate-100">
                   <th scope="row" className="py-1 pr-3 text-sm font-semibold text-slate-800">{monthLabel(r.month)}</th>
-                  {PRODUCTS.map((p) => { const prev = a[i + 1]; const ch = prev ? pct(r[p.id], prev[p.id]) : null; return <td key={p.id} className="py-1 pr-3 text-right tabular-nums text-slate-800">{inr(r[p.id])} {ch !== null && <span className={`text-[11px] font-bold ${ch > 0 ? "text-emerald-700" : ch < 0 ? "text-rose-700" : "text-slate-500"}`}>{signed(ch)}</span>}</td>; })}
+                  {PRODUCTS.map((p) => { const prev = a[i + 1]; const ch = prev ? pct(r[p.id], prev[p.id]) : null; return <td key={p.id} className="py-1 pr-3 text-right tabular-nums text-slate-800">{inr(r[p.id])} {ch !== null && <span className={`text-[0.6875rem] font-bold ${ch > 0 ? "text-emerald-700" : ch < 0 ? "text-rose-700" : "text-slate-500"}`}>{signed(ch)}</span>}</td>; })}
                 </tr>
               ))}
             </tbody>
@@ -200,11 +200,11 @@ function DspProduction() {
         <strong>What the plant produced</strong>, as SAIL&apos;s own annual reports and results presentation state it (million tonnes, MT). Where a report gives no figure there is a dash: nothing is estimated. The reports do not give TMT bars, structurals,
         blooms, billets, wheels or axles in tonnes, nor any month-by-month figure, so those are not here; a figure marked <em>worked out</em> is arithmetic on two stated figures.
       </Band>
-      <div className="rounded-3xl border border-orange-200 bg-gradient-to-br from-orange-50/80 to-white p-4 shadow-sm" data-dsp-hotmetal>
+      <div className="rounded-3xl border border-orange-200 bg-gradient-to-br from-orange-50/80 to-white p-4 shadow-xs" data-dsp-hotmetal>
         <h4 className="text-sm font-extrabold text-slate-900">DSP hot metal, the last ten years <span className="font-semibold text-slate-500">(MT, financial years)</span></h4>
         <p className="mt-1 text-xs text-slate-600" data-dsp-hotmetal-count>{hmStated} of the {DSP_HOT_METAL.length} years have a figure that SAIL&apos;s reports state for DSP; the other {DSP_HOT_METAL.length - hmStated} are left empty, not estimated. The best was {f2(hmBest.mt!)} MT in {hmBest.fy}.</p>
         <div className="mt-2"><ColumnChart bars={hmBars} from="zero" format={(v) => String(Math.round(v * 100) / 100)} valueFormat={(v) => f2(v)} color="#ea580c" ariaLabel={`DSP hot metal by financial year, Million Tonnes, 2016-17 to 2025-26: ${DSP_HOT_METAL.filter((y) => y.mt !== null).map((y) => `${y.fy} ${f2(y.mt!)}`).join(", ")}; the other years are not stated`} showValues /></div>
-        <p className="mt-1 text-[11px] text-slate-500">Capacity: {f2(DSP_CAPACITY.hotMetal)} MT in SAIL&apos;s manual, 2.45 MT in a Lok Sabha reply and the CAG&apos;s audit. For the empty years the reports say only that none beat the {f2(hmBest0.mt!)} MT of {hmBest0.fy} (the best ever until 2022-23).</p>
+        <p className="mt-1 text-[0.6875rem] text-slate-500">Capacity: {f2(DSP_CAPACITY.hotMetal)} MT in SAIL&apos;s manual, 2.45 MT in a Lok Sabha reply and the CAG&apos;s audit. For the empty years the reports say only that none beat the {f2(hmBest0.mt!)} MT of {hmBest0.fy} (the best ever until 2022-23).</p>
         <details className="mt-2 rounded-2xl border border-orange-100 bg-white/70 px-3 py-2">
           <summary className="cursor-pointer text-xs font-bold text-slate-700 hover:text-slate-900">Each year, and why a year is empty</summary>
           <table className="mt-2 w-full text-left text-sm" data-dsp-hotmetal-table>
@@ -216,11 +216,11 @@ function DspProduction() {
           </table>
         </details>
       </div>
-      <div className="rounded-3xl border border-slate-200 bg-white/80 p-3 shadow-sm">
+      <div className="rounded-3xl border border-slate-200 bg-white/80 p-3 shadow-xs">
         <h4 className="mb-2 text-sm font-extrabold text-slate-900">DSP by financial year <span className="font-semibold text-slate-500">(MT)</span></h4>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm" data-dsp-years>
-            <thead><tr className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-3">Year</th><th className="py-1 pr-3 text-right">Hot metal</th><th className="py-1 pr-3 text-right">Crude steel</th><th className="py-1 pr-3 text-right">Saleable steel</th><th className="py-1 pr-3 text-right">Finished steel</th><th className="py-1 text-right">Semi-finished</th></tr></thead>
+          <table className="w-full min-w-[32.5rem] text-left text-sm" data-dsp-years>
+            <thead><tr className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-3">Year</th><th className="py-1 pr-3 text-right">Hot metal</th><th className="py-1 pr-3 text-right">Crude steel</th><th className="py-1 pr-3 text-right">Saleable steel</th><th className="py-1 pr-3 text-right">Finished steel</th><th className="py-1 text-right">Semi-finished</th></tr></thead>
             <tbody>
               {years.map((y, i) => {
                 const prev = years[i + 1];
@@ -231,19 +231,19 @@ function DspProduction() {
                   <tr key={y.fy} className="border-t border-slate-100">
                     <th scope="row" className="py-1 pr-3 text-sm font-semibold text-slate-800">{y.fy}</th>
                     <td className="py-1 pr-3 text-right tabular-nums">{cell(y.hotMetal)}</td>
-                    <td className="py-1 pr-3 text-right tabular-nums">{cell(y.crude)} {prev && yearChange(y.crude, prev.crude) !== null && <span className={`text-[11px] font-bold ${(yearChange(y.crude, prev.crude) ?? 0) >= 0 ? "text-emerald-700" : "text-rose-700"}`}>{signed(yearChange(y.crude, prev.crude)!)}</span>}</td>
-                    <td className="py-1 pr-3 text-right tabular-nums">{cell(y.saleable)} {prev && yearChange(y.saleable, prev.saleable) !== null && <span className={`text-[11px] font-bold ${(yearChange(y.saleable, prev.saleable) ?? 0) >= 0 ? "text-emerald-700" : "text-rose-700"}`}>{signed(yearChange(y.saleable, prev.saleable)!)}</span>}</td>
+                    <td className="py-1 pr-3 text-right tabular-nums">{cell(y.crude)} {prev && yearChange(y.crude, prev.crude) !== null && <span className={`text-[0.6875rem] font-bold ${(yearChange(y.crude, prev.crude) ?? 0) >= 0 ? "text-emerald-700" : "text-rose-700"}`}>{signed(yearChange(y.crude, prev.crude)!)}</span>}</td>
+                    <td className="py-1 pr-3 text-right tabular-nums">{cell(y.saleable)} {prev && yearChange(y.saleable, prev.saleable) !== null && <span className={`text-[0.6875rem] font-bold ${(yearChange(y.saleable, prev.saleable) ?? 0) >= 0 ? "text-emerald-700" : "text-rose-700"}`}>{signed(yearChange(y.saleable, prev.saleable)!)}</span>}</td>
                     <td className="py-1 pr-3 text-right tabular-nums">{y.finished === null ? cell(null) : f3(y.finished)}</td>
-                    <td className="py-1 text-right tabular-nums">{semis === null ? cell(null) : <>{f2(semis)} <span className="text-[11px] font-semibold text-slate-500">worked out</span></>}</td>
+                    <td className="py-1 text-right tabular-nums">{semis === null ? cell(null) : <>{f2(semis)} <span className="text-[0.6875rem] font-semibold text-slate-500">worked out</span></>}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-[11px] text-slate-500">2022-23 is the &ldquo;previous best&rdquo; that the 2023-24 report names. Semi-finished 2024-25 is saleable steel ({f2(split.saleable)}) less finished steel ({f3(split.finished)}): finished steel was {split.finishedShare}% of saleable steel, which is how SAIL&apos;s own table splits saleable steel. The change beside a figure is on the year before.</p>
+        <p className="mt-2 text-[0.6875rem] text-slate-500">2022-23 is the &ldquo;previous best&rdquo; that the 2023-24 report names. Semi-finished 2024-25 is saleable steel ({f2(split.saleable)}) less finished steel ({f3(split.finished)}): finished steel was {split.finishedShare}% of saleable steel, which is how SAIL&apos;s own table splits saleable steel. The change beside a figure is on the year before.</p>
       </div>
-      <div className="rounded-3xl border border-slate-200 bg-white/70 p-4 shadow-sm" data-dsp-years-chart>
+      <div className="rounded-3xl border border-slate-200 bg-white/70 p-4 shadow-xs" data-dsp-years-chart>
         <h4 className="mb-2 text-sm font-extrabold text-slate-900">Crude steel by year <span className="font-semibold text-slate-500">(MT; 2025-26 not stated for DSP)</span></h4>
         <ColumnChart bars={bars} from="zero" format={(v) => String(Math.round(v * 100) / 100)} valueFormat={(v) => f2(v)} color="#ea580c" ariaLabel="DSP crude steel by financial year, Million Tonnes, 2022-23 to 2024-25; 2025-26 is not stated" showValues />
       </div>
@@ -268,7 +268,7 @@ function DspProduction() {
       </div>
       <p className="text-xs text-slate-500">The three units&apos; output for 2024-25 is the only unit-wise output the reports state; SAIL gives it in lakh tonnes (6.26, 5.57 and 4.28), shown here divided by 10, in MT.</p>
       <div className="grid gap-3 lg:grid-cols-2">
-        <div className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-sm" data-dsp-mix>
+        <div className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-xs" data-dsp-mix>
           <h4 className="text-sm font-extrabold text-slate-900">Product mix, 2025-26 <span className="font-semibold text-slate-500">(share of saleable steel)</span></h4>
           <div className="mt-2 flex h-6 overflow-hidden rounded-full" role="img" aria-label={`DSP saleable steel 2025-26: ${mix.longs}% longs, ${mix.semis}% semi-finished`}>
             <span className="flex items-center justify-center bg-gradient-to-r from-orange-500 to-amber-500 text-xs font-extrabold text-white" style={{ width: `${mix.longs}%` }}>{mix.longs}%</span>
@@ -276,17 +276,17 @@ function DspProduction() {
           </div>
           <p className="mt-2 text-xs text-slate-600"><strong className="text-orange-700">Longs</strong> (finished bars and sections, wheels and axles) and <strong className="text-emerald-700">semis</strong> (blooms, billets and rounds sold or sent on): SAIL&apos;s results presentation for the year. In 2024-25 finished steel was {split.finishedShare}% of DSP&apos;s saleable steel (worked out), so the finished share has risen.</p>
         </div>
-        <div className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-sm" data-dsp-wta>
+        <div className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-xs" data-dsp-wta>
           <h4 className="text-sm font-extrabold text-slate-900">Wheels, tyres and axles supplied to Indian Railways <span className="font-semibold text-slate-500">(items, SAIL)</span></h4>
           <table className="mt-2 w-full text-left text-sm">
-            <thead><tr className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-2">Year</th><th className="py-1 pr-2 text-right">Items</th><th className="py-1 pr-2 text-right">Change</th><th className="py-1 text-right">Vande Bharat wheels</th></tr></thead>
+            <thead><tr className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-2">Year</th><th className="py-1 pr-2 text-right">Items</th><th className="py-1 pr-2 text-right">Change</th><th className="py-1 text-right">Vande Bharat wheels</th></tr></thead>
             <tbody>
               {wta.map((w, i) => (
                 <tr key={w.fy} className="border-t border-slate-100"><th scope="row" className="py-1 pr-2 text-sm font-semibold text-slate-800">{w.fy}</th><td className="py-1 pr-2 text-right tabular-nums">{w.items.toLocaleString("en-IN")}</td><td className="py-1 pr-2 text-right"><Delta p={wta[i + 1] ? pct(w.items, wta[i + 1].items) : null} /></td><td className="py-1 text-right tabular-nums">{w.vandeBharat === null ? <span className="text-slate-400" aria-label="not stated">—</span> : w.vandeBharat.toLocaleString("en-IN")}</td></tr>
               ))}
             </tbody>
           </table>
-          <p className="mt-2 text-[11px] text-slate-500">Numbers of items, not tonnes: the reports give no tonnes of wheels and axles. They are SAIL&apos;s supply; the forged wheels are made at DSP&apos;s Wheel &amp; Axle Plant. The first Vande Bharat wheels left on 20 June 2025.</p>
+          <p className="mt-2 text-[0.6875rem] text-slate-500">Numbers of items, not tonnes: the reports give no tonnes of wheels and axles. They are SAIL&apos;s supply; the forged wheels are made at DSP&apos;s Wheel &amp; Axle Plant. The first Vande Bharat wheels left on 20 June 2025.</p>
         </div>
       </div>
     </section>
@@ -324,7 +324,7 @@ function DspTab() {
         {DSP_PRODUCTS.map((p) => {
           const a = DSP_ACCENT[p.id];
           return (
-          <section key={p.id} data-dsp-product={p.id} className={`relative overflow-hidden rounded-3xl border bg-white/85 p-4 pt-5 shadow-sm ${a.border}`} aria-label={p.name}>
+          <section key={p.id} data-dsp-product={p.id} className={`relative overflow-hidden rounded-3xl border bg-white/85 p-4 pt-5 shadow-xs ${a.border}`} aria-label={p.name}>
             <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${a.grad}`} />
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
               <h4 className="text-base font-extrabold text-slate-900">{p.name}</h4>
@@ -358,7 +358,7 @@ function DspTab() {
         })}
       </div>
 
-      <section className="rounded-3xl border border-orange-200 bg-gradient-to-br from-orange-50/80 to-white p-4 shadow-sm" data-dsp-cities aria-label="TMT 12 mm in the cities of the same table">
+      <section className="rounded-3xl border border-orange-200 bg-gradient-to-br from-orange-50/80 to-white p-4 shadow-xs" data-dsp-cities aria-label="TMT 12 mm in the cities of the same table">
         <h4 className="text-sm font-extrabold text-slate-900">TMT 12 mm: Durgapur against the other cities of the same table <span className="font-semibold text-slate-500">(₹ a tonne, GST not included, {asOf})</span></h4>
         <p className="mt-1 text-xs text-slate-600" data-dsp-rank>
           {rank.rank === 1 ? `Durgapur is the cheapest of the ${rank.of} cities this table lists` : `Durgapur is number ${rank.rank} from the cheapest of the ${rank.of} cities this table lists`}; {rank.dearest.city} is the dearest, {signed(rank.gapPct)} above it ({inr(rank.dearest.rupees - TMT12_CITIES.find((c) => c.city === "Durgapur")!.rupees)} a tonne).
@@ -439,7 +439,7 @@ function CompaniesTab() {
         The bases differ a little (the notes below say how), so compare volumes with volumes, and read each EBITDA per tonne as that company&apos;s own measure.
       </Band>
       <Pills<Metric> id="steel-metric" label="Compare on" gradient={PILL} value={metric} onChange={setMetric} tabs={have.map((m) => ({ id: m.id, text: m.text }))} />
-      <section className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-sm" aria-label={`${meta.title}, latest quarter of each company`} data-league>
+      <section className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-xs" aria-label={`${meta.title}, latest quarter of each company`} data-league>
         <h4 className="text-sm font-extrabold text-slate-900">{meta.title} <span className="font-semibold text-slate-500">({meta.unit}), each company&apos;s latest reported quarter</span></h4>
         <ul className="mt-3 space-y-2.5">
           {rows.map(({ c, last }) => {
@@ -447,7 +447,7 @@ function CompaniesTab() {
             return (
               <li key={c.id} data-company-row={c.id}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <span className="text-sm font-bold text-slate-900"><span aria-hidden="true" className="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm align-middle" style={{ background: c.color }} />{c.name} <span className="text-xs font-semibold text-slate-500">{last.q.q} · {last.q.period}{last.q.secondary ? <span title="Partly from a report of the company's earnings call, not from a company document"> †</span> : null}</span></span>
+                  <span className="text-sm font-bold text-slate-900"><span aria-hidden="true" className="mr-1.5 inline-block h-2.5 w-2.5 rounded-xs align-middle" style={{ background: c.color }} />{c.name} <span className="text-xs font-semibold text-slate-500">{last.q.q} · {last.q.period}{last.q.secondary ? <span title="Partly from a report of the company's earnings call, not from a company document"> †</span> : null}</span></span>
                   <span className="flex items-center gap-1.5"><span className="text-base font-extrabold tabular-nums text-slate-900">{meta.fmt(v)}</span><Delta p={last.yoy} label={last.sameScope ? "a year ago, same scope" : "a year ago"} /></span>
                 </div>
                 <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true"><div className="h-full rounded-full" style={{ width: `${Math.max(2, (v / top) * 100)}%`, background: c.color }} /></div>
@@ -462,10 +462,10 @@ function CompaniesTab() {
           const bars: Bar[] = c.quarters.map((q) => ({ tip: q[meta.id] === null ? `${q.q} (${q.period}): not stated` : `${q.q} (${q.period}): ${meta.fmt(q[meta.id] as number)}`, axis: quarterAxis(q.q), value: q[meta.id] }));
           if (!bars.some((b) => b.value !== null)) return null;
           return (
-            <section key={c.id} className="rounded-2xl border border-slate-200 bg-white/80 p-3 shadow-sm" data-company-chart={c.id} aria-label={`${c.name}: ${meta.title}, by quarter`}>
-              <h5 className="mb-1 text-sm font-extrabold text-slate-900"><span aria-hidden="true" className="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm align-middle" style={{ background: c.color }} />{c.name} <span className="text-xs font-semibold text-slate-500">{meta.title}, by quarter</span></h5>
+            <section key={c.id} className="rounded-2xl border border-slate-200 bg-white/80 p-3 shadow-xs" data-company-chart={c.id} aria-label={`${c.name}: ${meta.title}, by quarter`}>
+              <h5 className="mb-1 text-sm font-extrabold text-slate-900"><span aria-hidden="true" className="mr-1.5 inline-block h-2.5 w-2.5 rounded-xs align-middle" style={{ background: c.color }} />{c.name} <span className="text-xs font-semibold text-slate-500">{meta.title}, by quarter</span></h5>
               <ColumnChart bars={bars} from="zero" format={(v) => String(Math.round(v * 100) / 100)} valueFormat={(v) => (meta.digits === 0 ? `${Math.round(v / 100) / 10}k` : f1(v))} color={c.color} ariaLabel={`${c.name} ${meta.title} by quarter, ${meta.unit}`} showValues={bars.length <= 6} />
-              {c.id === "jsw" && <p className="mt-1 text-[11px] leading-snug text-amber-800" data-jsw-break>From Q1 FY27 the figures leave out Bhushan Power &amp; Steel (BPSL), which JSW sold on 27 March 2026: the step down there is a change of scope, not a fall in output.</p>}
+              {c.id === "jsw" && <p className="mt-1 text-[0.6875rem] leading-snug text-amber-800" data-jsw-break>From Q1 FY27 the figures leave out Bhushan Power &amp; Steel (BPSL), which JSW sold on 27 March 2026: the step down there is a change of scope, not a fall in output.</p>}
             </section>
           );
         })}
@@ -473,11 +473,11 @@ function CompaniesTab() {
       <details className="rounded-2xl border border-slate-200 bg-white/80 px-3 py-2" open>
         <summary className="cursor-pointer text-xs font-bold text-slate-700 hover:text-slate-900">The results of the latest quarter ({latestQ?.q}, {latestQ?.period}), rupees crore</summary>
         <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[460px] text-left text-sm" data-results-table>
-            <thead><tr className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-3">Company</th><th className="py-1 pr-3 text-right">Revenue</th><th className="py-1 pr-3 text-right">EBITDA</th><th className="py-1 pr-3 text-right">Profit after tax</th></tr></thead>
+          <table className="w-full min-w-[28.75rem] text-left text-sm" data-results-table>
+            <thead><tr className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-3">Company</th><th className="py-1 pr-3 text-right">Revenue</th><th className="py-1 pr-3 text-right">EBITDA</th><th className="py-1 pr-3 text-right">Profit after tax</th></tr></thead>
             <tbody>
               {COMPANIES.map((c) => { const q = c.quarters[c.quarters.length - 1]; const n = (v: number | null) => (v === null ? "—" : Math.round(v).toLocaleString("en-IN")); return (
-                <tr key={c.id} className="border-t border-slate-100"><th scope="row" className="py-1 pr-3 text-sm font-semibold text-slate-800">{c.name} <span className="text-[11px] font-semibold text-slate-500">{q.q}</span></th><td className="py-1 pr-3 text-right tabular-nums">{n(q.revenue)}</td><td className="py-1 pr-3 text-right tabular-nums">{n(q.ebitda)}</td><td className="py-1 pr-3 text-right tabular-nums">{n(q.pat)}</td></tr>
+                <tr key={c.id} className="border-t border-slate-100"><th scope="row" className="py-1 pr-3 text-sm font-semibold text-slate-800">{c.name} <span className="text-[0.6875rem] font-semibold text-slate-500">{q.q}</span></th><td className="py-1 pr-3 text-right tabular-nums">{n(q.revenue)}</td><td className="py-1 pr-3 text-right tabular-nums">{n(q.ebitda)}</td><td className="py-1 pr-3 text-right tabular-nums">{n(q.pat)}</td></tr>
               ); })}
             </tbody>
           </table>
@@ -550,25 +550,25 @@ function SailTab() {
           <div className="text-xs font-semibold opacity-90">MT · {meta.title.toLowerCase()}</div>
           <div className="mt-2"><Delta p={yoy?.change ?? null} label="on the year" /></div>
         </div>
-        <div className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-sm" data-sail-tile="fy">
+        <div className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-xs" data-sail-tile="fy">
           <div className="text-xs font-extrabold uppercase tracking-widest text-slate-500">{fyLabel}</div>
           <div className="mt-1 text-3xl font-extrabold tabular-nums text-slate-900">{nowFy === null ? "—" : f3(nowFy)}</div>
           <div className="text-xs font-semibold text-slate-600">MT this year; last year {thenFy === null ? "—" : f3(thenFy)}</div>
           <div className="mt-2"><Delta p={pct(nowFy, thenFy)} label="on last year" /></div>
         </div>
       </div>
-      <section className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-sm" aria-label={`SAIL ${meta.title} by month`}>
+      <section className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-xs" aria-label={`SAIL ${meta.title} by month`}>
         <h4 className="mb-1 text-sm font-extrabold text-slate-900">SAIL {meta.title.toLowerCase()} <span className="font-semibold text-slate-500">(MT, by month)</span></h4>
         <ColumnChart bars={bars} from="zero" format={(v) => String(Math.round(v * 100) / 100)} valueFormat={(v) => f3(v)} color={SAIL_COLOR} ariaLabel={`SAIL ${meta.title} by month, Million Tonnes`} showValues={bars.length <= 12} />
       </section>
       {sailReal.length > 0 && (
-        <section className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-sm" aria-label="SAIL net sales realisation per tonne, by quarter" data-sail-realisation>
+        <section className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-xs" aria-label="SAIL net sales realisation per tonne, by quarter" data-sail-realisation>
           <h4 className="mb-1 text-sm font-extrabold text-slate-900">SAIL&apos;s average selling price <span className="font-semibold text-slate-500">(net sales realisation, rupees per tonne, as SAIL states it on its results call)</span></h4>
           <ColumnChart bars={sailReal} from="zero" format={(v) => `${Math.round(v / 1000)}k`} valueFormat={(v) => `${Math.round(v / 100) / 10}k`} color={SAIL_COLOR} ariaLabel="SAIL net sales realisation per tonne by quarter, rupees" showValues={sailReal.length <= 10} />
-          <p className="mt-1 text-[11px] leading-snug text-slate-500">The only price of a steel maker that its own papers state in rupees. Tata Steel, JSW and Jindal Steel do not state a rupee figure, only the change from the quarter before. A quarter SAIL did not state is a gap. Source: SAIL&apos;s results calls and presentations (see the Companies tab).</p>
+          <p className="mt-1 text-[0.6875rem] leading-snug text-slate-500">The only price of a steel maker that its own papers state in rupees. Tata Steel, JSW and Jindal Steel do not state a rupee figure, only the change from the quarter before. A quarter SAIL did not state is a gap. Source: SAIL&apos;s results calls and presentations (see the Companies tab).</p>
         </section>
       )}
-      <section className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-sm" aria-label="Crude steel of the steel public-sector companies, latest month" data-cpse>
+      <section className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-xs" aria-label="Crude steel of the steel public-sector companies, latest month" data-cpse>
         <h4 className="text-sm font-extrabold text-slate-900">Crude steel, {monthLabel(last.month)} <span className="font-semibold text-slate-500">(MT)</span></h4>
         <ul className="mt-3 space-y-2.5">
           {cpse.map((c) => {
@@ -576,7 +576,7 @@ function SailTab() {
             const y = yearOnYear(c.rows, last.month, (r) => (r as { v: number | null }).v);
             return (
               <li key={c.name} data-cpse-row={c.name}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3"><span className="text-sm font-bold text-slate-900"><span aria-hidden="true" className="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm align-middle" style={{ background: c.color }} />{c.name}</span><span className="flex items-center gap-1.5"><span className="text-base font-extrabold tabular-nums text-slate-900">{v === null ? "—" : mt(v)}</span><Delta p={y?.change ?? null} label="on the year" /></span></div>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3"><span className="text-sm font-bold text-slate-900"><span aria-hidden="true" className="mr-1.5 inline-block h-2.5 w-2.5 rounded-xs align-middle" style={{ background: c.color }} />{c.name}</span><span className="flex items-center gap-1.5"><span className="text-base font-extrabold tabular-nums text-slate-900">{v === null ? "—" : mt(v)}</span><Delta p={y?.change ?? null} label="on the year" /></span></div>
                 <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true"><div className="h-full rounded-full" style={{ width: `${v === null ? 0 : Math.max(2, (v / cpseTop) * 100)}%`, background: c.color }} /></div>
               </li>
             );
@@ -586,8 +586,8 @@ function SailTab() {
       <details className="rounded-2xl border border-slate-200 bg-white/80 px-3 py-2">
         <summary className="cursor-pointer text-xs font-bold text-slate-700 hover:text-slate-900">SAIL, month by month (MT)</summary>
         <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[460px] text-left text-sm" data-sail-table>
-            <thead><tr className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-3">Month</th>{SAIL_ITEMS.map((i) => <th key={i.id} className="py-1 pr-3 text-right">{i.text}</th>)}</tr></thead>
+          <table className="w-full min-w-[28.75rem] text-left text-sm" data-sail-table>
+            <thead><tr className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-3">Month</th>{SAIL_ITEMS.map((i) => <th key={i.id} className="py-1 pr-3 text-right">{i.text}</th>)}</tr></thead>
             <tbody>
               {[...SAIL_MONTHLY].reverse().map((r) => (
                 <tr key={r.month} className="border-t border-slate-100"><th scope="row" className="py-1 pr-3 text-sm font-semibold text-slate-800">{monthLabel(r.month)}</th>{SAIL_ITEMS.map((i) => <td key={i.id} className="py-1 pr-3 text-right tabular-nums text-slate-800">{r[i.id] === null ? "—" : f3(r[i.id] as number)}</td>)}</tr>
@@ -634,19 +634,19 @@ function IndiaTab() {
           </div>
         ))}
       </div>
-      <section className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-sm" aria-label="India crude steel by month">
+      <section className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-xs" aria-label="India crude steel by month">
         <h4 className="mb-1 text-sm font-extrabold text-slate-900">India&apos;s crude steel by month <span className="font-semibold text-slate-500">(MT{lastM ? `; ${monthLabel(lastM[0])}: ${f2(lastM[1])}, ${indiaShareOfWorld(lastM[0])}% of the world` : ""})</span></h4>
         <ColumnChart bars={bars} from="zero" format={(v) => String(Math.round(v * 10) / 10)} valueFormat={(v) => f1(v)} color="#2563eb" ariaLabel="India crude steel by month, Million Tonnes" showValues={bars.length <= 12} />
       </section>
       <div className="grid gap-3 lg:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200 bg-white/80 p-3 shadow-sm" aria-label="The biggest producers">
+        <section className="rounded-2xl border border-slate-200 bg-white/80 p-3 shadow-xs" aria-label="The biggest producers">
           <h4 className="mb-2 text-sm font-extrabold text-slate-900">The biggest producers <span className="font-semibold text-slate-500">(MT of crude steel)</span></h4>
           <table className="w-full text-left text-sm" data-wsa-table>
-            <thead><tr className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-2">Country</th><th className="py-1 pr-2 text-right">2024</th><th className="py-1 pr-2 text-right">2025</th><th className="py-1 text-right">Change</th></tr></thead>
+            <thead><tr className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-2">Country</th><th className="py-1 pr-2 text-right">2024</th><th className="py-1 pr-2 text-right">2025</th><th className="py-1 text-right">Change</th></tr></thead>
             <tbody>
               {WSA_ANNUAL.map((r) => (
                 <tr key={r.country} className={`border-t border-slate-100 ${r.country === "India" ? "bg-sky-50/70 font-bold" : ""}`}>
-                  <th scope="row" className="py-1 pr-2 text-sm font-semibold text-slate-800">{r.country}{r.country !== "World" && <span className="ml-1 text-[11px] font-semibold text-slate-500">{((r.y2025 / world25.y2025) * 100).toFixed(1)}%</span>}</th>
+                  <th scope="row" className="py-1 pr-2 text-sm font-semibold text-slate-800">{r.country}{r.country !== "World" && <span className="ml-1 text-[0.6875rem] font-semibold text-slate-500">{((r.y2025 / world25.y2025) * 100).toFixed(1)}%</span>}</th>
                   <td className="py-1 pr-2 text-right tabular-nums">{r.y2024.toLocaleString("en-IN", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
                   <td className="py-1 pr-2 text-right tabular-nums">{r.y2025.toLocaleString("en-IN", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</td>
                   <td className="py-1 text-right"><Delta p={pct(r.y2025, r.y2024)} /></td>
@@ -654,12 +654,12 @@ function IndiaTab() {
               ))}
             </tbody>
           </table>
-          <p className="mt-2 text-[11px] text-slate-500">The share is of the world&apos;s 2025 production. 2025 is provisional.</p>
+          <p className="mt-2 text-[0.6875rem] text-slate-500">The share is of the world&apos;s 2025 production. 2025 is provisional.</p>
         </section>
-        <section className="rounded-2xl border border-slate-200 bg-white/80 p-3 shadow-sm" aria-label="India's finished steel trade">
+        <section className="rounded-2xl border border-slate-200 bg-white/80 p-3 shadow-xs" aria-label="India's finished steel trade">
           <h4 className="mb-2 text-sm font-extrabold text-slate-900">Finished steel: exports and imports <span className="font-semibold text-slate-500">(thousand tonnes)</span></h4>
           <table className="w-full text-left text-sm" data-trade-table>
-            <thead><tr className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-2">Year</th><th className="py-1 pr-2 text-right">Exports</th><th className="py-1 pr-2 text-right">Imports</th><th className="py-1 text-right">Net</th></tr></thead>
+            <thead><tr className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-2">Year</th><th className="py-1 pr-2 text-right">Exports</th><th className="py-1 pr-2 text-right">Imports</th><th className="py-1 text-right">Net</th></tr></thead>
             <tbody>
               {INDIA_TRADE.map((r) => { const net = r.exports - r.imports; return (
                 <tr key={r.fy} className="border-t border-slate-100"><th scope="row" className="py-1 pr-2 text-sm font-semibold text-slate-800">{r.fy}</th><td className="py-1 pr-2 text-right tabular-nums">{r.exports.toLocaleString("en-IN")}</td><td className="py-1 pr-2 text-right tabular-nums">{r.imports.toLocaleString("en-IN")}</td><td className={`py-1 text-right text-sm font-bold tabular-nums ${net >= 0 ? "text-emerald-700" : "text-rose-700"}`}>{net >= 0 ? "net exporter " : "net importer "}{Math.abs(net).toLocaleString("en-IN")}</td></tr>
@@ -671,8 +671,8 @@ function IndiaTab() {
       <details className="rounded-2xl border border-slate-200 bg-white/80 px-3 py-2">
         <summary className="cursor-pointer text-xs font-bold text-slate-700 hover:text-slate-900">India by year: production and consumption (MT)</summary>
         <div className="mt-2 overflow-x-auto">
-          <table className="w-full min-w-[420px] text-left text-sm" data-india-table>
-            <thead><tr className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-3">Year</th><th className="py-1 pr-3 text-right">Crude steel</th><th className="py-1 pr-3 text-right">Finished steel</th><th className="py-1 text-right">Consumption</th></tr></thead>
+          <table className="w-full min-w-[26.25rem] text-left text-sm" data-india-table>
+            <thead><tr className="text-[0.6875rem] font-extrabold uppercase tracking-widest text-slate-500"><th className="py-1 pr-3">Year</th><th className="py-1 pr-3 text-right">Crude steel</th><th className="py-1 pr-3 text-right">Finished steel</th><th className="py-1 text-right">Consumption</th></tr></thead>
             <tbody>
               {INDIA_ANNUAL.map((r) => <tr key={r.fy} className="border-t border-slate-100"><th scope="row" className="py-1 pr-3 text-sm font-semibold text-slate-800">{r.fy}{r.partial ? " (provisional)" : ""}</th><td className="py-1 pr-3 text-right tabular-nums">{f2(r.crude)}</td><td className="py-1 pr-3 text-right tabular-nums">{f2(r.finished)}</td><td className="py-1 text-right tabular-nums">{f2(r.consumption)}</td></tr>)}
             </tbody>
@@ -696,7 +696,7 @@ export function SteelCard({ initialTab = "prices" }: { initialTab?: SteelTab }) 
     <div data-steel-card>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <Pills<SteelTab> id="steel-tabs" label="Steel" gradient={PILL} value={tab} onChange={setTab} tabs={TABS} />
-        <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500"><Info size={13} aria-hidden="true" /> {tab === "dsp" ? `Quotes of ${dateLabel(QUOTES.tmt12.asOf)} · trade quotes and the plant manuals, not live` : `Latest: ${monthLabel(latestRetail().month)} · official and company figures, not live`}</p>
+        <p className="inline-flex items-center gap-1.5 text-[0.6875rem] font-semibold text-slate-500"><Info size={13} aria-hidden="true" /> {tab === "dsp" ? `Quotes of ${dateLabel(QUOTES.tmt12.asOf)} · trade quotes and the plant manuals, not live` : `Latest: ${monthLabel(latestRetail().month)} · official and company figures, not live`}</p>
       </div>
       <div id="steel-tabs" className="sr-only">Steel</div>
       {tab === "prices" && <PricesTab />}

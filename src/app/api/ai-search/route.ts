@@ -30,7 +30,7 @@ import { detectSynthesisIntent } from "@/lib/search/synthesisIntent";
 import { decideModelSkip, frontGateEnabled, loadDirectoryNameWords } from "@/lib/search/frontGate";
 import { getSessionTicket } from "@/lib/apiAuth";
 import { parseQueryWithLlm } from "@/lib/search/pureAiEngine";
-import { clientIp, createLimiter, retryHeaders } from "@/lib/security/rateLimit";
+import { clientIp, createLimiter, retryHeaders } from "dsp-shared/rateLimit";
 import { VISITOR_CUT_ENABLED, visitorView } from "@/lib/security/visitorView";
 import { maskAnswer } from "@/lib/security/sensitiveFields";
 import { withoutSql } from "@/lib/security/answerSql";
@@ -224,7 +224,7 @@ async function handleSearch(request: Request) {
 
     // A question that can reach the model (Enter: "semantic" and "intellectual"; "title" is a plain lookup) COSTS MONEY, and the route answers signed-out visitors too: without a limit a loop at one address
     // could spend the whole model budget. So I allow 60 a minute for one signed-in ticket and 120 a minute for one address (a department behind one gateway still fits: a person asks a few a minute at most).
-    // See src/lib/security/rateLimit.ts for what a limit held in one server copy can and cannot do.
+    // See dsp-shared/src/rateLimit.ts for what a limit held in one server copy can and cannot do.
     if (mode === "semantic" || mode === "intellectual") {
       const turn = userTicket ? aiByTicket.take(userTicket) : aiByAddress.take(clientIp(request.headers));
       if (!turn.ok) return NextResponse.json({ error: "rate_limited", message: "Too many questions in a short time. Please wait a moment and try again." }, { status: 429, headers: retryHeaders(turn) });

@@ -77,9 +77,9 @@ export function ToolPanel({ query, form, onForm }: { query: string; form: FormKi
                 transition={{ delay: 0.04 * i, type: "spring", stiffness: 260, damping: 24 }}
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/80 px-3.5 py-3 text-left shadow-sm transition-colors hover:border-slate-300 hover:bg-white hover:shadow-md"
+                className="group flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/80 px-3.5 py-3 text-left shadow-xs transition-colors hover:border-slate-300 hover:bg-white hover:shadow-md"
               >
-                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow ${TILE[m.ui.tone]}`}>{m.ui.icon}</span>
+                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm ${TILE[m.ui.tone]}`}>{m.ui.icon}</span>
                 <span className="min-w-0 flex-1"><span className="block text-sm font-bold text-slate-900">{m.ui.menu.title}</span><span className="block text-xs leading-snug text-slate-500">{m.ui.menu.text}</span></span>
                 <ArrowRight size={16} className="text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-slate-600" />
               </motion.button>
@@ -105,10 +105,10 @@ export function ToolPanel({ query, form, onForm }: { query: string; form: FormKi
   // The page of all the utility services, typed but not yet sent.
   if (hit.kind === "services") {
     return (
-      <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mb-3 flex items-center gap-3 rounded-2xl border border-dashed border-emerald-300 bg-gradient-to-r from-emerald-50 to-teal-50 px-4 py-3 text-sm text-emerald-900 shadow-sm" data-services-hint>
+      <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mb-3 flex items-center gap-3 rounded-2xl border border-dashed border-emerald-300 bg-gradient-to-r from-emerald-50 to-teal-50 px-4 py-3 text-sm text-emerald-900 shadow-xs" data-services-hint>
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white"><Wrench size={16} /></span>
         <span>
-          Press <kbd className="rounded-md border border-emerald-300 bg-white px-2 py-0.5 text-xs font-bold shadow-sm">Enter</kbd> to open all the utility services, A to Z.
+          Press <kbd className="rounded-md border border-emerald-300 bg-white px-2 py-0.5 text-xs font-bold shadow-xs">Enter</kbd> to open all the utility services, A to Z.
         </span>
       </motion.div>
     );
@@ -117,10 +117,10 @@ export function ToolPanel({ query, form, onForm }: { query: string; form: FormKi
   // A form or the menu typed but not yet sent: I show a hint so the reader knows Enter opens it.
   if (hit.kind === "form" || hit.kind === "menu") {
     return (
-      <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mb-3 flex items-center gap-3 rounded-2xl border border-dashed border-sky-300 bg-gradient-to-r from-sky-50 to-indigo-50 px-4 py-3 text-sm text-sky-900 shadow-sm">
+      <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mb-3 flex items-center gap-3 rounded-2xl border border-dashed border-sky-300 bg-gradient-to-r from-sky-50 to-indigo-50 px-4 py-3 text-sm text-sky-900 shadow-xs">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500 to-indigo-500 text-white"><Calculator size={16} /></span>
         <span>
-          Press <kbd className="rounded-md border border-sky-300 bg-white px-2 py-0.5 text-xs font-bold shadow-sm">Enter</kbd> to open the {hit.kind === "menu" ? "calculators" : FORM_BY_ID[hit.form].title.toLowerCase()}.
+          Press <kbd className="rounded-md border border-sky-300 bg-white px-2 py-0.5 text-xs font-bold shadow-xs">Enter</kbd> to open the {hit.kind === "menu" ? "calculators" : FORM_BY_ID[hit.form].title.toLowerCase()}.
         </span>
       </motion.div>
     );

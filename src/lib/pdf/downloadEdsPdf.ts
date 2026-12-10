@@ -5,7 +5,7 @@
 import { createElement } from "react";
 import { DateTime } from "luxon";
 import type { SynthesisResult } from "@/lib/search/executiveSynthesis";
-import { IST } from "@/lib/dates";
+import { IST } from "dsp-shared/dates";
 import { buildEdsPdfModel, hasPdfContent } from "./edsPdfModel";
 
 export class PdfNothingToDownload extends Error {}

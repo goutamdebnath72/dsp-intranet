@@ -16,7 +16,7 @@ import { isTicketNo } from "dsp-shared/ticketNo";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { DateTime } from "luxon";
 import { Search, Trash2 } from "lucide-react";
-import { IST } from "@/lib/dates";
+import { IST } from "dsp-shared/dates";
 import { useSessionName } from "@/hooks/useSessionName";
 import { normalizeMobile } from "@/lib/employees/admin/contact";
 import { cohortOfTicket, isTicket, validateEmployee } from "@/lib/employees/admin/validate";
@@ -29,6 +29,7 @@ import { photoSrc, preparePhoto, type PhotoDeps } from "@/lib/employees/photo/cl
 import { browserPhotoDeps } from "@/lib/employees/photo/browserDeps";
 import { NONEXEC_ROW, NonExecutiveAsk, NonExecutiveChip } from "./facility/NonExecutive";
 import { LoadingMessage } from "@/components/tools/LoadingMessage";
+import { citName } from "dsp-shared/citName";
 
 // I re-export the form model here because the tests and the rest of the app have always imported it from this file
 export * from "./employeeFormModel";
@@ -310,7 +311,7 @@ export function EmployeeAdminPanel({ open, photoDeps = browserPhotoDeps }: { ope
           <ReviewView mode={mode} title={mode === "modify" ? `Review the changes to ${original?.name} (${original?.ticketNo})` : "Review the new employee"} changes={changeList} summary={summary} warnings={warnings} conflicts={B.conflicts} busy={busy} onConfirm={(ack) => void save(ack)} onBack={() => { B.setReview(false); B.setConflicts([]); }} />
         ) : (
           <>
-            {tab === "modify" && original && <div className="flex items-center gap-3 rounded-2xl bg-white/80 px-4 py-3 shadow-sm ring-1 ring-indigo-100"><Avatar name={original.name} /><p className="text-sm text-slate-600">Changing <span className="font-bold text-slate-900">{original.name}</span> <span className="font-mono text-xs">({original.ticketNo})</span></p></div>}
+            {tab === "modify" && original && <div className="flex items-center gap-3 rounded-2xl bg-white/80 px-4 py-3 shadow-xs ring-1 ring-indigo-100"><Avatar name={original.name} /><p className="text-sm text-slate-600">Changing <span className="font-bold text-slate-900">{original.name}</span> <span className="font-mono text-xs">({original.ticketNo})</span></p></div>}
             <EmployeeForm mode={mode} photo={{ state: photo.ui, onPick: (f) => void onPhotoPick(f), onRemove: onPhotoRemove, disabled: busy }} idPrefix={`emp-${mode}`} values={values} lookups={lk} errors={shownErrors} warnings={warnings} datesVisible={datesVisible} unlocked={unlocked} allErrors={liveErrors} complete={complete} original={mode === "modify" ? original : null} today={today} busy={busy}
               submitLabel={mode === "modify" ? "Review the changes" : "Review and save"} submitDisabled={submitDisabled} submitHint={submitHint}
               onChange={onFormChange} onSubmit={() => B.setReview(true)} onCancel={mode === "modify" ? () => { setOriginal(null); setStale(null); modB.reset(); setResults(null); } : undefined} />
@@ -319,10 +320,10 @@ export function EmployeeAdminPanel({ open, photoDeps = browserPhotoDeps }: { ope
       )}
 
       {((tab === "modify" && !original) || (tab === "delete" && !target)) && (
-        <div className="space-y-3 rounded-2xl border border-white/70 bg-white/70 p-4 shadow-sm backdrop-blur" data-emp-search="true">
+        <div className="space-y-3 rounded-2xl border border-white/70 bg-white/70 p-4 shadow-xs backdrop-blur-sm" data-emp-search="true">
           <label htmlFor="emp-search" className="block text-xs font-semibold text-slate-700">{tab === "delete" ? "Find the employee to delete" : "Find the employee to change"}</label>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-slate-400" aria-hidden="true" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-[1.125rem] w-[1.125rem] -translate-y-1/2 text-slate-400" aria-hidden="true" />
             <input id="emp-search" data-emp-field="search" className={FIELD} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Name, ticket number or SAIL P.No." autoComplete="off" />
           </div>
           {searching && <p className="text-xs text-slate-500">Searching…</p>}
@@ -331,9 +332,9 @@ export function EmployeeAdminPanel({ open, photoDeps = browserPhotoDeps }: { ope
       )}
 
       {tab === "delete" && target && (
-        <div className="space-y-3 rounded-2xl border border-rose-200 bg-gradient-to-br from-rose-50 to-white p-5 shadow-[0_18px_44px_-22px_rgba(225,29,72,0.45)]" data-emp-delete-confirm="true">
+        <div className="space-y-3 rounded-2xl border border-rose-200 bg-gradient-to-br from-rose-50 to-white p-5 shadow-[0_1.125rem_2.75rem_-1.375rem_rgba(225,29,72,0.45)]" data-emp-delete-confirm="true">
           <p className="flex items-center gap-2 text-sm font-bold text-rose-950"><Trash2 className="h-4 w-4" aria-hidden="true" />Delete {target.name}?</p>
-          <p className="text-sm text-rose-900">{target.gradeTitle}, {target.departmentName}. He leaves the roll at once. The history keeps the whole record and who deleted it.</p>
+          <p className="text-sm text-rose-900">{target.gradeTitle}, {citName(target.departmentName)}. He leaves the roll at once. The history keeps the whole record and who deleted it.</p>
           {target.hasLogin && (
             <label className="flex items-center gap-2 text-sm text-red-950">
               <input type="checkbox" data-emp-remove-login="true" checked={removeLogin} onChange={(e) => setRemoveLogin(e.target.checked)} /> Also delete his login account (and what hangs on it: sessions, read marks)
@@ -352,7 +353,7 @@ export function EmployeeAdminPanel({ open, photoDeps = browserPhotoDeps }: { ope
           <p className="text-sm font-bold text-neutral-900">Who may add and modify employees</p>
           {delegates === null ? <LoadingMessage compact label="Loading" /> : delegates.length === 0 ? <p className="text-sm text-neutral-600">Nobody else has been authorised: only you can change the employee records.</p> : (
             <ul className="space-y-1">{delegates.map((d) => (
-              <li key={d.ticket} data-emp-delegate={d.nonExecutive ? "non-executive" : "executive"} className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm shadow-sm ${d.nonExecutive ? NONEXEC_ROW : "border-slate-200 bg-white"}`}>
+              <li key={d.ticket} data-emp-delegate={d.nonExecutive ? "non-executive" : "executive"} className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm shadow-xs ${d.nonExecutive ? NONEXEC_ROW : "border-slate-200 bg-white"}`}>
                 <span><span className="font-semibold">{d.name}</span>{d.nonExecutive && <NonExecutiveChip />} <span className="text-neutral-500">({d.ticket}) · authorised by {d.grantedByName} on {DateTime.fromISO(d.grantedAt).setZone(IST).setLocale("en-IN").toLocaleString({ dateStyle: "medium" })}</span></span>
                 <button type="button" className={SECONDARY} disabled={busy} onClick={() => void revoke(d.ticket)}>Withdraw</button>
               </li>))}</ul>
@@ -366,8 +367,8 @@ export function EmployeeAdminPanel({ open, photoDeps = browserPhotoDeps }: { ope
             <p className="text-xs text-neutral-500">An executive (a ticket that starts with 4) is authorised at once; a non-executive, found by his ticket number, only after you confirm. He can add and change employees; he cannot see or set the dates, delete anybody, or authorise others.</p>
             {found && (found.length === 0 ? (isTicketNo(find) ? <p data-emp-no-ticket="true" className="text-sm font-semibold text-rose-700">No employee has this ticket number.</p> : <p className="text-sm text-neutral-600">No executive matches.</p>) : (
               <ul className="space-y-1">{found.map((f) => (
-                <li key={f.ticket} className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm shadow-sm ${f.nonExecutive ? NONEXEC_ROW : "border-slate-200 bg-white"}`}>
-                  <span><span className="font-semibold">{f.name}</span>{f.nonExecutive && <NonExecutiveChip />} <span className="text-neutral-500">({f.ticket}) · {f.designation}{f.department ? `, ${f.department}` : ""}</span></span>
+                <li key={f.ticket} className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm shadow-xs ${f.nonExecutive ? NONEXEC_ROW : "border-slate-200 bg-white"}`}>
+                  <span><span className="font-semibold">{f.name}</span>{f.nonExecutive && <NonExecutiveChip />} <span className="text-neutral-500">({f.ticket}) · {f.designation}{f.department ? `, ${citName(f.department)}` : ""}</span></span>
                   <button type="button" className={PRIMARY} disabled={busy} onClick={() => (f.nonExecutive ? setAsking(f.ticket) : void grant(f.ticket))}>Authorise</button>
                   {f.nonExecutive && asking === f.ticket && <NonExecutiveAsk name={f.name} ticket={f.ticket} busy={busy} onYes={() => void grant(f.ticket, true)} onNo={() => setAsking(null)} />}
                 </li>))}</ul>

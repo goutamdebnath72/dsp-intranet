@@ -294,12 +294,12 @@ const DepartmentSites: React.FC<DepartmentSitesProps> = ({
   };
   return (
     <motion.div
-      className="bg-white/30 backdrop-blur-lg p-6 rounded-lg shadow-lg border border-white/20 h-[370px] flex flex-col"
+      className="bg-white/30 backdrop-blur-lg p-6 rounded-lg shadow-lg border border-white/20 h-[23.125rem] flex flex-col"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.3 }}
     >
-      <div className="flex-shrink-0">
+      <div className="shrink-0">
         <div className="flex border-b border-white/30 mb-4">
           {["dspSites", "sailSites"].map((tabId) => (
             <button
@@ -325,7 +325,7 @@ const DepartmentSites: React.FC<DepartmentSitesProps> = ({
         </div>
       </div>
 
-      <div className="relative flex-grow flex items-center min-h-0">
+      <div className="relative grow flex items-center min-h-0">
         <AnimatePresence mode="wait">
           {activeTab === "dspSites" && (
             <motion.div
@@ -342,7 +342,7 @@ const DepartmentSites: React.FC<DepartmentSitesProps> = ({
                     <Tooltip content="Departments are sorted alphabetically">
                       <button
                         onClick={() => handleScrollClick("left")}
-                        className="bg-white/50 hover:bg-white/80 backdrop-blur-sm rounded-full p-2 shadow-md transition-all"
+                        className="bg-white/50 hover:bg-white/80 backdrop-blur-xs rounded-full p-2 shadow-md transition-all"
                       >
                         <ChevronLeft className="h-6 w-6 text-neutral-700" />
                       </button>
@@ -379,11 +379,11 @@ const DepartmentSites: React.FC<DepartmentSitesProps> = ({
                           <motion.a
                             key={dept.id} // <-- Use id for key
                             href={dept.href}
-                            className="group flex flex-col items-center justify-center p-4 w-32 h-32 border border-transparent rounded-lg text-center text-neutral-700 font-medium transition-colors duration-200 hover:bg-primary-100/50"
+                            className="group flex flex-col items-center justify-center p-4 w-32 h-32 border border-transparent rounded-lg text-center text-neutral-700 font-medium transition-colors duration-200"
                             whileHover={{
                               scale: 1.05,
                               y: -5,
-                              boxShadow: "0px 10px 20px rgba(0,0,0,0.1)",
+                              boxShadow: "0rem 0.625rem 1.25rem rgba(0,0,0,0.1)",
                             }}
                             transition={{ type: "spring", stiffness: 300 }}
                           >
@@ -436,7 +436,7 @@ const DepartmentSites: React.FC<DepartmentSitesProps> = ({
                     <Tooltip content="Departments are sorted alphabetically">
                       <button
                         onClick={() => handleScrollClick("right")}
-                        className="bg-white/50 hover:bg-white/80 backdrop-blur-sm rounded-full p-2 shadow-md transition-all"
+                        className="bg-white/50 hover:bg-white/80 backdrop-blur-xs rounded-full p-2 shadow-md transition-all"
                       >
                         <ChevronRight className="h-6 w-6 text-neutral-700" />
                       </button>
@@ -463,7 +463,7 @@ const DepartmentSites: React.FC<DepartmentSitesProps> = ({
                     <Tooltip content="Sites are sorted alphabetically">
                       <button
                         onClick={() => sailHandleScrollClick("left")}
-                        className="bg-white/50 hover:bg-white/80 backdrop-blur-sm rounded-full p-2 shadow-md transition-all"
+                        className="bg-white/50 hover:bg-white/80 backdrop-blur-xs rounded-full p-2 shadow-md transition-all"
                       >
                         <ChevronLeft className="h-6 w-6 text-neutral-700" />
                       </button>
@@ -480,7 +480,7 @@ const DepartmentSites: React.FC<DepartmentSitesProps> = ({
                     <div
                       key={colIndex}
                       className="flex flex-col space-y-2"
-                      style={{ width: "200px" }}
+                      style={{ width: "12.5rem" }}
                     >
                       {column.map((site) => {
                         const IconComponent =
@@ -492,9 +492,9 @@ const DepartmentSites: React.FC<DepartmentSitesProps> = ({
                             target="_blank"
                             rel="noopener noreferrer"
                             variants={tabItemVariants}
-                            className="flex items-center space-x-3 p-2 rounded-md transition-colors duration-200 hover:bg-primary-100/50 text-neutral-700"
+                            className="flex items-center space-x-3 p-2 rounded-md transition-colors duration-200 text-neutral-700"
                           >
-                            <IconComponent className="h-5 w-5 text-primary-600 flex-shrink-0" />
+                            <IconComponent className="h-5 w-5 text-primary-600 shrink-0" />
                             {/* --- Changed: I use site.title --- */}
                             <span className="text-sm font-medium whitespace-nowrap">
                               {site.title}
@@ -511,7 +511,7 @@ const DepartmentSites: React.FC<DepartmentSitesProps> = ({
                     <Tooltip content="Sites are sorted alphabetically">
                       <button
                         onClick={() => sailHandleScrollClick("right")}
-                        className="bg-white/50 hover:bg-white/80 backdrop-blur-sm rounded-full p-2 shadow-md transition-all"
+                        className="bg-white/50 hover:bg-white/80 backdrop-blur-xs rounded-full p-2 shadow-md transition-all"
                       >
                         <ChevronRight className="h-6 w-6 text-neutral-700" />
                       </button>
