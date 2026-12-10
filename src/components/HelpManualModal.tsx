@@ -491,6 +491,9 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
                     <strong>Admin</strong> is always shown too. Signed in, pressing it checks your authority at once: an authorised person gets the admin home page (the management pages they may open, as when you type <Pill>management</Pill>), anyone else a red message that they are not authorised to access it. If you have not signed in it first asks <em>Are you authorised to access them?</em>: <strong>Yes</strong> opens the sign-in window and, once you are in, your authority is checked; <strong>No</strong> returns you to Everything. The pages and who may open them are under Management pages below.
                   </li>
                   <li>
+                    <strong>Too many wrong passwords pause the sign-in.</strong> After six wrong tries for one ticket number from one computer within 15 minutes (or thirty from one computer, or forty for one ticket number from anywhere), further tries are refused for a while, <em>even with the right password</em>, and the window gives the same message as for a wrong password. Wait fifteen minutes and try again. ESS and IMS follow the same rule.
+                  </li>
+                  <li>
                     <strong>Every way back lands on Everything:</strong> No to the executive question or the admin question, Back from the Utility Services page, closing and opening the window again.
                   </li>
                 </ul>
@@ -609,7 +612,9 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
                     circular with its issue date, so that the search can find
                     it, browse the recent circulars, and see the history. Type{" "}
                     <Pill>post circular</Pill> <Pill>upload circular</Pill>{" "}
-                    <Pill>manage circulars</Pill>.
+                    <Pill>manage circulars</Pill>. A PDF that carries a
+                    script, a launch action or an embedded file is refused (the
+                    message says which); print it to a new PDF and post that.
                   </li>
                   <li className="rounded-lg border border-slate-200 px-3 py-2">
                     <strong>Announcement manager</strong> &mdash; publish, edit
@@ -619,7 +624,9 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
                     PDF is read on publishing so the search bar finds words
                     inside it, and a PDF that could not be read can be read
                     again from its card), see the latest ones, and see the history. Type <Pill>manage announcements</Pill>{" "}
-                    <Pill>publish announcement</Pill>.
+                    <Pill>publish announcement</Pill>. A PDF that carries a
+                    script or a launch action is refused; print it to a new PDF
+                    and attach that.
                   </li>
                   <li className="rounded-lg border border-slate-200 px-3 py-2">
                     <strong>Holiday manager</strong> &mdash; put the holidays of

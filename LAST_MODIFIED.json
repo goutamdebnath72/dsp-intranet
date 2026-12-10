@@ -1,18 +1,18 @@
 {
   "note": "When the code, the user manual and the developer reference (API doc) were last changed. Written by scripts/stamp.mjs (npm run stamp); read it with npm run stamp:show. Times are Indian time.",
   "codebase": {
-    "modified": "2026-12-10T08:26:38.962Z",
-    "text": "10 Dec 2026, 1:56 PM IST",
-    "latest": "tailwind.config.js"
+    "modified": "2026-12-10T09:27:10.636Z",
+    "text": "10 Dec 2026, 2:57 PM IST",
+    "latest": "src/components/HelpManualModal.tsx"
   },
   "userManual": {
-    "modified": "2026-12-10T05:07:02.335Z",
-    "text": "10 Dec 2026, 10:37 AM IST",
-    "latest": "src/components/help/QuickReferenceTab.tsx"
+    "modified": "2026-12-10T09:27:10.636Z",
+    "text": "10 Dec 2026, 2:57 PM IST",
+    "latest": "src/components/HelpManualModal.tsx"
   },
   "apiDoc": {
-    "modified": "2026-12-10T08:26:39.180Z",
-    "text": "10 Dec 2026, 1:56 PM IST",
+    "modified": "2026-12-10T09:27:20.394Z",
+    "text": "10 Dec 2026, 2:57 PM IST",
     "latest": "developer-docs/ (built by npm run docs:api)"
   }
 }
