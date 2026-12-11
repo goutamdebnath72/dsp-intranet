@@ -15,6 +15,7 @@ import React, { useMemo, useState } from "react";
 import { ExternalLink, Factory, Info, Landmark, Scale, TrendingUp } from "lucide-react";
 import { Pills } from "@/components/tools/Pills";
 import { ColumnChart, type Bar } from "@/components/tools/ColumnChart";
+import PillColumns from "dsp-shared/PillColumns"; // the owner's pill column design (2026-12-11), for the two few-bar charts of the plant's own production
 import { TrendChart } from "@/components/tools/live/LivePieces";
 import { COMPANIES, COMPANIES_READ_ON, type Company, type CompanyQuarter } from "./companies";
 import { IRON_ORE, MOS_OVERVIEW, MOS_REPORTS, MOS_SITE, NSL_MONTHLY, RETAIL, RINL_MONTHLY, SAIL_MONTHLY, WSA_MONTHLY } from "./mos";
@@ -187,10 +188,8 @@ function DspProduction() {
   const years = [...DSP_YEARS].reverse();
   const split = fy25Split();
   const mix = DSP_YEARS.find((y) => y.mix)!.mix!;
-  const bars: Bar[] = DSP_YEARS.map((y) => ({ tip: y.crude === null ? `${y.fy}: no figure stated` : `${y.fy}: ${f2(y.crude)} MT of crude steel`, axis: y.fy, value: y.crude }));
   const cell = (v: number | null, d = 2) => v === null ? <span className="text-slate-400" aria-label="not stated">—</span> : f2(Number(v.toFixed(d)));
   const wta = [...DSP_WTA].reverse();
-  const hmBars: Bar[] = DSP_HOT_METAL.map((y) => ({ tip: y.mt === null ? `${y.fy}: not stated for DSP` : `${y.fy}: ${f2(y.mt)} MT of hot metal`, axis: y.fy, value: y.mt }));
   const hmStated = DSP_HOT_METAL.filter((y) => y.mt !== null).length;
   const hmBest = DSP_HOT_METAL.reduce((a, y) => (y.mt !== null && (a.mt === null || y.mt > a.mt) ? y : a), DSP_HOT_METAL[0]);
   const hmBest0 = DSP_HOT_METAL.find((y) => y.fy === "2018-19")!;
@@ -203,7 +202,7 @@ function DspProduction() {
       <div className="rounded-3xl border border-orange-200 bg-gradient-to-br from-orange-50/80 to-white p-4 shadow-xs" data-dsp-hotmetal>
         <h4 className="text-sm font-extrabold text-slate-900">DSP hot metal, the last ten years <span className="font-semibold text-slate-500">(MT, financial years)</span></h4>
         <p className="mt-1 text-xs text-slate-600" data-dsp-hotmetal-count>{hmStated} of the {DSP_HOT_METAL.length} years have a figure that SAIL&apos;s reports state for DSP; the other {DSP_HOT_METAL.length - hmStated} are left empty, not estimated. The best was {f2(hmBest.mt!)} MT in {hmBest.fy}.</p>
-        <div className="mt-2"><ColumnChart bars={hmBars} from="zero" format={(v) => String(Math.round(v * 100) / 100)} valueFormat={(v) => f2(v)} color="#ea580c" ariaLabel={`DSP hot metal by financial year, Million Tonnes, 2016-17 to 2025-26: ${DSP_HOT_METAL.filter((y) => y.mt !== null).map((y) => `${y.fy} ${f2(y.mt!)}`).join(", ")}; the other years are not stated`} showValues /></div>
+        <div className="mt-3"><PillColumns lightOnly label={`DSP hot metal by financial year, Million Tonnes, 2016-17 to 2025-26: ${DSP_HOT_METAL.filter((y) => y.mt !== null).map((y) => `${y.fy} ${f2(y.mt!)}`).join(", ")}; the other years are not stated`} items={DSP_HOT_METAL.map((y) => ({ key: y.fy, label: y.fy.replace(/^20/, ""), value: y.mt, valueLabel: y.mt === null ? undefined : f2(y.mt), tone: "amber", title: y.mt === null ? `${y.fy}: not stated for DSP` : `${y.fy}: ${f2(y.mt)} MT of hot metal` }))} /></div>
         <p className="mt-1 text-[0.6875rem] text-slate-500">Capacity: {f2(DSP_CAPACITY.hotMetal)} MT in SAIL&apos;s manual, 2.45 MT in a Lok Sabha reply and the CAG&apos;s audit. For the empty years the reports say only that none beat the {f2(hmBest0.mt!)} MT of {hmBest0.fy} (the best ever until 2022-23).</p>
         <details className="mt-2 rounded-2xl border border-orange-100 bg-white/70 px-3 py-2">
           <summary className="cursor-pointer text-xs font-bold text-slate-700 hover:text-slate-900">Each year, and why a year is empty</summary>
@@ -245,7 +244,7 @@ function DspProduction() {
       </div>
       <div className="rounded-3xl border border-slate-200 bg-white/70 p-4 shadow-xs" data-dsp-years-chart>
         <h4 className="mb-2 text-sm font-extrabold text-slate-900">Crude steel by year <span className="font-semibold text-slate-500">(MT; 2025-26 not stated for DSP)</span></h4>
-        <ColumnChart bars={bars} from="zero" format={(v) => String(Math.round(v * 100) / 100)} valueFormat={(v) => f2(v)} color="#ea580c" ariaLabel="DSP crude steel by financial year, Million Tonnes, 2022-23 to 2024-25; 2025-26 is not stated" showValues />
+        <PillColumns lightOnly className="mt-3" label="DSP crude steel by financial year, Million Tonnes, 2022-23 to 2024-25; 2025-26 is not stated" items={DSP_YEARS.map((y) => ({ key: y.fy, label: y.fy, value: y.crude, valueLabel: y.crude === null ? undefined : f2(y.crude), tone: "amber", title: y.crude === null ? `${y.fy}: no figure stated` : `${y.fy}: ${f2(y.crude)} MT of crude steel` }))} />
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-dsp-units>
         {DSP_MILLS_FY25.map((m) => {
