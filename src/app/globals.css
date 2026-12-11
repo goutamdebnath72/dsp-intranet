@@ -4,6 +4,8 @@
 @source "../../node_modules/dsp-shared/src";
 /* THE ONE SCALE of all three apps (IMS, ESS, this one): the root font size grows with the screen, and every size below is rem, so the whole interface grows with it (dsp-shared/src/sizeScale.css). */
 @import "../../node_modules/dsp-shared/src/sizeScale.css";
+/* The thin scrollbar that shows only while the mouse is over a scrolling box, for every box of all three apps (dsp-shared/src/thinScroll.css). */
+@import "../../node_modules/dsp-shared/src/thinScroll.css";
 
 /* v4 changed three defaults of v3; these keep the intranet looking exactly as it did: the border colour of a plain `border` / `divide`, the pointer on a button, the colour of a placeholder. */
 @layer base {
