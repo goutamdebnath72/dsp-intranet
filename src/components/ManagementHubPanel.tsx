@@ -5,7 +5,7 @@
 // THE MANAGEMENT PAGE, drawn in the answer area of the search bar: I show the titles of the management tools this person may open, each a button that opens the tool (like the list of calculators). The list comes from the server
 // (src/lib/facility/hub.ts) and holds only what the login may use. Pressing a title types the tool's own words into the search bar, and the tool checks the person again before it opens.
 import React from "react";
-import { ArrowRight, CalendarDays, Eye, FileText, LockKeyhole, Megaphone, Phone, ShieldAlert, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, Eye, FileText, KeyRound, LockKeyhole, Megaphone, Phone, ShieldAlert, ShieldCheck, Users } from "lucide-react";
 import { GATE_TEXT, type ManagementGate, type ManagementHubOpen, type HubTool } from "@/lib/facility/hub";
 import type { FacilityKey } from "@/lib/facility/registry";
 import { BackButton, ToolShell } from "@/components/tools/toolKit";
@@ -17,6 +17,7 @@ const ICON: Record<FacilityKey, React.ReactNode> = {
   circular: <FileText size={18} />,
   announcement: <Megaphone size={18} />,
   access_log: <Eye size={18} />,
+  ims_access: <KeyRound size={18} />,
 };
 const TILE: Record<FacilityKey, string> = {
   employee: "bg-gradient-to-br from-blue-600 to-indigo-600",
@@ -25,6 +26,7 @@ const TILE: Record<FacilityKey, string> = {
   circular: "bg-gradient-to-br from-sky-600 to-blue-700",
   announcement: "bg-gradient-to-br from-fuchsia-600 to-violet-600",
   access_log: "bg-gradient-to-br from-rose-600 to-red-600",
+  ims_access: "bg-gradient-to-br from-cyan-600 to-sky-700",
 };
 
 export function ManagementHubPanel({ open, onOpen, onPrefetch, onClose }: { open: ManagementHubOpen; onOpen: (phrase: string) => void; /** called when a title is pointed at, touched or focused: I ask for the page behind it ahead of the press */ onPrefetch?: (phrase: string) => void; onClose: () => void }) {

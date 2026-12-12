@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { put, del } from "@vercel/blob";
 import { promises as fs } from "fs";
 import { getDb } from "@/lib/db";
+import { stepUpGuard } from "@/lib/stepUp/runtime";
 import { Circular } from "@/lib/db/models/circular.model";
 import { DateTime } from "luxon";
 import { generateEmbedding } from "@/lib/ai/embedding.service";
@@ -152,6 +153,9 @@ export async function POST(req: Request) {
     // delegate of the Circular manager (authority read from the database, never from the cookie). The author is the
     // SESSION's ticket: the old form field `authorTicketNo` let anyone sign a circular as any ticket, and this route
     // had no login check at all. I changed both.
+    // THE CODE (dsp-shared/stepUp): no pass of a typed one-time code, no upload (checked before a file is read or any OCR is paid for)
+    const refused = await stepUpGuard(req, dataSource, "circular");
+    if (refused) return refused;
     if (!isSameOrigin(req.headers.get("origin"), req.headers.get("host"))) {
       return NextResponse.json({ error: "Cross-site requests are not allowed." }, { status: 403 });
     }

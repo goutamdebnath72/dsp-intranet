@@ -119,6 +119,8 @@ export interface OmnibarDeps {
   announcementAdmin?: (q: string, ticket: string | null) => Promise<AnalyticsPayload | null>;
   /** Handles a request to view or manage the CONTACT ACCESS LOG: "access log management", "contact access log admin", "access log". */
   accessLogAdmin?: (q: string, ticket: string | null) => Promise<AnalyticsPayload | null>;
+  /** Handles a request to authorise or withdraw the ADMINS and SUPER ADMINS of IMS: "ims access management", "authorise ims admin", "withdraw ims super admin". */
+  imsAccessAdmin?: (q: string, ticket: string | null) => Promise<AnalyticsPayload | null>;
   /** Handles the MANAGEMENT PAGE ("management", "admin"): it lists the titles of the management tools this person may open. It asks nobody for anything unless the sentence IS such a request; someone not signed in, or without authority, gets one plain sentence. */
   managementHub?: (q: string, ticket: string | null) => Promise<AnalyticsPayload | null>;
   /** The previous rule-based employee engine, kept as my safety net. */
@@ -428,6 +430,10 @@ export async function runOmnibar(typed: string, userKey: string | null, deps: Om
     const accessLogAdmin = deps.accessLogAdmin ? await deps.accessLogAdmin(q, userKey).catch(() => null) : null;
     if (accessLogAdmin) return { ...accessLogAdmin, source: "holiday", attempt };
 
+    // 0--f. a request to authorise or withdraw the admins and super admins of IMS: "ims access management", "authorise ims admin".
+    const imsAccessAdmin = deps.imsAccessAdmin ? await deps.imsAccessAdmin(q, userKey).catch(() => null) : null;
+    if (imsAccessAdmin) return { ...imsAccessAdmin, source: "holiday", attempt };
+
     // 0-. a question about the PAX directory (step 63a): "pax number of fire service", "who has 42046", "pax numbers outside plant", "pax not working". I answer it from Telecom's list, no model call.
     //     It comes BEFORE the hospital route because the word "pax" is explicit ("pax number of hospital opd" is a PAX question, not an OPD one); it takes nothing without a clear PAX signal (src/lib/pax/matcher.ts).
     //     I tag it "holiday" for the feedback record, like the hospital's: the feedback table's list of sources has no PAX entry.
@@ -600,7 +606,7 @@ export async function runRosterFinder(input: FinderInput, userKey: string | null
  * Each reads the sentence first (pure) and asks the database who is asking only for a sentence that IS its request. The search route tries them FIRST (answerAdminFast below), before anything slow: the name checks
  * and the language-model router would otherwise make a page that is only a list wait for them. The chain still has them too, for a request that got past the early try (a retry).
  */
-function adminResponders(): Pick<OmnibarDeps, "managementHub" | "employeeAdmin" | "paxAdmin" | "holidayAdmin" | "circularAdmin" | "announcementAdmin" | "accessLogAdmin"> {
+function adminResponders(): Pick<OmnibarDeps, "managementHub" | "employeeAdmin" | "paxAdmin" | "holidayAdmin" | "circularAdmin" | "announcementAdmin" | "accessLogAdmin" | "imsAccessAdmin"> {
   return {
     managementHub: async (qq, ticket) => {
       const { answerManagementHub } = await import("@/lib/facility/hub");
@@ -647,13 +653,19 @@ function adminResponders(): Pick<OmnibarDeps, "managementHub" | "employeeAdmin" 
       const { getDb } = await import("@/lib/db");
       return answerAccessLogAdmin(qq, ticket, { authority: async (t) => authorityForTicket(await getDb(), t), nameOf: async (t) => nameOfTicket(await getDb(), t) });
     },
+    imsAccessAdmin: async (qq, ticket) => {
+      const { answerImsAccessAdmin } = await import("@/lib/imsAccess/admin/omnibar");
+      const { authorityForTicket, nameOfTicket } = await import("@/lib/imsAccess/admin/access");
+      const { getDb } = await import("@/lib/db");
+      return answerImsAccessAdmin(qq, ticket, { authority: async (t) => authorityForTicket(await getDb(), t), nameOf: async (t) => nameOfTicket(await getDb(), t) });
+    },
   };
 }
 
 /** Answers the management page, or one of the tools' own requests, at once (null for any other sentence): the first of them that reads the sentence as its own wins, in the same order as in the chain. */
 export async function answerAdminFast(q: string, userKey: string | null): Promise<OmnibarPayload | null> {
   const r = adminResponders();
-  for (const k of ["managementHub", "employeeAdmin", "paxAdmin", "holidayAdmin", "circularAdmin", "announcementAdmin", "accessLogAdmin"] as const) {
+  for (const k of ["managementHub", "employeeAdmin", "paxAdmin", "holidayAdmin", "circularAdmin", "announcementAdmin", "accessLogAdmin", "imsAccessAdmin"] as const) {
     const payload = await r[k]?.(q, userKey).catch(() => null);
     if (payload) return { ...payload, source: "holiday", attempt: 1 } as OmnibarPayload;
   }

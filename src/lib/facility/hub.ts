@@ -58,6 +58,7 @@ export const HUB_TOOLS: Record<FacilityKey, { text: string; phrase: string }> = 
   circular: { text: "Upload and manage circulars; authorise delegates", phrase: "circular management" },
   announcement: { text: "Publish and manage announcements, with or without a PDF; authorise delegates", phrase: "announcement management" },
   access_log: { text: "Who revealed or copied whose contact details; authorise delegates (executives only)", phrase: "contact access log management" },
+  ims_access: { text: "Authorise and withdraw the admins and super admins of IMS; authorise delegates", phrase: "ims access management" },
 };
 
 const ORDER = Object.keys(FACILITIES) as FacilityKey[];

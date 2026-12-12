@@ -46,21 +46,6 @@ export function otpConfig(env: { PASSWORD_OTP?: string; PASSWORD_OTP_NO_CHANNEL?
   return { on, noChannel };
 }
 
-export type Channel = "sms" | "email";
-export interface Destination { channel: Channel; to: string }
-
-/** Says where this person's code would go: his mobile number (ten digits or more), else his e-mail, else nowhere */
-export function destinationFor(p: { mobile?: string | null; email?: string | null }): Destination | null {
-  const digits = String(p.mobile ?? "").replace(/\D/g, "");
-  if (digits.length >= 10) return { channel: "sms", to: digits.slice(-10) };
-  const email = String(p.email ?? "").trim();
-  if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { channel: "email", to: email };
-  return null;
-}
-
-/** I let the screen say only this about the destination: "XXXXXX1234", "a•••@sail.in" */
-export function maskDestination(d: Destination): string {
-  if (d.channel === "sms") return `XXXXXX${d.to.slice(-4)}`;
-  const at = d.to.indexOf("@");
-  return `${d.to[0]}•••${d.to.slice(at)}`;
-}
+// Where a code goes and how it is masked: written once in dsp-shared/oneTimeCode (all three apps).
+export { destinationFor, maskDestination } from "dsp-shared/oneTimeCode";
+export type { Channel, Destination } from "dsp-shared/oneTimeCode";

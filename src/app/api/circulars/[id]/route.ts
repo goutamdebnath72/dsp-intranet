@@ -3,6 +3,7 @@ import { PERF } from "@/lib/perf/switches";
 import { NextResponse } from "next/server";
 import { del } from "@vercel/blob";
 import { getDb } from "@/lib/db";
+import { stepUpGuard } from "@/lib/stepUp/runtime";
 import { Circular } from "@/lib/db/models/circular.model";
 import { authorityForTicket, sessionActor } from "@/lib/circulars/admin/access";
 import { isSameOrigin } from "@/lib/circulars/admin/api";
@@ -65,6 +66,9 @@ async function authorise(request: Request, circular: { authorTicketNo?: string |
     return { res: NextResponse.json({ error: "Cross-site requests are not allowed." }, { status: 403 }) };
   }
   const dataSource = await getDb();
+  // THE CODE (dsp-shared/stepUp): changing or deleting a circular needs the pass of a typed one-time code
+  const refused = await stepUpGuard(request, dataSource, "circular");
+  if (refused) return { res: refused };
   const actor = await sessionActor(dataSource);
   if (!actor) return { res: NextResponse.json({ error: "Please sign in." }, { status: 401 }) };
   const authority = await authorityForTicket(dataSource, actor.ticket);

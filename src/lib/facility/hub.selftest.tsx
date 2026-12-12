@@ -15,6 +15,7 @@ import { detectHolidayAdminIntent } from "@/lib/holidays/admin/intent";
 import { detectCircularAdminIntent } from "@/lib/circulars/admin/intent";
 import { detectAnnouncementAdminIntent } from "@/lib/announcements/admin/intent";
 import { detectAccessLogAdminIntent } from "@/lib/accessLog/admin/intent";
+import { detectImsAccessAdminIntent } from "@/lib/imsAccess/admin/intent";
 import { detectTool } from "@/lib/tools/detect";
 import { QUICK_REFERENCE, entryStrings } from "@/lib/help/quickReference";
 
@@ -33,9 +34,9 @@ const gateOf = (r: unknown) => (r as { managementGate?: ManagementGate } | null)
 
 async function main() {
   // the list of tools
-  ok("every management tool of the kit has a line on the page (what it is for, the words that open it), and the page has no line for a tool that does not exist", KEYS.length === 6 && Object.keys(HUB_TOOLS).sort().join() === [...KEYS].sort().join() && KEYS.every((k) => HUB_TOOLS[k].text.length > 10 && HUB_TOOLS[k].phrase.length > 5));
+  ok("every management tool of the kit has a line on the page (what it is for, the words that open it), and the page has no line for a tool that does not exist", KEYS.length === 7 && Object.keys(HUB_TOOLS).sort().join() === [...KEYS].sort().join() && KEYS.every((k) => HUB_TOOLS[k].text.length > 10 && HUB_TOOLS[k].phrase.length > 5));
   ok("the words that open the tools are all different", new Set(KEYS.map((k) => HUB_TOOLS[k].phrase)).size === KEYS.length);
-  const own: Record<FacilityKey, (q: string) => unknown> = { employee: detectEmployeeAdminIntent, pax: detectPaxAdminIntent, holiday: detectHolidayAdminIntent, circular: detectCircularAdminIntent, announcement: detectAnnouncementAdminIntent, access_log: detectAccessLogAdminIntent };
+  const own: Record<FacilityKey, (q: string) => unknown> = { employee: detectEmployeeAdminIntent, pax: detectPaxAdminIntent, holiday: detectHolidayAdminIntent, circular: detectCircularAdminIntent, announcement: detectAnnouncementAdminIntent, access_log: detectAccessLogAdminIntent, ims_access: detectImsAccessAdminIntent };
   ok("a title opens its OWN tool: the words of each tool are read by that tool's own reader, and by no other tool's", KEYS.every((k) => KEYS.every((j) => (own[j](HUB_TOOLS[k].phrase) !== null) === (j === k))), JSON.stringify(KEYS.map((k) => KEYS.filter((j) => own[j](HUB_TOOLS[k].phrase) !== null))));
   ok("a tool's words are not taken for the management page, and the page's words are not taken by any tool", KEYS.every((k) => !detectManagementHubIntent(HUB_TOOLS[k].phrase)) && ["management", "management page", "admin", "managers"].every((q) => KEYS.every((k) => own[k](q) === null)));
 
@@ -56,7 +57,7 @@ async function main() {
   const b = await run("management", "412345", none());
   ok("signed in but holding no tool: the refusal card (state denied), no tool is named", gateOf(b.r)?.state === "denied" && !hub(b.r) && !/Employee manager|PAX directory editor|Circular manager/.test(JSON.stringify(b.r)));
   const c = await run("management", HOD_CIT_TICKET, all("hod"), "The HOD");
-  ok("the HOD of C&IT: all six tools, in the usual order, held as hod, with his name", hub(c.r)?.tools.map((t) => t.key).join() === KEYS.join() && hub(c.r)?.role === "hod" && hub(c.r)?.name === "The HOD" && hub(c.r)?.tools.every((t) => t.role === "hod") && c.asked === 1);
+  ok("the HOD of C&IT: all seven tools, in the usual order, held as hod, with his name", hub(c.r)?.tools.map((t) => t.key).join() === KEYS.join() && hub(c.r)?.role === "hod" && hub(c.r)?.name === "The HOD" && hub(c.r)?.tools.every((t) => t.role === "hod") && c.asked === 1);
   const dl = none(); dl.circular = "delegate"; dl.holiday = "delegate";
   const d = await run("admin tools", "412345", dl);
   ok("a delegate sees ONLY what the HOD gave him: circular and holiday, not the other four; and he is shown as a delegate", hub(d.r)?.tools.map((t) => t.key).join() === "holiday,circular" && hub(d.r)?.role === "delegate" && !/employee|pax|access_log|announcement/.test(JSON.stringify(hub(d.r)?.tools.map((t) => t.key))));
@@ -72,9 +73,9 @@ async function main() {
   const calls: Array<[string, unknown[]]> = [];
   const fake = (rows: Array<Record<string, unknown>>) => async (sql: string, params?: unknown[]) => { calls.push([sql, params ?? []]); return rows; };
   const h1 = await authoritiesOfAll(fake([]), HOD_CIT_TICKET);
-  ok("the HOD is known by ticket: all six as hod, and the delegate table is not asked", KEYS.every((k) => h1[k] === "hod") && calls.length === 0);
+  ok("the HOD is known by ticket: all seven as hod, and the delegate table is not asked", KEYS.every((k) => h1[k] === "hod") && calls.length === 0);
   const h2 = await authoritiesOfAll(fake([{ facility: "pax" }, { facility: "circular" }, { facility: "not_a_tool" }]), "412345");
-  ok("a delegate holds the tools of his rows; a row for a tool that does not exist is ignored", h2.pax === "delegate" && h2.circular === "delegate" && h2.employee === null && Object.keys(h2).length === 6 && calls.length === 1);
+  ok("a delegate holds the tools of his rows; a row for a tool that does not exist is ignored", h2.pax === "delegate" && h2.circular === "delegate" && h2.employee === null && Object.keys(h2).length === 7 && calls.length === 1);
   ok("the question leaves out withdrawn delegations (revoked_at IS NULL) and asks by the ticket given, not by anything else", /facility_delegate/.test(calls[0][0]) && /revoked_at IS NULL/.test(calls[0][0]) && calls[0][1].join() === "412345");
   const before = calls.length;
   const h3 = await authoritiesOfAll(fake([{ facility: "pax" }]), "  ");
@@ -85,7 +86,7 @@ async function main() {
   const html = renderToStaticMarkup(<ManagementHubPanel open={open} onOpen={() => undefined} onClose={() => undefined} />).replace(/<!-- -->/g, "");
   ok("the panel lists the titles as buttons, one for each tool held (and no other), each with what it is for; a delegate is told he sees only what he was given", (html.match(/data-hub-tool="/g) ?? []).length === 2 && /data-hub-tool="holiday"/.test(html) && /data-hub-tool="circular"/.test(html) && !/data-hub-tool="employee"/.test(html) && /<button[^>]*data-hub-tool="holiday"/.test(html) && html.includes("Holiday manager") && html.includes("Circular manager") && /Authorised delegate · A Person/.test(html) && /only the pages the HOD of C&amp;IT has given you/.test(html));
   const hodHtml = renderToStaticMarkup(<ManagementHubPanel open={{ ticket: HOD_CIT_TICKET, role: "hod", tools: toolsOf(all("hod")) }} onOpen={() => undefined} onClose={() => undefined} />).replace(/<!-- -->/g, "");
-  ok("for the HOD it shows six titles and says he holds all of them", (hodHtml.match(/data-hub-tool="/g) ?? []).length === 6 && /you hold all of them/.test(hodHtml) && /HOD of C&amp;IT/.test(hodHtml));
+  ok("for the HOD it shows seven titles and says he holds all of them", (hodHtml.match(/data-hub-tool="/g) ?? []).length === 7 && /you hold all of them/.test(hodHtml) && /HOD of C&amp;IT/.test(hodHtml));
 
   // the wiring
   const omni = readFileSync("src/lib/nl2sql/omnibar.ts", "utf8");
@@ -103,17 +104,17 @@ async function main() {
   const cls = (h: string): string => /class="([^"]*)"/.exec(btn(h))?.[1] ?? "";
   ok("a management tool's page has a Back button, the SAME button as the calculators' pages (same arrow, same word, same classes: one component, BackButton), saying where it goes: the management page", /aria-label="Back to the management page"/.test(backHtml) && />Back<\/button>/.test(backHtml.replace(/<svg[\s\S]*?<\/svg>/g, "")) && cls(backHtml) !== "" && cls(backHtml) === cls(shellHtml) && /aria-label="Back to the calculators list"/.test(shellHtml));
   ok("BackButton says its destination to the screen reader and in the tooltip", /aria-label="Somewhere" title="Somewhere"/.test(renderToStaticMarkup(<BackButton label="Somewhere" onClick={() => undefined} />)));
-  ok("the Back button is shown above every one of the six tools' pages and not on the management page, and it goes back by searching for 'management' (which the server answers with the page, after checking the login again)", /\(analytics\.paxAdmin \|\| analytics\.employeeAdmin \|\| analytics\.holidayAdmin \|\| analytics\.circularAdmin \|\| analytics\.announcementAdmin \|\| analytics\.accessLogAdmin\) && \(\s*<ManagementBack onBack=\{\(\) => triggerSearch\("semantic", \{ query: "management" \}\)\} \/>/.test(modal) && !/analytics\.managementHub[^\n]*\n[^\n]*ManagementBack/.test(modal) && detectManagementHubIntent("management") && modal.indexOf("<ManagementBack") < modal.indexOf("{analytics.managementGate ? ("));
+  ok("the Back button is shown above every one of the seven tools' pages and not on the management page, and it goes back by searching for 'management' (which the server answers with the page, after checking the login again)", /\(analytics\.paxAdmin \|\| analytics\.employeeAdmin \|\| analytics\.holidayAdmin \|\| analytics\.circularAdmin \|\| analytics\.announcementAdmin \|\| analytics\.accessLogAdmin \|\| analytics\.imsAccessAdmin\) && \(\s*<ManagementBack onBack=\{\(\) => triggerSearch\("semantic", \{ query: "management" \}\)\} \/>/.test(modal) && !/analytics\.managementHub[^\n]*\n[^\n]*ManagementBack/.test(modal) && detectManagementHubIntent("management") && modal.indexOf("<ManagementBack") < modal.indexOf("{analytics.managementGate ? ("));
   // Here I check the cross of the management page
   const shellClose = renderToStaticMarkup(<ToolShell title="T" icon={<i />} onClose={() => undefined}><i /></ToolShell>).replace(/<!-- -->/g, "");
   const closeBtn = (h: string): string => /<button[^>]*aria-label="Close[^>]*>[\s\S]*?<\/button>/.exec(h)?.[0] ?? "";
   const closeCls = (h: string): string => /class="([^"]*)"/.exec(closeBtn(h))?.[1] ?? "";
   ok("the management page has the cross of the calculators' pages: the SAME button (same classes, one component, CloseButton), at the right of the header, saying what it closes", /aria-label="Close the management page"/.test(html) && closeCls(html) !== "" && closeCls(html) === closeCls(shellClose) && /aria-label="Close this calculator"/.test(shellClose) && html.indexOf("Authorised delegate") < html.indexOf('aria-label="Close the management page"') && /aria-label="Somewhere"/.test(renderToStaticMarkup(<CloseButton label="Somewhere" onClick={() => undefined} />)));
   ok("the cross does what the calculators' cross does: it closes the page and leaves what was typed in the box (when the page came from the Admin button the cross also wipes the box and returns the choice to Everything: closeManagement) (clearSearch drops the answer and the sent line, not the text), so 'Press Enter to open the management page' is there again", /<ManagementHubPanel open=\{analytics\.managementHub\}[\s\S]*?onClose=\{closeManagement\} \/>/.test(modal) && /const closeManagement = \(\) => \{ if \(selection\.scope === "admin"\) changeSelection\(\{ \.\.\.AUTO_SELECTION \}\); else clearSearch\(\); \};/.test(modal) && /const clearSearch = useCallback\(\(\) => \{\s*setSubmittedQuery\(""\);\s*setMode\(null\);/.test(readFileSync("src/hooks/useOmniSearch.ts", "utf8")) && !/const clearSearch = useCallback\(\(\) => \{[^}]*setQuery\(/.test(readFileSync("src/hooks/useOmniSearch.ts", "utf8")));
-  ok("the six tools' pages keep their Back button and have no cross of their own added (the management page's cross is on the page itself)", !/ManagementBack[^\n]*onClose/.test(modal));
+  ok("the seven tools' pages keep their Back button and have no cross of their own added (the management page's cross is on the page itself)", !/ManagementBack[^\n]*onClose/.test(modal));
   const guideEntry = QUICK_REFERENCE.flatMap((g) => g.entries).find((e) => /^Management pages/.test(e.feature));
   ok("the guide's What-to-type list has an entry for the management page, and every word it gives is one the page really answers to (the guide cannot promise a word that does nothing)", !!guideEntry && entryStrings(guideEntry).length >= 4 && entryStrings(guideEntry).every(detectManagementHubIntent), JSON.stringify(guideEntry ? entryStrings(guideEntry).filter((q) => !detectManagementHubIntent(q)) : "no entry"));
-  ok("all the cards are the same size: the grid's rows share the height of the tallest card (auto-rows-fr), each cell holds its card at full height (li flex, button h-full w-full), and the card's own sizes are in rem and relative units only (no fixed pixel width or height)", /data-hub-grid[^>]*class="[^"]*auto-rows-fr/.test(hodHtml) && /<li class="flex"/.test(hodHtml) && (hodHtml.match(/<button[^>]*class="[^"]*\bh-full w-full\b/g) ?? []).length === 6 && !/style="[^"]*(?:width|height):\s*\d+px/.test(hodHtml) && !/\b(?:w|h)-\[\d+px\]/.test(hodHtml));
+  ok("all the cards are the same size: the grid's rows share the height of the tallest card (auto-rows-fr), each cell holds its card at full height (li flex, button h-full w-full), and the card's own sizes are in rem and relative units only (no fixed pixel width or height)", /data-hub-grid[^>]*class="[^"]*auto-rows-fr/.test(hodHtml) && /<li class="flex"/.test(hodHtml) && (hodHtml.match(/<button[^>]*class="[^"]*\bh-full w-full\b/g) ?? []).length === 7 && !/style="[^"]*(?:width|height):\s*\d+px/.test(hodHtml) && !/\b(?:w|h)-\[\d+px\]/.test(hodHtml));
   // The frame: the gradient and the blurred lights behind the cross
   const frameOf = (h: string): { sec: string; lights: string[] } => ({ sec: /<section[^>]*class="([^"]*)"/.exec(h)?.[1] ?? "", lights: [...h.matchAll(/<span aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10[^"]*"><span class="([^"]*)"><\/span><span class="([^"]*)"><\/span>/g)].flatMap((m) => [m[1], m[2]]) });
   const calcFrame = frameOf(renderToStaticMarkup(<ToolShell title="Calculators" tone="sky" icon={<i />} onClose={() => undefined}><i /></ToolShell>).replace(/<!-- -->/g, ""));

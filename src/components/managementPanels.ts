@@ -12,6 +12,7 @@ const loadHoliday = () => import("@/components/HolidayAdminPanel");
 const loadCircular = () => import("@/components/CircularAdminPanel");
 const loadAnnouncement = () => import("@/components/AnnouncementAdminPanel");
 const loadAccessLog = () => import("@/components/AccessLogAdminPanel");
+const loadImsAccess = () => import("@/components/ImsAccessAdminPanel");
 const loadBriefing = () => import("@/components/ExecutiveBriefing");
 
 export const PaxAdminPanel = lazyComponent(loadPax, "PaxAdminPanel", "pointer", { label: "Opening the PAX directory" });
@@ -20,10 +21,11 @@ export const HolidayAdminPanel = lazyComponent(loadHoliday, "HolidayAdminPanel",
 export const CircularAdminPanel = lazyComponent(loadCircular, "CircularAdminPanel", "pointer", { label: "Opening the circular page" });
 export const AnnouncementAdminPanel = lazyComponent(loadAnnouncement, "AnnouncementAdminPanel", "pointer", { label: "Opening the announcement page" });
 export const AccessLogAdminPanel = lazyComponent(loadAccessLog, "AccessLogAdminPanel", "pointer", { label: "Opening the contact access log" });
+export const ImsAccessAdminPanel = lazyComponent(loadImsAccess, "ImsAccessAdminPanel", "pointer", { label: "Opening the IMS access page" });
 export const ExecutiveBriefing = lazyComponent(loadBriefing, "ExecutiveBriefing", "pointer", { label: "Preparing the written summary" });
 
 /** Every management page's loader; the briefing is not one, because it is for an answer, not for a manager. */
-const PANELS = [loadPax, loadEmployee, loadHoliday, loadCircular, loadAnnouncement, loadAccessLog];
+const PANELS = [loadPax, loadEmployee, loadHoliday, loadCircular, loadAnnouncement, loadAccessLog, loadImsAccess];
 
 /** Fetches the management pages now, quietly; a second call costs nothing because the browser already has them. */
 export function preloadManagementPanels(): void {

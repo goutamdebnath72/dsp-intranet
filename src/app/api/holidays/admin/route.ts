@@ -6,6 +6,7 @@
 
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
+import { stepUpGuard } from "@/lib/stepUp/runtime";
 import { errorReply, handleHolidayAdmin, isSameOrigin } from "@/lib/holidays/admin/api";
 import { sessionActor, typeormHolidayDb } from "@/lib/holidays/admin/access";
 
@@ -31,6 +32,9 @@ export async function POST(request: Request) {
 
   try {
     const ds = await getDb();
+    // THE CODE (dsp-shared/stepUp): no pass of a typed one-time code, no entry; decided before anything else is read or written
+    const refused = await stepUpGuard(request, ds, "holiday");
+    if (refused) return refused;
     const { searchEmployeesById, searchEmployeesByName } = await import("@/lib/search/employeeSearch");
 
     const out = await handleHolidayAdmin(body, {

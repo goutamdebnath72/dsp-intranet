@@ -6,6 +6,7 @@
 
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
+import { stepUpGuard } from "@/lib/stepUp/runtime";
 import { errorReply, handleAccessLogAdmin, isSameOrigin } from "@/lib/accessLog/admin/api";
 import { sessionActor, typeormAccessLogDb } from "@/lib/accessLog/admin/access";
 
@@ -27,6 +28,9 @@ export async function POST(request: Request) {
 
   try {
     const ds = await getDb();
+    // THE CODE (dsp-shared/stepUp): no pass of a typed one-time code, no entry; decided before anything else is read or written
+    const refused = await stepUpGuard(request, ds, "access_log");
+    if (refused) return refused;
     const { searchEmployeesById, searchEmployeesByName } = await import("@/lib/search/employeeSearch");
 
     const out = await handleAccessLogAdmin(body, {

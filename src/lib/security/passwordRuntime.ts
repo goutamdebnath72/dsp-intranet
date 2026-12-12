@@ -8,6 +8,7 @@ import { getDb } from "@/lib/db";
 import { otpConfig, destinationFor, type Destination } from "./passwordPolicy";
 import { ensureTables, otpStoreOver, type Query } from "./passwordStore";
 import { senderFromEnv } from "./otpSender";
+import { isProductionPhase } from "dsp-shared/stepUp";
 import type { OtpDeps } from "./otp";
 
 export const config = () => otpConfig({ PASSWORD_OTP: process.env.PASSWORD_OTP, PASSWORD_OTP_NO_CHANNEL: process.env.PASSWORD_OTP_NO_CHANNEL });
@@ -35,9 +36,11 @@ export async function otpDeps(): Promise<OtpDeps | null> {
   if (!secret) return null;
   return {
     now: () => Date.now(),
+    // production keeps the limit of three an hour; on a developer's machine every test asks for a code, so it is wide
+    maxPerHour: process.env.NODE_ENV === "production" || isProductionPhase(process.env.APP_PHASE) ? undefined : 50,
     digits: () => String(randomInt(0, 1_000_000)).padStart(6, "0"),
     hash: (ticket, code) => createHmac("sha256", secret).update(`${ticket}:${code}`).digest("hex"),
     store: otpStoreOver(await query()),
-    sender: senderFromEnv({ PASSWORD_OTP_DEV_ECHO: process.env.PASSWORD_OTP_DEV_ECHO, NODE_ENV: process.env.NODE_ENV }),
+    sender: senderFromEnv({ PASSWORD_OTP_DEV_ECHO: process.env.PASSWORD_OTP_DEV_ECHO, NODE_ENV: process.env.NODE_ENV, OTP_SMS_URL: process.env.OTP_SMS_URL, OTP_SMS_AUTH_HEADER: process.env.OTP_SMS_AUTH_HEADER, OTP_EMAIL_RESEND_KEY: process.env.OTP_EMAIL_RESEND_KEY, OTP_EMAIL_FROM: process.env.OTP_EMAIL_FROM, OTP_EMAIL_TO: process.env.OTP_EMAIL_TO }),
   };
 }

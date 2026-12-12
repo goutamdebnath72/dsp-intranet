@@ -76,6 +76,8 @@ export interface AnalyticsAnswer {
   announcementAdmin?: import("@/lib/announcements/admin/types").AnnouncementAdminOpen;
   /** The Contact Access Log was asked for by someone who may use it; I draw it as a panel with AccessLogAdminPanel. */
   accessLogAdmin?: import("@/lib/accessLog/admin/types").AccessLogAdminOpen;
+  /** The IMS access manager was asked for by someone who may use it; I draw it as a panel with ImsAccessAdminPanel. */
+  imsAccessAdmin?: import("@/lib/imsAccess/admin/types").ImsAccessAdminOpen;
   /** The management page (the titles of the management tools this person may open); ManagementHubPanel draws it. */
   managementHub?: import("@/lib/facility/hub").ManagementHubOpen;
   /** The management page was asked for by someone who may not have it: I show the card that asks him to sign in, or tells him he is not authorised (ManagementGatePanel). */

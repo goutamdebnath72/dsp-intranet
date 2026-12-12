@@ -5,6 +5,7 @@
 
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
+import { stepUpGuard } from "@/lib/stepUp/runtime";
 import { isSameOrigin } from "@/lib/employees/admin/api";
 import { sessionActor, typeormEmpDb } from "@/lib/employees/admin/access";
 import { handlePhotoGet, handlePhotoPost } from "@/lib/employees/photo/api";
@@ -23,6 +24,9 @@ export async function POST(request: Request) {
   if (!Number.isFinite(declaredBytes)) return NextResponse.json({ error: "Length required." }, { status: 411 });
   if (declaredBytes > 6 * 1024 * 1024) return NextResponse.json({ error: "Too large." }, { status: 413 });
   try {
+    // THE CODE (dsp-shared/stepUp): putting or removing a person's photograph is the employee manager's work, so it needs the pass of a typed one-time code (reading a photo stays open to every signed-in person)
+    const refused = await stepUpGuard(request, await getDb(), "employee");
+    if (refused) return refused;
     let form: FormData | null = null;
     try { form = await request.formData(); } catch { form = null; }
     const out = await handlePhotoPost(form, await ctxOf());

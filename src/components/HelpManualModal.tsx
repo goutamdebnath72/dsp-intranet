@@ -643,6 +643,20 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
                     <Pill>who viewed contacts</Pill>. <em>This one can be
                     delegated to executives only</em>, not to non-executives.
                   </li>
+                  <li className="rounded-lg border border-slate-200 px-3 py-2">
+                    <strong>IMS access manager</strong> &mdash; authorise or
+                    withdraw the <em>admins</em> and <em>super admins</em> of the
+                    Incident Management System, see who has the right now, and
+                    see the history. It first asks for a one-time code sent to
+                    your own phone, and for your password at every change; only
+                    the HOD can give the Super admin right. A change works at once, even for a person
+                    who is signed in. A withdrawal needs a reason (retired,
+                    deceased, transferred, suspended) and deletes nothing: the
+                    person&rsquo;s earlier work in IMS stays as it was. Type{" "}
+                    <Pill>ims access management</Pill>{" "}
+                    <Pill>authorise ims admin</Pill>{" "}
+                    <Pill>withdraw ims super admin</Pill>.
+                  </li>
                 </ul>
                 <p className="font-semibold text-slate-900">How the HOD delegates</p>
                 <ul className="list-disc space-y-1 pl-5">

@@ -12,7 +12,7 @@ const NAMES = ["PaxAdminPanel", "EmployeeAdminPanel", "HolidayAdminPanel", "Circ
 
 ok("each management page and the briefing is a lazy component of its own file, through the one helper, each with its own words for the message that shows while it comes", NAMES.every((n) => new RegExp(`export const ${n} = lazyComponent\\(load\\w+, "${n}", "pointer", \\{ label: "[^"]+" \\}\\)`).test(panels)) && /from "@\/lib\/ui\/lazyLoad"/.test(panels));
 ok("the loaders import each file once, by the loader and nowhere else in the list", NAMES.every((n) => panels.includes(`import("@/components/${n}")`)));
-ok("the six management pages are preloaded together; the briefing is not part of that", /const PANELS = \[loadPax, loadEmployee, loadHoliday, loadCircular, loadAnnouncement, loadAccessLog\];/.test(panels) && !/PANELS = \[[^\]]*loadBriefing/.test(panels));
+ok("the seven management pages are preloaded together; the briefing is not part of that", /const PANELS = \[loadPax, loadEmployee, loadHoliday, loadCircular, loadAnnouncement, loadAccessLog, loadImsAccess\];/.test(panels) && !/PANELS = \[[^\]]*loadBriefing/.test(panels));
 ok("the search window imports all seven from this one file and from no other (no static import of a panel, no second dynamic() list)", NAMES.every((n) => !modal.includes(`from "@/components/${n}"`)) && /from "@\/components\/managementPanels"/.test(modal) && !/dynamic\(/.test(modal));
 ok("the moment the pages are fetched ahead is a switch (pointer, idle or now)", /PERF\.managementPanelsLoad === "now"/.test(panels) && /PERF\.managementPanelsLoad === "idle"/.test(panels));
 ok("the pointer on the Admin button warms the management pages", /onAdminHint=\{\(\) => \{ if \(authStatus === "authenticated"\) preloadManagementPanels\(\);/.test(modal));

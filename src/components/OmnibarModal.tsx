@@ -59,8 +59,9 @@ import { withTitle } from "@/lib/employees/honorific";
 import { PersonBadges } from "@/components/PersonBadges";
 import { ClarifyChoices } from "@/components/ClarifyChoices";
 import { HospitalAnswerCard } from "@/components/HospitalAnswerCard";
-import { AccessLogAdminPanel, AnnouncementAdminPanel, CircularAdminPanel, EmployeeAdminPanel, ExecutiveBriefing, HolidayAdminPanel, PaxAdminPanel, preloadManagementPanels } from "@/components/managementPanels"; // I load this on first need, not with the search window
+import { AccessLogAdminPanel, AnnouncementAdminPanel, CircularAdminPanel, EmployeeAdminPanel, ExecutiveBriefing, HolidayAdminPanel, ImsAccessAdminPanel, PaxAdminPanel, preloadManagementPanels } from "@/components/managementPanels"; // I load this on first need, not with the search window
 import { ManagementBack, ManagementGatePanel, ManagementHubPanel } from "@/components/ManagementHubPanel";
+import { StepUpGate } from "@/components/StepUpGate"; // the one-time code that opens every management page
 import { SignInAnswer, SignInNotice } from "@/components/SignInNotice";
 import { readLookupReply } from "@/lib/search/lookupReply";
 import { showsSignInNotice } from "@/lib/search/signInNeeded";
@@ -296,7 +297,7 @@ export function OmnibarModal({
   // I let a management tool's own page (Employee manager, PAX directory editor, Holiday, Circular and Announcement managers, Contact access log) stand alone exactly like the Utility Services page: the box and the choices go away
   // (they would only take height), the page has the whole height of the window, and its Back button (ManagementBack) returns to the management page with the ordinary window around it. Escape on the page goes back the same way.
   // I derive it purely from the answer on screen, so it is gone the moment that answer goes (Back, a new search, a closed window).
-  const adminFocus = !isLoading && !!analytics && !!(analytics.employeeAdmin || analytics.paxAdmin || analytics.holidayAdmin || analytics.circularAdmin || analytics.announcementAdmin || analytics.accessLogAdmin);
+  const adminFocus = !isLoading && !!analytics && !!(analytics.employeeAdmin || analytics.paxAdmin || analytics.holidayAdmin || analytics.circularAdmin || analytics.announcementAdmin || analytics.accessLogAdmin || analytics.imsAccessAdmin);
   const pageAlone = utilityFocus || adminFocus;
   useEffect(() => {
     if (!adminFocus) return;
@@ -1522,25 +1523,27 @@ export function OmnibarModal({
                             {analytics.lead && (
                               <p className="mb-2 text-sm font-semibold text-neutral-800">{analytics.headline ? afterVerdict(analytics.lead) : analytics.lead}</p>
                             )}
-                            {(analytics.paxAdmin || analytics.employeeAdmin || analytics.holidayAdmin || analytics.circularAdmin || analytics.announcementAdmin || analytics.accessLogAdmin) && (
+                            {(analytics.paxAdmin || analytics.employeeAdmin || analytics.holidayAdmin || analytics.circularAdmin || analytics.announcementAdmin || analytics.accessLogAdmin || analytics.imsAccessAdmin) && (
                               <ManagementBack onBack={() => triggerSearch("semantic", { query: "management" })} />
                             )}
                             {analytics.managementGate ? (
                               <ManagementGatePanel gate={analytics.managementGate} onSignIn={openModal} onClose={closeManagement} />
                             ) : analytics.managementHub ? (
-                              <ManagementHubPanel open={analytics.managementHub} onOpen={(phrase) => triggerSearch("semantic", { query: phrase })} onPrefetch={(phrase) => prefetchSearch("semantic", phrase)} onClose={closeManagement} />
+                              <StepUpGate scope="admin"><ManagementHubPanel open={analytics.managementHub} onOpen={(phrase) => triggerSearch("semantic", { query: phrase })} onPrefetch={(phrase) => prefetchSearch("semantic", phrase)} onClose={closeManagement} /></StepUpGate>
                             ) : analytics.paxAdmin ? (
-                              <PaxAdminPanel open={analytics.paxAdmin} />
+                              <StepUpGate scope="admin"><PaxAdminPanel open={analytics.paxAdmin} /></StepUpGate>
                             ) : analytics.employeeAdmin ? (
-                              <EmployeeAdminPanel open={analytics.employeeAdmin} />
+                              <StepUpGate scope="admin"><EmployeeAdminPanel open={analytics.employeeAdmin} /></StepUpGate>
                             ) : analytics.holidayAdmin ? (
-                              <HolidayAdminPanel open={analytics.holidayAdmin} />
+                              <StepUpGate scope="admin"><HolidayAdminPanel open={analytics.holidayAdmin} /></StepUpGate>
                             ) : analytics.circularAdmin ? (
-                              <CircularAdminPanel open={analytics.circularAdmin} />
+                              <StepUpGate scope="admin"><CircularAdminPanel open={analytics.circularAdmin} /></StepUpGate>
                             ) : analytics.announcementAdmin ? (
-                              <AnnouncementAdminPanel open={analytics.announcementAdmin} />
+                              <StepUpGate scope="admin"><AnnouncementAdminPanel open={analytics.announcementAdmin} /></StepUpGate>
                             ) : analytics.accessLogAdmin ? (
-                              <AccessLogAdminPanel open={analytics.accessLogAdmin} />
+                              <StepUpGate scope="admin"><AccessLogAdminPanel open={analytics.accessLogAdmin} /></StepUpGate>
+                            ) : analytics.imsAccessAdmin ? (
+                              <StepUpGate scope="admin"><ImsAccessAdminPanel open={analytics.imsAccessAdmin} /></StepUpGate>
                             ) : analytics.hospital ? (
                               <HospitalAnswerCard answer={analytics.hospital} onAsk={(text) => triggerSearch("semantic", { query: text })} />
                             ) : analytics.holidayCompare ? (

@@ -11,6 +11,8 @@ export const FACILITIES = {
   circular: { label: "Circular manager", lock: "circulars", allowNonExecutive: true },
   announcement: { label: "Announcement manager", lock: "announcements", allowNonExecutive: true },
   access_log: { label: "Contact access log", lock: "access_log", allowNonExecutive: false },
+  // The admins and super admins of the Incident Management System (ims.cit_roster). Any employee may be authorised for it: the HOD may give the tool to a non-executive, after confirming, like most tools.
+  ims_access: { label: "IMS access manager", lock: "ims_access", allowNonExecutive: true },
 } as const;
 
 export type FacilityKey = keyof typeof FACILITIES;
