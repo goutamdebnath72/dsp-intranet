@@ -34,7 +34,8 @@ import { formatDepartmentDisplay } from "@/lib/employees/sailDepartments";
 import { disciplineOfTicket } from "@/lib/hospital/discipline";
 import { presentPeople, withCohortInHint } from "./seniorityDisplay";
 import { withoutBlindScope } from "@/lib/employees/unresolvedScope";
-import { resolveDisplay, formatCell, type ResolvedDisplay } from "./display";
+import { resolveDisplay, formatCell, columnKind, type ResolvedDisplay } from "./display";
+import { cohortSplit, cohortSplitDisplay, cohortSplitHeadline } from "./cohortSplit";
 import { PAGE_SIZE } from "./paging";
 import type { QueryResultData } from "./types";
 import { answerFromVerified, answerQuestion, type PipelineExtra } from "./pipeline";
@@ -310,26 +311,20 @@ export function toPayload(res: Ok, people: EmployeeResult[] | null, userKey: str
     }
   }
 
-  // a single row with executive/non-executive count breakdown
+  // a single row that counts the executives and the non-executives: always the same headline and the same table, whatever the model named the columns (cohortSplit.ts)
   if (rows.length === 1) {
-    const execCol = columns.find((c) => /^executives?$/i.test(c) || (/executives?/i.test(c) && !/non/i.test(c)));
-    const nonExecCol = columns.find((c) => /non[\s_-]?exec/i.test(c));
-    if (execCol && nonExecCol) {
-      const exec = Number(rows[0][execCol] ?? 0);
-      const nonExec = Number(rows[0][nonExecCol] ?? 0);
-      const totalCol = columns.find((c) => /^(total|count)$/i.test(c));
-      const sum = totalCol ? Number(rows[0][totalCol] ?? (exec + nonExec)) : (exec + nonExec);
-      if (Number.isFinite(sum) && sum >= 0) {
-        extras.table = table;
-        return {
-          kind: "count",
-          count: sum,
-          answer: `${sum.toLocaleString()} ${sum === 1 ? "person" : "people"} found: ${exec.toLocaleString()} ${exec === 1 ? "executive" : "executives"} and ${nonExec.toLocaleString()} non-executive${nonExec === 1 ? "" : "s"}.`,
-          interpretation: res.understoodAs,
-          nl2sql: extras,
-          ...tag,
-        };
-      }
+    const split = cohortSplit(columns, rows[0]);
+    if (split) {
+      extras.table = table;
+      extras.display = cohortSplitDisplay(columns, (k) => columnKind(k, rows), split) ?? extras.display;
+      return {
+        kind: "count",
+        count: split.total,
+        answer: cohortSplitHeadline(split),
+        interpretation: res.understoodAs,
+        nl2sql: extras,
+        ...tag,
+      };
     }
   }
 
