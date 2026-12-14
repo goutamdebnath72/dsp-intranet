@@ -8,7 +8,7 @@ import { getDb } from "@/lib/db";
 import { createLimiter, retryHeaders } from "dsp-shared/rateLimit";
 import { cookieOf, handleStepUp, isStrictSameOrigin, stepUpCookieName } from "dsp-shared/stepUp";
 import { getSessionTicket } from "@/lib/apiAuth";
-import { destinationOf, otpDeps, tablesReady } from "@/lib/security/passwordRuntime";
+import { destinationOf, otpDeps, sailEmailOf, tablesReady } from "@/lib/security/passwordRuntime";
 import { STEP_UP_SCOPES, isScopeName } from "@/lib/stepUp/scopes";
 import { sinceFor, stepUpSecret, stepUpSecure } from "@/lib/stepUp/runtime";
 
@@ -49,6 +49,7 @@ export async function POST(request: Request) {
       ticket,
       since,
       registered: ticket && since !== null && (op === "send" || op === "status") ? await destinationOf(ticket) : null,
+      sailEmail: ticket && since !== null && (op === "send" || op === "status") ? await sailEmailOf(ticket) : null,
       pass: cookieOf(request.headers.get("cookie"), stepUpCookieName(scope)),
       secret,
       now: Date.now(),

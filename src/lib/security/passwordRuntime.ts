@@ -8,7 +8,7 @@ import { getDb } from "@/lib/db";
 import { otpConfig, destinationFor, type Destination } from "./passwordPolicy";
 import { ensureTables, otpStoreOver, type Query } from "./passwordStore";
 import { senderFromEnv } from "./otpSender";
-import { isProductionPhase } from "dsp-shared/stepUp";
+import { isProductionPhase, sailDestination } from "dsp-shared/stepUp";
 import type { OtpDeps } from "./otp";
 
 export const config = () => otpConfig({ PASSWORD_OTP: process.env.PASSWORD_OTP, PASSWORD_OTP_NO_CHANNEL: process.env.PASSWORD_OTP_NO_CHANNEL });
@@ -28,6 +28,13 @@ export async function destinationOf(ticket: string): Promise<Destination | null>
   const q = await query();
   const r = await q(`SELECT "contactNo" AS mobile, email FROM public."user" WHERE "ticketNo" = $1 LIMIT 2`, [ticket]);
   return r.length === 1 ? destinationFor({ mobile: r[0].mobile as string | null, email: r[0].email as string | null }) : null;
+}
+
+/** The person's own SAIL e-mail (name@sail.in) from his own record, for the choice at the step-up door (null when there is none or it is on another domain) */
+export async function sailEmailOf(ticket: string): Promise<Destination | null> {
+  const q = await query();
+  const r = await q(`SELECT email FROM public."user" WHERE "ticketNo" = $1 LIMIT 2`, [ticket]);
+  return r.length === 1 ? sailDestination(r[0].email as string | null) : null;
 }
 
 /** I build the code machinery over the real store; null when there is no secret to key the hash with */
