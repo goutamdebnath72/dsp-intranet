@@ -32,9 +32,15 @@ export async function destinationOf(ticket: string): Promise<Destination | null>
 
 /** The person's own SAIL e-mail (name@sail.in) from his own record, for the choice at the step-up door (null when there is none or it is on another domain) */
 export async function sailEmailOf(ticket: string): Promise<Destination | null> {
-  const q = await query();
-  const r = await q(`SELECT email FROM public."user" WHERE "ticketNo" = $1 LIMIT 2`, [ticket]);
-  return r.length === 1 ? sailDestination(r[0].email as string | null) : null;
+  // This only adds a choice to the door: if it cannot be read, the door still works and the code goes to the fixed address, so a fault here must never stop the door.
+  try {
+    const q = await query();
+    const r = await q(`SELECT email FROM public."user" WHERE "ticketNo" = $1 LIMIT 2`, [ticket]);
+    return r.length === 1 ? sailDestination(r[0].email as string | null) : null;
+  } catch (e) {
+    console.error("[step-up] the SAIL e-mail could not be read:", e instanceof Error ? e.message : e);
+    return null;
+  }
 }
 
 /** I build the code machinery over the real store; null when there is no secret to key the hash with */
