@@ -7,6 +7,7 @@ const fs = require("fs");
 const path = require("path");
 // My speed switches (src/lib/perf/switches.js) decide which of the audit's changes run.
 const { PERF } = require("./src/lib/perf/switches.js");
+const { keepSharedFresh } = require("dsp-shared/webpackFresh");
 
 /** @type {import('next').NextConfig} */
 
@@ -83,6 +84,8 @@ const nextConfig = {
   // The old `swcMinify: false` option is gone in Next 16. I switch minification off for the webpack build below instead, which is what keeps TypeORM's class names.
 
   webpack: (config, { isServer, dev }) => {
+    // Re-read dsp-shared on every build: Next caches node_modules by package version and dsp-shared keeps one version across commits, so a cached build (Vercel's) served old shared code: the live step-up door kept failing with "sailDestination is not a function" after the lock had moved (dsp-shared/webpackFresh; IMS and ESS already do this).
+    keepSharedFresh(config);
     // Step 2: preserve the original native driver external settings.
     if (isServer) {
       config.externals = config.externals || [];
