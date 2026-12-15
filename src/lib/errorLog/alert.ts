@@ -26,7 +26,7 @@ export const sendAlert: Send = async (text) => {
   }
 };
 
-export function seriousNotice(e: { id: number; source: string; occurrences: number; message: string; page: string | null; note: string | null }): string {
+export function seriousNotice(e: { id: number; app?: string; source: string; occurrences: number; message: string; page: string | null; note: string | null }): string {
   const first = scrubText(e.message, 200).split("\n")[0];
-  return `[DSP intranet] SERIOUS error #${e.id} (${e.source}, ${e.occurrences}×)${e.page ? ` on ${e.page}` : ""}: ${first}${e.note ? ` — ${e.note}` : ""} | read it: npm run errors -- show ${e.id}`;
+  return `[DSP ${e.app ?? "intranet"}] SERIOUS error #${e.id} (${e.source}, ${e.occurrences}×)${e.page ? ` on ${e.page}` : ""}: ${first}${e.note ? ` — ${e.note}` : ""} | read it: npm run errors -- show ${e.id}`;
 }

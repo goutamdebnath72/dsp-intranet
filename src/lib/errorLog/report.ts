@@ -4,14 +4,13 @@
 // and announce it when it is serious and nobody has looked (alert.ts). It never throws and never uses console.error (the server's error hook would report its own report). A flood cannot cost anything: the callers
 // limit what reaches here, and the model is asked once per distinct error and at most 20 times an hour.
 
-import { createHash } from "node:crypto";
 import { createLimiter } from "dsp-shared/rateLimit";
-import { pathOnly, fingerprintSource, scrubText } from "./scrub";
-import { aiVerdict, ruleVerdict, type ErrorFacts } from "./triage";
+import { cleanError as cleanErrorOf, type RawError } from "dsp-shared/errorLog";
+import { aiVerdict, ruleVerdict } from "./triage";
 import { claimAlert, ensureTables, record, setTriage, type Query } from "./store";
 import { seriousNotice, type Send } from "./alert";
 
-export interface RawError { source: "browser" | "server"; message: unknown; stack?: unknown; page?: unknown; agent?: unknown }
+export type { RawError };
 export interface Deps { query: Query; ask?: ((prompt: string) => Promise<string>) | null; send: Send; aiAllowed?: () => boolean }
 
 const aiBudget = createLimiter({ max: 20, windowMs: 3_600_000 });
@@ -21,21 +20,15 @@ const defaultAiAllowed = (): boolean => aiBudget.take("ai").ok;
 let handling = 0;
 export const isReporting = (): boolean => handling > 0;
 
-export const cleanError = (raw: RawError): { facts: ErrorFacts; stack: string; agent: string; fingerprint: string } => {
-  const message = scrubText(raw.message, 1000) || "(no message)";
-  const stack = scrubText(raw.stack, 3000);
-  const page = pathOnly(raw.page);
-  const agent = scrubText(raw.agent, 160);
-  const fingerprint = createHash("sha1").update(fingerprintSource(raw.source, message, stack)).digest("hex");
-  return { facts: { source: raw.source, message, stack, page }, stack, agent, fingerprint };
-};
+/** The intranet's own errors: the cleaning and the fingerprint are the shared ones (dsp-shared/errorLog), with the fingerprints exactly as they were before the log was shared. */
+export const cleanError = (raw: RawError) => cleanErrorOf(raw, "intranet");
 
 export async function reportError(raw: RawError, deps: Deps): Promise<{ id: number; severity: string; inserted: boolean } | null> {
   handling++;
   try {
     if (!(await ensureTables(deps.query))) return null;
     const c = cleanError(raw);
-    const rec = await record(deps.query, { fingerprint: c.fingerprint, source: raw.source, message: c.facts.message, stack: c.stack, page: c.facts.page ?? "/", agent: c.agent });
+    const rec = await record(deps.query, { app: "intranet", fingerprint: c.fingerprint, source: raw.source, message: c.facts.message, stack: c.stack, page: c.facts.page ?? "/", agent: c.agent });
     let severity = rec.severity;
     let note = rec.note;
     if (severity === "unrated") {

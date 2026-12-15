@@ -24,7 +24,7 @@ export async function GET(request: Request) {
   if (!errorLogEnabled()) return NextResponse.json({ ran: false, reason: "the error log is off" });
   try {
     const deps = await productionDeps();
-    const r = await runDigest(deps.query, sendAlert);
+    const r = await runDigest(deps.query, sendAlert, deps.ask);
     return NextResponse.json({ ran: r.ran, sent: r.sent, dropped: r.dropped });
   } catch (e) {
     console.warn("error digest failed:", e instanceof Error ? e.message : e);

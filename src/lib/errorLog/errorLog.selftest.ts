@@ -73,7 +73,7 @@ type R = { id: number; fingerprint: string; severity: string; status: string; oc
 function fake() {
   const rows = new Map<string, R>(); let id = 0; const sent: string[] = [];
   const q: Query = async (sql, p = []) => {
-    if (/to_regclass/.test(sql)) return [{ a: "x", b: "x" }];
+    if (/to_regclass/.test(sql)) return [{ a: "x", b: "x", c: 1 }];
     if (/^INSERT INTO public\.app_error_log/.test(sql.trim())) {
       const fpr = String(p[0]); const e = rows.get(fpr);
       if (e) { e.occurrences++; if (e.status === "resolved") { e.status = "new"; e.alerted_at = null; } return [{ ...e, inserted: false }]; }
@@ -132,17 +132,17 @@ ok("no webhook address: nothing is sent", !alertConfigured() && (await sendAlert
     if (/FROM public\.app_error_meta/.test(sql)) return [];
     if (/DELETE FROM/.test(sql)) return /status = 'resolved'/.test(sql) ? [{ id: 1 }, { id: 2 }] : [];
     if (/GROUP BY severity/.test(sql)) return [{ severity: "serious", n: 1 }, { severity: "noise", n: 4 }];
-    if (/GROUP BY source/.test(sql)) return [{ source: "browser", n: 850 }, { source: "server", n: 10 }];
-    if (/severity = 'serious' AND status <> 'resolved'/.test(sql)) return [{ id: 7, source: "server", severity: "serious", status: "new", occurrences: 3, first_seen: "t", last_seen: "t", message: "db down", page: "/", note: null, triaged_by: "rule", stack: null }];
+    if (/GROUP BY app, source/.test(sql)) return [{ app: "ims", source: "browser", n: 850 }, { app: "intranet", source: "server", n: 10 }];
+    if (/severity = 'serious' AND status <> 'resolved'/.test(sql)) return [{ id: 7, app: "ess", source: "server", severity: "serious", status: "new", occurrences: 3, first_seen: "t", last_seen: "t", message: "db down", page: "/", note: null, triaged_by: "rule", stack: null }];
     if (/severity = 'unrated'/.test(sql)) return [{ n: 2 }];
     return [];
   };
   resetEnsure();
   let text = ""; const r = await runDigest(q, async (t) => { text = t; return true; });
-  ok("the digest cleans, counts, and sends ONE notice", r.sent && r.dropped === 2 && /5 new/.test(text) && /open serious: #7 db down/.test(text) && /2 not ranked/.test(text));
-  ok("it says when old entries were dropped and when a source is nearly full", /LOG CLEANED: 2 old entries were dropped/.test(text) && /LOG NEARLY FULL: browser 850\/1000/.test(text) && !/server 10/.test(text));
+  ok("the digest cleans, counts, and sends ONE notice", r.sent && r.dropped === 2 && /5 new/.test(text) && /open serious: #7 ess db down/.test(text) && /2 not ranked/.test(text));
+  ok("it says when old entries were dropped and when a source is nearly full", /LOG CLEANED: 2 old entries were dropped/.test(text) && /LOG NEARLY FULL: ims browser 850\/1000/.test(text) && !/intranet server 10/.test(text));
   ok("it remembers when it ran", qs.some((x) => /INSERT INTO public\.app_error_meta/.test(x)));
-  const quiet: Query = async (sql) => (/to_regclass/.test(sql) ? [{ a: "x", b: "x" }] : /count\(\*\)::int AS n FROM public\.app_error_log WHERE severity/.test(sql) ? [{ n: 0 }] : []);
+  const quiet: Query = async (sql) => (/to_regclass/.test(sql) ? [{ a: "x", b: "x", c: 1 }] : /count\(\*\)::int AS n FROM public\.app_error_log WHERE severity/.test(sql) ? [{ n: 0 }] : []);
   resetEnsure();
   const r2 = await runDigest(quiet, async () => { throw new Error("must not send"); });
   ok("a quiet day sends nothing", r2.ran && !r2.sent && r2.text === null);
@@ -177,12 +177,13 @@ ok("console.error's arguments become one message and a stack", /^failed: boom \{
   ls["unhandledrejection"][0]({ reason: new Error("late") });
   ok("an uncaught error and a rejection are sent to the server with the page path; a repeat, a failed picture and an extension are not", posts.length === 2 && posts[0].url === CLIENT_ERROR_URL && posts[0].body.page === "/search" && posts[0].body.message === "boom" && /^Unhandled promise rejection: late/.test(posts[1].body.message));
   for (let i = 0; i < 20; i++) ls["error"][0]({ message: "m" + i, error: { message: "m" + i, stack: "E\n    at f" + i } });
-  ok("at most 5 different errors per page load", posts.length === 5);
+  ok("at most 8 different errors per page load", posts.length === 8);
 }
 
 // ---- the routes and the wiring
 const route = readFileSync("src/app/api/client-errors/route.ts", "utf8");
-ok("the browser route is guarded: production only, same origin, a size limit, two limiters, always the same empty answer", /errorLogEnabled\(\)/.test(route) && /sameOrigin\(/.test(route) && /MAX_BODY = 8000/.test(route) && /byAddress\.take\(clientIp/.test(route) && /inAll\.take/.test(route) && !/NextResponse\.json/.test(route));
+const routeCore = readFileSync("node_modules/dsp-shared/src/errorLogRoute.ts", "utf8");
+ok("the browser route is the shared guarded one (production only, same origin, a size limit, two limiters, always the same empty answer)", /createClientErrorsHandler\(/.test(route) && /enabled: errorLogEnabled/.test(route) && /errorLogEnabled\(\)/.test(routeCore) && /sameOrigin\(/.test(routeCore) && /MAX_BODY = 8000/.test(routeCore) && /byAddress\.take\(clientIp/.test(routeCore) && /inAll\.take/.test(routeCore) && !/NextResponse\.json/.test(routeCore));
 const cron = readFileSync("src/app/api/cron/error-digest/route.ts", "utf8");
 ok("the digest route fails closed without CRON_SECRET and compares the secret in constant time", /if \(!secret\) return new NextResponse\(null, \{ status: 404 \}\)/.test(cron) && /timingSafeEqual/.test(cron));
 const vj = JSON.parse(readFileSync("vercel.json", "utf8"));

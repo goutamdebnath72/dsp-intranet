@@ -5,7 +5,8 @@
 // Rows are limited per source (browser and server separately, so a flood of fake browser reports can never push real server errors out), resolved ones are dropped after 30 days and everything after 90; when rows are
 // dropped I am told (digest.ts). The table is closed to the browser (row level security, nothing granted to anon or authenticated). It is created on first use when the database login may, or by src/lib/nl2sql/sql/31_app_error_log.sql.
 
-export type Query = (sql: string, params?: unknown[]) => Promise<Array<Record<string, unknown>>>;
+export type { Query } from "dsp-shared/errorLog";
+import type { Query } from "dsp-shared/errorLog";
 
 export const TABLE_STATEMENTS: string[] = [
   `CREATE TABLE IF NOT EXISTS public.app_error_log (
@@ -26,6 +27,9 @@ export const TABLE_STATEMENTS: string[] = [
      alerted_at  timestamptz
    )`,
   `CREATE INDEX IF NOT EXISTS app_error_log_last_seen_idx ON public.app_error_log (source, last_seen DESC)`,
+  // THE LOG IS SHARED BY THE THREE APPS (dsp-shared/errorLog): which app an error is from. The function that ESS and IMS write through is made only by 35_error_log_all_apps.sql.
+  `ALTER TABLE public.app_error_log ADD COLUMN IF NOT EXISTS app text NOT NULL DEFAULT 'intranet'`,
+  `CREATE INDEX IF NOT EXISTS app_error_log_app_idx ON public.app_error_log (app, source, last_seen DESC)`,
   `CREATE TABLE IF NOT EXISTS public.app_error_meta (
      key        text        PRIMARY KEY,
      value      text        NOT NULL,
@@ -51,8 +55,8 @@ export function ensureTables(q: Query): Promise<boolean> {
   failedAt = 0;
   ready = (async () => {
     try {
-      const have = await q(`SELECT to_regclass('public.app_error_log') AS a, to_regclass('public.app_error_meta') AS b`);
-      if (have[0]?.a && have[0]?.b) return true;
+      const have = await q(`SELECT to_regclass('public.app_error_log') AS a, to_regclass('public.app_error_meta') AS b, (SELECT count(*) FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'app_error_log' AND column_name = 'app')::int AS c`);
+      if (have[0]?.a && have[0]?.b && Number(have[0]?.c) > 0) return true;
       for (const s of TABLE_STATEMENTS) await q(s);
       return true;
     } catch (e) {
@@ -69,17 +73,17 @@ const num = (v: unknown): number => Number(v ?? 0);
 export interface Recorded { id: number; inserted: boolean; severity: string; note: string | null; occurrences: number; status: string; alertedAt: string | null }
 
 /** Records one more occurrence of an error: a new row, or +1 on the row with the same fingerprint (a resolved error that comes back is "new" again and may be announced again). */
-export async function record(q: Query, e: { fingerprint: string; source: string; message: string; stack: string; page: string; agent: string }): Promise<Recorded> {
+export async function record(q: Query, e: { app?: string; fingerprint: string; source: string; message: string; stack: string; page: string; agent: string }): Promise<Recorded> {
   const r = await q(
-    `INSERT INTO public.app_error_log (fingerprint, source, message, stack, page, agent)
-     VALUES ($1, $2, $3, $4, $5, $6)
+    `INSERT INTO public.app_error_log (fingerprint, source, message, stack, page, agent, app)
+     VALUES ($1, $2, $3, $4, $5, $6, $7)
      ON CONFLICT (fingerprint) DO UPDATE SET
        occurrences = public.app_error_log.occurrences + 1,
        last_seen = now(),
        status = CASE WHEN public.app_error_log.status = 'resolved' THEN 'new' ELSE public.app_error_log.status END,
        alerted_at = CASE WHEN public.app_error_log.status = 'resolved' THEN NULL ELSE public.app_error_log.alerted_at END
      RETURNING id, severity, note, occurrences, status, alerted_at, (xmax = 0) AS inserted`,
-    [e.fingerprint, e.source, e.message, e.stack, e.page, e.agent],
+    [e.fingerprint, e.source, e.message, e.stack, e.page, e.agent, e.app ?? "intranet"],
   );
   const x = r[0] ?? {};
   return { id: num(x.id), inserted: x.inserted === true, severity: String(x.severity ?? "unrated"), note: x.note == null ? null : String(x.note), occurrences: num(x.occurrences), status: String(x.status ?? "new"), alertedAt: x.alerted_at == null ? null : String(x.alerted_at) };
@@ -90,16 +94,16 @@ export async function setTriage(q: Query, id: number, v: { severity: string; not
 }
 
 /** Returns true when this error should be announced now: serious, still new (nobody has looked), never announced or last announced over a day ago. I mark it announced in the same step, so two requests cannot both announce it. */
-export async function claimAlert(q: Query, id: number): Promise<{ id: number; source: string; message: string; page: string | null; occurrences: number; severity: string; note: string | null } | null> {
+export async function claimAlert(q: Query, id: number): Promise<{ id: number; app: string; source: string; message: string; page: string | null; occurrences: number; severity: string; note: string | null } | null> {
   const r = await q(
     `UPDATE public.app_error_log SET alerted_at = now()
       WHERE id = $1 AND severity = 'serious' AND status = 'new'
         AND (alerted_at IS NULL OR alerted_at < now() - ($2 || ' hours')::interval)
-      RETURNING id, source, message, page, occurrences, severity, note`,
+      RETURNING id, app, source, message, page, occurrences, severity, note`,
     [id, String(REMIND_AFTER_HOURS)],
   );
   const x = r[0];
-  return x ? { id: num(x.id), source: String(x.source), message: String(x.message), page: x.page == null ? null : String(x.page), occurrences: num(x.occurrences), severity: String(x.severity), note: x.note == null ? null : String(x.note) } : null;
+  return x ? { id: num(x.id), app: String(x.app ?? "intranet"), source: String(x.source), message: String(x.message), page: x.page == null ? null : String(x.page), occurrences: num(x.occurrences), severity: String(x.severity), note: x.note == null ? null : String(x.note) } : null;
 }
 
 export async function setStatus(q: Query, id: number, status: "new" | "seen" | "resolved"): Promise<boolean> {
@@ -107,8 +111,8 @@ export async function setStatus(q: Query, id: number, status: "new" | "seen" | "
   return r.length > 0;
 }
 
-export interface Row { id: number; source: string; severity: string; status: string; occurrences: number; firstSeen: string; lastSeen: string; message: string; page: string | null; note: string | null; triagedBy: string | null; stack: string | null }
-const toRow = (x: Record<string, unknown>): Row => ({ id: num(x.id), source: String(x.source), severity: String(x.severity), status: String(x.status), occurrences: num(x.occurrences), firstSeen: String(x.first_seen), lastSeen: String(x.last_seen), message: String(x.message), page: x.page == null ? null : String(x.page), note: x.note == null ? null : String(x.note), triagedBy: x.triaged_by == null ? null : String(x.triaged_by), stack: x.stack == null ? null : String(x.stack) });
+export interface Row { id: number; app: string; source: string; severity: string; status: string; occurrences: number; firstSeen: string; lastSeen: string; message: string; page: string | null; note: string | null; triagedBy: string | null; stack: string | null }
+const toRow = (x: Record<string, unknown>): Row => ({ id: num(x.id), app: String(x.app ?? "intranet"), source: String(x.source), severity: String(x.severity), status: String(x.status), occurrences: num(x.occurrences), firstSeen: String(x.first_seen), lastSeen: String(x.last_seen), message: String(x.message), page: x.page == null ? null : String(x.page), note: x.note == null ? null : String(x.note), triagedBy: x.triaged_by == null ? null : String(x.triaged_by), stack: x.stack == null ? null : String(x.stack) });
 
 export async function list(q: Query, f: { status?: string; severity?: string; limit?: number } = {}): Promise<Row[]> {
   const r = await q(
@@ -125,7 +129,7 @@ export async function get(q: Query, id: number): Promise<Row | null> {
   return r[0] ? toRow(r[0]) : null;
 }
 
-/** I drop rows over the limit of their source (oldest last_seen first), resolved ones older than 30 days, and anything older than 90. Returns how many. */
+/** I drop rows over the limit of their app and source (oldest last_seen first), resolved ones older than 30 days, and anything older than 90. Returns how many. */
 export async function prune(q: Query): Promise<number> {
   let dropped = 0;
   const a = await q(
@@ -137,7 +141,7 @@ export async function prune(q: Query): Promise<number> {
   dropped += a.length;
   const b = await q(
     `DELETE FROM public.app_error_log WHERE id IN (
-       SELECT id FROM (SELECT id, row_number() OVER (PARTITION BY source ORDER BY last_seen DESC) AS rn FROM public.app_error_log) t WHERE rn > $1)
+       SELECT id FROM (SELECT id, row_number() OVER (PARTITION BY app, source ORDER BY last_seen DESC) AS rn FROM public.app_error_log) t WHERE rn > $1)
      RETURNING id`,
     [LIMIT_PER_SOURCE],
   );

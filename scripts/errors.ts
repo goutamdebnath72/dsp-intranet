@@ -1,6 +1,6 @@
 // scripts/errors.ts
 //
-// The production error log, read from the terminal (src/lib/errorLog/). I use the same database as the application (.env.local).
+// The production error log, read from the terminal (src/lib/errorLog/). It holds the errors of ALL THREE apps (the column app: intranet, ess, ims; the rows say which). I use the same database as the application (.env.local).
 //
 //   npm run errors                      the open errors, serious first (new and seen; not the resolved)
 //   npm run errors -- all               everything, resolved too
@@ -29,16 +29,16 @@ async function main() {
     if (cmd === "show") {
       const r = Number.isInteger(id) ? await get(q, id) : null;
       if (!r) { console.log("No such error."); return; }
-      console.log(`#${r.id}  ${r.severity.toUpperCase()}  ${r.status}  ${r.source}  ${r.occurrences}×  first ${r.firstSeen}  last ${r.lastSeen}\npage: ${r.page ?? "-"}\nrated by: ${r.triagedBy ?? "nobody yet"}   note: ${r.note ?? "-"}\n\n${r.message}\n\n${r.stack ?? "(no stack)"}`);
+      console.log(`#${r.id}  ${r.app.toUpperCase()}  ${r.severity.toUpperCase()}  ${r.status}  ${r.source}  ${r.occurrences}×  first ${r.firstSeen}  last ${r.lastSeen}\npage: ${r.page ?? "-"}\nrated by: ${r.triagedBy ?? "nobody yet"}   note: ${r.note ?? "-"}\n\n${r.message}\n\n${r.stack ?? "(no stack)"}`);
     } else if (cmd === "seen" || cmd === "resolve") {
       console.log(Number.isInteger(id) && (await setStatus(q, id, cmd === "seen" ? "seen" : "resolved")) ? `#${id} marked ${cmd === "seen" ? "seen" : "resolved"}.` : "No such error.");
     } else if (cmd === "digest") {
-      const r = await runDigest(q, sendAlert);
+      const r = await runDigest(q, sendAlert); // (the model is not used from the terminal)
       console.log(r.text ?? "Nothing to report.", `\n(dropped ${r.dropped}; ${alertConfigured() ? (r.sent ? "notice sent" : "notice NOT accepted by the service") : "no ERROR_ALERT_WEBHOOK_URL set here: nothing sent"})`);
     } else {
       const rows = (await list(q, { severity: cmd === "serious" ? "serious" : undefined, limit: 60 })).filter((r) => cmd === "all" || r.status !== "resolved");
       if (!rows.length) console.log("No errors recorded.");
-      for (const r of rows) console.log(`#${String(r.id).padEnd(4)} ${r.severity.padEnd(7)} ${r.status.padEnd(8)} ${r.source.padEnd(7)} ${String(r.occurrences).padStart(5)}×  ${r.lastSeen.slice(0, 16)}  ${(r.page ?? "").padEnd(18).slice(0, 18)}  ${r.message.replace(/\s+/g, " ").slice(0, 90)}${r.note ? `\n        ↳ ${r.note}` : ""}`);
+      for (const r of rows) console.log(`#${String(r.id).padEnd(4)} ${r.app.padEnd(8)} ${r.severity.padEnd(7)} ${r.status.padEnd(8)} ${r.source.padEnd(7)} ${String(r.occurrences).padStart(5)}×  ${r.lastSeen.slice(0, 16)}  ${(r.page ?? "").padEnd(18).slice(0, 18)}  ${r.message.replace(/\s+/g, " ").slice(0, 90)}${r.note ? `\n        ↳ ${r.note}` : ""}`);
     }
   } finally {
     await client.end();
