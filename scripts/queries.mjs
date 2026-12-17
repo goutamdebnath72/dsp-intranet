@@ -157,7 +157,7 @@ export function importSession(s) {
     s.data.records.push({ id: x.id, query: x.q, area: "circular", expectedRoute: "CIRCULAR", expectedFacts: x.facts, source: "TS", lastKnown: "❓", notes: x.note });
     done.push(`added ${x.id}`);
   }
-  // Step 2: what the answer card must show for the questions I worked on (the facts are from the printed circulars, see STATUS.md).
+  // Step 2: what the answer card must show for the questions I worked on (the facts are from the printed circulars, see docs/STATUS.md).
   const answers = [
     { id: "A-C4", answer: { facts: [["808"], ["740"], ["809"]], forbidden: ["1924530"], status: "✅", note: "2026-10-18 on screen: Works 808, Projects 740, Town Serv(Elect) 809 under 'Daily Wages (Rs. Per Day of duty)', source: Notice for Contract Workers - Daily Rate of Wages, page 1" },
       lastKnown: "✅", notes: "2026-10-18: the wage notice (circular id 82) was re-read and applied; the search finds it at 99% and the answer card shows the three daily wages." },

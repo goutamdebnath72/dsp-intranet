@@ -1,7 +1,7 @@
 # Security assessment of the DSP Intranet (21 Nov 2026)
 
 Method: every API route listed and read for who may call it; the login, session and secrets code read; every place that reaches a database, a model, a file store or an outside address read; `npm audit`;
-a secrets search of every tracked file; a production build and a running copy to see the headers. Fixes are in STATUS.md row 273. "Fixed" means changed, tested, and checked in the full test sweep.
+a secrets search of every tracked file; a production build and a running copy to see the headers. Fixes are in docs/STATUS.md row 273. "Fixed" means changed, tested, and checked in the full test sweep.
 
 ## Found, and fixed
 
