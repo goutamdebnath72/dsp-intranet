@@ -7,6 +7,7 @@
 // as reproduced with the Press Information Bureau release of 28 August 2021; the change of December 2022 that allowed an ordinary registration to be converted; and published guides of 2025-2026.
 // I quote the rules where they are exact. Where the sources differ or are silent the card says so; the Parivahan portal and the registering authority (the RTO) have the last word.
 import { DateTime } from "luxon";
+import { IST } from "dsp-shared/dates";
 
 /** This is the day the BH series came into force. */
 export const BH_START = { year: 2021, day: "15 September 2021" };
@@ -70,7 +71,7 @@ export const BH_SAMPLES: Array<{ label: string; text: string }> = [
 ];
 
 /** I read a BH mark part by part; `nowYear` fixes "this year" for the tests. */
-export function readBh(raw: string, nowYear: number = DateTime.now().year): BhReading | BhProblem {
+export function readBh(raw: string, nowYear: number = DateTime.now().setZone(IST).year): BhReading | BhProblem {
   const typed = (raw || "").trim() !== "";
   if (!typed) return { ok: false, typed: false, issues: [] };
   const p = parseBhShape(raw);

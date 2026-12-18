@@ -8,6 +8,7 @@
 // The holiday section below (Stage 2) is untouched and unaffected by this.
 
 import { DateTime } from "luxon";
+import { IST } from "dsp-shared/dates";
 import { compareTotalSentence, compareTypeSentence } from "./compareSentence";
 import { getDb } from "@/lib/db";
 import { queryRoster, listByGrades, type RosterFilters } from "./rosterQuery";
@@ -556,9 +557,9 @@ async function runAnalyticsIntentCore(intent: AnalyticsIntent): Promise<Analytic
         return {
           kind: "count",
           count: row.a,
-          answer: compareTypeSentence(row.label, c.yearA, row.a, c.yearB, row.b, DateTime.now().year),
+          answer: compareTypeSentence(row.label, c.yearA, row.a, c.yearB, row.b, DateTime.now().setZone(IST).year),
           holidayCompare: buildHolidayCompareView({
-            yearA: c.yearA, yearB: c.yearB, totalA: c.totalA, totalB: c.totalB, byType: c.byType, type: intent.type, nowYear: DateTime.now().year,
+            yearA: c.yearA, yearB: c.yearB, totalA: c.totalA, totalB: c.totalB, byType: c.byType, type: intent.type, nowYear: DateTime.now().setZone(IST).year,
           }),
         };
       }
@@ -572,15 +573,15 @@ async function runAnalyticsIntentCore(intent: AnalyticsIntent): Promise<Analytic
       return {
         kind: "count",
         count: c.totalA,
-        answer: compareTotalSentence(c.yearA, c.totalA, c.yearB, c.totalB, DateTime.now().year, parts.join("; ") + dualNote),
+        answer: compareTotalSentence(c.yearA, c.totalA, c.yearB, c.totalB, DateTime.now().setZone(IST).year, parts.join("; ") + dualNote),
         holidayCompare: buildHolidayCompareView({
-          yearA: c.yearA, yearB: c.yearB, totalA: c.totalA, totalB: c.totalB, byType: c.byType, nowYear: DateTime.now().year,
+          yearA: c.yearA, yearB: c.yearB, totalA: c.totalA, totalB: c.totalB, byType: c.byType, nowYear: DateTime.now().setZone(IST).year,
         }),
       };
     }
 
     case "holidayFindOne": {
-      const now = DateTime.now();
+      const now = DateTime.now().setZone(IST);
       const yearGiven = intent.year != null;
       const firstYear = intent.year ?? now.year;
       let res = await queryHolidays({ op: "list", filters: { name: intent.name, year: firstYear } });

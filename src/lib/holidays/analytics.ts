@@ -11,7 +11,7 @@
 // BOTH RH and FH) are counted/listed AS-IS, no dedup. I confirmed this
 // as intentional, not a bug to design around.
 
-import { toDateTime } from "dsp-shared/dates";
+import { toDateTime, IST } from "dsp-shared/dates";
 import { DateTime } from "luxon";
 import { getDb } from "@/lib/db";
 import { HolidayType } from "@/lib/db/models/holiday-master.model";
@@ -205,7 +205,7 @@ export async function queryHolidays(spec: HolidayQuery): Promise<HolidayQueryRes
 
   // ---- compare: two years, side by side, every type. ----
   if (op === "compare") {
-    const yearA = filters.year ?? DateTime.now().year;
+    const yearA = filters.year ?? DateTime.now().setZone(IST).year;
     const yearB = filters.yearB ?? yearA - 1;
     const [loadedA, loadedB] = await Promise.all([
       isHolidayYearLoaded(yearA),
@@ -252,7 +252,7 @@ export async function queryHolidays(spec: HolidayQuery): Promise<HolidayQueryRes
   // different table (holiday_rh_quota), not holidayyear, since this is a
   // year-level policy fact, not tied to any single holiday. ----
   if (op === "rhQuota") {
-    const year = filters.year ?? DateTime.now().year;
+    const year = filters.year ?? DateTime.now().setZone(IST).year;
     const params: any[] = [year];
     let where = `year = $1`;
     if (filters.category && filters.category.trim()) {
@@ -268,7 +268,7 @@ export async function queryHolidays(spec: HolidayQuery): Promise<HolidayQueryRes
 
   // ---- breakdown: one year, grouped by type. ----
   if (op === "breakdown") {
-    const year = filters.year ?? DateTime.now().year;
+    const year = filters.year ?? DateTime.now().setZone(IST).year;
     const { where, params } = buildWhere({ year });
     const rows: Array<{ type: HolidayType; n: number }> = await d.query(
       `SELECT hy."holidayType" AS type, count(*)::int AS n

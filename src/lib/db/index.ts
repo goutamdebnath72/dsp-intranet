@@ -1,9 +1,14 @@
 // src/lib/db/index.ts
 import "reflect-metadata"; // TypeORM needs this core decorator metadata initialization step first
 import { DataSource, DataSourceOptions } from "typeorm";
+import pg from "pg";
+import { installUtcDates } from "dsp-shared/utcDates";
 import { getOracleConfig } from "./config/oracle.config";
 import { TRANSIENT_DB_ERROR, retireDataSource, sleep } from "dsp-shared/dbResilience";
 import { hasExactMetadata, installDevEntityNameFallback } from "dsp-shared/hmrEntities";
+
+// A time is stored as UTC and shown in India, on my laptop (India) and on Vercel (UTC) alike: the driver reads and writes `timestamp without time zone` as UTC (dsp-shared/utcDates).
+installUtcDates(pg);
 
 // --- IMPORT TYPEORM ENTITIES ---
 import { Account } from "./models/account.model";

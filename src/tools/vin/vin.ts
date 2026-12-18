@@ -17,6 +17,7 @@
 // and none of them publishes them, so for none do I pretend to decode them; dealer guides that give a month or a model at some position (for Volkswagen, Tata, Mahindra) I could not confirm from a maker, and I do not use them.
 
 import { DateTime } from "luxon";
+import { IST } from "dsp-shared/dates";
 
 /** The characters of a VIN: digits and capital letters except I, O and Q. */
 export const VIN_CHAR = /^[A-HJ-NPR-Z0-9]$/;
@@ -244,7 +245,7 @@ export interface VinProblem {
 }
 
 /** Reads what each part of a VIN means, and what follows from it. `nowYear` fixes "next year" for the tests. */
-export function readVin(raw: string, nowYear: number = DateTime.now().year): VinReading | VinProblem {
+export function readVin(raw: string, nowYear: number = DateTime.now().setZone(IST).year): VinReading | VinProblem {
   const t = splitVin(raw);
   const typed = t.core + (t.suffix ? `*${t.suffix}` : "");
   const issues: string[] = [];

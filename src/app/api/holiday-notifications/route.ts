@@ -25,6 +25,7 @@ import { User } from "@/lib/db/models/user.model";
 import { HolidayNotificationSubscription } from "@/lib/db/models/holiday-notification-subscription.model";
 import { queryHolidays, type HolidayRow } from "@/lib/holidays/analytics";
 import { DateTime } from "luxon";
+import { IST } from "dsp-shared/dates";
 
 async function requireUserId(): Promise<string | NextResponse> {
   const authOptions = await getAuthOptions();
@@ -49,7 +50,7 @@ async function requireUserId(): Promise<string | NextResponse> {
 async function getUpcomingHolidaysForNotification(): Promise<
   { date: string; name: string }[]
 > {
-  const now = DateTime.now();
+  const now = DateTime.now().setZone(IST); // the day in India, even on Vercel (UTC)
   const res = await queryHolidays({
     op: "list",
     filters: { year: now.year, fromDate: now.toISODate() },
