@@ -14,7 +14,7 @@ import { DocViewer, DocViewerContext, useDocViewer, useOpenDoc } from "./DocView
 import { docPageHref } from "./docs";
 import { ExternalLink, Info, Landmark, Maximize2, Users } from "lucide-react";
 import { Pills } from "@/components/tools/Pills";
-import { ImageLightbox } from "@/components/ImageLightbox";
+import { PictureLightbox } from "dsp-shared/PictureLightbox";
 import { HeadsGate } from "./HeadsGate";
 import {
   EVENTS, FACTS, FIRST_ITEMS, SRC, FIRST_MEMOIR, FIRST_UNKNOWN, KEY_DATES, MAKERS, OTHER_BODIES, PHOTOS, SAIL_NOW, SAIL_STORY, UNITS, photoSrc,
@@ -64,7 +64,7 @@ function Photo({ id, className = "" }: { id: PhotoId; className?: string }) {
         {p.date && <span className="mr-1.5 rounded-full bg-rose-100 px-2 py-0.5 text-[0.6875rem] font-extrabold text-rose-800">{p.date}</span>}
         {p.caption}
       </figcaption>
-      <ImageLightbox picture={big ? { src: photoSrc(id), alt: p.caption, title: p.caption, tag: p.date, credit: p.credit } : null} onClose={() => setBig(false)} />
+      <PictureLightbox picture={big ? { src: photoSrc(id), alt: p.caption, title: p.caption, tag: p.date, credit: p.credit } : null} onClose={() => setBig(false)} />
     </figure>
   );
 }

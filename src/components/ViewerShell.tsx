@@ -22,7 +22,7 @@ export function ViewerShell({
   closeLabel?: string;
   /** The layer's stacking class; the circular viewer's own is z-[150]. */
   zClass?: string;
-  /** Marks the layer as taking Escape for itself, so TopBar's handler leaves that key alone (see ImageLightbox). */
+  /** Marks the layer as taking Escape for itself, so TopBar's handler leaves that key alone (see TopBar). */
   escapeOwn?: boolean;
   children: React.ReactNode;
 }) {

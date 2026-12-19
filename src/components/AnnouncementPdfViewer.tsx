@@ -3,7 +3,7 @@
 // This is the PDF of an announcement, full screen over the home page, not in a new tab: the layer of the circular viewer (src/components/ViewerShell.tsx, shared with src/components/CircularViewerLightbox.tsx) with its cross and the
 // announcement's title, and the PDF filling the room below. It closes with the cross and with Escape (as the circular viewer does) and leaves the announcement's window exactly as it was.
 //   * I draw it in a portal on <body>: the announcement's window has its own stacking and is itself closed by a click on its backdrop, and a click here must not reach it.
-//   * Escape closes THIS viewer only: I take the key in the capture phase (the same way ImageLightbox does it) and the layer carries data-escape-own, so neither TopBar's handler nor the search window's (when the
+//   * Escape closes THIS viewer only: I take the key in the capture phase (src/lib/ui/onEscape.ts) and the layer carries data-escape-own, so neither TopBar's handler nor the search window's (when the
 //     announcement was opened from a search result) closes what is behind it.
 //   * The page's scrolling is locked while it is open (the shared lock, src/lib/ui/scrollLock.ts).
 //   * The PDF is the one our own route serves (src/app/api/announcements/[id]/file/route.ts).
@@ -14,7 +14,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence } from "framer-motion";
 import { PdfBarMask } from "@/components/PdfBarMask";
 import { ViewerShell } from "@/components/ViewerShell";
-import { onEscape } from "@/components/ImageLightbox";
+import { onEscape } from "@/lib/ui/onEscape";
 import { lockPageScroll } from "@/lib/ui/scrollLock";
 import { fileRoute } from "@/lib/announcements/attachment";
 import { LoadingFrame } from "@/components/tools/LoadingMessage";

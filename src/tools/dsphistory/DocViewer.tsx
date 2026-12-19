@@ -15,7 +15,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence } from "framer-motion";
 import { BookOpen, LogIn } from "lucide-react";
 import { ViewerShell } from "@/components/ViewerShell";
-import { onEscape } from "@/components/ImageLightbox";
+import { onEscape } from "@/lib/ui/onEscape";
 import { useVerifiedSession } from "@/components/SessionGuard";
 import { useSignInWindow } from "@/hooks/useSignInWindow";
 import { lockPageScroll } from "@/lib/ui/scrollLock";

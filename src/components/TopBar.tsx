@@ -265,7 +265,7 @@ export function TopBar() {
       }
       // I close the modal on Escape
       if (e.key === "Escape" || e.code === "Escape") {
-        // I leave this Escape to an open dropdown of the calculators (it closes the list, not the search window); same for a picture opened over the page (src/components/ImageLightbox.tsx)
+        // I leave this Escape to an open dropdown of the calculators (it closes the list, not the search window); same for a picture opened over the page (dsp-shared PictureModal marks its layer data-escape-own)
         if (e.target instanceof Element && e.target.closest('[data-select-open="true"], [data-escape-own="true"]')) return;
         // I leave this Escape to the Utility Services page when it stands alone in the search window: it goes back one step, to the ordinary window (OmnibarModal.tsx marks itself with data-escape-back)
         if (document.querySelector('[data-escape-back="true"]')) return;
