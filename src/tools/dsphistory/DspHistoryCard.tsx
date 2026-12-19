@@ -14,7 +14,7 @@ import { DocViewer, DocViewerContext, useDocViewer, useOpenDoc } from "./DocView
 import { docPageHref } from "./docs";
 import { ExternalLink, Info, Landmark, Maximize2, Users } from "lucide-react";
 import { Pills } from "@/components/tools/Pills";
-import { PictureLightbox } from "dsp-shared/PictureLightbox";
+import { PictureLightbox, lightboxOpener, type LightboxPicture } from "dsp-shared/PictureLightbox";
 import { HeadsGate } from "./HeadsGate";
 import {
   EVENTS, FACTS, FIRST_ITEMS, SRC, FIRST_MEMOIR, FIRST_UNKNOWN, KEY_DATES, MAKERS, OTHER_BODIES, PHOTOS, SAIL_NOW, SAIL_STORY, UNITS, photoSrc,
@@ -51,9 +51,11 @@ function ExtLink({ href, children }: { href: string; children: React.ReactNode }
 function Photo({ id, className = "" }: { id: PhotoId; className?: string }) {
   const p = PHOTOS[id];
   const [big, setBig] = useState(false);
+  // The opener carries the picture (lightboxOpener), so that all the photographs of the page are one set and the shared viewer's arrows walk through them.
+  const pic: LightboxPicture = { src: photoSrc(id), alt: p.caption, title: p.caption, tag: p.date, credit: p.credit };
   return (
     <figure className={`overflow-hidden rounded-2xl bg-white shadow-xs ${className}`} data-photo={id}>
-      <button type="button" onClick={() => setBig(true)} aria-label={`${p.caption}: view the picture larger`} data-photo-open={id} className={`group relative block w-full overflow-hidden bg-slate-100 text-left ${p.portrait ? "" : "aspect-[4/3]"}`}>
+      <button type="button" {...lightboxOpener(pic)} onClick={() => setBig(true)} aria-label={`${p.caption}: view the picture larger`} data-photo-open={id} className={`group relative block w-full overflow-hidden bg-slate-100 text-left ${p.portrait ? "" : "aspect-[4/3]"}`}>
         {/* Important: no pale strip round a picture. The frame used to have a 1 px pale border; on a half pixel it smeared into a two-pixel, almost white strip against a dark picture (the Queen's picture, at its right edge). Now the picture reaches the frame's outer edge, with no border, and I draw a faint dark ring (data-photo-edge) INSIDE the picture's edge. I also lay a landscape picture one pixel LARGER than its frame on every side and let the frame clip the excess, so that no background can show at any zoom. A portrait is drawn whole. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={photoSrc(id)} alt={p.caption} loading="lazy" decoding="async" data-photo-img={p.portrait ? "whole" : "overscan"} className={p.portrait ? "mx-auto h-72 w-auto max-w-full object-contain" : "absolute inset-[-1px] h-[calc(100%+0.125rem)] w-[calc(100%+0.125rem)] max-w-none object-cover"} />
@@ -64,7 +66,7 @@ function Photo({ id, className = "" }: { id: PhotoId; className?: string }) {
         {p.date && <span className="mr-1.5 rounded-full bg-rose-100 px-2 py-0.5 text-[0.6875rem] font-extrabold text-rose-800">{p.date}</span>}
         {p.caption}
       </figcaption>
-      <PictureLightbox picture={big ? { src: photoSrc(id), alt: p.caption, title: p.caption, tag: p.date, credit: p.credit } : null} onClose={() => setBig(false)} />
+      <PictureLightbox picture={big ? pic : null} onClose={() => setBig(false)} />
     </figure>
   );
 }

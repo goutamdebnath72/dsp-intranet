@@ -10,7 +10,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Users } from "lucide-react";
-import { PictureLightbox } from "dsp-shared/PictureLightbox";
+import { PictureLightbox, lightboxOpener, type LightboxPicture } from "dsp-shared/PictureLightbox";
 import { HEADS, again, dayText, decadeOf, initialsOf, lengthOf, numberOf, portraitSrc, tenureText, type MdHead } from "./heads";
 
 /** The ring of an oval, by the decade the head took charge in: a warm-to-cool run, so that the list reads as a timeline from 1956 to now. */
@@ -28,6 +28,8 @@ function Oval({ head }: { head: MdHead }) {
   const src = portraitSrc(head.id);
   const ring = RING[decadeOf(head)] ?? RING[2020];
   const label = `${head.name}, ${tenureText(head)}`;
+  // The portrait as the shared viewer shows it. The opener carries it (lightboxOpener), so that all the portraits of the page are one set and the viewer's arrows walk through them: no code of mine for that.
+  const pic: LightboxPicture = { src, alt: label, title: head.name, tag: `${head.from.slice(0, 4)} – ${head.to ? head.to.slice(0, 4) : "now"}` };
   const face = (
     <span className="relative block aspect-[3/4] w-28 overflow-hidden rounded-[50%] bg-gradient-to-b from-slate-200 to-slate-300 ring-2 ring-white sm:w-32">
       <span aria-hidden="true" data-head-initials className="absolute inset-0 flex items-center justify-center text-3xl font-extrabold tracking-wide text-slate-500">{initialsOf(head.name)}</span>
@@ -43,8 +45,8 @@ function Oval({ head }: { head: MdHead }) {
         <span className={`block rounded-[50%] bg-gradient-to-br p-1 shadow-md ${ring}`}>{face}</span>
       ) : (
         <>
-          <button type="button" onClick={() => setBig(true)} aria-label={`${label}: view the portrait larger`} data-head-photo={head.id} className={`block rounded-[50%] bg-gradient-to-br p-1 shadow-md ${ring}`}>{face}</button>
-          <PictureLightbox picture={big ? { src, alt: label, title: head.name, tag: `${head.from.slice(0, 4)} – ${head.to ? head.to.slice(0, 4) : "now"}` } : null} onClose={() => setBig(false)} />
+          <button type="button" {...lightboxOpener(pic)} onClick={() => setBig(true)} aria-label={`${label}: view the portrait larger`} data-head-photo={head.id} className={`block rounded-[50%] bg-gradient-to-br p-1 shadow-md ${ring}`}>{face}</button>
+          <PictureLightbox picture={big ? pic : null} onClose={() => setBig(false)} />
         </>
       )}
       <span data-head-no className="absolute -left-1 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-zinc-700 via-zinc-900 to-black ring-2 ring-amber-400 shadow-[0_0_0_0.1875rem_rgba(251,191,36,0.25),0_0.375rem_0.875rem_rgba(0,0,0,0.35)]">

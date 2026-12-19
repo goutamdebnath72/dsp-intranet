@@ -32,5 +32,6 @@ const card = readFileSync("src/tools/dsphistory/DspHistoryCard.tsx", "utf8");
 const heads = readFileSync("src/tools/dsphistory/HeadsTab.tsx", "utf8");
 ok("the story card and the heads' portraits open their picture in dsp-shared's PictureLightbox (no target=_blank link to a picture file, no viewer of the app's own)", /from "dsp-shared\/PictureLightbox"/.test(card) && /<PictureLightbox /.test(card) && /from "dsp-shared\/PictureLightbox"/.test(heads) && /<PictureLightbox /.test(heads) && !/<a href=\{photoSrc/.test(card) && !/ImageLightbox/.test(card + heads));
 
+ok("both carry their picture on the opener (lightboxOpener), so that the shared viewer shows the arrows for the whole set with no code of the page", /\{\.\.\.lightboxOpener\(pic\)\}/.test(card) && /\{\.\.\.lightboxOpener\(pic\)\}/.test(heads));
 console.log(`onEscape: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
