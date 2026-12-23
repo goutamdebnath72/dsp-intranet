@@ -7,7 +7,8 @@
 import { isSuperAdmin } from "@/lib/superAdmin";
 import { toIsoInstant } from "dsp-shared/dates";
 import { writeAudit } from "./audit";
-import { FACILITIES, lockSql, isFacilityKey, type FacilityKey } from "./registry";
+import { FACILITIES, lockSql, isFacilityKey, hasDefaultHolders, type FacilityKey } from "./registry";
+import { isDefaultHolder } from "./defaultHolders";
 import type { Actor, Authority, DelegateResult, DelegateView, FacilityDb, QueryFn } from "./types";
 
 export class Forbidden extends Error {}
@@ -29,7 +30,9 @@ export async function authorityOf(q: QueryFn, facility: FacilityKey, ticket: str
   if (!t) return null;
   if (isSuperAdmin(t)) return "hod";
   const r = await q(`SELECT 1 FROM public.facility_delegate WHERE facility = $1 AND ticket_no = $2 AND revoked_at IS NULL LIMIT 1`, [facility, t]);
-  return r.length > 0 ? "delegate" : null;
+  if (r.length > 0) return "delegate";
+  // a tool that every IMS admin holds by default (the PAX editor): he is a "delegate" too, until the HOD withdraws it
+  return hasDefaultHolders(facility) && (await isDefaultHolder(q, facility, t)) ? "delegate" : null;
 }
 
 /** Gives HOD or delegate for EVERY tool at once, with one question to the database (the tools this ticket holds and has not had withdrawn). I use the same rule as authorityOf, here for the management page. */
@@ -41,6 +44,9 @@ export async function authoritiesOfAll(q: QueryFn, ticket: string | null | undef
   const rows = await q(`SELECT DISTINCT facility FROM public.facility_delegate WHERE ticket_no = $1 AND revoked_at IS NULL`, [t]);
   const held = { ...none };
   for (const r of rows) { const f = str(r.facility); if (isFacilityKey(f)) held[f] = "delegate"; }
+  for (const f of Object.keys(FACILITIES) as FacilityKey[]) {
+    if (!held[f] && hasDefaultHolders(f) && (await isDefaultHolder(q, f, t))) held[f] = "delegate";
+  }
   return held;
 }
 

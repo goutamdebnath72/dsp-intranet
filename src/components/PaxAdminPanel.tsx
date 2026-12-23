@@ -17,11 +17,12 @@ import { DateTime } from "luxon";
 import { IST } from "dsp-shared/dates";
 import { useSessionName } from "@/hooks/useSessionName";
 import { AlertTriangle, History, Pencil, PhoneOff, Plus, ShieldCheck, Trash2, Users } from "lucide-react";
-import type { Acknowledge, PaxAdminOpen, PaxAuditView, PaxConflict, PaxDelegateView, PaxEntryView, PaxLastChange } from "@/lib/pax/admin/types";
+import type { Acknowledge, PaxAdminOpen, PaxAuditView, PaxConflict, PaxDelegateView, PaxEntryView, PaxLastChange, PaxWithdrawnView } from "@/lib/pax/admin/types";
 import { describeLine } from "@/lib/pax/admin/conflicts";
 import { placeName } from "@/lib/pax/display";
 import { TypedConfirm } from "./facility/TypedConfirm";
 import { NonExecutiveAsk } from "./facility/NonExecutive";
+import { tellImsPaxChanged } from "@/lib/pax/admin/tellIms";
 import { cleanInput, validateEntry, type FieldErrors } from "@/lib/pax/admin/validate";
 import { AuthoriseCard, ChangingBanner, ConfirmCard, CONFIRM_INPUT, ConflictView, DANGER, EntryFormView, EntryList, FIELD, HistoryList, IconField, Notice, PRIMARY, PaxAdminHeader, PaxShell, PaxTabs, PersonRow, SECONDARY, SearchBar, LineAboutToGo, StaleCard, rebaseEntry, theirEntryChanges, wordOfField, type FormValues } from "./PaxAdminUi";
 import { LoadingMessage } from "@/components/tools/LoadingMessage";
@@ -51,6 +52,7 @@ async function call(payload: Json): Promise<{ ok: boolean; status: number; body:
     } catch {
       body = {};
     }
+    if (res.ok && (payload.op === "add" || payload.op === "modify" || payload.op === "delete")) tellImsPaxChanged(); // saved: the IMS tab that sent me here drops its card
     return { ok: res.ok, status: res.status, body };
   } catch {
     return { ok: false, status: 0, body: { error: "The network did not answer. Please try again." } };
@@ -60,6 +62,14 @@ async function call(payload: Json): Promise<{ ok: boolean; status: number; body:
 }
 
 const emptyForm = (p?: PaxAdminOpen["prefill"]): FormValues => ({ department: p?.department ?? "", location: p?.location ?? "", number: p?.number ?? "" });
+/** The small line under a name in the list of people: where the right comes from. */
+function sourceText(d: PaxDelegateView): string {
+  const by = d.grantedAt ? `authorised by ${d.grantedByName} on ${DateTime.fromISO(d.grantedAt).setZone(IST).setLocale("en-IN").toLocaleString({ dateStyle: "medium" })}` : "";
+  if (d.source === "ims") return "IMS administrator (by default)";
+  if (d.source === "both") return `${by}; also an IMS administrator`;
+  return by;
+}
+
 const tabFor = (op: PaxAdminOpen["op"]): Tab => (op === "modify" ? "modify" : op === "delete" ? "delete" : op === "delegate" ? "people" : "add");
 
 /** Set to true and the change form saves only when the PAX NUMBER has been changed (my rule of 31 Oct 2026); set to false and it saves when the department, the location or the number has been changed (23 Nov 2026) */
@@ -110,6 +120,7 @@ export function PaxAdminPanel({ open, initialDepartments }: { open: PaxAdminOpen
 
   // people and history
   const [delegates, setDelegates] = useState<PaxDelegateView[] | null>(null);
+  const [withdrawn, setWithdrawn] = useState<PaxWithdrawnView[]>([]);
   const [who, setWho] = useState("");
   const [found, setFound] = useState<Array<{ ticket: string; name: string; designation: string; department: string; nonExecutive?: boolean }> | null>(null);
   const [asking, setAsking] = useState<string | null>(null); // Holds the ticket of a NON-EXECUTIVE the HOD is being asked to confirm
@@ -175,7 +186,11 @@ export function PaxAdminPanel({ open, initialDepartments }: { open: PaxAdminOpen
 
   async function refreshDelegates() {
     const r = await guard(() => call({ op: "delegates" }), true);
-    if (r && alive.current) r.ok ? setDelegates((r.body.delegates as PaxDelegateView[]) ?? []) : fail(r);
+    if (r && alive.current) {
+      if (!r.ok) return fail(r);
+      setDelegates((r.body.delegates as PaxDelegateView[]) ?? []);
+      setWithdrawn((r.body.withdrawn as PaxWithdrawnView[]) ?? []);
+    }
   }
   async function refreshHistory() {
     const r = await guard(() => call({ op: "audit" }), true);
@@ -338,6 +353,14 @@ export function PaxAdminPanel({ open, initialDepartments }: { open: PaxAdminOpen
     } else if (res.status === "already") setNotice({ tone: "ok", text: "This person is already authorised." });
     else if (res.status === "invalid" || res.status === "needs-confirmation") setNotice({ tone: "error", text: String(res.reason ?? "This person cannot be authorised.") });
   }
+  async function giveBack(p: PaxWithdrawnView) {
+    const r = await guard(() => call({ op: "restore", ticket: p.ticket }));
+    if (!r || !alive.current) return;
+    if (!r.ok) return fail(r);
+    setNotice({ tone: "ok", text: `${p.name} may change PAX numbers again.` });
+    setHistory(null);
+    void refreshDelegates();
+  }
   async function confirmRevoke() {
     if (!revoking) return;
     const r = await guard(() => call({ op: "revoke", ticket: revoking.ticket }));
@@ -438,22 +461,35 @@ export function PaxAdminPanel({ open, initialDepartments }: { open: PaxAdminOpen
         <div className="space-y-4">
           <div className="space-y-2">
             <p className="flex items-center gap-2 text-sm font-bold text-slate-800"><ShieldCheck className="h-4 w-4 text-teal-600" aria-hidden="true" />Who may change PAX numbers</p>
+            <p className="text-xs text-slate-500">Every admin and super admin of the Incident Management System may change PAX numbers until you withdraw it from them. Executives you authorise below may too.</p>
             {delegates === null ? (
               <LoadingMessage compact label="Loading" />
             ) : delegates.length === 0 ? (
-              <p className="text-sm text-slate-600">Nobody else has been authorised: only you can change the PAX directory.</p>
+              <p className="text-sm text-slate-600">Nobody else may change the PAX directory: only you.</p>
             ) : (
               <ul className="space-y-2">
                 {delegates.map((d) => (
                   <PersonRow key={d.ticket} name={d.name} nonExecutive={d.nonExecutive} action={<button type="button" className={SECONDARY} disabled={busy} onClick={() => { setRevoking(d); setNotice(null); }} aria-label={`Withdraw the authority of ${d.name}`}>Withdraw</button>}>
-                    ({d.ticket}) · authorised by {d.grantedByName} on {DateTime.fromISO(d.grantedAt).setZone(IST).setLocale("en-IN").toLocaleString({ dateStyle: "medium" })}
+                    ({d.ticket}) · {sourceText(d)}
                   </PersonRow>
                 ))}
               </ul>
             )}
+            {withdrawn.length > 0 && (
+              <div className="space-y-2 pt-2">
+                <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Withdrawn: IMS administrators who may not change PAX numbers</p>
+                <ul className="space-y-2">
+                  {withdrawn.map((p) => (
+                    <PersonRow key={p.ticket} name={p.name} action={<button type="button" className={SECONDARY} disabled={busy} onClick={() => void giveBack(p)} aria-label={`Give back the right of ${p.name}`}>Give back</button>}>
+                      ({p.ticket}) · withdrawn by {p.withdrawnByName} on {DateTime.fromISO(p.withdrawnAt).setZone(IST).setLocale("en-IN").toLocaleString({ dateStyle: "medium" })}
+                    </PersonRow>
+                  ))}
+                </ul>
+              </div>
+            )}
             {revoking && (
               <ConfirmCard kind="revoke" ariaLabel="Confirm the withdrawal" icon={<AlertTriangle className="h-5 w-5 shrink-0" aria-hidden="true" />} title={`Withdraw the authority of ${revoking.name} (${revoking.ticket})?`}>
-                <p>He or she can no longer add, change or delete PAX numbers. What was already done stays in the history.</p>
+                <p>He or she can no longer add, change or delete PAX numbers. {revoking.source !== "authorised" && "An IMS administrator stays an IMS administrator: only this right is withdrawn, and you can give it back here. "}What was already done stays in the history.</p>
                 <div className="flex gap-2">
                   <button type="button" className={DANGER} disabled={busy} onClick={() => void confirmRevoke()}>Yes, withdraw it</button>
                   <button type="button" className={SECONDARY} disabled={busy} onClick={() => setRevoking(null)}>No</button>

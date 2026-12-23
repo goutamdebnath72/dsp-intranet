@@ -42,10 +42,21 @@ export type Acknowledge = "second-number" | "different";
 export interface PaxDelegateView {
   ticket: string;
   name: string;
+  /** Who authorised him and when; empty for a person who holds the right only by default (an IMS administrator). */
   grantedByName: string;
   grantedByTicket: string;
   grantedAt: string;  /** not an executive: I show these apart (amber) */
   nonExecutive?: boolean;
+  /** Where his right comes from: "authorised" = the HOD authorised him; "ims" = by default, as an IMS admin or super admin; "both" = both. */
+  source?: "authorised" | "ims" | "both";
+}
+
+/** A person whose DEFAULT right (as an IMS admin or super admin) the HOD has withdrawn; he can be given it back. */
+export interface PaxWithdrawnView {
+  ticket: string;
+  name: string;
+  withdrawnByName: string;
+  withdrawnAt: string;
 }
 
 export interface PaxAuditView {

@@ -38,8 +38,8 @@ export function isSameOrigin(origin: string | null | undefined, host: string | n
   }
 }
 
-const OPS = new Set(["me", "list", "departments", "add", "modify", "delete", "delegates", "find-executive", "grant", "revoke", "audit"]);
-const HOD_OPS = new Set(["delegates", "find-executive", "grant", "revoke"]);
+const OPS = new Set(["me", "list", "departments", "add", "modify", "delete", "delegates", "find-executive", "grant", "revoke", "restore", "audit"]);
+const HOD_OPS = new Set(["delegates", "find-executive", "grant", "revoke", "restore"]);
 
 const text = (v: unknown, max = 200): string => String(v ?? "").slice(0, max);
 const acksOf = (v: unknown): Acknowledge[] => (Array.isArray(v) ? v.filter((x): x is Acknowledge => x === "second-number" || x === "different") : []);
@@ -90,8 +90,8 @@ export async function handlePaxAdmin(body: unknown, ctx: ApiContext): Promise<Ap
 
   const authority = await ctx.db.run((q) => store.authorityOf(q, actor.ticket));
   if (op === "me") return reply(200, { role: authority, name: actor.name, ticket: actor.ticket });
-  if (!authority) return reply(403, { error: "Only the HOD of C&IT, or an executive he has authorised, can change the PAX directory." });
-  if (HOD_OPS.has(op) && authority !== "hod") return reply(403, { error: "Only the HOD of C&IT can authorise or withdraw an executive." });
+  if (!authority) return reply(403, { error: "Only the HOD of C&IT, an IMS administrator or an executive the HOD has authorised can change the PAX directory." });
+  if (HOD_OPS.has(op) && authority !== "hod") return reply(403, { error: "Only the HOD of C&IT can authorise, withdraw or give back this right." });
 
   if (op === "list") return reply(200, { entries: await store.listEntries(ctx.db, text(b.q, 80)) });
   if (op === "departments") return reply(200, { departments: await store.listDepartments(ctx.db) });
@@ -105,7 +105,7 @@ export async function handlePaxAdmin(body: unknown, ctx: ApiContext): Promise<Ap
     }
     return reply(200, { history: history.map((h) => ({ ...h, actorDesignation: posts.get(h.actorTicket) ?? "" })) });
   }
-  if (op === "delegates") return reply(200, { delegates: await store.listDelegates(ctx.db) });
+  if (op === "delegates") return reply(200, await store.listHolders(ctx.db));
   if (op === "find-executive") return reply(200, { executives: await findPeopleToAuthorise(text(b.q, 80), ctx) });
 
   if (op === "add") return reply(200, { result: await store.addEntry(ctx.db, actor, { department: b.department, location: b.location, number: b.number }, acksOf(b.acknowledge)) });
@@ -123,6 +123,7 @@ export async function handlePaxAdmin(body: unknown, ctx: ApiContext): Promise<Ap
     if (!t.ok) return reply(200, { result: { status: "invalid", reason: t.reason } });
     return reply(200, { result: await store.grantDelegate(ctx.db, actor, { ticket: t.ticket, name: t.name, confirmNonExecutive: t.confirmNonExecutive }) });
   }
+  if (op === "restore") return reply(200, { result: await store.restoreDelegate(ctx.db, actor, text(b.ticket, 20).trim()) });
   // revoke
   return reply(200, { result: await store.revokeDelegate(ctx.db, actor, text(b.ticket, 20).trim()) });
 }

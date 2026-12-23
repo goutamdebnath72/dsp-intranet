@@ -10,6 +10,7 @@
 import { toIsoInstant } from "dsp-shared/dates";
 import { versionOf } from "@/lib/concurrency/version";
 import { Forbidden, authorityOf as sharedAuthorityOf, begin as sharedBegin, grantDelegate as sharedGrant, listDelegates as sharedList, revokeDelegate as sharedRevoke } from "@/lib/facility/authority";
+import { listDefaultHolders, listWithdrawn, restoreDefault, withdrawDefault } from "@/lib/facility/defaultHolders";
 import { lastChangeOf as sharedLastChange, recentAuditRows, writeAudit } from "@/lib/facility/audit";
 import { guardRecord } from "@/lib/facility/guard";
 import type { DelegateResult } from "@/lib/facility/types";
@@ -19,7 +20,7 @@ import type { PaxRow } from "../matcher";
 import { placeName } from "../display";
 import { formatDepartmentDisplay } from "@/lib/employees/sailDepartments";
 import { acknowledgementCovers, findConflicts, savedLines } from "./conflicts";
-import type { Acknowledge, PaxAuditView, PaxConflict, PaxDelegateView, PaxEntryView, PaxLastChange } from "./types";
+import type { Acknowledge, PaxAuditView, PaxConflict, PaxDelegateView, PaxEntryView, PaxLastChange, PaxWithdrawnView } from "./types";
 import { composeLabel, validateEntry, type EntryInput, type FieldErrors } from "./validate";
 
 /** Runs the function inside one transaction: it is committed when the function returns and rolled back when it throws. */
@@ -32,7 +33,7 @@ export type Authority = "hod" | "delegate";
 
 const EXECUTIVE = /^4\d{5}$/;
 
-/** Tells who the person is for this purpose: the HOD of C&IT (by ticket, from the environment), an authorised and not revoked executive, or nobody. I use the kit's version (src/lib/facility/authority.ts), the same for every tool. */
+/** Tells who the person is for this purpose: the HOD of C&IT (by ticket, from the environment), an executive the HOD authorised and did not withdraw, or an IMS admin or super admin whose default right the HOD did not withdraw (a "delegate" in the history; src/lib/facility/defaultHolders.ts, my rule 2026-12-22), or nobody. The kit's version, the same for every tool. */
 export const authorityOf = (q: QueryFn, ticket: string | null | undefined): Promise<Authority | null> => sharedAuthorityOf(q, "pax", ticket);
 
 /** I take the tool's global write lock first, then confirm the authority; the returned role is the one written in the history. It throws the kit's Forbidden error when there is none. */
@@ -215,10 +216,56 @@ export async function deleteEntry(db: PaxDb, actor: Actor, id: number, opts: { c
 
 export type { DelegateResult };
 
-/** The list of authorised executives, the authorising and the withdrawing all come from the kit (src/lib/facility/authority.ts). I want the same code, rules and words for every tool. */
+/** The executives the HOD authorised by hand, the authorising and the by-hand withdrawing come from the kit (src/lib/facility/authority.ts). I want the same code, rules and words for every tool. */
 export const listDelegates = (db: PaxDb): Promise<PaxDelegateView[]> => sharedList(db, "pax");
 export const grantDelegate = (db: PaxDb, actor: Actor, target: { ticket: string; name: string; confirmNonExecutive?: boolean }): Promise<DelegateResult> => sharedGrant(db, "pax", actor, target);
-export const revokeDelegate = (db: PaxDb, actor: Actor, ticketNo: string): Promise<DelegateResult> => sharedRevoke(db, "pax", actor, ticketNo);
+
+/**
+ * EVERYONE WHO MAY CHANGE THE DIRECTORY NOW, for the HOD's list: the executives he authorised and the IMS admins and super admins who hold the right by default, one line per person (a person who is both is shown once, "both"), and the people whose default right he withdrew.
+ */
+export async function listHolders(db: PaxDb): Promise<{ delegates: PaxDelegateView[]; withdrawn: PaxWithdrawnView[] }> {
+  const authorised = await sharedList(db, "pax");
+  const { defaults, withdrawn } = await db.run(async (q) => ({ defaults: await listDefaultHolders(q, "pax"), withdrawn: await listWithdrawn(q, "pax") }));
+  const byTicket = new Map<string, PaxDelegateView>(authorised.map((d) => [d.ticket, { ...d, source: "authorised" as const }]));
+  for (const d of defaults) {
+    const had = byTicket.get(d.ticket);
+    if (had) byTicket.set(d.ticket, { ...had, source: "both" });
+    else byTicket.set(d.ticket, { ticket: d.ticket, name: d.name, grantedByName: "", grantedByTicket: "", grantedAt: "", nonExecutive: !EXECUTIVE.test(d.ticket), source: "ims" });
+  }
+  const delegates = [...byTicket.values()].sort((a, b) => a.name.localeCompare(b.name));
+  return { delegates, withdrawn };
+}
+
+/** Only the HOD withdraws. Both kinds of right go in one step: the authorisation by hand and the default right of an IMS admin. "not-delegate" when the person holds neither. */
+export async function revokeDelegate(db: PaxDb, actor: Actor, ticketNo: string): Promise<DelegateResult> {
+  const ticket = String(ticketNo ?? "").trim();
+  const byHand = await sharedRevoke(db, "pax", actor, ticket);
+  if (byHand.status === "forbidden") return byHand;
+  try {
+    const byDefault = await db.run(async (q) => {
+      const role = await begin(q, actor, true);
+      return withdrawDefault(q, "pax", actor, role, ticket);
+    });
+    return byHand.status === "ok" || byDefault ? { status: "ok" } : { status: "not-delegate" };
+  } catch (e) {
+    if (e instanceof Forbidden) return { status: "forbidden" };
+    throw e;
+  }
+}
+
+/** Only the HOD gives a default right back. */
+export async function restoreDelegate(db: PaxDb, actor: Actor, ticketNo: string): Promise<DelegateResult> {
+  const ticket = String(ticketNo ?? "").trim();
+  try {
+    return await db.run(async (q): Promise<DelegateResult> => {
+      const role = await begin(q, actor, true);
+      return (await restoreDefault(q, "pax", actor, role, ticket)) ? { status: "ok" } : { status: "not-delegate" };
+    });
+  } catch (e) {
+    if (e instanceof Forbidden) return { status: "forbidden" };
+    throw e;
+  }
+}
 
 // ---- the history ----
 

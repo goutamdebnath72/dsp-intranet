@@ -37,17 +37,31 @@ if (asked !== null && arrived === null) cleanAddress();
 // The intranet gives its tab a name: IMS opens its link by this name, and the browser then reuses this tab (and brings it to the front) instead of opening another copy, when this tab is in the same group of tabs as IMS.
 if (typeof window !== "undefined" && !window.name) window.name = INTRANET_WINDOW_NAME;
 
-// THE TICKET OF THE PERSON WHO ASKED (IMS says who is signed in there): the sign-in window opens holding it, so that only the password is asked. It is used once, by the first sign-in window that opens, and then forgotten.
+// THE TICKET OF THE PERSON WHO ASKED (IMS says who is signed in there): every sign-in window of this tab opens holding it, at the password, so that only the password is asked (my rule, 2026-12-22: it used to be given to the first window only, so a window opened a second time,
+// by the "Sign in" button of the answer or after the page was loaded again, asked for the ID again). The tab keeps it (sessionStorage: a tab is one person's) until a sign-in succeeds or ten minutes have passed; "Back" in the window still lets another number be typed.
+const TICKET_KEY = "is_launch_login_ticket";
+const TICKET_MS = 10 * 60_000;
 let loginTicket: string | null = null;
-/** A ticket number to put in the next sign-in window (this tab's own link, kept with the pending question). */
+/** A ticket number to put in this tab's sign-in windows (this tab's own link, kept with the pending question). */
 export function offerLoginTicket(ticket: string | null): void {
-  if (ticket) loginTicket = ticket;
+  if (!ticket) return;
+  loginTicket = ticket;
+  try { sessionStorage.setItem(TICKET_KEY, JSON.stringify({ ticket, at: Date.now() })); } catch { /* storage refused: the memory copy serves until the page is loaded again */ }
 }
-/** The ticket number the sign-in window should open with, once; null when there is none. */
-export function takeLoginTicket(): string | null {
-  const t = loginTicket;
+/** The ticket number the sign-in window should open with; null when this tab was not opened for anybody. */
+export function loginTicketForThisTab(): string | null {
+  if (loginTicket) return loginTicket;
+  try {
+    const v = JSON.parse(sessionStorage.getItem(TICKET_KEY) ?? "null") as { ticket?: unknown; at?: unknown } | null;
+    if (v && typeof v.ticket === "string" && typeof v.at === "number" && Date.now() - v.at <= TICKET_MS) return v.ticket;
+    sessionStorage.removeItem(TICKET_KEY);
+  } catch { /* nothing kept */ }
+  return null;
+}
+/** A sign-in has succeeded: the tab has its login, so the ticket is not offered any more. */
+export function forgetLoginTicket(): void {
   loginTicket = null;
-  return t;
+  try { sessionStorage.removeItem(TICKET_KEY); } catch { /* nothing kept */ }
 }
 
 /** True when this page came with a question in its address (and this tab has not asked it before). */
