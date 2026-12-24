@@ -2,10 +2,9 @@
 //
 // THE ALL-INDIA CONSUMER PRICE INDEX FOR INDUSTRIAL WORKERS (AICPI-IW, base 2016 = 100) AND THE DEARNESS ALLOWANCE OF SAIL EMPLOYEES WORKED OUT FROM IT (the CPSE "IDA pattern" of the 2017 pay scales, revised every quarter).
 //
-// THE INDEX comes from the Labour Bureau (Ministry of Labour and Employment, labourbureau.gov.in), which publishes each month's all-India figure on the last day of the next month. I read two of its pages:
-//   * the CPI-IW page, whose chart holds the last twelve months (its script lists the months and the figures);
-//   * the home page, whose box holds the latest two months (so the newest month is there before the chart page is updated).
-// I merge both. The months must be one after the other, the figures plausible, and the two pages must agree on a month they share. If a page no longer has these things I raise an error and never guess.
+// THE INDEX comes from the Labour Bureau (Ministry of Labour and Employment, labourbureau.gov.in), which publishes each month's all-India figure on the last day of the next month. I read the table of its data service
+// (CPI_DATA, the one its own dashboard draws from; before 24 Dec 2026 I read a chart on its CPI-IW page and a box on its home page, which its new site no longer has). The months must be one after the other and the figures
+// plausible. If the table is no longer laid out so I raise an error and never guess.
 //
 // THE DA (IDA, 2017 pay scales). I worked it out from the orders of the Department of Public Enterprises (DPE), read for this:
 //   * OM No. W-02/0028/2017-DPE(WC)-GL-XIII/17 of 3 Aug 2017, para 7: "100% DA neutralization ... DA as on 01.01.2017 will become zero with link point of AICPI 2001=100, which is 277.33 (average of AICPI for the months of
@@ -26,7 +25,8 @@ import type { DpeOrder } from "./dpeOrders";
 
 export const ZONE = "Asia/Kolkata";
 export const CPI_PAGE = "https://labourbureau.gov.in/consumer-price-index-numbers-for-industrial-workers";
-export const CPI_HOME = "https://labourbureau.gov.in/";
+/** The data service the Labour Bureau's own CPI-IW dashboard reads (public, no login): the all-India General Index of every month. */
+export const CPI_DATA = "https://labourbureau.gov.in/lb-web-api/api/v1/public/stats/datasets/iw-all-india-index?names=1";
 export const DPE_SITE = "https://dpe.gov.in/";
 
 /** The constants of my formula, see above: the factor from base 2016 to base 2001, and the link point (the 2001-base average of September to November 2016) */
@@ -53,41 +53,38 @@ const monthNo = (m: string): number => MONTHS.findIndex((x) => x.toLowerCase() =
 const ym = (year: number, month: number) => `${year}-${String(month).padStart(2, "0")}`;
 const nextMonth = (a: string): string => { const y = Number(a.slice(0, 4)), m = Number(a.slice(5, 7)); return m === 12 ? ym(y + 1, 1) : ym(y, m + 1); };
 
-/** I read the twelve months of the chart on the CPI-IW page: its script lists the labels ('Sep -25', 'Feb - 26') and the figures */
-export function parseChart(html: string): IndexPoint[] {
-  const labels = /labels:\s*\[([^\]]*)\]/.exec(html)?.[1];
-  const data = /label:\s*'Index',\s*data:\s*\[([^\]]*)\]/.exec(html)?.[1];
-  if (!labels || !data) throw new AicpiError("The Labour Bureau's CPI-IW page no longer has the chart of the last twelve months.");
-  const months = [...labels.matchAll(/'\s*([A-Za-z]{3})\s*-\s*(\d{2})\s*'/g)].map((m) => ym(2000 + Number(m[2]), monthNo(m[1])));
-  const values = data.split(",").map((x) => Number(x.trim())).filter((x) => x === x);
-  if (months.length < 12 || months.length !== values.length) throw new AicpiError("The chart of the CPI-IW page does not hold twelve months with a figure each.");
-  return months.map((month, i) => ({ month, value: values[i] }));
-}
-
-/** I read the latest months in the box of the Labour Bureau's home page ("Aug-2026" 154.4, "Sep-2026" 155.5) */
-export function parseHome(html: string): IndexPoint[] {
-  const at = html.indexOf("General Index (Base Year 2016 = 100)");
-  if (at < 0) return [];
-  const box = html.slice(at, at + 3000);
+/**
+ * I read the index table of the Labour Bureau's data service (the one its own CPI-IW dashboard uses): every month of the all-India General Index, base 2016 = 100, as rows of
+ * [base year, month, year, index]. My rule, 2026-12-24: the Bureau's old pages (a chart in a script, a box on the home page) were replaced by a new site that draws everything from this service,
+ * so the pages cannot be read any more; this service is what the new site itself reads. A table that is not laid out as expected is an error, and I never guess.
+ */
+export function parseDataset(raw: unknown): IndexPoint[] {
+  const d = ((raw as { data?: unknown } | null)?.data ?? raw) as { columns?: Array<{ key?: string }>; rows?: unknown[]; total?: number } | null;
+  const cols = (d?.columns ?? []).map((c) => c?.key);
+  const at = { base: cols.indexOf("base_year_id"), month: cols.indexOf("survey_month"), year: cols.indexOf("survey_year"), value: cols.indexOf("index_value") };
+  if (!d || !Array.isArray(d.rows) || Object.values(at).includes(-1)) throw new AicpiError("The Labour Bureau's CPI-IW data no longer has the monthly index table.");
+  if (typeof d.total === "number" && d.total > d.rows.length) throw new AicpiError("The Labour Bureau's CPI-IW data came in part only, so it is not used.");
   const out: IndexPoint[] = [];
-  for (const m of box.matchAll(/>\s*([A-Z][a-z]{2})-(\d{4})\s*<\/div>\s*<div[^>]*>\s*([\d.]+)\s*<\/div>/g)) out.push({ month: ym(Number(m[2]), monthNo(m[1])), value: Number(m[3]) });
+  for (const row of d.rows) {
+    const r = row as unknown[];
+    if (String(r[at.base]) !== "2016") continue; // only the 2016-base series
+    const m = monthNo(String(r[at.month])), y = Number(r[at.year]), value = Number(r[at.value]);
+    if (!m || !(y > 2000 && y < 2100) || !Number.isFinite(value)) throw new AicpiError("A row of the Labour Bureau's CPI-IW table could not be read.");
+    out.push({ month: ym(y, m), value });
+  }
+  if (out.length < 12) throw new AicpiError("The Labour Bureau's CPI-IW table does not hold twelve months.");
   return out;
 }
 
 const plausible = (v: number) => Number.isFinite(v) && v > 100 && v < 400;
 
 /**
- * Builds the index of the year that ends on the latest published month, from the chart and (when it has them) the home page's newer months. I pass `now` so the tests can fix today.
+ * Builds the index of the year that ends on the latest published month, from the Labour Bureau's table (see parseDataset). I pass `now` so the tests can fix today.
  */
-export function buildAicpi(chartHtml: string, homeHtml: string | null, now: DateTime = DateTime.now().setZone(ZONE)): Aicpi {
-  const chart = parseChart(chartHtml);
-  const home = homeHtml ? parseHome(homeHtml) : [];
+export function buildAicpi(dataset: unknown, now: DateTime = DateTime.now().setZone(ZONE)): Aicpi {
   const byMonth = new Map<string, number>();
-  for (const p of chart) byMonth.set(p.month, p.value);
-  // I insist that the two pages agree on a month they share; if they do not, one of them is not what it was
-  for (const p of home) {
-    const had = byMonth.get(p.month);
-    if (had !== undefined && had !== p.value) throw new AicpiError(`The Labour Bureau's pages disagree on the index of ${p.month} (${had} and ${p.value}).`);
+  for (const p of parseDataset(dataset)) {
+    if (byMonth.has(p.month) && byMonth.get(p.month) !== p.value) throw new AicpiError(`The Labour Bureau's table gives two figures for ${p.month}.`);
     byMonth.set(p.month, p.value);
   }
   const months = [...byMonth.keys()].sort();
@@ -102,8 +99,7 @@ export function buildAicpi(chartHtml: string, homeHtml: string | null, now: Date
   // Same span as the other one-year charts: from the same month a year before the latest month to the latest (13 months, both ends in)
   const start = ym(Number(latest.slice(0, 4)) - 1, Number(latest.slice(5, 7)));
   const year = months.filter((m) => m >= start);
-  // I expect thirteen months when the source holds them; twelve (the chart page alone, before the home page has the newest month) is still a full year of readings; fewer is not
-  if (year.length < 12) throw new AicpiError("The CPI-IW record does not reach back a full year.");
+  if (year.length < 13) throw new AicpiError("The CPI-IW record does not reach back a full year.");
   return { points: year.map((month) => ({ month, value: byMonth.get(month) as number })) };
 }
 

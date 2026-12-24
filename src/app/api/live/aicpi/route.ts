@@ -1,15 +1,14 @@
 // src/app/api/live/aicpi/route.ts
 //
-// The All-India Consumer Price Index for Industrial Workers (AICPI-IW), taken from the Labour Bureau's own pages (src/lib/live/aicpi.ts): the CPI-IW page, whose chart holds the last twelve months,
-// and the home page, whose box holds the latest two (the newest month is there first). And the quarterly IDA orders of the Department of Public Enterprises, read from its website (src/lib/live/dpeOrders.ts), so that
+// The All-India Consumer Price Index for Industrial Workers (AICPI-IW), taken from the table of the Labour Bureau's own data service (src/lib/live/aicpi.ts), the one its CPI-IW dashboard reads. And the quarterly IDA orders of the Department of Public Enterprises, read from its website (src/lib/live/dpeOrders.ts), so that
 // a new order shows on the card by itself. I read nothing from the caller: every address is fixed.
-// The home page failing is not an error (the chart alone is a year); the CPI-IW page failing or changing is, and then I return the last good answer and mark it as such.
+// The table failing or changing is an error, and then I return the last good answer and mark it as such.
 // DPE's website failing is not an error either: the card then has only the rates I read by hand, and says so (orders are left out of the answer).
 // The index changes once a month and an order comes once a quarter, so I keep an answer for six hours.
 import { DateTime } from "luxon";
-import { getBuffer, getJson, getText } from "@/lib/live/http";
+import { getBuffer, getJson } from "@/lib/live/http";
 import { liveRoute } from "@/lib/live/envelope";
-import { buildAicpi, CPI_HOME, CPI_PAGE, DPE_SITE, type Aicpi, ZONE } from "@/lib/live/aicpi";
+import { buildAicpi, CPI_DATA, CPI_PAGE, DPE_SITE, type Aicpi, ZONE } from "@/lib/live/aicpi";
 import { loadDpeOrders } from "@/lib/live/dpeOrders";
 import { plainBytes } from "@/lib/pdf/plainBytes";
 
@@ -48,9 +47,8 @@ export async function GET() {
       ...(d.orders && d.orders.length ? [{ name: "Department of Public Enterprises (IDA orders)", url: DPE_SITE }] : []),
     ],
     load: async () => {
-      const [found, chart] = await Promise.all([orders(), getText(CPI_PAGE, { timeoutMs: 12000 })]);
-      const home = await getText(CPI_HOME, { timeoutMs: 12000 }).catch(() => null);
-      const built = buildAicpi(chart, home, DateTime.now().setZone(ZONE));
+      const [found, table] = await Promise.all([orders(), getJson<unknown>(CPI_DATA, { timeoutMs: 12000 })]);
+      const built = buildAicpi(table, DateTime.now().setZone(ZONE));
       return found.length ? { ...built, orders: found } : built;
     },
   });

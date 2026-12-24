@@ -1,5 +1,5 @@
 // Run it from the project root: npx tsx --tsconfig tsconfig.selftest.json src/tools/aicpi/AicpiCard.selftest.tsx
-// This tests the AICPI, SAIL DA and inflation card and the words that open it. It is drawn from the Labour Bureau's pages as they were on 13 Nov 2026, and it says plainly what its figures rest on and that SAIL's own circular is the authority.
+// This tests the AICPI, SAIL DA and inflation card and the words that open it. It is drawn from the Labour Bureau's data table as it was on 13 Nov 2026, and it says plainly what its figures rest on and that SAIL's own circular is the authority.
 import { readFileSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -14,7 +14,7 @@ let pass = 0, fail = 0;
 const ok = (name: string, c: boolean, d = "") => { if (c) pass++; else { fail++; console.log("FAIL", name, d); } };
 const fx = (n: string) => readFileSync(`src/lib/live/fixtures/${n}`, "utf8");
 const NOW = DateTime.fromISO("2026-11-13T22:30:00", { zone: "Asia/Kolkata" });
-const data = buildAicpi(fx("labourbureau-cpiiw-page.html"), fx("labourbureau-home-cpiiw.html"), NOW);
+const data = buildAicpi(JSON.parse(fx("labourbureau-cpiiw-dataset-13nov.json")), NOW);
 const draw = (basic = "", today = NOW) => renderToStaticMarkup(<AicpiBody data={data} today={today} basic={basic} />);
 const html = draw();
 const text = html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");

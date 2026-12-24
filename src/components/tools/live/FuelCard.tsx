@@ -27,7 +27,7 @@ const rs = (n: number) => `₹${n.toLocaleString("en-IN", { minimumFractionDigit
 
 export function buildRows(cities: CityFuel[], subsidy: number): Array<{ title: string; rows: Row[] }> {
   const sub = Number.isFinite(subsidy) && subsidy > 0 ? subsidy : 0;
-  const get = (f: (c: CityFuel) => Price) => cities.map(f);
+  const get = (f: (c: CityFuel) => Price | null) => cities.map(f);
   return [
     {
       title: "Petrol and diesel",

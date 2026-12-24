@@ -5,6 +5,7 @@ import { isDoctorPerson, isPhdHolder, stripDoctorTitle, titleFor } from "@/lib/e
 import { disciplineOfTicket } from "@/lib/hospital/discipline";
 import { formatDepartmentDisplay } from "@/lib/employees/sailDepartments";
 import { maskPno } from "@/lib/security/maskPno";
+import { readTypedName } from "./nameInitials";
 
 export interface EmployeeResult {
   id: string;
@@ -162,6 +163,10 @@ export async function searchEmployeesByName(
 
   const like = `%${q}%`;
 
+  // INITIALS ("p k das": first name P..., second name K..., surname Das): the phonetic match ignores one-letter words, so I check the positions of the initials myself and send only the full words through the phonetic match (search/nameInitials.ts; my rule, 2026-12-23).
+  const typed = readTypedName(q);
+  if (typed.positionRule) return searchByInitials(ds, q, typed.fullWords, typed.positionRule);
+
   // I do a positional phonetic match against the PRECOMPUTED name_phonetic codes:
   //   - multi-word query -> ordered subsequence (positions preserved, middle
   //     words skippable, NO swaps, NO single-word-only).
@@ -206,6 +211,23 @@ export async function searchEmployeesByName(
   });
 }
 
+
+/** The name search for a typed name with initials: the phonetic match on its full words (when it has any) AND the position rule of the initials. A typed full word that only sounds alike still fits; a name whose first / second word does not start with the typed letter never does. */
+async function searchByInitials(ds: DataSource, q: string, fullWords: string, positionRule: string): Promise<EmployeeResult[]> {
+  const sql = `
+    SELECT ${SELECT_COLS},
+      similarity(u.name, $1) AS sim,
+      public.phonetic_subseq_match($2, u.name_phonetic) AS phon_match
+    FROM public."user" u
+    LEFT JOIN public.departments d ON d.id = u."departmentId"
+    WHERE u.name ~* $3
+      AND ($2 = '' OR public.phonetic_subseq_match($2, u.name_phonetic))
+    ORDER BY similarity(u.name, $1) DESC, u.name ASC
+    LIMIT 50;
+  `;
+  const rows = await ds.query(sql, [q, fullWords, positionRule]);
+  return rows.map((r: any) => rowToResult(r, fullWords ? "name-phonetic" : "name-fuzzy", (Number(r.sim) || 0) + (r.phon_match === true ? 0.5 : 0)));
+}
 
 /**
  * NAME FRAGMENT + DEPARTMENT search (on Enter). You remember part of a name and

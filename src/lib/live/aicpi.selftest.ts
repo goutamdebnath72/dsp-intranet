@@ -1,36 +1,36 @@
 // Run (from the project root): npx tsx --tsconfig tsconfig.selftest.json src/lib/live/aicpi.selftest.ts
-// This tests the AICPI-IW record (read from the Labour Bureau's two pages, saved as they were on 13 Nov 2026) and the SAIL / CPSE dearness allowance (IDA, 2017 pay scales, revised every quarter) worked out from it. I test the formula
+// This tests the AICPI-IW record (read from the table of the Labour Bureau's data service, saved as it was on 13 Nov 2026, and as it is on 24 Dec 2026) and the SAIL / CPSE dearness allowance (IDA, 2017 pay scales, revised every quarter) worked out from it. I test the formula
 // against the rates the Department of Public Enterprises announced (53.4% from 1 January 2026, 59.1% from 1 October 2026), and that is what makes its constants trustworthy.
 import { readFileSync } from "node:fs";
 import { DateTime } from "luxon";
 import type { DpeOrder } from "./dpeOrders";
-import { AicpiError, announcedFor, announcementFor, buildAicpi, IDA_ANNOUNCED, idaAmount, idaForQuarter, idaFromAverage, idaProjected, monthsOfQuarter, parseChart, parseHome, PERCENT_PER_POINT, quarterOf, quartersOf, validAicpi } from "./aicpi";
+import { AicpiError, announcedFor, announcementFor, buildAicpi, IDA_ANNOUNCED, idaAmount, idaForQuarter, idaFromAverage, idaProjected, monthsOfQuarter, parseDataset, PERCENT_PER_POINT, quarterOf, quartersOf, validAicpi } from "./aicpi";
 
 let pass = 0, fail = 0;
 const ok = (name: string, c: boolean, d = "") => { if (c) pass++; else { fail++; console.log("FAIL", name, d); } };
 const fx = (n: string) => readFileSync(`src/lib/live/fixtures/${n}`, "utf8");
-const chart = fx("labourbureau-cpiiw-page.html"), home = fx("labourbureau-home-cpiiw.html");
+const table13 = JSON.parse(fx("labourbureau-cpiiw-dataset-13nov.json")), tableNow = JSON.parse(fx("labourbureau-cpiiw-dataset.json"));
 const NOW = DateTime.fromISO("2026-11-13T11:00:00", { zone: "Asia/Kolkata" });
 const throws = (f: () => unknown, re: RegExp) => { try { f(); return false; } catch (e) { return e instanceof AicpiError && re.test(e.message); } };
 
-const c = parseChart(chart);
-ok("the chart holds twelve months, Sep 2025 to Aug 2026, with the figures the Labour Bureau shows (147.3 ... 154.4)", c.length === 12 && c[0].month === "2025-09" && c[0].value === 147.3 && c[11].month === "2026-08" && c[11].value === 154.4 && c[5].month === "2026-02" && c[5].value === 148.5);
-const h = parseHome(home);
-ok("the home page box holds the latest two months: Aug 2026 154.4 and Sep 2026 155.5", h.length === 2 && h[0].month === "2026-08" && h[0].value === 154.4 && h[1].month === "2026-09" && h[1].value === 155.5);
-const a = buildAicpi(chart, home, NOW);
-ok("the two pages are merged into the year to the latest month: 13 months, Sep 2025 to Sep 2026 (the same span as the other one-year charts: the same month a year back to the latest), the latest 155.5", a.points.length === 13 && a.points[0].month === "2025-09" && a.points[12].month === "2026-09" && a.points[12].value === 155.5 && validAicpi(a));
-const only = buildAicpi(chart, null, NOW);
-ok("without the home page the twelve months of the chart are still a year of readings, the latest Aug 2026", only.points.length === 12 && only.points[11].month === "2026-08");
-ok("a home page that cannot be read (no box) leaves the chart as it is", buildAicpi(chart, "<html></html>", NOW).points.length === 12);
+const c = parseDataset(table13);
+ok("the table holds every month from Sep 2020 to Sep 2026 (73 months) with the figures the Labour Bureau shows (118.1 ... 155.5)", c.length === 73 && c[0].month === "2020-09" && c[0].value === 118.1 && c[72].month === "2026-09" && c[72].value === 155.5 && c.find((p) => p.month === "2026-02")?.value === 148.5 && c.find((p) => p.month === "2026-08")?.value === 154.4);
+const a = buildAicpi(table13, NOW);
+ok("the year to the latest month: 13 months, Sep 2025 to Sep 2026 (the same span as the other one-year charts: the same month a year back to the latest), the latest 155.5", a.points.length === 13 && a.points[0].month === "2025-09" && a.points[0].value === 147.3 && a.points[12].month === "2026-09" && a.points[12].value === 155.5);
+const now24 = buildAicpi(tableNow, DateTime.fromISO("2026-12-24T11:00:00", { zone: "Asia/Kolkata" }));
+ok("the table as it is on 24 Dec 2026 has October 2026 (156.7): 13 months, Oct 2025 to Oct 2026", now24.points.length === 13 && now24.points[0].month === "2025-10" && now24.points[12].month === "2026-10" && now24.points[12].value === 156.7);
+ok("the answer of the data service is read whether or not it is wrapped in its envelope", parseDataset((tableNow as { data: unknown }).data).length === 74);
 
 // refusals
-ok("a page without the chart is an error", throws(() => buildAicpi("<html></html>", home, NOW), /no longer has the chart/));
-ok("a chart whose months and figures do not match in number is an error", throws(() => buildAicpi(chart.replace("147.3,", ""), home, NOW), /twelve months with a figure each/));
-ok("the two pages must agree on a month they share", throws(() => buildAicpi(chart, home.replace("154.4", "154.9"), NOW), /disagree/));
-ok("a gap in the months is an error", throws(() => buildAicpi(chart.replace("'Nov -25',", ""), home, NOW), /twelve months with a figure each|one after the other/) || throws(() => buildAicpi(chart.replace("'Nov -25',", "").replace("148.2,148.2", "148.2"), home, NOW), /one after the other/));
-ok("an implausible figure (15.5 for a 155.5) is an error", throws(() => buildAicpi(chart, home.replace("155.5", "15.5"), NOW), /not a plausible/));
-ok("a record whose latest month is more than three months old is out of date", throws(() => buildAicpi(chart, home, DateTime.fromISO("2027-02-10T10:00:00", { zone: "Asia/Kolkata" })), /out of date/) && !throws(() => buildAicpi(chart, home, DateTime.fromISO("2026-12-31T10:00:00", { zone: "Asia/Kolkata" })), /out of date/));
-ok("a record that is shorter than a year is refused", throws(() => buildAicpi(chart.replace(/labels: \[[^\]]*\]/, "labels: ['Jun -26','Jul -26','Aug -26']").replace(/data: \[[^\]]*\]/, "data: [151.9,153.2,154.4]"), null, NOW), /twelve months/));
+const mutate = (f: (d: { columns: Array<{ key: string }>; rows: Array<Array<string | number>>; total: number }) => void, keepTotal = false) => { const t = JSON.parse(JSON.stringify(table13)); f(t.data); if (!keepTotal) t.data.total = t.data.rows.length; return t; };
+ok("a table without the index columns is an error", throws(() => buildAicpi(mutate((d) => { d.columns = d.columns.filter((x) => x.key !== "index_value"); }), NOW), /no longer has the monthly index table/) && throws(() => buildAicpi("<html></html>", NOW), /no longer has the monthly index table/));
+ok("a table that came in part only is not used", throws(() => buildAicpi(mutate((d) => { d.total = 500; }, true), NOW), /in part only/));
+ok("a row that cannot be read is an error", throws(() => buildAicpi(mutate((d) => { d.rows[3][1] = "???"; }), NOW), /could not be read/));
+ok("two different figures for one month are an error", throws(() => buildAicpi(mutate((d) => { d.rows.push([...d.rows[5]]); d.rows[d.rows.length - 1][3] = 999.9; }), NOW), /two figures|not a plausible/));
+ok("a gap in the months is an error", throws(() => buildAicpi(mutate((d) => { d.rows.splice(d.rows.findIndex((r) => r[1] === "Nov" && r[2] === "2025"), 1); }), NOW), /one after the other/));
+ok("an implausible figure (15.5 for a 155.5) is an error", throws(() => buildAicpi(mutate((d) => { d.rows[d.rows.length - 1][3] = 15.5; }), NOW), /not a plausible/));
+ok("a record whose latest month is more than three months old is out of date", throws(() => buildAicpi(table13, DateTime.fromISO("2027-02-10T10:00:00", { zone: "Asia/Kolkata" })), /out of date/) && !throws(() => buildAicpi(table13, DateTime.fromISO("2026-12-31T10:00:00", { zone: "Asia/Kolkata" })), /out of date/));
+ok("a record that is shorter than a year is refused", throws(() => buildAicpi(mutate((d) => { d.rows = d.rows.slice(-6); }), NOW), /twelve months/));
 
 // THE FORMULA, AGAINST THE ORDERS (see the head of aicpi.ts for the orders it comes from)
 ok("the three months of each quarter: 1 January is September to November, 1 April December to February, 1 July March to May, 1 October June to August (the DPE order of 3 April 2020 uses December to February for 1 April)", monthsOfQuarter("2026-01-01").join() === "2025-09,2025-10,2025-11" && monthsOfQuarter("2026-04-01").join() === "2025-12,2026-01,2026-02" && monthsOfQuarter("2026-07-01").join() === "2026-03,2026-04,2026-05" && monthsOfQuarter("2026-10-01").join() === "2026-06,2026-07,2026-08" && monthsOfQuarter("2017-01-01").join() === "2016-09,2016-10,2016-11");

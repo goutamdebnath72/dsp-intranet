@@ -23,9 +23,10 @@ export interface Price {
 export interface Lpg {
   /** Domestic 14.2 kg: the market (unsubsidised) price every household pays. */
   dom14: Price;
-  dom5: Price;
+  /** The 5 kg and 47.5 kg cylinders are not sold everywhere: where the source lists ₹0.00 for one (it does for Kolkata, 2026-12-24), it is null, "not published", and never a price of zero. */
+  dom5: Price | null;
   com19: Price;
-  com47: Price;
+  com47: Price | null;
 }
 
 export interface CityFuel {
@@ -54,11 +55,12 @@ export function parseMetroTable(text: string, kind: "Petrol" | "Diesel"): Record
   return out;
 }
 
-const LPG_ROWS: Array<[keyof Lpg, string, [number, number]]> = [
-  ["dom14", "Domestic \\(14\\.2 Kg\\)", [500, 2500]],
-  ["com19", "Commercial \\(19 Kg\\)", [1000, 6000]],
-  ["dom5", "Domestic \\(5 Kg\\)", [200, 900]],
-  ["com47", "Commercial \\(47\\.5 Kg\\)", [3000, 15000]],
+/** [field, the row's label, the plausible range, whether the source may list ₹0.00 for it (the cylinder is not sold in that city)]. */
+const LPG_ROWS: Array<[keyof Lpg, string, [number, number], boolean]> = [
+  ["dom14", "Domestic \\(14\\.2 Kg\\)", [500, 2500], false],
+  ["com19", "Commercial \\(19 Kg\\)", [1000, 6000], false],
+  ["dom5", "Domestic \\(5 Kg\\)", [200, 900], true],
+  ["com47", "Commercial \\(47\\.5 Kg\\)", [3000, 15000], true],
 ];
 
 /** Reads the "Today" table of a city's LPG page: "Domestic (14.2 Kg)| ₹942.00| 0.00 |" and the three other cylinders. */
@@ -67,16 +69,18 @@ export function parseLpgCity(text: string, city: City): Lpg {
   const at = text.indexOf(head);
   if (at < 0) throw new FuelPageError(`The LPG table of ${city} was not found on the page.`);
   const section = text.slice(at, at + 700);
-  const out = {} as Lpg;
-  for (const [key, label, [lo, hi]] of LPG_ROWS) {
+  const out = {} as Record<keyof Lpg, Price | null>;
+  for (const [key, label, [lo, hi], mayBeZero] of LPG_ROWS) {
     const m = new RegExp(`${label}\\|\\s*([^|]*)\\|\\s*([^|]*)\\|`).exec(section);
     const price = amount(m?.[1]), change = amount(m?.[2]);
     if (!m || price === null || change === null) throw new FuelPageError(`The ${label.replace(/\\/g, "")} price of ${city} is missing.`);
+    if (mayBeZero && price === 0) { out[key] = null; continue; } // my rule, 2026-12-24: a listed zero is "not sold here", never a price
     if (price < lo || price > hi) throw new FuelPageError(`The LPG price of ${city} (${price}) is not a plausible figure for its size.`);
     out[key] = { price, change };
   }
-  if (out.dom14.price <= out.dom5.price || out.com47.price <= out.com19.price) throw new FuelPageError(`The LPG prices of ${city} are not in the order of the cylinder sizes.`);
-  return out;
+  const { dom14, dom5, com19, com47 } = out as { dom14: Price; dom5: Price | null; com19: Price; com47: Price | null };
+  if ((dom5 && dom14.price <= dom5.price) || (com47 && com47.price <= com19.price)) throw new FuelPageError(`The LPG prices of ${city} are not in the order of the cylinder sizes.`);
+  return out as Lpg;
 }
 
 export function assemble(petrolText: string, dieselText: string, lpgTexts: Record<City, string>): CityFuel[] {
