@@ -1,6 +1,6 @@
 // src/components/SignInNotice.tsx
 //
-// THE SIGN IN BUTTON UNDER AN ANSWER THAT NEEDS A LOGIN (the one look for all of them; the rule is src/lib/search/signInNeeded.ts): the button opens the sign-in window, and the line says that the question is answered by itself after the login.
+// THE SIGN IN BUTTON UNDER AN ANSWER THAT NEEDS A SIGN-IN (the one look for all of them; the rule is src/lib/search/signInNeeded.ts): the button opens the sign-in window, and the line says that the question is answered by itself after the sign-in.
 // It is drawn for every answer marked `signInNeeded` to a visitor who is not signed in: the CUG digits, the dates, the managers (PAX, employee, holiday, circular, announcement, access log), the lookup of a person by a CUG / mobile number or a SAIL P.No., and "Show more" (SignInAnswer is the sentence with the notice under it).
 "use client";
 

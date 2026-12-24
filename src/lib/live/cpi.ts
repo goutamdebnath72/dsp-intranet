@@ -4,7 +4,7 @@
 // Territory, and the year-on-year inflation rate for the last 1, 3, 5 and 10 years. This is the CPI of the people at large; it is NOT the CPI for Industrial Workers (AICPI-IW) of the Labour Bureau, on which the dearness
 // allowance rests (src/lib/live/aicpi.ts).
 //
-// SOURCE: the open data service of MoSPI (api.mospi.gov.in, "eSankhyiki"), which I read without a login (a call is then limited to pages of 100 rows, which is all I need):
+// SOURCE: the open data service of MoSPI (api.mospi.gov.in, "eSankhyiki"), which I read without a sign-in (a call is then limited to pages of 100 rows, which is all I need):
 //   * from January 2026 the NEW series, base 2024 = 100:   /api/cpi/getCPIData?base_year=2024&division_code=0 (the "CPI (General)" rows; year, month_code, limit, page)
 //   * to December 2025 the OLD series, base 2012 = 100:    /api/cpi/getCPIIndex?base_year=2012&series=Current&state_code=99&group_code=0 (the "General" rows of all India)
 // I read MoSPI's own inflation rate as it is given and do not work it out here: for the new series it is the rate over the same month of the year before, from the series linked back. So the chart of the rate is

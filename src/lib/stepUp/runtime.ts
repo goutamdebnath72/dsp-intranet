@@ -14,7 +14,7 @@ import { STEP_UP_SCOPES, facilitiesOfScope, scopeNameOfFacility, type ScopeName 
 
 const NO_STORE = { "Cache-Control": "no-store" };
 
-/** The secret that signs a pass: STEP_UP_SECRET when set (apart from the login's), else the login's own. */
+/** The secret that signs a pass: STEP_UP_SECRET when set (apart from the sign-in's), else the sign-in's own. */
 export const stepUpSecret = (): string => (process.env.STEP_UP_SECRET ?? process.env.NEXTAUTH_SECRET ?? "").trim();
 export const stepUpSecure = (): boolean => process.env.NODE_ENV === "production" || (process.env.NEXTAUTH_URL ?? "").startsWith("https://");
 

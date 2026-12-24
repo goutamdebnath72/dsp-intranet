@@ -3,7 +3,7 @@
 // WHAT A STORY'S OWN PAGE SAYS: ITS PICTURE, AND WHETHER IT IS FREE TO READ. My rules: a story with no picture is not shown, and a story that needs a subscription is not shown. Both are read from the story's page while a tab is being built.
 //   THE PICTURE is the one the paper attaches (its og:image, what a link preview shows), taken from the page's <meta> tags.
 //   PAID is what the paper itself says, in the way papers tell search engines about a paywall: the page's structured data (JSON-LD) says `"isAccessibleForFree": false` (or "False"). Seen on 28 Nov 2026: The Hindu says it of every story I read, Mint and The Hindu
-//   BusinessLine of their premium ones only, Hindustan Times, Indian Express, NDTV and Times of India say true or nothing. A page that answers 401 or 402 (The Wall Street Journal's does) wants a login, so it is paid; an address that says it is a premium section
+//   BusinessLine of their premium ones only, Hindustan Times, Indian Express, NDTV and Times of India say true or nothing. A page that answers 401 or 402 (The Wall Street Journal's does) wants a sign-in, so it is paid; an address that says it is a premium section
 //   (/premium/, /prime/, /subscriber) is paid. A paper that says nothing is taken as free: the card says so, because that is not a check but the absence of a mark. A page that could not be read (403, a timeout) is UNKNOWN, not paid.
 // Only a bounded amount of each page is read (400 KB, and not past the point where both the head has ended and the marker has been seen), the newest stories only, a few at a time, within a deadline, and every answer is kept (a day when read; five minutes when not), so that after the first
 // build only the stories that have just appeared cost a request. Only the papers whose pages answer an ordinary request are read (ARTICLE_HOSTS in thumb.ts); one that refuses (Anandabazar Patrika, The Telegraph) is not worked around.
@@ -14,7 +14,7 @@ import { isAllowedImage, isReadableArticle, MAX_PAGE_BYTES, pictureOfPage } from
 export interface PageFacts {
   /** The picture the paper attaches to the story (an https address on an allowed image server), or null. */
   image: string | null;
-  /** True when the paper marks the story as needing a subscription (or the page wants a login); false when it says free or says nothing. */
+  /** True when the paper marks the story as needing a subscription (or the page wants a sign-in); false when it says free or says nothing. */
   paid: boolean;
   /** True when the page's own text says India (indianSport.ts): the paper's description and keywords, or the opening paragraphs. Decides the sports card's tab when the headline names nobody listed. Absent or false: the page said nothing of India, or was not read. */
   indian?: boolean;
@@ -75,7 +75,7 @@ export async function factsOfStory(link: string, fetchImpl: Fetch = fetch as Fet
   const timer = setTimeout(() => ctl.abort(), timeoutMs);
   try {
     const r = await fetchImpl(link, { signal: ctl.signal, headers: { "User-Agent": BROWSER_UA, Accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5" } });
-    // a page that wants a login is paid; one that refuses or fails is unknown
+    // a page that wants a sign-in is paid; one that refuses or fails is unknown
     if (r.status === 401 || r.status === 402) return { image: null, paid: true, read: true };
     if (!r.ok || !isReadableArticle(r.url || link)) return unknown;
     const { text, url } = await readPage(r);

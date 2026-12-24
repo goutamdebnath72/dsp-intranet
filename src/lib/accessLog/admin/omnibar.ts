@@ -33,9 +33,9 @@ export async function answerAccessLogAdmin(
 
   if (!ticket) {
     return needsSignIn(message(
-      "Please log in",
+      "Please sign in",
       "unknown",
-      "Inspecting employee contact access logs is restricted to the HOD of C&IT, or an authorised delegate. Please log in with your ticket number first.",
+      "Inspecting employee contact access logs is restricted to the HOD of C&IT, or an authorised delegate. Please sign in with your ticket number first.",
     ));
   }
 

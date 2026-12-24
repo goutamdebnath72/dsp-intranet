@@ -2,7 +2,7 @@
 //
 // "IS THE INTRANET ALREADY OPEN IN ANOTHER TAB OF THIS BROWSER?", asked by a tab that a link has just opened with a question in it (src/lib/launch.ts; IMS's "Open the PAX editor"). The intranet is meant to be open ONCE, and where the person is looking: the NEW tab
 // (it appears next to the tab the link was clicked in) becomes the working copy, and the older tab or tabs are RETIRED (they show a note and try to close). So:
-//   - if an older tab is open and signed in, the new tab takes over its login (the cookie is shared; the new tab only has to be marked as signed in, src/lib/tabMarker.ts) and the question is asked there, without a sign-in;
+//   - if an older tab is open and signed in, the new tab takes over its sign-in (the cookie is shared; the new tab only has to be marked as signed in, src/lib/tabMarker.ts) and the question is asked there, without a sign-in;
 //   - if the older tab is not signed in, the new tab asks the question itself (sign-in window first);
 //   - if no older tab is open, nothing is retired and the new tab does the work, as before.
 // A fresh tab on its own (no question in the address) is still never signed in: the take-over is only for a tab opened by such a link, and only from a tab of this same browser that is signed in at that moment (same origin only, nothing leaves the machine).
@@ -108,7 +108,7 @@ export async function relocate(waitMs: number = ANSWER_WAIT_MS, from: string = T
       clearTimeout(moreTimer);
       if (replies.length) channel.postMessage({ kind: "retire", id, tabs: replies.map((r) => r.tab) } satisfies Message);
       const live = replies.some((r) => r.live);
-      say(replies.length ? `${replies.length} older tab(s) found (${live ? "signed in: this tab takes over the login" : "not signed in"}) and retired` : `${open === null ? "this browser cannot count the open tabs" : `${open} other tab(s) are open`} but none answered within ${waitMs} ms: this tab does the work itself`);
+      say(replies.length ? `${replies.length} older tab(s) found (${live ? "signed in: this tab takes over the sign-in" : "not signed in"}) and retired` : `${open === null ? "this browser cannot count the open tabs" : `${open} other tab(s) are open`} but none answered within ${waitMs} ms: this tab does the work itself`);
       setTimeout(() => channel.close(), 100); // the message is on its way before the channel goes
       resolve({ found: replies.length > 0, live });
     };

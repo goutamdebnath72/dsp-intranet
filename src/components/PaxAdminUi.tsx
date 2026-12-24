@@ -58,8 +58,8 @@ export function PaxShell({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * The top line of the editor (my request, 31 Oct 2026): the title, then the NAME of the person who is logged in, then the role label ("HOD of C&IT" or "Authorised executive"), with the same gap between the three.
- * The name is the login's (the server's answer to `me`); I show it as soon as it arrives, and until then the line has the title and the role.
+ * The top line of the editor (my request, 31 Oct 2026): the title, then the NAME of the person who is signed in, then the role label ("HOD of C&IT" or "Authorised executive"), with the same gap between the three.
+ * The name is the sign-in's (the server's answer to `me`); I show it as soon as it arrives, and until then the line has the title and the role.
  */
 export function PaxAdminHeader({ authority, name }: { authority: PaxAdminOpen["role"]; name?: string | null }) {
   const hod = authority === "hod";

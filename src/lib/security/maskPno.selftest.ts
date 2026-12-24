@@ -17,7 +17,7 @@ for (const f of builders) {
   const t = src(f);
   ok(`${f} masks the P.No. in the card it builds, and builds no card with the raw column (the roster path hands its row to the same masking builder)`, /sailPNo: maskPno\(r\.(sailPNo|sail_pno)\)/.test(t) && !/sailPNo: r\.(sailPNo|sail_pno) \|\| null/.test(t));
 }
-// the open search route: I require a login for a P.No. lookup, and a limiter sits in front of it
+// the open search route: I require a sign-in for a P.No. lookup, and a limiter sits in front of it
 const route = src("src/app/api/employees/search/route.ts");
 ok("a lookup by P.No. (and by mobile or CUG) in the open search route needs a signed-in person (401 with the sign-in sentence otherwise), and the check comes before the database is asked", /mode === "id" && !ticket && lookupNeedsSignIn\(kind\)\) return NextResponse\.json\(numberLookupSignIn\(kind\), \{ status: 401/.test(route) && route.indexOf("lookupNeedsSignIn(kind)") < route.indexOf("getDb()"));
 ok("the open search route is rate-limited (429 with Retry-After) by address, or by ticket when signed in", /createLimiter\(\{ max: 240/.test(route) && /createLimiter\(\{ max: 120/.test(route) && /status: 429/.test(route) && route.indexOf("byTicket.take") < route.indexOf("getDb()"));

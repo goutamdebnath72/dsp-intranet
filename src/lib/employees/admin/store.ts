@@ -6,9 +6,9 @@
 //   - write its audit line in the same transaction: a change cannot be saved without the record of who made it and of the record before and after.
 // WHAT IS DIFFERENT FROM PAX:
 //   - the two DATES (birth, joining) are the HOD's alone: for anybody else they are neither shown nor changed, in the form and in the history (my rule: "no user can search the dob and doj ... except the HOD");
-//   - only the HOD DELETES a person (it can never be the HOD himself), and he may remove the person's login account with him;
+//   - only the HOD DELETES a person (it can never be the HOD himself), and he may remove the person's sign-in account with him;
 //   - the table is the live roster, whose exact columns this code does not assume: the optional ones (address, e-mails, the doctor flag, the dates, source_snapshot_date) are DISCOVERED in the database.
-// THE LOGIN ACCOUNT (step 66b): the mobile number and the general e-mail of an employee are kept in his login account (public."user": contactNo, email: what the search cards mask and reveal), so when I add an employee
+// THE SIGN-IN ACCOUNT (step 66b): the mobile number and the general e-mail of an employee are kept in his sign-in account (public."user": contactNo, email: what the search cards mask and reveal), so when I add an employee
 // I also create that account, with his SAIL P.No. as the first password (bcrypt, as the other accounts are); a person who has an account already (the same ticket) is linked, not duplicated. A change keeps the
 // account's name, P.No., designation, mobile and e-mail in step with the roster and NEVER touches the password. The manager never shows a whole mobile number or e-mail: it uses the masks of the search cards.
 // The database is reached through a tiny interface (EmpDb), so the same code runs against the application's connection and against a scratch database in the tests.
@@ -40,7 +40,7 @@ const EXECUTIVE = /^4\d{5}$/;
 /** I keep one Forbidden for every tool (src/lib/facility/authority.ts): the kit's `begin` throws it and this store's catch blocks recognise it. */
 export { Forbidden };
 /** A login-account rule that refuses the whole change (it carries the field errors). I throw it inside the transaction so that nothing is kept, and catch it outside. */
-class LoginRefused extends Error { constructor(public errors: FieldErrors) { super("login refused"); } }
+class LoginRefused extends Error { constructor(public errors: FieldErrors) { super("sign-in refused"); } }
 
 export const authorityOf = (q: QueryFn, ticket: string | null | undefined): Promise<Authority | null> => sharedAuthorityOf(q, "employee", ticket);
 
@@ -118,7 +118,7 @@ async function getRow(q: QueryFn, cols: Cols, id: number) {
 }
 
 /**
- * LOCK the person's row (and his login account's) BEFORE it is read for a change or a delete. The global write lock every save takes already makes two saves of this manager wait for each other; my row lock
+ * LOCK the person's row (and his sign-in account's) BEFORE it is read for a change or a delete. The global write lock every save takes already makes two saves of this manager wait for each other; my row lock
  * closes the gap for any writer that does not know that lock (a SQL script, another program): it has to wait until this transaction ends, and the version check that follows then sees what it did.
  */
 async function lockRow(q: QueryFn, cols: Cols, id: number): Promise<void> {
@@ -265,22 +265,22 @@ export function rosterMails(cohort: "executive" | "nonexecutive", x: { emailNic:
   if (cohort === "executive") return { emailNic: x.emailNic, webmail: x.webmail };
   return { emailNic: endsWithDomain(x.email, NIC_DOMAIN) ? x.email : keep.emailNic, webmail: endsWithDomain(x.email, WEBMAIL_DOMAIN) ? x.email : keep.webmail };
 }
-/** The e-mail the login account carries: for an executive his NIC mail (else his web-mail), for a non-executive his own e-mail. */
+/** The e-mail the sign-in account carries: for an executive his NIC mail (else his web-mail), for a non-executive his own e-mail. */
 export const loginEmailOf = (cohort: "executive" | "nonexecutive", x: { emailNic: string; webmail: string; email: string }): string => (cohort === "executive" ? x.emailNic || x.webmail : x.email);
 
 const newLoginId = () => `c${randomBytes(12).toString("hex")}`;
 const digits = (v: unknown) => String(v ?? "").replace(/\D/g, "");
 
 /**
- * Handles the employee's login account (public."user"): I create it when there is none (his SAIL P.No. is the first password, hashed like every other), or link it when the same ticket already has one; its mobile and e-mail are
- * set from what was typed (empty = leave as it is). I write only the columns that exist, and I NEVER change the password of an account that exists. Returns the field errors when an e-mail is already another login's.
+ * Handles the employee's sign-in account (public."user"): I create it when there is none (his SAIL P.No. is the first password, hashed like every other), or link it when the same ticket already has one; its mobile and e-mail are
+ * set from what was typed (empty = leave as it is). I write only the columns that exist, and I NEVER change the password of an account that exists. Returns the field errors when an e-mail is already another sign-in's.
  */
 async function ensureLogin(q: QueryFn, cols: Cols, p: { rosterId: number; ticketNo: string; name: string; sailPno: string; gradeTitle: string; mobile: string; loginEmail: string; emailField: "emailNic" | "email" }): Promise<{ errors?: FieldErrors }> {
   if (!cols.user.has("id") || !cols.user.has("ticketNo")) return {};
   const existing = await q(`SELECT id FROM public."user" WHERE "ticketNo" = $1 LIMIT 1`, [p.ticketNo]);
   if (p.loginEmail && cols.user.has("email")) {
     const clash = await q(`SELECT 1 FROM public."user" WHERE lower(email) = $1 AND "ticketNo" <> $2 LIMIT 1`, [p.loginEmail, p.ticketNo]);
-    if (clash.length) return { errors: { [p.emailField]: "This e-mail already belongs to another login account." } };
+    if (clash.length) return { errors: { [p.emailField]: "This e-mail already belongs to another sign-in account." } };
   }
   let id: string;
   if (existing.length) {
@@ -351,11 +351,11 @@ export async function addEmployee(db: EmpDb, actor: Actor, raw: Record<string, u
       if (cols.notNullNoDefault.has("source_snapshot_date") && !names.includes("source_snapshot_date")) { names.push("source_snapshot_date"); vals.push(now.toISODate()); }
       const ins = await q(`INSERT INTO public.employee_roster (${names.join(", ")}) VALUES (${vals.map((_, i) => `$${i + 1}`).join(", ")}) RETURNING id`, vals);
       const id = Number(ins[0].id);
-      // His login account is created (SAIL P.No. = first password) or linked. If the e-mail is another login's, I refuse it and NOTHING of the addition is kept.
+      // His sign-in account is created (SAIL P.No. = first password) or linked. If the e-mail is another sign-in's, I refuse it and NOTHING of the addition is kept.
       const login = await ensureLogin(q, cols, { rosterId: id, ticketNo: x.ticketNo, name: x.name, sailPno: x.sailPno, gradeTitle: grade.title, mobile: x.mobile, loginEmail: loginEmailOf(cohort, x), emailField: cohort === "executive" ? "emailNic" : "email" });
       if (login.errors) throw new LoginRefused(login.errors); // thrown inside the transaction, so it is rolled back and nothing of the addition is kept
       const rec = rowToRecord(await getRow(q, cols, id), true);
-      await audit(q, actor, role, "add", id, rec.ticketNo, rec.name, null, snap(rec), rec.hasLogin ? "login account made, first password = SAIL P.No." : null);
+      await audit(q, actor, role, "add", id, rec.ticketNo, rec.name, null, snap(rec), rec.hasLogin ? "sign-in account made, first password = SAIL P.No." : null);
       await refreshNameCodes(q);
       return { status: "ok", employee: rowToRecord(await getRow(q, cols, id), role === "hod") };
     });
@@ -390,7 +390,7 @@ export async function modifyEmployee(db: EmpDb, actor: Actor, id: number, raw: R
       let position = x.position;
       if (position === null) position = x.gradeId === cur.gradeId ? cur.position : Number((await q(`SELECT coalesce(max(within_grade_position), 0) + 1 AS n FROM public.employee_roster WHERE designation_grade_id = $1`, [grade.id]))[0].n);
       if (position > 9999) return { status: "invalid", errors: { position: "This grade is full (the position would pass 9999)." } };
-      // The roster's two mail columns follow the cohort (a non-executive's own columns stay as they are unless he typed a SAIL address). The login account's mobile and e-mail change only when something was typed.
+      // The roster's two mail columns follow the cohort (a non-executive's own columns stay as they are unless he typed a SAIL address). The sign-in account's mobile and e-mail change only when something was typed.
       const curNic = str(curRow.email_nic), curWeb = str(curRow.webmail);
       // Empty keeps the old value (a mail is shown masked, so typing means replacing). An executive has his own two fields; a non-executive's SAIL address is kept as such.
       const mails = cur.cohort === "executive" ? { emailNic: x.emailNic || curNic, webmail: x.webmail || curWeb } : rosterMails(cur.cohort, x, { emailNic: curNic, webmail: curWeb });
@@ -441,11 +441,11 @@ export async function modifyEmployee(db: EmpDb, actor: Actor, id: number, raw: R
         vals.push(id);
         await q(`UPDATE public.employee_roster SET ${sets.join(", ")} WHERE id = $${vals.length}`, vals);
       }
-      // The login account: mobile and e-mail are replaced when typed; name, P.No. and designation are kept in step; I NEVER touch the PASSWORD. A person without an account who is given a mobile or e-mail gets one (it needs his P.No.).
+      // The sign-in account: mobile and e-mail are replaced when typed; name, P.No. and designation are kept in step; I NEVER touch the PASSWORD. A person without an account who is given a mobile or e-mail gets one (it needs his P.No.).
       const hasLogin = curRow.user_id !== null && curRow.user_id !== undefined;
       if (mobileChanged || emailChanged) {
         const pno = next.sailPno || cur.sailPno;
-        if (!hasLogin && !pno) throw new LoginRefused({ sailPno: "A login account needs the SAIL P.No. (it is his first password): type it first." });
+        if (!hasLogin && !pno) throw new LoginRefused({ sailPno: "A sign-in account needs the SAIL P.No. (it is his first password): type it first." });
         const login = await ensureLogin(q, cols, { rosterId: id, ticketNo: cur.ticketNo, name: next.name, sailPno: pno, gradeTitle: next.gradeTitle, mobile: mobileChanged ? x.mobile : "", loginEmail: emailChanged ? loginEmail : "", emailField: cur.cohort === "executive" ? "emailNic" : "email" });
         if (login.errors) throw new LoginRefused(login.errors);
       }
@@ -552,7 +552,7 @@ export async function recentAudit(db: EmpDb, limit = 50, canSeeDates = false): P
       isPhoto ? `${x.note === "removed" ? "Removed" : "Changed"} the photo of ${who}`
       : action === "add" ? `Added ${who}${after?.gradeTitle ? `, ${after.gradeTitle}` : ""}${after?.departmentName ? `, ${after.departmentName}` : ""}`
       : action === "modify" ? `Changed ${who}${x.note ? ` (${x.note})` : ""}`
-      : action === "delete" ? `Deleted ${who}${after?.loginRemoved ? " and his login account" : ""}`
+      : action === "delete" ? `Deleted ${who}${after?.loginRemoved ? " and his sign-in account" : ""}`
       : action === "grant" ? `Authorised ${who}${x.note ? ` (${x.note})` : ""}`
       : `Withdrew the authority of ${who}${x.note ? ` (${x.note})` : ""}`;
     return { at: x.at, actorName: x.actorName, actorTicket: x.actorTicket, actorRole: x.actorRole, actorDesignation: "", action, targetTicket, targetName, changes, summary };

@@ -236,7 +236,7 @@ function PersonRow({
           type="button"
           onClick={() => onCopy(emp)}
           disabled={authStatus !== "authenticated"}
-          title={authStatus === "authenticated" ? "Copy record" : "Log in to copy"}
+          title={authStatus === "authenticated" ? "Copy record" : "Sign in to copy"}
           className="inline-flex items-center gap-1 rounded-md border border-neutral-200 bg-white px-2 py-1 text-xs text-neutral-700 hover:border-emerald-300 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-neutral-200 disabled:hover:text-neutral-700"
         >
           {copiedId === emp.id ? <Check size={12} /> : <Copy size={12} />}
@@ -432,8 +432,8 @@ export function OmnibarModal({
   const answeredKeys = new Set([...(circularAnswer.answer?.sources ?? []), ...(circularAnswer.summary?.sources ?? [])].map((s) => `${s.type}-${s.id}`));
   const { openModal, isModalOpen: loginOpen } = useModal();
   // A QUESTION THAT CAME WITH THE ADDRESS (IMS's "Open the intranet" on its PAX check page): I ask it as soon as the session is known, so it is asked once, as the right person. A visitor who is not signed in gets the sign-in window at once
-  // (the answer also carries the Sign in button, in case it is closed); when the login completes the search address changes (it carries the login), so the same question is answered by itself, and the editor opens with its boxes filled.
-  // A tab that has no login of its own is signed out by the tab rule, so its sign-in window need not wait for the session to be read (a freshly started server can need a second for that): it comes up with the search window.
+  // (the answer also carries the Sign in button, in case it is closed); when the sign-in completes the search address changes (it carries the sign-in), so the same question is answered by itself, and the editor opens with its boxes filled.
+  // A tab that has no sign-in of its own is signed out by the tab rule, so its sign-in window need not wait for the session to be read (a freshly started server can need a second for that): it comes up with the search window.
   useEffect(() => {
     if (launchQuestion && isOpen && authStatus === "loading" && !isTabSessionActive()) openModal();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- openModal is a new function on every render
@@ -472,7 +472,7 @@ export function OmnibarModal({
   const [executiveAsk, setExecutiveAsk] = useState<ExecutiveAsk | null>(null);
   const [declinedAsk, setDeclinedAsk] = useState<string | null>(null);
   // The Admin button (More tools): I ask a signed-out visitor "Are you authorised to access them?" (Yes opens the sign-in window; No goes back to Everything); a signed-in person goes straight to the check.
-  // `adminWant` asks for the management page once the Admin selection and the login are both in place: the server says who the login is, and answers the management page or the red "not authorised" card.
+  // `adminWant` asks for the management page once the Admin selection and the sign-in are both in place: the server says who the sign-in is, and answers the management page or the red "not authorised" card.
   const [adminAsk, setAdminAsk] = useState<{ said: "yes" | null } | null>(null);
   const [adminWant, setAdminWant] = useState(false);
   const askRef = useRef<ExecutiveAsk | null>(null);
@@ -518,7 +518,7 @@ export function OmnibarModal({
   useEffect(() => {
     if (!isOpen) { setExecutiveAsk(null); setDeclinedAsk(null); setAdminAsk(null); setAdminWant(false); }
   }, [isOpen]);
-  // A reveal the user clicked while logged out; I retry it after they log in.
+  // A reveal the user clicked while signed out; I retry it after they sign in.
   const pendingRevealRef = useRef<{ empId: string; field: RevealField } | null>(null);
 
   // Client-side site directory matches (the "site" result type). Sites are a
@@ -552,7 +552,7 @@ export function OmnibarModal({
   // reveal endpoint unmasks + audits.
   const [employeeResults, setEmployeeResults] = useState<any[]>([]);
   const [employeeLoading, setEmployeeLoading] = useState(false);
-  // For a visitor who asked for a person by a number that needs a login (a CUG / mobile number, its last four digits, a SAIL P.No.): the sentence to show with the Sign in button (src/lib/search/signInNeeded.ts). The lookup is made again when the login completes.
+  // For a visitor who asked for a person by a number that needs a sign-in (a CUG / mobile number, its last four digits, a SAIL P.No.): the sentence to show with the Sign in button (src/lib/search/signInNeeded.ts). The lookup is made again when the sign-in completes.
   const [employeeSignIn, setEmployeeSignIn] = useState<string | null>(null);
   // The directory name search can find the same person as the answer card, so I print each person once.
   const extraEmployees = useMemo(
@@ -602,7 +602,7 @@ export function OmnibarModal({
       setMore({ ...cur, loading: false, error: e?.message || "Could not load more just now." });
     }
   }, [analytics, moreNow]);
-  // "Show more" asked for by a visitor who then signs in: the next rows are fetched by themselves once the login completes, with no second press.
+  // "Show more" asked for by a visitor who then signs in: the next rows are fetched by themselves once the sign-in completes, with no second press.
   const moreWanted = useRef(false);
   useEffect(() => {
     if (authStatus !== "authenticated" || !moreWanted.current) return;
@@ -890,9 +890,9 @@ export function OmnibarModal({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ field }),
         });
-        if (r.status === 401) return false; // not logged in
+        if (r.status === 401) return false; // not signed in
         if (!r.ok) {
-          // the cap (429) or a fault: I say so under the card and do not loop into login
+          // the cap (429) or a fault: I say so under the card and do not loop into sign-in
           const e = await r.json().catch(() => null);
           setRevealNotice({ empId, text: typeof e?.error === "string" ? e.error : "That could not be shown just now. Please try again." });
           return true;
@@ -905,7 +905,7 @@ export function OmnibarModal({
         }));
         return true;
       } catch {
-        return true; // network error: I do not trigger a login loop
+        return true; // network error: I do not trigger a sign-in loop
       }
     },
     [],
@@ -913,12 +913,12 @@ export function OmnibarModal({
 
   const revealContact = useCallback(
     async (empId: string, field: RevealField) => {
-      // Logged in: I reveal directly, since the session cookie carries the identity.
+      // Signed in: I reveal directly, since the session cookie carries the identity.
       if (authStatus === "authenticated") {
         await doReveal(empId, field);
         return;
       }
-      // Logged out: I remember what to reveal, open the normal login modal,
+      // Signed out: I remember what to reveal, open the normal sign-in modal,
       // and retry automatically once the session becomes authenticated.
       pendingRevealRef.current = { empId, field };
       openModal();
@@ -926,7 +926,7 @@ export function OmnibarModal({
     [authStatus, doReveal, openModal],
   );
 
-  // I copy an employee's visible directory record to the clipboard (logged-in
+  // I copy an employee's visible directory record to the clipboard (signed-in
   // only) and record the event as action='copy'. Masked contacts go in
   // only if they were already revealed in this session.
   const copyRecord = useCallback(
@@ -964,7 +964,7 @@ export function OmnibarModal({
     [authStatus, revealed],
   );
 
-  // After a successful login, I complete any pending reveal.
+  // After a successful sign-in, I complete any pending reveal.
   useEffect(() => {
     if (authStatus === "authenticated" && pendingRevealRef.current) {
       const { empId, field } = pendingRevealRef.current;
@@ -1361,7 +1361,7 @@ export function OmnibarModal({
               {executiveAsk && (
                 <OmniExecutiveAsk
                   ask={executiveAsk}
-                  onYes={() => { setExecutiveAsk({ ...executiveAsk, said: "yes" }); openModal(); }} // Yes is the click on Sign in: the login window opens at once
+                  onYes={() => { setExecutiveAsk({ ...executiveAsk, said: "yes" }); openModal(); }} // Yes is the click on Sign in: the sign-in window opens at once
                   onNo={() => {
                     // the EDS button pressed with no question yet: No takes the person back to the default choice, Everything, with the box empty (I make every way back land on Everything)
                     if (executiveAsk.query === "") { changeSelection({ ...AUTO_SELECTION }); return; }
@@ -1377,7 +1377,7 @@ export function OmnibarModal({
               {adminAsk && (
                 <OmniAdminAsk
                   said={adminAsk.said}
-                  onYes={() => { setAdminAsk({ said: "yes" }); openModal(); }} // Yes is the click on Sign in: the login window opens at once; once signed in, the authority is checked
+                  onYes={() => { setAdminAsk({ said: "yes" }); openModal(); }} // Yes is the click on Sign in: the sign-in window opens at once; once signed in, the authority is checked
                   onNo={() => changeSelection({ ...AUTO_SELECTION })} // I make every way back land on Everything
                 />
               )}
@@ -1562,7 +1562,7 @@ export function OmnibarModal({
                                 <FormattedAnswerText text={analytics.headline ? afterVerdict(analytics.answer) : analytics.answer} />
                               </p>
                             )}
-                            {/* every answer that needs a login shows the same Sign in button; after the login the search asks the same question again by itself (src/lib/search/signInNeeded.ts) */}
+                            {/* every answer that needs a sign-in shows the same Sign in button; after the sign-in the search asks the same question again by itself (src/lib/search/signInNeeded.ts) */}
                             {showsSignInNotice(analytics, authStatus) && <SignInNotice onSignIn={openModal} />}
                             {analytics.kind === "clarify" && analytics.ask && (
                               <ClarifyChoices key={analytics.answer} ask={analytics.ask} onAsk={(text) => triggerSearch("semantic", { query: text })} />
@@ -2006,7 +2006,7 @@ export function OmnibarModal({
                         </div>
                       )}
 
-                    {/* A number that says whose it is (a CUG / mobile number, its last four digits, a SAIL P.No.) is looked up for signed-in users only: a visitor gets the sentence and the same Sign in button as every other answer that needs a login, and the lookup is made again by itself after the login (src/lib/search/signInNeeded.ts) */}
+                    {/* A number that says whose it is (a CUG / mobile number, its last four digits, a SAIL P.No.) is looked up for signed-in users only: a visitor gets the sentence and the same Sign in button as every other answer that needs a sign-in, and the lookup is made again by itself after the sign-in (src/lib/search/signInNeeded.ts) */}
                     {employeeSignIn && authStatus === "unauthenticated" && isIdQuery(query.trim()) && <SignInAnswer text={employeeSignIn} onSignIn={openModal} />}
 
                     {/* People (employee directory) — live ID lookups + Enter name search */}

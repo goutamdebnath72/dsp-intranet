@@ -1,18 +1,18 @@
 {
   "note": "When the code, the user manual and the developer reference (API doc) were last changed. Written by scripts/stamp.mjs (npm run stamp); read it with npm run stamp:show. Times are Indian time.",
   "codebase": {
-    "modified": "2026-12-10T09:27:10.636Z",
-    "text": "10 Dec 2026, 2:57 PM IST",
-    "latest": "src/components/HelpManualModal.tsx"
+    "modified": "2026-12-24T08:22:14.334Z",
+    "text": "24 Dec 2026, 1:52 PM IST",
+    "latest": "src/tools/flights/FlightsCard.selftest.tsx"
   },
   "userManual": {
-    "modified": "2026-12-10T09:27:10.636Z",
-    "text": "10 Dec 2026, 2:57 PM IST",
-    "latest": "src/components/HelpManualModal.tsx"
+    "modified": "2026-12-24T07:40:33.090Z",
+    "text": "24 Dec 2026, 1:10 PM IST",
+    "latest": "src/lib/help/edsExamples.ts"
   },
   "apiDoc": {
-    "modified": "2026-12-10T09:27:20.394Z",
-    "text": "10 Dec 2026, 2:57 PM IST",
+    "modified": "2026-12-24T08:23:43.759Z",
+    "text": "24 Dec 2026, 1:53 PM IST",
     "latest": "developer-docs/ (built by npm run docs:api)"
   }
 }

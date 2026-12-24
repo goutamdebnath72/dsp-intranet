@@ -2,8 +2,8 @@
 //
 // Mounted once, in TopBar (present on every authenticated page). It runs once
 // per browser session (sessionStorage-gated) rather than on every route
-// navigation: I read "at every fresh login" as "once per new
-// session," not "every single page you click to." A genuinely new login
+// navigation: I read "at every fresh sign-in" as "once per new
+// session," not "every single page you click to." A genuinely new sign-in
 // (new session) always re-triggers this, since sessionStorage doesn't
 // survive that.
 //
@@ -20,7 +20,7 @@ import { useVerifiedSession } from "@/components/SessionGuard";
 import { X, Bell, BellOff } from "lucide-react";
 
 // I key the flag per user, not just per tab: on a shared terminal, User A logging
-// out and User B logging into the SAME tab right after must still get
+// out and User B signing in to the SAME tab right after must still get
 // checked fresh. A flag scoped only to the tab would otherwise silently
 // swallow User B's own notification because User A already "used up" the
 // tab-wide flag.
@@ -83,7 +83,7 @@ export function HolidayNotificationToast() {
           });
           // If this showing is the ONE allowed showing (suppress mode), I
           // tell the server it has been seen so it won't show again on the
-          // next login until re-enabled.
+          // next sign-in until re-enabled.
           if (data.suppressAfterFirstView) {
             fetch("/api/holiday-notifications", {
               method: "PATCH",
@@ -180,7 +180,7 @@ export function HolidayNotificationToast() {
               <div className="flex items-center gap-2">
                 <Bell size={16} className="text-blue-600" />
                 <h4 className="text-sm font-semibold text-neutral-800">
-                  Show upcoming holidays at login?
+                  Show upcoming holidays at sign-in?
                 </h4>
               </div>
               <button
@@ -192,7 +192,7 @@ export function HolidayNotificationToast() {
               </button>
             </div>
             <p className="mb-3 text-xs text-neutral-500">
-              We can remind you of upcoming holidays each time you log in.
+              We can remind you of upcoming holidays each time you sign in.
             </p>
             <label className="mb-3 flex items-center gap-2 text-xs text-neutral-600">
               <input
@@ -201,7 +201,7 @@ export function HolidayNotificationToast() {
                 onChange={(e) => setSuppressChoice(e.target.checked)}
                 className="h-3.5 w-3.5"
               />
-              Only show me this once (not every login)
+              Only show me this once (not every sign-in)
             </label>
             <div className="flex gap-2">
               <button
@@ -256,12 +256,12 @@ export function HolidayNotificationToast() {
                 className="flex items-center gap-1 text-[0.6875rem] text-neutral-500 hover:text-neutral-700 disabled:opacity-50"
                 title={
                   state.suppressAfterFirstView
-                    ? "Currently: only shown once. Click to show every login."
-                    : "Currently: shown every login. Click to only show once."
+                    ? "Currently: only shown once. Click to show every sign-in."
+                    : "Currently: shown every sign-in. Click to only show once."
                 }
               >
                 {state.suppressAfterFirstView ? <BellOff size={12} /> : <Bell size={12} />}
-                {state.suppressAfterFirstView ? "Show every login" : "Show only once"}
+                {state.suppressAfterFirstView ? "Show every sign-in" : "Show only once"}
               </button>
               <button
                 disabled={busy}

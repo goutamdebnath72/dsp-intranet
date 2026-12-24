@@ -11,9 +11,9 @@ export interface AccessLogAdminOpen {
   op: AccessLogAdminOp;
   /** Role: hod is the HOD of C&IT (HOD_CIT_TICKET in constants.ts); delegate is an authorised executive. */
   role: "hod" | "delegate";
-  /** The ticket of the logged-in person, taken from the session. */
+  /** The ticket of the signed-in person, taken from the session. */
   ticket: string;
-  /** The name of the logged-in person, taken from the session. */
+  /** The name of the signed-in person, taken from the session. */
   name?: string;
   prefill?: {
     viewer?: string;

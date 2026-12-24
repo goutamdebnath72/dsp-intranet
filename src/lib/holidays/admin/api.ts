@@ -2,7 +2,7 @@
 //
 // API HANDLER FOR THE HOLIDAY MANAGER FACILITY.
 // This handler enforces:
-//   - Login required (401)
+//   - Sign-in required (401)
 //   - Authority check via facility_delegate / SUPERADMIN_TICKETS (403)
 //   - HOD-only actions for delegates/grant/revoke (403)
 //   - Error mapping and resilient database replies
@@ -102,7 +102,7 @@ export async function handleHolidayAdmin(body: unknown, ctx: ApiContext): Promis
   const op = typeof b.op === "string" ? b.op : "";
 
   if (!OPS.has(op)) return reply(400, { error: "Unknown request." });
-  if (!ctx.actor) return reply(401, { error: "Please log in." });
+  if (!ctx.actor) return reply(401, { error: "Please sign in." });
   const actor = ctx.actor;
 
   const authority = await ctx.db.run((q) => authorityOf(q, "holiday", actor.ticket));

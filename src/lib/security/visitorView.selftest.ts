@@ -28,6 +28,6 @@ const search = src("src/app/api/employees/search/route.ts");
 ok("the open search route sends a visitor the cut-down cards, and a lookup by P.No., mobile or CUG needs a sign-in", /ticket \|\| !VISITOR_CUT_ENABLED \? results : visitorView\(results\)/.test(search) && /lookupNeedsSignIn\(kind\)/.test(search) && /const kind = detectShape\(q\)\.kind/.test(search) && (search.match(/return send\(results\)/g) ?? []).length === 3);
 const ai = src("src/app/api/ai-search/route.ts");
 ok("the search route shapes every answer after it is made and before it leaves; the visitor cut applies only while it is switched on", /const cut = signedIn \|\| !VISITOR_CUT_ENABLED \? body : visitorView\(body\)/.test(ai) && /maskAnswer\(cut, \{ signedIn \}\)/.test(ai) && /await shaped\(answered/.test(ai));
-ok("the cut is switched off (the owner, 22 Nov 2026): a visitor gets the full cards, contacts masked, and a masked contact opens the login window; set VISITOR_CUT_ENABLED to bring the cut back", VISITOR_CUT_ENABLED === false);
+ok("the cut is switched off (the owner, 22 Nov 2026): a visitor gets the full cards, contacts masked, and a masked contact opens the sign-in window; set VISITOR_CUT_ENABLED to bring the cut back", VISITOR_CUT_ENABLED === false);
 console.log(`visitorView selftest: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

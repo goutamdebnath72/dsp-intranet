@@ -2,17 +2,17 @@
 
 // This is the single, authoritative gate between next-auth's raw session
 // state and every part of the app that needs to know "is the user really
-// logged in, right now, in this tab."
+// signed in, right now, in this tab."
 //
 // Why this exists: next-auth's own session cookie is (by design, for its
 // own token-validity purposes) a normal persistent cookie -- it survives a
 // full browser close, not just a tab close. I additionally want a
-// tab-scoped "log out when the tab/browser is closed" behaviour, tracked via
+// tab-scoped "sign out when the tab/browser is closed" behaviour, tracked via
 // a sessionStorage marker (which the browser genuinely does clear on tab
 // close). The problem: on a freshly (re)opened tab with a still-valid
 // leftover cookie, next-auth's useSession() legitimately resolves to
 // "authenticated" before anything has had a chance to check the
-// sessionStorage marker -- and if every component that cares about login
+// sessionStorage marker -- and if every component that cares about sign-in
 // state calls useSession() directly, each one independently renders that
 // stale "authenticated" flash for itself, however briefly. Patching each
 // component after the fact (hide the notification faster, hide the name
@@ -34,7 +34,7 @@ import { TAB_MARKER_KEY, isTabSessionActive, markTabSessionActive } from "@/lib/
 
 /**
  * This is the single source of truth for the tab-liveness marker's key name.
- * Anything that needs to mark "a real login just happened in this tab"
+ * Anything that needs to mark "a real sign-in just happened in this tab"
  * should call markTabSessionActive() below and not touch sessionStorage
  * directly, so I never have to duplicate or re-type this key elsewhere.
  */
@@ -57,7 +57,7 @@ export function SessionGuard({ children }: { children: React.ReactNode }) {
     status: "loading",
   });
 
-  // A tab opened by such a link does nothing about the login until its arrival is settled (the other tabs are asked first): a new tab's clearing of "a leftover cookie" (below) would sign the OTHER tab out as well, the cookie being shared
+  // A tab opened by such a link does nothing about the sign-in until its arrival is settled (the other tabs are asked first): a new tab's clearing of "a leftover cookie" (below) would sign the OTHER tab out as well, the cookie being shared
   const [arrivalSettled, setArrivalSettled] = useState(false);
   useEffect(() => {
     let cancelled = false;
@@ -83,9 +83,9 @@ export function SessionGuard({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (!arrivalSettled) return;
     if (rawStatus === "loading") {
-      // A tab with no live-login marker (a freshly opened tab) cannot be logged in, whatever any cookie says,
+      // A tab with no live-login marker (a freshly opened tab) cannot be signed in, whatever any cookie says,
       // so there is nothing to wait for: I report "unauthenticated" at once instead of leaving the screen blank
-      // until the network answers. A tab WITH the marker really is logged in, so it waits for its session data.
+      // until the network answers. A tab WITH the marker really is signed in, so it waits for its session data.
       const tabIsLive =
         typeof window !== "undefined" &&
         sessionStorage.getItem(TAB_MARKER_KEY) === "true";
@@ -142,7 +142,7 @@ export function SessionGuard({ children }: { children: React.ReactNode }) {
 }
 
 /**
- * Use this hook in every component that needs to know "is this user really logged in right now" -- never next-auth's useSession() directly --
+ * Use this hook in every component that needs to know "is this user really signed in right now" -- never next-auth's useSession() directly --
  * that is how I keep the stale-cookie flash described above from leaking into any UI.
  */
 export function useVerifiedSession() {

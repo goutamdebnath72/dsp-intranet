@@ -72,7 +72,7 @@ async function runTests() {
   });
 
   const loggedOut = await answerCircularAdmin("circular management", null, mockDeps(null));
-  ok("Logged out user gets 'Please log in' prompt", loggedOut?.hospital?.headline?.text === "Please log in");
+  ok("Signed out user gets 'Please sign in' prompt", loggedOut?.hospital?.headline?.text === "Please sign in");
 
   const unauth = await answerCircularAdmin("circular management", "499999", mockDeps(null));
   ok("Unauthorised user gets 'Not allowed' response", unauth?.hospital?.headline?.text === "Not allowed");

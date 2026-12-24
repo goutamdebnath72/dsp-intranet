@@ -273,7 +273,7 @@ async function main() {
   const before = spy.datesOf;
   for (const who of [null, "123456", "412345", "498880"]) {
     const refused = await answerDates("date of birth of rakesh ojha", who, deps(false));
-    ok(`${who ?? "nobody logged in"}: refused with one sentence, the card holds NO date, and the database was NOT asked for the dates`, card(refused)?.status?.text === REFUSAL && !JSON.stringify(refused).match(/1966|2001|Oct/) && spy.datesOf === before, JSON.stringify(refused));
+    ok(`${who ?? "nobody signed in"}: refused with one sentence, the card holds NO date, and the database was NOT asked for the dates`, card(refused)?.status?.text === REFUSAL && !JSON.stringify(refused).match(/1966|2001|Oct/) && spy.datesOf === before, JSON.stringify(refused));
   }
   ok("a sentence about nobody here is not ours, for the HOD and for everybody else (the other routes answer as before)", (await answerDates("date of birth of nobody here", "498301", deps(true))) === null && (await answerDates("date of birth of nobody here", "123456", deps(false))) === null);
   ok("the reader asked the database for the dates ONLY for the HOD's questions (6 successful lookups above, none for the refusals)", spy.datesOf === before);

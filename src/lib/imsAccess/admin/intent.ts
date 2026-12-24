@@ -1,7 +1,7 @@
 // src/lib/imsAccess/admin/intent.ts
 //
 // Omnibar intent detection for the IMS access manager: "ims access management", "authorise ims admin", "withdraw ims super admin", "ims admins".
-// I take a line only when it names IMS AND says what is wanted with it (access, admin, authorise, withdraw, manage...). A question ("how do I log in to IMS", "what is IMS") is never taken: it belongs to the ordinary search.
+// I take a line only when it names IMS AND says what is wanted with it (access, admin, authorise, withdraw, manage...). A question ("how do I sign in to IMS", "what is IMS") is never taken: it belongs to the ordinary search.
 
 import type { ImsAccessOp, ImsRole } from "./types";
 
@@ -26,7 +26,7 @@ const EXACT_PHRASES = [
 ];
 
 const IMS = /\bims\b/i;
-// IMS together with one of these says that somebody is being given or refused IMS's admin rights. "login" alone is NOT here on purpose: "ims login" is how people ask how to sign in.
+// IMS together with one of these says that somebody is being given or refused IMS's admin rights. "sign-in" alone is NOT here on purpose: "ims sign-in" is how people ask how to sign in.
 const WANT = /\b(?:access|admins?|super[\s-]?admins?|sys[\s-]?admins?|administrators?|authori[sz]e|authori[sz]ation|authori[sz]ed|un-?authori[sz]e|withdraw|revoke|delegate|delegating|management|manager|manage)\b/i;
 const QUESTION = /^(?:how|what|where|why|who|when|which|is|are|can|could|does|do|did|should|will|i|my|tell|explain)\b/i;
 

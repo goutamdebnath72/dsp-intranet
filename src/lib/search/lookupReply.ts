@@ -1,6 +1,6 @@
 // src/lib/search/lookupReply.ts
 //
-// HOW THE BAR READS THE EMPLOYEE SEARCH ROUTE'S REPLY: the people found, or, for a visitor who asked for something that needs a login (a CUG / mobile number, the last four digits of one, a SAIL P.No.), the sentence to show with the Sign in button (the rule: src/lib/search/signInNeeded.ts). Before, such a reply (401 with an empty list) was read as "nothing found" and the bar stayed silent.
+// HOW THE BAR READS THE EMPLOYEE SEARCH ROUTE'S REPLY: the people found, or, for a visitor who asked for something that needs a sign-in (a CUG / mobile number, the last four digits of one, a SAIL P.No.), the sentence to show with the Sign in button (the rule: src/lib/search/signInNeeded.ts). Before, such a reply (401 with an empty list) was read as "nothing found" and the bar stayed silent.
 // Pure apart from the reply it is given; tested by lookupReply.selftest.ts. It never throws.
 export interface LookupReply {
   results: unknown[];

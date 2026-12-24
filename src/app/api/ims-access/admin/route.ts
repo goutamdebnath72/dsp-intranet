@@ -1,8 +1,8 @@
 // src/app/api/ims-access/admin/route.ts
 //
 // POST /api/ims-access/admin
-// The endpoint of the IMS access manager (Modular Facility Kit). In the order of src/lib/imsAccess/admin/api.ts: strict same-origin (no origin = refused), a limit per person, the login session, the kit's authority, the one-time code's pass,
-// the person's password for a change, then the rules. It writes with its own database login (restrictedDb.ts). A change is told to the HOD's phone (alert.ts).
+// The endpoint of the IMS access manager (Modular Facility Kit). In the order of src/lib/imsAccess/admin/api.ts: strict same-origin (no origin = refused), a limit per person, the sign-in session, the kit's authority, the one-time code's pass,
+// the person's password for a change, then the rules. It writes with its own database sign-in (restrictedDb.ts). A change is told to the HOD's phone (alert.ts).
 
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
@@ -64,7 +64,7 @@ export async function POST(request: Request) {
     }
     return NextResponse.json(out.body, { status: out.status, headers: NO_STORE });
   } catch (e) {
-    if (e instanceof NotSecurelySetUp) return NextResponse.json({ error: "This tool is not set up securely yet (its own database login is missing). Ask the developer." }, { status: 503, headers: NO_STORE });
+    if (e instanceof NotSecurelySetUp) return NextResponse.json({ error: "This tool is not set up securely yet (its own database sign-in is missing). Ask the developer." }, { status: 503, headers: NO_STORE });
     console.error("[ims-access/admin] route error:", e);
     const out = errorReply(e);
     return NextResponse.json(out.body, { status: out.status, headers: NO_STORE });

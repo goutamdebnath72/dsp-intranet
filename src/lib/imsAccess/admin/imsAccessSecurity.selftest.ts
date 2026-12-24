@@ -1,7 +1,7 @@
 // src/lib/imsAccess/admin/imsAccessSecurity.selftest.ts
 // Run with: npx tsx src/lib/imsAccess/admin/imsAccessSecurity.selftest.ts
 // The security rules of the IMS access manager: the code asked for by its request (the code itself is the shared step-up door), the password for a change, who may give the Super admin right,
-// the strict origin, the alert to the HOD, the sender, and the tool's own database login. No phone, no network, no database.
+// the strict origin, the alert to the HOD, the sender, and the tool's own database sign-in. No phone, no network, no database.
 
 import { HOD_CIT_TICKET } from "@/lib/constants";
 import { handleImsAccessAdmin, isStrictSameOrigin, type ApiContext } from "./api";
@@ -94,9 +94,9 @@ async function main() {
   ok("no number on record: not sent, and no error", (await tellHod({ send: async () => { throw new Error("must not be called"); } }, null, "x")) === false);
   ok("a gateway that fails never breaks the change: false, and the reason is only logged (never the number or the text)", (await tellHod({ send: async () => { throw new Error("down"); } }, REG, "secret line", (m) => logs.push(m))) === false && logs.length === 1 && !/9000000001|secret line/.test(logs[0]));
 
-  // ---- the tool's own database login ----
+  // ---- the tool's own database sign-in ----
   const fakeDs = {} as never;
-  ok("in production without its own login the tool refuses to run (it never falls back to the owner's login)", (() => { try { imsAccessDb(fakeDs, { NODE_ENV: "production" }); return false; } catch (e) { return e instanceof NotSecurelySetUp; } })() && (() => { try { imsAccessDb(fakeDs, { NODE_ENV: "development", APP_PHASE: "production" }); return false; } catch (e) { return e instanceof NotSecurelySetUp; } })());
+  ok("in production without its own sign-in the tool refuses to run (it never falls back to the owner's sign-in)", (() => { try { imsAccessDb(fakeDs, { NODE_ENV: "production" }); return false; } catch (e) { return e instanceof NotSecurelySetUp; } })() && (() => { try { imsAccessDb(fakeDs, { NODE_ENV: "development", APP_PHASE: "production" }); return false; } catch (e) { return e instanceof NotSecurelySetUp; } })());
   ok("on a developer's machine without it the ordinary connection is used", typeof imsAccessDb(fakeDs, { NODE_ENV: "development" }).run === "function");
 
   console.log(`imsAccess security selftest: ${pass} passed, ${fail} failed`);

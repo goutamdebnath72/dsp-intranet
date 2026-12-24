@@ -72,7 +72,7 @@ async function main() {
   ok("the route reads WHO from the session only (no ticket from the body or the address), checks the origin, and has its own failure lock and pace limiter", /getSessionTicket\(\)/.test(route) && !/body\??\.ticket|searchParams\.get\("ticket"\)/.test(route) && /sameOrigin\(/.test(route) && /createFailureLock\(\{ max: 5/.test(route) && /createLimiter\(\{ max: 10/.test(route));
   ok("the route writes one row by its id, uses bcrypt cost 10, and reads the phase from APP_PHASE", /UPDATE public\."user" SET password = \$1 WHERE id = \$2/.test(route) && /bcrypt\.hash\(plain, 10\)/.test(route) && /APP_PHASE/.test(route));
   const top = src("src/components/TopBar.tsx");
-  ok("the account menu has 'Change password' above Logout, and the window is drawn", top.indexOf("Change password") > 0 && top.indexOf("Change password") < top.indexOf("Logout") && /<ChangePasswordModal isOpen=\{isPasswordOpen\}/.test(top));
+  ok("the account menu has 'Change password' above Sign-out, and the window is drawn", top.indexOf("Change password") > 0 && top.indexOf("Change password") < top.indexOf("Sign out") && /<ChangePasswordModal isOpen=\{isPasswordOpen\}/.test(top));
   ok("the sign-in's password field is called Password and says what the first password is and where to change it", /label="Password"/.test(src("src/components/StepTwo.tsx")) && /Your password is your SAIL Personal No\./.test(src("src/components/StepTwo.tsx")));
   ok("APP_PHASE is documented in .env.example", /APP_PHASE=/.test(src(".env.example")));
   console.log(`changePassword selftest: ${pass} passed, ${fail} failed`);

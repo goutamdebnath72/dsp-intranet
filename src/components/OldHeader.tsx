@@ -130,7 +130,7 @@ const OldHeader: React.FC = () => {
                       className="w-full flex items-center gap-3 p-2 rounded-md text-neutral-600 font-medium hover:bg-neutral-100 transition-colors"
                     >
                       <LogOut size={18} />
-                      <span>Logout</span>
+                      <span>Sign out</span>
                     </button>
                   </nav>
                 </motion.div>
@@ -155,7 +155,7 @@ const OldHeader: React.FC = () => {
             />
             <span className="relative z-10 flex items-center gap-2">
               <LogIn size={18} />
-              <span className="hidden sm:inline">Login</span>
+              <span className="hidden sm:inline">Sign in</span>
             </span>
           </motion.button>
         )}

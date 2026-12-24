@@ -1,7 +1,7 @@
 // src/lib/imsAccess/admin/ownPassword.ts
 //
 // "Type your password to confirm this change": the signed-in person's OWN intranet password, checked exactly like at sign-in (bcrypt against public."user".password), so a session cookie left open or stolen cannot change who administers IMS.
-// Five wrong tries in 15 minutes lock the person's key for the rest of the window (the same failure lock as the login), and an unknown ticket costs the same time as a real check. The password is never kept or logged.
+// Five wrong tries in 15 minutes lock the person's key for the rest of the window (the same failure lock as the sign-in), and an unknown ticket costs the same time as a real check. The password is never kept or logged.
 
 import bcrypt from "bcryptjs";
 import type { DataSource } from "typeorm";

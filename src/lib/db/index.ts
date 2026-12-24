@@ -129,7 +129,7 @@ export async function getDb(): Promise<DataSource> {
           "🔄 Next.js HMR reload detected. Replacing the TypeORM DataSource pool (the old one finishes its work first)...",
         );
         // Do NOT destroy the old pool now: requests that started a moment ago (the home page, announcements ...)
-        // are still running queries on it, and closing it under them is what crashed the page right after login.
+        // are still running queries on it, and closing it under them is what crashed the page right after sign-in.
         // I detach it, let it drain, and close it later.
         const old = global.cachedTypeORMDataSource;
         global.cachedTypeORMDataSource = null;

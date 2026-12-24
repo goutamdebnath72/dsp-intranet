@@ -104,7 +104,7 @@ async function runTests() {
   // Negative tests (pure questions or unrelated topics)
   ok("what is the network access policy -> null", detectAccessLogAdminIntent("what is the network access policy") === null);
   ok("where is gate access office -> null", detectAccessLogAdminIntent("where is gate access office") === null);
-  ok("how to login intranet -> null", detectAccessLogAdminIntent("how to login intranet") === null);
+  ok("how to sign in intranet -> null", detectAccessLogAdminIntent("how to sign in intranet") === null);
 
   // ----------------------------------------------------
   // TEST SET 3: Omnibar Access Control
@@ -117,7 +117,7 @@ async function runTests() {
   });
 
   const loggedOut = await answerAccessLogAdmin("access log management", null, mockDeps(null));
-  ok("Logged out user gets 'Please log in' prompt", loggedOut?.hospital?.headline?.text === "Please log in");
+  ok("Signed out user gets 'Please sign in' prompt", loggedOut?.hospital?.headline?.text === "Please sign in");
 
   const unauthorised = await answerAccessLogAdmin("access log management", "123456", mockDeps(null));
   ok("Unauthorised user gets 'Not allowed' response", unauthorised?.hospital?.headline?.text === "Not allowed");

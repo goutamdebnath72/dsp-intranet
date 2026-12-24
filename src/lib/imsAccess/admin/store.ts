@@ -42,7 +42,7 @@ export async function listImsAccess(db: ImsAccessDb): Promise<ImsAccessRowView[]
  * Authorises a person for IMS as an admin or a super admin. Anyone with authority over this tool (the HOD, or a delegate) may do it.
  * A person who is on the list already with the SAME role changes nothing; with the OTHER role, the role is changed (and written down as a change).
  * A person whose right was withdrawn earlier is restored: the same roster line is made active again (nothing was ever deleted), and the history says so.
- * He must have an intranet login (a row in public."user"): IMS signs people in with it, so a roster line without one would do nothing.
+ * He must have an intranet sign-in (a row in public."user"): IMS signs people in with it, so a roster line without one would do nothing.
  */
 export async function authoriseImsAccess(db: ImsAccessDb, actor: Actor, target: { ticket: string; imsRole: string }): Promise<ImsAuthoriseResult> {
   const ticket = str(target.ticket).trim();
@@ -53,7 +53,7 @@ export async function authoriseImsAccess(db: ImsAccessDb, actor: Actor, target: 
     return await db.run(async (q): Promise<ImsAuthoriseResult> => {
       const by = await begin(q, FACILITY, actor);
       const person = await q(`SELECT name FROM public."user" WHERE "ticketNo" = $1 LIMIT 1`, [ticket]);
-      if (person.length === 0) return { status: "invalid", reason: "This employee has no intranet login yet, so IMS cannot sign him or her in." };
+      if (person.length === 0) return { status: "invalid", reason: "This employee has no intranet sign-in yet, so IMS cannot sign him or her in." };
       const name = str(person[0].name).replace(/\s+/g, " ").trim().toUpperCase().slice(0, 100);
       if (!name) return { status: "invalid", reason: "The employee's name is missing in the intranet." };
       const current = await q(`SELECT ims_role, withdrawn_at FROM ims.cit_roster WHERE ticket_no = $1`, [ticket]);

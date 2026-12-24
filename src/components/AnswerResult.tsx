@@ -124,7 +124,7 @@ export function ResultTable({ table, columns, authenticated }: { table: Nl2SqlTa
             type="button"
             onClick={copy}
             disabled={locked}
-            title={locked ? "Log in to copy" : note.title || "Copy the rows (paste into a spreadsheet)"}
+            title={locked ? "Sign in to copy" : note.title || "Copy the rows (paste into a spreadsheet)"}
             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? "Copied" : `Copy${note.suffix}`}
@@ -133,7 +133,7 @@ export function ResultTable({ table, columns, authenticated }: { table: Nl2SqlTa
             type="button"
             onClick={download}
             disabled={locked}
-            title={locked ? "Log in to download" : note.title || "Download as a CSV file"}
+            title={locked ? "Sign in to download" : note.title || "Download as a CSV file"}
             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Download size={13} /> {`CSV${note.suffix}`}
@@ -228,7 +228,7 @@ export function BarChartView({ table, columns, bar }: { table: Nl2SqlTable; colu
   );
 }
 
-/** I show "Show 100 more" with a running count; for a signed-out visitor it is the sentence and the Sign in button every answer that needs a login shows (src/lib/search/signInNeeded.ts), and the rows load by themselves after the login. */
+/** I show "Show 100 more" with a running count; for a signed-out visitor it is the sentence and the Sign in button every answer that needs a sign-in shows (src/lib/search/signInNeeded.ts), and the rows load by themselves after the sign-in. */
 export function ShowMore({ more }: { more: MoreState }) {
   const p = pageProgress(more.shown, more.total);
   if (more.locked) return <SignInAnswer text={`${SHOW_MORE_SIGN_IN} ${p.progress}`.trim()} note={SHOW_MORE_NOTE} onSignIn={more.onSignIn} />;
@@ -260,7 +260,7 @@ export interface MoreState {
   error: string | null;
   locked: boolean;
   onMore: () => void;
-  /** opens the login window (the Sign in button of a locked list) */
+  /** opens the sign-in window (the Sign in button of a locked list) */
   onSignIn: () => void;
 }
 

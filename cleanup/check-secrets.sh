@@ -26,7 +26,7 @@ echo
 if [ $found -eq 1 ]; then
   echo "RESULT: a secret IS in the history. If any commit above shows a remote branch, treat it as exposed:"
   echo "  - create a NEW token in Vercel (Storage > your blob store) and replace it in Vercel and in .env.local; delete the old one"
-  echo "  - the passwords in citusers.js: change them if they are real login passwords"
+  echo "  - the passwords in citusers.js: change them if they are real sign-in passwords"
   echo "  - push a CLEAN history: either a fresh repository from the cleaned files, or rewrite history (tell me which and I will give the steps)"
 else
   echo "RESULT: history is clean. After the cleanup it is safe to push."

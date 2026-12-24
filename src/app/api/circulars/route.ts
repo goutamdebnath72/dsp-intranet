@@ -149,10 +149,10 @@ export async function POST(req: Request) {
   };
 
   try {
-    // WHO MAY UPLOAD, decided before any file is read or any OCR is paid for: a logged-in HOD of C&IT or an active
+    // WHO MAY UPLOAD, decided before any file is read or any OCR is paid for: a signed-in HOD of C&IT or an active
     // delegate of the Circular manager (authority read from the database, never from the cookie). The author is the
     // SESSION's ticket: the old form field `authorTicketNo` let anyone sign a circular as any ticket, and this route
-    // had no login check at all. I changed both.
+    // had no sign-in check at all. I changed both.
     // THE CODE (dsp-shared/stepUp): no pass of a typed one-time code, no upload (checked before a file is read or any OCR is paid for)
     const refused = await stepUpGuard(req, dataSource, "circular");
     if (refused) return refused;

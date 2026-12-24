@@ -1,5 +1,5 @@
 // Run (from the project root): npx tsx --tsconfig tsconfig.selftest.json src/lib/security/security.selftest.ts
-// Here I check the security hardening of 21 Nov 2026, one assertion each: the limiters behave; the login counts wrong passwords and checks unknown tickets in the same time; no other sign-in provider exists; the session is
+// Here I check the security hardening of 21 Nov 2026, one assertion each: the limiters behave; the sign-in counts wrong passwords and checks unknown tickets in the same time; no other sign-in provider exists; the session is
 // 24 hours; the model route is limited; a reveal has a cap; the headers are set; the status page and the old debug route are closed; no raw error text goes to the browser.
 import { readFileSync, existsSync } from "node:fs";
 import { createFailureLock, createLimiter, clientIp } from "dsp-shared/rateLimit";
@@ -23,7 +23,7 @@ async function main() {
   ok("three wrong passwords lock the key; it opens again when the oldest is a window old; a success clears it", !F.blocked("t", 3).ok && F.blocked("t", 3).retryAfterSec >= 1 && F.blocked("t", 1001).ok === true && (() => { F.fail("u", 0); F.fail("u", 1); F.reset("u"); return F.blocked("u", 2).ok; })());
   ok("the caller's address is the first of x-forwarded-for, else x-real-ip, else unknown", clientIp(new Headers({ "x-forwarded-for": "1.2.3.4, 5.6.7.8" })) === "1.2.3.4" && clientIp(new Headers({ "x-real-ip": "9.9.9.9" })) === "9.9.9.9" && clientIp(new Headers()) === "unknown");
 
-  // ---- the login
+  // ---- the sign-in
   const auth = src("src/lib/auth.ts");
   const shared = src("node_modules/dsp-shared/src/loginThrottle.ts");
   ok("NO other sign-in provider exists: the GitHub provider is gone (anybody with a GitHub account could have signed in and passed every check that only asks for a session)", !/GitHubProvider|providers\/github|GITHUB_/.test(auth) && /CredentialsProvider\(/.test(auth));

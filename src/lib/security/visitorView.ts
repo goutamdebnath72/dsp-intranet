@@ -1,11 +1,11 @@
 // src/lib/security/visitorView.ts
 //
 // What a person who has not signed in may see of an employee: the name (with Dr. or PhD where it applies) and the department, nothing else (my choice "C", 21 Nov 2026). The ticket number is half of every
-// login, and a designation, a P.No., a contact hint or an executive's badge is for colleagues who have signed in. I do this on the SERVER, on the answer that is about to leave it, so no screen has to remember to
+// sign-in, and a designation, a P.No., a contact hint or an executive's badge is for colleagues who have signed in. I do this on the SERVER, on the answer that is about to leave it, so no screen has to remember to
 // hide anything: an employee card is cut down to an allow-list of fields (so a field added later stays hidden until you allow it here), and a table answer loses the columns that carry those details.
 // Pure: it never changes what it is given, it returns a copy.
 //
-// Switched off (my decision, 22 Nov 2026): a visitor sees the same cards as a signed-in person, with the contacts masked, and a click on a masked mobile or e-mail opens the login window and, after the sign-in, reveals it
+// Switched off (my decision, 22 Nov 2026): a visitor sees the same cards as a signed-in person, with the contacts masked, and a click on a masked mobile or e-mail opens the sign-in window and, after the sign-in, reveals it
 // (audited). The P.No. stays masked for everybody (it is also the first password). I kept this code ready: set VISITOR_CUT_ENABLED to true and the two search routes cut an answer for a visitor again.
 
 /** false = a visitor sees the full (masked) cards; true = a visitor sees name and department only. The two search routes read this. */

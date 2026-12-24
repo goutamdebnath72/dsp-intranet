@@ -1,7 +1,7 @@
 // src/lib/security/maskPno.ts
 //
 // The SAIL P.No. is a password: it is the first password of every account (src/lib/employees/admin/store.ts hashes it), so I never let it leave the server in a directory answer. A card shows it
-// masked: the first and the last character only ("D000896" -> "D•••••6"), enough to tell two people apart, not enough to sign in (the hidden part is five characters, and the login locks after a few
+// masked: the first and the last character only ("D000896" -> "D•••••6"), enough to tell two people apart, not enough to sign in (the hidden part is five characters, and the sign-in locks after a few
 // wrong tries: src/lib/auth.ts). Pure.
 
 /** I hide a value of 3 characters or fewer entirely: "D000896" -> "D•••••6"; nothing -> null */

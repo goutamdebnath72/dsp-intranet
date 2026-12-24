@@ -12,7 +12,7 @@ import { getSessionTicket } from "@/lib/apiAuth";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
-  // Signed-in people only; I take WHO voted from the login session, never from the request.
+  // Signed-in people only; I take WHO voted from the sign-in session, never from the request.
   const ticket = await getSessionTicket();
   if (!ticket) return NextResponse.json({ error: "Sign in to give feedback" }, { status: 401 });
   let body: any;

@@ -32,6 +32,22 @@ export async function getText(url: string, opts: GetOptions = {}): Promise<strin
   }
 }
 
+/** Sends a small fixed form (POST) to a public page and returns the text. My rule, 2026-12-24: only the flight boards need it, and the fields are always mine, never the visitor's. */
+export async function postFormText(url: string, form: Record<string, string>, opts: GetOptions = {}): Promise<string> {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), opts.timeoutMs ?? 8000);
+  try {
+    const r = await fetch(url, { method: "POST", body: new URLSearchParams(form), cache: "no-store", signal: ctl.signal, headers: { "User-Agent": BROWSER_UA, Accept: "*/*", ...(opts.headers ?? {}) }, redirect: "follow" });
+    if (!r.ok) throw new UpstreamError(`${new URL(url).host} answered ${r.status}`, r.status);
+    return await r.text();
+  } catch (e) {
+    if (e instanceof UpstreamError) throw e;
+    throw new UpstreamError(`${new URL(url).host} could not be reached`);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** Gets a public file (a PDF) as bytes, with a time limit and a ceiling on its size. A download larger than the ceiling is refused, not read. */
 export async function getBuffer(url: string, opts: GetOptions & { maxBytes?: number } = {}): Promise<Buffer> {
   const ctl = new AbortController();

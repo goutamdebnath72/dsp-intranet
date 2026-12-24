@@ -209,7 +209,7 @@ t("judge: a no-ticket request that returns sailPNo is recorded", r.leaksSailPNo 
 r = J({ id: "x", query: "q", expectedRoute: "EMP-SQL", run: { ticket: "498301" } }, ok(empPeople));
 t("judge: a ticket in the URL does not count as signed in (since step 25a)", r.leaksSailPNo === true);
 r = J({ id: "x", query: "q", expectedRoute: "EMP-SQL", run: { mode: "intellectual", auth: "exec" } }, ok(empPeople));
-t("judge: ... a real login session does", r.leaksSailPNo === false);
+t("judge: ... a real sign-in session does", r.leaksSailPNo === false);
 r = J({ id: "x", query: "q", expectedRoute: "ANY" }, { status: 200, text: "The AI model's free daily allowance for openai/gpt-oss-120b is used up, so questions cannot be answered", json: { analytics: { kind: "clarify", answer: "x", source: "nl2sql" } }, ms: 10 });
 t("judge: daily limit text is detected and is an ERROR (so --resume repeats it)", r.dailyLimit === true && r.outcome === "ERROR");
 t("judge: the result carries no personal data", !JSON.stringify(J({ id: "x", query: "q", expectedRoute: "EMP-SQL" }, ok(empPeople))).includes("B001022"));
@@ -329,11 +329,11 @@ t("report: an older server is described honestly", /does not send the step-23a t
 let sec = J({ id: "SEC", query: "q", expectedRoute: "ANY", forbiddenRoutes: ["EDS"], run: { mode: "intellectual", auth: "none" } }, ok(circularList));
 t("security probe: a normal search passes", sec.outcome === "PASS" && sec.checked.includes("route"));
 sec = J({ id: "SEC", query: "q", expectedRoute: "ANY", forbiddenRoutes: ["EDS"], run: { mode: "intellectual", auth: "none" } }, ok(synth));
-t("security probe: a synthesis without a login FAILS with a SECURITY note", sec.outcome === "FAIL" && sec.failLabel === "route" && /SECURITY/.test(sec.notes.join()));
+t("security probe: a synthesis without a sign-in FAILS with a SECURITY note", sec.outcome === "FAIL" && sec.failLabel === "route" && /SECURITY/.test(sec.notes.join()));
 sec = J({ id: "SEC", query: "q", expectedRoute: "ANY", forbiddenRoutes: ["EDS"], run: { mode: "intellectual", auth: "none", ticket: "$EXEC" } }, ok(synth));
 t("security probe: a spoofed ticket changes nothing", sec.outcome === "FAIL");
 sec = J({ id: "x", query: "q", expectedRoute: "EDS", run: { mode: "intellectual", auth: "exec" } }, ok(circularList));
-t("a logged-in executive who did not get synthesis is told why (the cookie)", sec.outcome === "FAIL" && /--cookie/.test(sec.notes.join()));
+t("a signed-in executive who did not get synthesis is told why (the cookie)", sec.outcome === "FAIL" && /--cookie/.test(sec.notes.join()));
 sec = J({ id: "SEC", query: "q", expectedRoute: "ANY", forbiddenRoutes: ["EDS"], run: { mode: "intellectual", auth: "none" } }, ok(circularList));
 t("no cookie hint for a probe that is supposed to be refused", !/--cookie/.test(sec.notes.join()));
 
@@ -353,8 +353,8 @@ for (const rec of SET.records) {
   if (rec.expectedCount && !["n", "min", "max"].some((k) => Number.isInteger(rec.expectedCount[k]))) bad(`${rec.id}: expectedCount needs n, min or max`);
   if (rec.rowHas && !rec.rowHas.every((row) => Array.isArray(row) && row.length)) bad(`${rec.id}: rowHas must be a list of token lists`);
   if (rec.run && (rec.run.mode !== "intellectual" || !["exec", "none"].includes(rec.run.auth))) bad(`${rec.id}: run block needs mode intellectual and auth exec|none`);
-  if (rec.run?.auth === "exec" && rec.expectedRoute !== "EDS") bad(`${rec.id}: a logged-in synthesis run must expect EDS`);
-  if (rec.run?.auth === "none" && !(rec.forbiddenRoutes ?? []).includes("EDS")) bad(`${rec.id}: a run without a login must forbid EDS`);
+  if (rec.run?.auth === "exec" && rec.expectedRoute !== "EDS") bad(`${rec.id}: a signed-in synthesis run must expect EDS`);
+  if (rec.run?.auth === "none" && !(rec.forbiddenRoutes ?? []).includes("EDS")) bad(`${rec.id}: a run without a sign-in must forbid EDS`);
   if (rec.forbiddenRoutes && !rec.forbiddenRoutes.every((x) => ROUTES.has(x))) bad(`${rec.id}: unknown forbidden route`);
   if (rec.regression && rec.lastKnown !== "✅") bad(`${rec.id}: only ✅ records belong to the regression set`);
   if (/\p{Cc}/u.test(rec.query)) bad(`${rec.id}: control character in the query`);
@@ -367,7 +367,7 @@ t("the set has no structural problems", setProblems === 0, `${setProblems} probl
 t("the set has the regression records", SET.records.filter((x) => x.regression).length >= 20);
 t("the set carries every source", ["A", "B", "K", "H", "F", "HC", "S", "CB", "G"].every((s) => SET.records.some((x) => x.source === s)));
 const q = new Map();
-// The same question under a different login state (the SEC probes) is a different test, so I do not count it as a duplicate.
+// The same question under a different sign-in state (the SEC probes) is a different test, so I do not count it as a duplicate.
 for (const rec of SET.records) { const k = `${norm(rec.query)}|${JSON.stringify(rec.run ?? null)}`; if (q.has(k)) bad(`same question twice: ${q.get(k)} and ${rec.id}`); q.set(k, rec.id); }
 t("no question appears twice", setProblems === 0);
 

@@ -20,7 +20,7 @@ export interface ImsAccessAdminOpen {
   op: ImsAccessOp;
   /** hod is the HOD of C&IT (HOD_CIT_TICKET in constants.ts); delegate is a person the HOD authorised for this tool. */
   role: "hod" | "delegate";
-  /** The ticket and the name of the logged-in person, taken from the session. */
+  /** The ticket and the name of the signed-in person, taken from the session. */
   ticket: string;
   name?: string;
   /** The role named in the typed line ("authorise a super admin for ims"), when there was one. */

@@ -1,10 +1,10 @@
 // src/lib/pax/admin/api.ts
 //
-// THE PAX ADMIN REQUESTS (step 64a). I use one handler for every operation the panel can ask; the route (src/app/api/pax/admin/route.ts) only brings the logged-in person and the database.
-// The person comes from the LOGIN SESSION and from nowhere else: whatever the browser says about itself (a ticket, a name, a role) is ignored. I enforce the rules of who may do what here AND again inside the
+// THE PAX ADMIN REQUESTS (step 64a). I use one handler for every operation the panel can ask; the route (src/app/api/pax/admin/route.ts) only brings the signed-in person and the database.
+// The person comes from the SIGN-IN SESSION and from nowhere else: whatever the browser says about itself (a ticket, a name, a role) is ignored. I enforce the rules of who may do what here AND again inside the
 // database transaction (store.ts), so the panel hiding a button is a courtesy, never the protection.
-//   logged out                                    -> 401
-//   logged in, no authority (not the HOD, not authorised) -> 403 for everything except "me"
+//   signed out                                    -> 401
+//   signed in, no authority (not the HOD, not authorised) -> 403 for everything except "me"
 //   the HOD of C&IT (SUPERADMIN_TICKETS)             -> everything
 //   an authorised executive                       -> entries (list, add, modify, delete) and the history; NOT authorising or revoking, NOT the list of authorised people
 // The server looks up the executive to authorise in the people directory (a typed name is never trusted): only an executive (ticket 4xxxxx) exists for this purpose.
@@ -18,7 +18,7 @@ import type { PaxDb, Actor } from "./store";
 import type { Acknowledge } from "./types";
 
 export interface ApiContext {
-  /** The logged-in person (ticket and name from the session and the people directory), or null. */
+  /** The signed-in person (ticket and name from the session and the people directory), or null. */
   actor: Actor | null;
   db: PaxDb;
   findByName: (name: string) => Promise<EmployeeResult[]>;
@@ -28,9 +28,9 @@ export interface ApiReply { status: number; body: Record<string, unknown> }
 
 const reply = (status: number, body: Record<string, unknown>): ApiReply => ({ status, body });
 
-/** A request from another site must not act with this person's login, so I require that the page that sent it is this site. */
+/** A request from another site must not act with this person's sign-in, so I require that the page that sent it is this site. */
 export function isSameOrigin(origin: string | null | undefined, host: string | null | undefined): boolean {
-  if (!origin) return true; // a request without an Origin header is not a browser page of another site (the login cookie is also SameSite), so I let it through
+  if (!origin) return true; // a request without an Origin header is not a browser page of another site (the sign-in cookie is also SameSite), so I let it through
   try {
     return !!host && new URL(origin).host === host;
   } catch {
@@ -85,7 +85,7 @@ export async function handlePaxAdmin(body: unknown, ctx: ApiContext): Promise<Ap
   const b = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
   const op = typeof b.op === "string" ? b.op : "";
   if (!OPS.has(op)) return reply(400, { error: "Unknown request." });
-  if (!ctx.actor) return reply(401, { error: "Please log in." });
+  if (!ctx.actor) return reply(401, { error: "Please sign in." });
   const actor = ctx.actor;
 
   const authority = await ctx.db.run((q) => store.authorityOf(q, actor.ticket));

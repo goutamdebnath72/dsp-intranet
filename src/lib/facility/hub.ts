@@ -2,14 +2,14 @@
 //
 // The management page: one page that lists, as titles that open them, every management tool the signed-in person may use (the Employee manager, the PAX directory editor, the Holiday, Circular and Announcement managers,
 // the Contact access log). It opens when "management", "management page", "admin", "managers"... is typed.
-//   not signed in            -> "Please log in", and nothing about the tools
+//   not signed in            -> "Please sign in", and nothing about the tools
 //   signed in, no authority  -> "Not allowed", and nothing about the tools
 //   the HOD of C&IT          -> all of them
 //   a delegate               -> only the tools the HOD gave him (a withdrawn one is gone at once: asked from the database on every request)
-// I made the two refusals not plain sentences but a small card of their own (src/components/ManagementHubPanel.tsx, ManagementGatePanel): "login" has a Sign in button that opens the login window (and when the person has signed in the
+// I made the two refusals not plain sentences but a small card of their own (src/components/ManagementHubPanel.tsx, ManagementGatePanel): "sign-in" has a Sign in button that opens the sign-in window (and when the person has signed in the
 // same question is asked again by itself, so the page, or the refusal, comes up without typing anything); "denied" says, in the same words whether the person was signed in already or has just signed in, that he is not authorised.
 // The list is only a convenience. The tool itself checks its authority again when a title is opened (a title types the tool's own phrase into the search bar, and the tool's own responder asks the
-// database who is asking), so the page can never open more than the person may use. Who is asking is always the login: the route ignores a ticket sent by the browser.
+// database who is asking), so the page can never open more than the person may use. Who is asking is always the sign-in: the route ignores a ticket sent by the browser.
 // This file is PURE apart from the `authorities` and `nameOf` that the caller gives (src/lib/facility/hubAccess.ts gives the database's).
 
 import type { AnalyticsPayload } from "@/lib/employees/analytics";
@@ -86,7 +86,7 @@ export interface HubDeps {
   nameOf?: (ticket: string) => Promise<string | null>;
 }
 
-// the login state is a sign-in answer like every other (signInNeeded.ts); its card draws the Sign in button itself, so the bar adds no second one (showsSignInNotice)
+// the sign-in state is a sign-in answer like every other (signInNeeded.ts); its card draws the Sign in button itself, so the bar adds no second one (showsSignInNotice)
 const gate = (g: ManagementGate): AnalyticsPayload => ({ kind: "count", answer: g.state === "login" ? GATE_TEXT.login : GATE_TEXT.denied, managementGate: g, ...(g.state === "login" ? { signInNeeded: true } : {}) }) as AnalyticsPayload;
 
 /** Returns the tools this person holds, in the usual order (empty when none). */

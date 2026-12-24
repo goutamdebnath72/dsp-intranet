@@ -21,7 +21,7 @@ Run the files in `src/lib/nl2sql/sql/` in the Supabase SQL editor, in numeric or
 |---|---|
 | `01_nlq_schema_views_role.sql` | the read-only `nlq` views and role the omnibar queries |
 | `02_nl2sql_log_tables.sql` | the log of every question and its SQL |
-| `03_optional_dedicated_login_role.sql` | optional: a separate login for the question answering (recommended for production) |
+| `03_optional_dedicated_login_role.sql` | optional: a separate sign-in for the question answering (recommended for production) |
 | `04`–`07` | name matching and the learning from the yes/no on answers |
 | `08_health_checkups.sql` | the health check-up schedules and their view |
 | `09_circular_ingest_log.sql` | what the upload decided about each circular |

@@ -1,10 +1,10 @@
 // src/lib/employees/admin/api.ts
 //
-// THE EMPLOYEE MANAGER'S REQUESTS (step 66a). I use one handler for every operation the panel can ask; the route (src/app/api/employees/admin/route.ts) only brings the logged-in person and the database.
-// The person comes from the LOGIN SESSION and from nowhere else: I ignore whatever the browser says about itself (a ticket, a name, a role). The rules are enforced here AND again inside the database
+// THE EMPLOYEE MANAGER'S REQUESTS (step 66a). I use one handler for every operation the panel can ask; the route (src/app/api/employees/admin/route.ts) only brings the signed-in person and the database.
+// The person comes from the SIGN-IN SESSION and from nowhere else: I ignore whatever the browser says about itself (a ticket, a name, a role). The rules are enforced here AND again inside the database
 // transaction (store.ts), so the panel hiding a button is a courtesy, never the protection.
-//   logged out                          -> 401
-//   logged in, no authority             -> 403 for everything except "me"
+//   signed out                          -> 401
+//   signed in, no authority             -> 403 for everything except "me"
 //   an authorised executive             -> look up, add and change employees and read the history; NOT delete, NOT authorise or withdraw, and NEVER the two dates (birth, joining)
 //   the HOD of C&IT (SUPERADMIN_TICKETS) -> everything, the dates included
 
@@ -59,7 +59,7 @@ export async function handleEmployeeAdmin(body: unknown, ctx: ApiContext): Promi
   const b = (body && typeof body === "object" ? body : {}) as Record<string, unknown>;
   const op = typeof b.op === "string" ? b.op : "";
   if (!OPS.has(op)) return reply(400, { error: "Unknown request." });
-  if (!ctx.actor) return reply(401, { error: "Please log in." });
+  if (!ctx.actor) return reply(401, { error: "Please sign in." });
   const actor = ctx.actor;
 
   const authority = await ctx.db.run((q) => store.authorityOf(q, actor.ticket));

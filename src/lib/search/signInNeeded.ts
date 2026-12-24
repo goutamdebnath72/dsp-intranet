@@ -1,11 +1,11 @@
 // src/lib/search/signInNeeded.ts
 //
-// THE ONE RULE FOR EVERY ANSWER THAT NEEDS A LOGIN (executives only, the HOD of C&IT only, an authorised delegate only), written once so that all of them behave alike:
-//   - a person who is NOT SIGNED IN gets the plain sentence that says who the answer is for, and the answer carries `signInNeeded`: the bar draws a Sign in button under it (SignInNotice.tsx) and says the question is answered by itself after the login;
-//   - once he has signed in, the very same question is asked again by the search (the search address carries the login: src/hooks/useOmniSearch.ts searchKey), so the answer, or the refusal, comes up without typing it again;
+// THE ONE RULE FOR EVERY ANSWER THAT NEEDS A SIGN-IN (executives only, the HOD of C&IT only, an authorised delegate only), written once so that all of them behave alike:
+//   - a person who is NOT SIGNED IN gets the plain sentence that says who the answer is for, and the answer carries `signInNeeded`: the bar draws a Sign in button under it (SignInNotice.tsx) and says the question is answered by itself after the sign-in;
+//   - once he has signed in, the very same question is asked again by the search (the search address carries the sign-in: src/hooks/useOmniSearch.ts searchKey), so the answer, or the refusal, comes up without typing it again;
 //   - a person who IS signed in and may not have the answer gets the sentence with NO button (a button would lead nowhere).
 // Pure; used by the server-side answerers (the CUG digits, the dates, the PAX / employee / holiday / circular / announcement / access-log managers) and read by the bar.
-// The same rule also covers the LOOKUP OF A PERSON BY A NUMBER that tells whose it is (a CUG / mobile number, the last four digits of one, a SAIL P.No.): the employee search route answers a visitor with `numberLookupSignIn(kind)` (the sentence and the mark) instead of an empty list, and the bar draws the same Sign in notice (src/lib/search/lookupReply.ts reads that reply, OmnibarModal draws it, and searches again when the login completes). And the "Show more" of a long list (`SHOW_MORE_SIGN_IN`).
+// The same rule also covers the LOOKUP OF A PERSON BY A NUMBER that tells whose it is (a CUG / mobile number, the last four digits of one, a SAIL P.No.): the employee search route answers a visitor with `numberLookupSignIn(kind)` (the sentence and the mark) instead of an empty list, and the bar draws the same Sign in notice (src/lib/search/lookupReply.ts reads that reply, OmnibarModal draws it, and searches again when the sign-in completes). And the "Show more" of a long list (`SHOW_MORE_SIGN_IN`).
 import type { AnalyticsPayload } from "@/lib/employees/analytics";
 
 /** An executive's ticket number: six digits, the first one 4. (The one definition: the PAX code re-exports it.) */
@@ -28,7 +28,7 @@ export function showsSignInNotice(a: { signInNeeded?: boolean; managementGate?: 
   return !!a?.signInNeeded && !a.managementGate && authStatus === "unauthenticated";
 }
 
-// ---------------------------------------------------------------- finding a person BY A NUMBER (needs a login)
+// ---------------------------------------------------------------- finding a person BY A NUMBER (needs a sign-in)
 
 /** The kinds of lookup (src/lib/search/employeeSearch.ts detectShape) that say whose a number is: a visitor may not do them. A six-digit ticket number is not among them (it only brings up a card with its contacts masked). */
 export const LOOKUP_KINDS_NEEDING_SIGN_IN = ["sailpno", "mobile", "cug4"] as const;

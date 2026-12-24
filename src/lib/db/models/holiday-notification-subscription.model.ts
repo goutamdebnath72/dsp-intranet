@@ -30,14 +30,14 @@ export class HolidayNotificationSubscription {
   userId!: string;
 
   // Default false, as explicitly instructed: the DEFAULT behaviour is
-  // to show the notification at every fresh login. Turning this on is an
+  // to show the notification at every fresh sign-in. Turning this on is an
   // opt-in "only show me this once" preference, not the default.
   @Column({ type: "boolean", name: "suppressAfterFirstView", default: false })
   suppressAfterFirstView!: boolean;
 
   // Only meaningful when suppressAfterFirstView is true. It tracks whether
   // the one allowed showing has already happened, so it is not shown again
-  // on later logins.
+  // on later sign-ins.
   @Column({ type: "boolean", name: "hasSeenFirstNotification", default: false })
   hasSeenFirstNotification!: boolean;
 

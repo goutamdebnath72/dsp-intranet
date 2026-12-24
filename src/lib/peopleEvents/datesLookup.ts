@@ -2,8 +2,8 @@
 //
 // THE DATE OF BIRTH AND THE DATE OF JOINING, BY THE SEARCH BAR, FOR THE HOD OF C&IT ONLY (step 65b; my rule, 1 Nov 2026).
 //   - a sentence that asks for one of those facts about a person who IS an employee (datesIntent.ts reads it; the people directory confirms the person) is answered ONLY when the person asking is the HOD of C&IT
-//     (SUPERADMIN_TICKETS, by the LOGIN's ticket; an authorised executive of the PAX editor is not the HOD and is refused like everybody else);
-//   - everybody else, logged in or not, gets one plain sentence, and the database is not even asked for the dates;
+//     (SUPERADMIN_TICKETS, by the SIGN-IN's ticket; an authorised executive of the PAX editor is not the HOD and is refused like everybody else);
+//   - everybody else, signed in or not, gets one plain sentence, and the database is not even asked for the dates;
 //   - a sentence that is not about an employee (a circular about retirement benefits, an age limit) is not handled here: null, and the other routes answer as before.
 // I allow only THREE files to read the date columns (the others are query.ts, the lists, and employees/admin/store.ts, the employee manager, which hands the dates to the HOD of C&IT alone: its tests prove that
 // an authorised executive never receives one, in the form, the search or the history); a test fails if any other file ever does.
@@ -31,7 +31,7 @@ export async function readDates(query: QueryFn, tickets: string[]): Promise<Date
 }
 
 export interface DatesDeps {
-  /** The HOD of C&IT, found by the ticket of the LOGIN (SUPERADMIN_TICKETS). */
+  /** The HOD of C&IT, found by the ticket of the SIGN-IN (SUPERADMIN_TICKETS). */
   isHod: (ticket: string | null) => boolean;
   findByName: (name: string) => Promise<EmployeeResult[]>;
   findByTicket: (ticket: string) => Promise<EmployeeResult[]>;
@@ -70,7 +70,7 @@ export async function answerDates(typed: string, ticket: string | null, deps: Da
   if (people.length === 0) return null;
 
   // not signed in: the same sentence with the Sign in button (the HOD may be the one asking); signed in and not the HOD: the sentence alone
-  if (!hod) return ticket ? message("Not allowed", "no", REFUSAL) : needsSignIn(message("Please log in", "unknown", REFUSAL));
+  if (!hod) return ticket ? message("Not allowed", "no", REFUSAL) : needsSignIn(message("Please sign in", "unknown", REFUSAL));
 
   const shown = people.slice(0, MAX_PEOPLE);
   let dates: DatesRow[];

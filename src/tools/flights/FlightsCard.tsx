@@ -2,7 +2,7 @@
 //
 // THE FLIGHTS TO AND FROM ANDAL AIRPORT: I show two lists, flights leaving Durgapur and flights reaching Durgapur, each flight with its time at Durgapur, the other city, the flight number, the time there and how long it flies; the next
 // flight of each list is marked, and flights already gone for the day are dimmed. This is the airport's TIMETABLE (src/lib/live/flights.ts reads the airport's own flight page and checks it), and the card says so, says
-// when the airport last updated it, and links the airport's own live boards. Nothing typed is sent anywhere: the request carries nothing.
+// when the airport last updated it, and links the airport's own live boards. When the airport's site does not answer, the route sends today's flights from the live boards instead (BoardBody.tsx, flightBoard.ts), marked as such. Nothing typed is sent anywhere: the request carries nothing.
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -12,8 +12,11 @@ import { useLive } from "@/hooks/useLive";
 import { daysChip, fareChip, fareGuideStale, FARE_AS_OF, FARE_SOURCES } from "@/lib/live/flightFacts";
 import { AIRPORT, duration, FLIGHTS_URL, LIVE_ARRIVALS_URL, LIVE_DEPARTURES_URL, nextFlight, until, type Flight, type Flights } from "@/lib/live/flights";
 import { LiveGate, SourceLine } from "@/components/tools/live/LivePieces";
+import { isBoard, type FlightBoard } from "@/lib/live/flightBoard";
+import { BoardBody } from "./BoardBody";
 
-export const FLIGHTS_REFRESH_MS = 10 * 60 * 1000;
+/** Every three minutes: the back-up (the airport's live boards) shows a status that changes, and the server keeps an answer for the same three minutes. */
+export const FLIGHTS_REFRESH_MS = 3 * 60 * 1000;
 /** Returns the time now at Durgapur as "HH:mm". */
 export const hmNow = (): string => DateTime.now().setZone(AIRPORT.zone).toFormat("HH:mm");
 /** "12 Nov, 8:20 pm" */
@@ -97,14 +100,14 @@ export function FlightsBody({ data, now, today = DateTime.now() }: { data: Fligh
 }
 
 export function FlightsCard() {
-  const { state, env, error, reload } = useLive<Flights>("/api/live/flights", true, { refreshMs: FLIGHTS_REFRESH_MS });
+  const { state, env, error, reload } = useLive<Flights | FlightBoard>("/api/live/flights", true, { refreshMs: FLIGHTS_REFRESH_MS });
   const now = useClock();
   return (
     <div>
       <LiveGate state={state} error={error} reload={reload} what="the flights">
         {env && (
           <>
-            <FlightsBody data={env.data} now={now} />
+            {isBoard(env.data) ? <BoardBody data={env.data} now={now} readAt={updatedText(env.fetchedAt)} /> : <FlightsBody data={env.data} now={now} />}
             <SourceLine env={env} reload={reload} loading={state === "loading"} />
           </>
         )}

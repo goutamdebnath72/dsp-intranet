@@ -1,6 +1,6 @@
 // src/lib/apiAuth.ts
 //
-// Who is calling? I trust only the login session. Anything the browser says about
+// Who is calling? I trust only the sign-in session. Anything the browser says about
 // itself (a "ticket" query parameter, a "userKey" in a request body) can be typed by anybody, so
 // a route that acts on a person's behalf must use this helper and ignore what the browser claims.
 

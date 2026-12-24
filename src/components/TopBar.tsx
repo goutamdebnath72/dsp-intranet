@@ -189,7 +189,7 @@ export function TopBar() {
 
   const [isOmnibarOpen, setIsOmnibarOpen] = useState(false);
   // A question to ask in the search window: the one the address carried (IMS's "Open the PAX editor", dsp-shared/paxFix), settled by src/lib/launch.ts, or one that was waiting when this page was loaded again (src/lib/tabLive.ts keeps it until it has been asked).
-  // I open the search window and give the question to it; a tab with no login of its own gets the sign-in window at once, holding the ticket number IMS sent so that only the password is asked.
+  // I open the search window and give the question to it; a tab with no sign-in of its own gets the sign-in window at once, holding the ticket number IMS sent so that only the password is asked.
   const [launchQuestion, setLaunchQuestion] = useState<string | null>(null);
   useEffect(() => {
     let live = true;
@@ -401,7 +401,7 @@ export function TopBar() {
                         <KeyRound size={18} />
                         <span className="text-sm">Change password</span>
                       </button>}
-                      {/* The developer reference (/developers, built by scripts/docs/build-api-docs.mjs). I put it just above Logout in this menu. It opens in a new tab, and a plain link is right here: the route is a handler, not a page. */}
+                      {/* The developer reference (/developers, built by scripts/docs/build-api-docs.mjs). I put it just above Sign-out in this menu. It opens in a new tab, and a plain link is right here: the route is a handler, not a page. */}
                       <a
                         href="/developers"
                         target="_blank"
@@ -418,7 +418,7 @@ export function TopBar() {
                         className="w-full flex items-center gap-3 p-2 rounded-md text-neutral-600 font-medium hover:bg-neutral-100 transition-colors"
                       >
                         <LogOut size={18} />
-                        <span className="text-sm">Logout</span>
+                        <span className="text-sm">Sign out</span>
                       </button>
                     </nav>
                   </motion.div>
@@ -433,7 +433,7 @@ export function TopBar() {
               className="flex items-center gap-1.5 text-base font-medium hover:text-gray-300"
             >
               <LogIn size={18} />
-              Login
+              Sign in
             </button>
           )}
         </div>

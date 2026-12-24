@@ -9,7 +9,7 @@ export type Authority = "hod" | "delegate";
 export interface EmployeeAdminOpen {
   op: EmployeeAdminOp;
   role: Authority;
-  /** The logged-in person's name. I send it WITH the answer that opens the manager (step 67b) so that the header shows it on the very first paint, with no request. The server looks it up from the session's ticket; it is never typed. */
+  /** The signed-in person's name. I send it WITH the answer that opens the manager (step 67b) so that the header shows it on the very first paint, with no request. The server looks it up from the session's ticket; it is never typed. */
   name?: string;
   prefill?: { name?: string; ticket?: string; query?: string };
 }
@@ -35,7 +35,7 @@ export interface EmployeeRecord {
   address: string;
   emailNic: string;
   webmail: string;
-  /** The login account's mobile and e-mail as the search cards show them (never whole); empty when there is none. */
+  /** The sign-in account's mobile and e-mail as the search cards show them (never whole); empty when there is none. */
   mobileMasked: string;
   emailMasked: string;
   /** TRUE means a doctor with an ordinary managerial designation; null means not decided (the column may not exist). */
@@ -62,7 +62,7 @@ export interface EmployeeInput {
   address: string;
   emailNic: string;
   webmail: string;
-  /** The mobile (the CUG number of an executive) and the one general e-mail of a non-executive: these are the login account's. Empty on a change means keep what is there. */
+  /** The mobile (the CUG number of an executive) and the one general e-mail of a non-executive: these are the sign-in account's. Empty on a change means keep what is there. */
   mobile: string;
   email: string;
   doctor: boolean | null;

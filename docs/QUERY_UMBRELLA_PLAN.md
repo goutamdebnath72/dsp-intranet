@@ -19,7 +19,7 @@ Problems this causes, all visible in the code:
 2. **Up to three model calls for one sentence**: the browser's "which utility do you mean" (`intentAi`), the server router, then the SQL writer. Each costs time and tokens.
 3. **First match wins, not best match.** "pax number of hospital opd" is right only because PAX is placed before hospital. Every new domain must be slotted by hand against every old one.
 4. **Name detection exists four times**: `looksLikeName` (route), `looksLikeNameSearch` (nameSearchGate), `isNameShaped` (route), the name hint. They can drift apart.
-5. **Identifier handling is split**: the browser fetches `/api/employees/search?mode=id` live (P.No, mobile and CUG4 need a login, else 401), while PAX and dates re-detect tickets on the server.
+5. **Identifier handling is split**: the browser fetches `/api/employees/search?mode=id` live (P.No, mobile and CUG4 need a sign-in, else 401), while PAX and dates re-detect tickets on the server.
 6. **No record of why** a line went where it went, and no way to ask "what else could it have been?"
 
 ## 2. Principles (what makes it robust)

@@ -71,7 +71,7 @@ async function main() {
 
   // ---- 1. the spelling ----
   ok("the spelling: 'Asst. General Manager' (a space after the dot) in the list; the old text is gone; the 247 people are still on it", byTitle("Asst. General Manager").length === 1 && byTitle("Asst. General Manager")[0].id === 10 && byTitle("Asst.General Manager").length === 0 && byTitle("Asst. General Manager")[0].people === 247);
-  ok("...and in the login accounts that carried the old text", (await n(`SELECT count(*) AS n FROM public."user" WHERE designation = 'Asst.General Manager'`)) === 0 && (await n(`SELECT count(*) AS n FROM public."user" WHERE designation = 'Asst. General Manager'`)) === 3);
+  ok("...and in the sign-in accounts that carried the old text", (await n(`SELECT count(*) AS n FROM public."user" WHERE designation = 'Asst.General Manager'`)) === 0 && (await n(`SELECT count(*) AS n FROM public."user" WHERE designation = 'Asst. General Manager'`)) === 3);
 
   // ---- 2. ONE Asst. Manager ----
   ok("ONE 'Asst. Manager' in the executives' list (code 204, id 16): the duplicate (id 18) and 'Junior Manager' (id 19) are GONE", byTitle("Asst. Manager", "managerial").length === 1 && byTitle("Asst. Manager", "managerial")[0].id === 16 && byTitle("Asst. Manager", "managerial")[0].code === 204 && !g.some((x) => x.id === 18 || x.id === 19) && byTitle("Junior Manager").length === 0);

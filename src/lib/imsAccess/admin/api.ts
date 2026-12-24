@@ -1,7 +1,7 @@
 // src/lib/imsAccess/admin/api.ts
 //
 // The HTTP dispatch of the IMS access manager (Modular Facility Kit). POST /api/ims-access/admin  { op: "me" | "list" | "find-person" | "authorise" | "withdraw" | "delegates" | "grant" | "revoke" | "audit", ... }.
-// The person is the LOGIN SESSION's; every rule is decided here, on the server, whatever the panel shows. In the order they are asked:
+// The person is the SIGN-IN SESSION's; every rule is decided here, on the server, whatever the panel shows. In the order they are asked:
 //   1. a request with no origin, or from another site, is refused (isStrictSameOrigin; the route does it first);
 //   2. nobody signed in: 401;  signed in without authority over this tool: 403;
 //   3. THE CODE: every operation but `me` needs the pass given by a typed one-time code (dsp-shared/stepUp, the pass of scope "admin", the same as every admin page): 403 with code "otp_required";
@@ -63,7 +63,7 @@ export function errorReply(e: unknown): ApiReply {
     return reply(503, { error: "The IMS roster has not been prepared for withdrawals yet. Run sql/postgres/16_cit_roster_withdraw.sql of the IMS project once.", setupNeeded: true });
   }
   if (code === "42501") {
-    return reply(503, { error: "The database login of this tool may not do this. Ask the database owner (src/lib/nl2sql/sql/34_ims_access_role.sql).", setupNeeded: true });
+    return reply(503, { error: "The database sign-in of this tool may not do this. Ask the database owner (src/lib/nl2sql/sql/34_ims_access_role.sql).", setupNeeded: true });
   }
   return reply(500, { error: "The IMS access manager could not process the request just now. Please try again." });
 }

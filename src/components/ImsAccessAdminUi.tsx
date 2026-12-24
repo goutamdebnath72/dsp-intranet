@@ -24,7 +24,7 @@ export function ImsAccessShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** The top line: the title, then the name of the person who is logged in, then the role label, with the same gap between the three (as on the PAX editor). */
+/** The top line: the title, then the name of the person who is signed in, then the role label, with the same gap between the three (as on the PAX editor). */
 export function ImsAccessHeader({ authority, name }: { authority: ImsAccessAdminOpen["role"]; name?: string | null }) {
   const hod = authority === "hod";
   return (

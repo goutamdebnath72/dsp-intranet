@@ -3,7 +3,7 @@
 // src/app/nl2sql-lab/page.tsx
 // Experiment: ask a question, see the SQL the language model wrote, its plain-
 // English reading, and the result. I keep it separate from the omnibar. It needs
-// NL2SQL_LAB_ENABLED=true on the server and a logged-in session.
+// NL2SQL_LAB_ENABLED=true on the server and a signed-in session.
 
 import { useState } from "react";
 import { useModal } from "@/context/ModalContext";
@@ -31,8 +31,8 @@ export default function Nl2SqlLab() {
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [verdict, setVerdict] = useState<"confirm" | "reject" | null>(null);
-  // My app signs a tab out when it finds no "logged in here" note for that tab.
-  // Logging in from THIS page creates the note in this very tab.
+  // My app signs a tab out when it finds no "signed in here" note for that tab.
+  // Signing in from THIS page creates the note in this very tab.
   const { status, data: session } = useVerifiedSession();
   const { openModal } = useModal();
   const loggedIn = status === "authenticated";
@@ -46,7 +46,7 @@ export default function Nl2SqlLab() {
     try {
       const res = await fetch("/api/nl2sql", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) });
       if (res.status === 404) throw new Error("The lab is switched off. Set NL2SQL_LAB_ENABLED=true on the server.");
-      if (res.status === 401) throw new Error("You are not logged in. Use the Log in button at the top of this page.");
+      if (res.status === 401) throw new Error("You are not signed in. Use the Sign-in button at the top of this page.");
       setResult(await res.json());
     } catch (e: any) {
       setError(e.message || "Request failed");
@@ -70,12 +70,12 @@ export default function Nl2SqlLab() {
 
       {status === "unauthenticated" && (
         <div className="mb-3 flex items-center justify-between rounded-lg border border-red-300 bg-red-50 px-4 py-2 text-sm text-red-900">
-          <span>You are not logged in on this page.</span>
-          <button onClick={openModal} className="rounded-lg bg-red-600 px-3 py-1 text-xs font-medium text-white">Log in</button>
+          <span>You are not signed in on this page.</span>
+          <button onClick={openModal} className="rounded-lg bg-red-600 px-3 py-1 text-xs font-medium text-white">Sign in</button>
         </div>
       )}
       {loggedIn && (
-        <div className="mb-3 text-xs text-emerald-700">Logged in{session?.user?.name ? ` as ${session.user.name}` : ""}.</div>
+        <div className="mb-3 text-xs text-emerald-700">Signed in{session?.user?.name ? ` as ${session.user.name}` : ""}.</div>
       )}
 
       <textarea

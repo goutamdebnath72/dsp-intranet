@@ -48,7 +48,7 @@ const mk = (r: Partial<CugSearchResult> = {}): CugDeps => ({
   const Q = "find the executives whose CUG mobile number does not starts with 943479.";
   resetCugCounter(); calls = 0;
   const anon = await answerCugPattern(Q, null, mk());
-  ok("nobody signed in: one sentence marked signInNeeded (the bar draws the Sign in button and answers by itself after the login), and the database is not asked", anon?.answer === REFUSALS.signIn && (anon as { signInNeeded?: boolean }).signInNeeded === true && calls === 0);
+  ok("nobody signed in: one sentence marked signInNeeded (the bar draws the Sign in button and answers by itself after the sign-in), and the database is not asked", anon?.answer === REFUSALS.signIn && (anon as { signInNeeded?: boolean }).signInNeeded === true && calls === 0);
   const staff = await answerCugPattern(Q, "512345", mk());
   ok("a signed-in person who is not an executive (ticket not 4xxxxx) is refused with the executives-only sentence and NO Sign in button (it would lead nowhere), nothing read", staff?.answer === REFUSALS.notExecutive && !(staff as { signInNeeded?: boolean }).signInNeeded && calls === 0);
   const ends = await answerCugPattern("executives whose cug number ends with 1234", "400111", mk());

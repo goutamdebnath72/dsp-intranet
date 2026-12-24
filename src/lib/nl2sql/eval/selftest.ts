@@ -203,7 +203,7 @@ async function main() {
   // Residual risk, documented: this is the one known way out of SET ROLE.
   const escape = await asReader(`SELECT set_config('role', 'postgres', true), (SELECT count(*) FROM public."user")`);
   check("role-escape + read of the user table in ONE statement fails", !escape.ok, "escape succeeded");
-  console.log("  (note: set_config('role', ...) is refused by the guard; a dedicated login role, sql/03_*.sql, removes the risk entirely)");
+  console.log("  (note: set_config('role', ...) is refused by the guard; a dedicated sign-in role, sql/03_*.sql, removes the risk entirely)");
 
   // The executor itself
   const ex = await runReadOnly(db, `SELECT count(*) AS count FROM nlq.employees`);

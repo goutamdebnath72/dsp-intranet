@@ -229,7 +229,7 @@ export function ImsAccessAdminPanel({ open }: { open: ImsAccessAdminOpen }) {
             </div>
             <button type="button" className={SECONDARY} disabled={busy || !who.trim()} onClick={() => void search(who.trim(), setFound)}>Find</button>
           </div>
-          <p className="text-xs text-slate-500">A Super admin also sees and handles the system incidents; an Admin handles the general ones. {isHod ? "" : "Only the HOD of C&IT can give the Super admin right. "} The person must have an intranet login. IMS reads the list on every request, so this works at once.</p>
+          <p className="text-xs text-slate-500">A Super admin also sees and handles the system incidents; an Admin handles the general ones. {isHod ? "" : "Only the HOD of C&IT can give the Super admin right. "} The person must have an intranet sign-in. IMS reads the list on every request, so this works at once.</p>
           {found && (found.length === 0 ? (
             /^\d{6}$/.test(who.trim()) ? <p className="text-sm font-semibold text-rose-700">No employee has this ticket number.</p> : <p className="text-sm text-slate-600">No employee found with this name or ticket number. Type the full name as in the directory.</p>
           ) : (

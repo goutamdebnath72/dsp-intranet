@@ -335,7 +335,7 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
                       />
                       <button
                         onClick={() => {
-                          // The home page owns the "new" state (useCircularStatus): for a logged-in person it clears this row at once and keeps
+                          // The home page owns the "new" state (useCircularStatus): for a signed-in person it clears this row at once and keeps
                           // it cleared while the read is being saved. So here I only open the circular.
                           void onCircularClick(circular.id);
                         }}

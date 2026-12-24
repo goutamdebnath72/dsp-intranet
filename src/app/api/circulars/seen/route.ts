@@ -15,9 +15,9 @@ export const revalidate = 0;
  *
  * My rule (B1 — 24h window for both states):
  * - A circular is a *candidate* only if uploaded within the window.
- * - Logged-in: a candidate is "unread" until the user opens it. Reading
+ * - Signed-in: a candidate is "unread" until the user opens it. Reading
  *   every candidate clears the dot early.
- * - Logged-out: every candidate is "unread" (no per-user read state); the
+ * - Signed-out: every candidate is "unread" (no per-user read state); the
  *   dot rides out the window regardless of who viewed it.
  *
  * Response: { hasNewCircular: boolean, unreadIds: number[] }
@@ -44,7 +44,7 @@ export async function GET(request: Request) {
     let unreadIds: number[];
 
     if (activeUserId) {
-      // Logged-in: I subtract the ones this user has already read.
+      // Signed-in: I subtract the ones this user has already read.
       const readStatusRepo = dataSource.getRepository(CircularReadStatus);
       const readRows = await readStatusRepo.find({
         where: { userId: activeUserId },
@@ -53,7 +53,7 @@ export async function GET(request: Request) {
       const readSet = new Set(readRows.map((r) => r.circularId));
       unreadIds = recentIds.filter((id) => !readSet.has(id));
     } else {
-      // Logged-out: every recent circular counts as "unread".
+      // Signed-out: every recent circular counts as "unread".
       unreadIds = recentIds;
     }
 

@@ -124,7 +124,7 @@ export interface AnalyticsPayload {
   managementHub?: import("@/lib/facility/hub").ManagementHubOpen;
   /** Set when someone who may not have the management page asked for it. I show the card that asks him to sign in, or tells him he is not authorised (ManagementGatePanel). */
   managementGate?: import("@/lib/facility/hub").ManagementGate;
-  /** Set when this is the answer a visitor who is NOT signed in gets for something that needs a login: the bar adds a Sign in button, and the same question is answered by itself after the login (src/lib/search/signInNeeded.ts). */
+  /** Set when this is the answer a visitor who is NOT signed in gets for something that needs a sign-in: the bar adds a Sign in button, and the same question is answered by itself after the sign-in (src/lib/search/signInNeeded.ts). */
   signInNeeded?: boolean;
   /** I show the ONE clean answer first, big and bold (step 61a): a Yes or No (holiday verdicts), the date asked for, the department asked for. Same type in AnalyticsPayload (backend) and AnalyticsAnswer (frontend). */
   headline?: import("@/lib/ui/answerHeadline").AnswerHeadline;
@@ -676,14 +676,14 @@ async function runAnalyticsIntentCore(intent: AnalyticsIntent): Promise<Analytic
 
     case "holidayNotificationRequest":
       // Deliberately NOT a data answer, and deliberately NOT routed to circular/semantic search either:
-      // "holiday notification 2025" asks about the standing login reminder (HolidayNotificationToast, the card at
+      // "holiday notification 2025" asks about the standing sign-in reminder (HolidayNotificationToast, the card at
       // the bottom-right of the screen), not for a one-off lookup. The reminder is built and working, so I explain
       // how it behaves: what the card offers and where to unsubscribe. Keep the wording in step with
       // the labels in src/components/HolidayNotificationToast.tsx.
       return {
         kind: "pending",
         answer:
-          "Holiday reminders already exist. At login, a card at the bottom-right of the screen offers to show the upcoming holidays: choose Subscribe, and tick \"Only show me this once\" if you want just one reminder. After you subscribe, the same card lets you switch between \"Show only once\" and \"Show every login\", or Unsubscribe. To see the upcoming holidays now, ask \"upcoming holidays\".",
+          "Holiday reminders already exist. At sign-in, a card at the bottom-right of the screen offers to show the upcoming holidays: choose Subscribe, and tick \"Only show me this once\" if you want just one reminder. After you subscribe, the same card lets you switch between \"Show only once\" and \"Show every sign-in\", or Unsubscribe. To see the upcoming holidays now, ask \"upcoming holidays\".",
       };
 
     case "holidayRhQuota": {

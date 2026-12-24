@@ -1,5 +1,5 @@
 // Run (from the project root): npx tsx --tsconfig tsconfig.selftest.json src/lib/search/signInNeeded.selftest.tsx
-// One rule for every answer that needs a login: the Sign in button for a visitor who is not signed in, the question answered by itself after the login, and no button for a person who is signed in and may not have it.
+// One rule for every answer that needs a sign-in: the Sign in button for a visitor who is not signed in, the question answered by itself after the sign-in, and no button for a person who is signed in and may not have it.
 import React from "react";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -36,7 +36,7 @@ const none = {} as never; // a visitor who is not signed in reaches no database:
     ["the contact access log", await answerAccessLogAdmin("contact access log management", null, none)],
     ["the management page", await answerManagementHub("management", null, none)],
   ];
-  for (const [what, a] of asked) ok(`${what}: a visitor who is not signed in gets an answer marked signInNeeded (the Sign in button, and the answer by itself after the login)`, a !== null && flag(a), JSON.stringify(a)?.slice(0, 120));
+  for (const [what, a] of asked) ok(`${what}: a visitor who is not signed in gets an answer marked signInNeeded (the Sign in button, and the answer by itself after the sign-in)`, a !== null && flag(a), JSON.stringify(a)?.slice(0, 120));
 
   // signed in and not allowed: the sentence, no button
   const cug = await answerCugPattern("executives whose cug mobile number starts with 943479", "512345", none);
@@ -49,14 +49,14 @@ const none = {} as never; // a visitor who is not signed in reaches no database:
   const html = renderToStaticMarkup(<SignInNotice onSignIn={() => {}} />);
   ok("the notice is a Sign in button and the promise that the question is answered by itself", /<button[^>]*data-sign-in-button/.test(html) && html.includes(SIGN_IN_BUTTON) && html.includes(SIGN_IN_NOTE) && /by itself/.test(SIGN_IN_NOTE));
 
-  // wiring: the bar uses the notice, and the question is asked again by itself because the search address carries the login
+  // wiring: the bar uses the notice, and the question is asked again by itself because the search address carries the sign-in
   const bar = readFileSync("src/components/OmnibarModal.tsx", "utf8"), hook = readFileSync("src/hooks/useOmniSearch.ts", "utf8");
   ok("the search bar draws the shared notice with the sign-in window as its button, for every answer", /showsSignInNotice\(analytics, authStatus\) && <SignInNotice onSignIn=\{openModal\} \/>/.test(bar));
-  ok("the search address carries the login (ticket), so the same question is asked again by itself after the login (nothing to retype)", /\$\{ticketNo \? `&ticket=\$\{ticketNo\}` : ""\}/.test(hook));
-  ok("no answerer keeps its own 'Please log in' sentence without the mark", ["pax", "employees", "circulars", "announcements", "accessLog", "holidays"].every((d) => /needsSignIn\(message\(/.test(readFileSync(`src/lib/${d}/admin/omnibar.ts`, "utf8"))) && /needsSignIn\(message\("Please log in"/.test(readFileSync("src/lib/peopleEvents/datesLookup.ts", "utf8")));
+  ok("the search address carries the sign-in (ticket), so the same question is asked again by itself after the sign-in (nothing to retype)", /\$\{ticketNo \? `&ticket=\$\{ticketNo\}` : ""\}/.test(hook));
+  ok("no answerer keeps its own 'Please sign in' sentence without the mark", ["pax", "employees", "circulars", "announcements", "accessLog", "holidays"].every((d) => /needsSignIn\(message\(/.test(readFileSync(`src/lib/${d}/admin/omnibar.ts`, "utf8"))) && /needsSignIn\(message\("Please sign in"/.test(readFileSync("src/lib/peopleEvents/datesLookup.ts", "utf8")));
 
-  // a person looked up by a number that needs a login (CUG / mobile, last four digits, SAIL P.No.)
-  ok("the number lookups that need a login are the P.No., the mobile number and its last four digits; a ticket and a name do not", ["sailpno", "mobile", "cug4"].every((k) => lookupNeedsSignIn(k as never)) && !lookupNeedsSignIn("ticket" as never) && !lookupNeedsSignIn("name" as never) && LOOKUP_KINDS_NEEDING_SIGN_IN.length === 3);
+  // a person looked up by a number that needs a sign-in (CUG / mobile, last four digits, SAIL P.No.)
+  ok("the number lookups that need a sign-in are the P.No., the mobile number and its last four digits; a ticket and a name do not", ["sailpno", "mobile", "cug4"].every((k) => lookupNeedsSignIn(k as never)) && !lookupNeedsSignIn("ticket" as never) && !lookupNeedsSignIn("name" as never) && LOOKUP_KINDS_NEEDING_SIGN_IN.length === 3);
   ok("every such lookup has its own sentence, and the reply is an empty list marked signInNeeded", LOOKUP_KINDS_NEEDING_SIGN_IN.every((k) => { const r = numberLookupSignIn(k); return r.signInNeeded === true && r.results.length === 0 && r.answer === NUMBER_LOOKUP_SENTENCES[k] && /signed-in users only/.test(r.answer); }));
   const j = (status: number, body: unknown) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
   const got = await readLookupReply(j(401, numberLookupSignIn("mobile")));
@@ -67,8 +67,8 @@ const none = {} as never; // a visitor who is not signed in reaches no database:
   ok("the sign-in answer is the sentence plus the same Sign in button, with its own note", answerHtml.includes(SHOW_MORE_SIGN_IN) && /data-sign-in-button/.test(answerHtml) && answerHtml.includes(SHOW_MORE_NOTE));
   const route = readFileSync("src/app/api/employees/search/route.ts", "utf8");
   ok("the employee search route answers a visitor's number lookup with the shared sentence (401, signInNeeded), not an empty list", /numberLookupSignIn\(kind\)/.test(route) && /lookupNeedsSignIn\(kind\)/.test(route));
-  ok("the bar reads both employee lookups with readLookupReply, shows the sentence + Sign in button, and repeats the lookup after the login", (bar.match(/readLookupReply/g) ?? []).length >= 3 && /employeeSignIn && authStatus === "unauthenticated"[^<]*<SignInAnswer/.test(bar) && /\[query, mode, selection\.scope, selection\.facet, authStatus\]/.test(bar));
-  ok("'Show more' for a visitor is the same sign-in answer, and loads by itself after the login", /onSignIn: \(\) => \{ moreWanted\.current = true; openModal\(\); \}/.test(bar) && /moreWanted\.current/.test(bar) && /more\.locked\) return <SignInAnswer/.test(readFileSync("src/components/AnswerResult.tsx", "utf8")));
+  ok("the bar reads both employee lookups with readLookupReply, shows the sentence + Sign in button, and repeats the lookup after the sign-in", (bar.match(/readLookupReply/g) ?? []).length >= 3 && /employeeSignIn && authStatus === "unauthenticated"[^<]*<SignInAnswer/.test(bar) && /\[query, mode, selection\.scope, selection\.facet, authStatus\]/.test(bar));
+  ok("'Show more' for a visitor is the same sign-in answer, and loads by itself after the sign-in", /onSignIn: \(\) => \{ moreWanted\.current = true; openModal\(\); \}/.test(bar) && /moreWanted\.current/.test(bar) && /more\.locked\) return <SignInAnswer/.test(readFileSync("src/components/AnswerResult.tsx", "utf8")));
 
   console.log(`signInNeeded selftest: ${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

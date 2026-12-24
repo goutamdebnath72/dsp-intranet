@@ -1,7 +1,7 @@
 // src/lib/employees/admin/access.ts
 //
-// The server side of the employee manager (step 66a): it gives the one-word decision the omnibar needs ("is this person allowed to open the manager?"). The database connection and the logged-in person are the PAX
-// editor's (src/lib/pax/admin/access.ts): I use the application's OWN connection, never the language model's read-only client, and the ticket from the login session, never anything typed.
+// The server side of the employee manager (step 66a): it gives the one-word decision the omnibar needs ("is this person allowed to open the manager?"). The database connection and the signed-in person are the PAX
+// editor's (src/lib/pax/admin/access.ts): I use the application's OWN connection, never the language model's read-only client, and the ticket from the sign-in session, never anything typed.
 
 import type { DataSource } from "typeorm";
 import { typeormPaxDb } from "@/lib/pax/admin/access";

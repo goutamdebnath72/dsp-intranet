@@ -97,7 +97,7 @@ export const DOMAINS: readonly Domain[] = [
   },
 ];
 
-/** The one choice of the bar that is not a record: Executive Deep Search (EDS), a written summary across several circulars, for signed-in executives (the route verifies the login again). I show it beside the Utility Services button, not among the records. */
+/** The one choice of the bar that is not a record: Executive Deep Search (EDS), a written summary across several circulars, for signed-in executives (the route verifies the sign-in again). I show it beside the Utility Services button, not among the records. */
 export const EDS_CHOICE = {
   id: "eds" as const,
   label: "Executive Deep Search",

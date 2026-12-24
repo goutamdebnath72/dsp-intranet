@@ -34,7 +34,7 @@
 // "compare the seniority of X and Y" belongs to the employee directory. (The old tests say "employees" and "executives" only as
 // the groups a policy applies to, so I do not let those words block.)
 //
-// This detects the INTENT only. Whether synthesis then runs also needs a logged-in executive (the screen) that the server verifies
+// This detects the INTENT only. Whether synthesis then runs also needs a signed-in executive (the screen) that the server verifies
 // again, and the switch (ON by default since step 41a; NEXT_PUBLIC_FRONT_PATH_AUTO_EDS=false turns it off). I never decide those here. If an automatic synthesis finds no relevant
 // circular, the screen falls back to the normal search (useOmniSearch.ts).
 
@@ -154,8 +154,8 @@ export function detectSynthesisIntent(question: string): SynthesisIntent {
 }
 
 /**
- * ON by default (step 41a): the Enter key sends an EDS-type question from a logged-in executive to Executive Deep Synthesis by itself (the
- * screen decides, OmnibarModal.tsx; the server still verifies the executive from the login session). I removed the button, so there is none any more. The kill
+ * ON by default (step 41a): the Enter key sends an EDS-type question from a signed-in executive to Executive Deep Synthesis by itself (the
+ * screen decides, OmnibarModal.tsx; the server still verifies the executive from the sign-in session). I removed the button, so there is none any more. The kill
  * switch is NEXT_PUBLIC_FRONT_PATH_AUTO_EDS=false (also 0, off, no, in any case). It is a NEXT_PUBLIC_ variable because the browser reads it,
  * so a change needs a new deployment. The browser must pass the value in explicitly, because Next only replaces the literal
  * process.env.NEXT_PUBLIC_... in client code.

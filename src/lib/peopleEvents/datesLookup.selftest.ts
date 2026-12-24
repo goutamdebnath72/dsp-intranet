@@ -1,6 +1,6 @@
 // Run (from the project root): npx tsx --tsconfig tsconfig.json src/lib/peopleEvents/datesLookup.selftest.ts
 // Step 65b: my rule (1 Nov 2026) is "No user can search the date of birth or the date of joining of an employee by the search bar EXCEPT THE HOD OF C&IT". There is no database here (the same code is run against the real roster in
-// peopleEventsDb.selftest.ts). What is proved: which sentences ask for those dates, that only the HOD (by the LOGIN's ticket) is answered, that everybody else gets one plain sentence and the dates are never
+// peopleEventsDb.selftest.ts). What is proved: which sentences ask for those dates, that only the HOD (by the SIGN-IN's ticket) is answered, that everybody else gets one plain sentence and the dates are never
 // even read for them, and that no other file in the project can read the two date columns.
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -90,7 +90,7 @@ async function main() {
   // everybody else
   reset();
   const refusals: Array<[string, string | null, object]> = [
-    ["nobody logged in", null, {}], ["an ordinary employee", "123456", {}], ["an executive", "412345", {}], ["an executive AUTHORISED for the PAX editor (not the HOD)", "412346", {}], ["somebody who claims to be the HOD in the sentence", "123456", {}],
+    ["nobody signed in", null, {}], ["an ordinary employee", "123456", {}], ["an executive", "412345", {}], ["an executive AUTHORISED for the PAX editor (not the HOD)", "412346", {}], ["somebody who claims to be the HOD in the sentence", "123456", {}],
   ];
   for (const [label, ticket] of refusals) {
     reset();

@@ -33,7 +33,7 @@ type HomePageClientProps = {
   departmentData: Link[];
   sailSitesData: Link[]; // <-- added
   recentCircularIds?: number[] | null; // the circulars uploaded in the last 24 hours, passed in from the server
-  visitorHasNoLoginCookie?: boolean; // certainly logged out, so the badge is part of the first HTML
+  visitorHasNoLoginCookie?: boolean; // certainly signed out, so the badge is part of the first HTML
 };
 
 export default function HomePageClient({

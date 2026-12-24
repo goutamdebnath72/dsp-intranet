@@ -9,9 +9,9 @@ export const dynamic = "force-dynamic";
 /**
  * POST /api/employees/:id/copy   body: { field?: "record" | "mobile" | "email" | "name" }
  *
- * This records that a logged-in viewer COPIED an employee's directory record to the
+ * This records that a signed-in viewer COPIED an employee's directory record to the
  * clipboard. I write an audit row with action='copy' (distinguishing it from a
- * 'reveal'). Login-gated. Returns { ok: true } — the clipboard write itself
+ * 'reveal'). Sign-in-gated. Returns { ok: true } — the clipboard write itself
  * happens client-side; this endpoint only logs the event.
  */
 export async function POST(

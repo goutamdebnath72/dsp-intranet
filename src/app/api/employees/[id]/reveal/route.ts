@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
  *
  * Returns the UNMASKED value of one field of one employee (mobile, e-mail, SAIL P.No., ticket number) AND writes an audit row
  * recording who revealed it (viewer ticket), the viewer's IP, and the time (the field is logged as mobile, email, sailpno or ticket).
- * Login-gated. The P.No. is also the first password, so I gave its reveals a cap of their own (src/lib/security/revealCap.ts).
+ * Sign-in-gated. The P.No. is also the first password, so I gave its reveals a cap of their own (src/lib/security/revealCap.ts).
  */
 export async function POST(
   request: Request,
@@ -59,7 +59,7 @@ export async function POST(
       return NextResponse.json({ error: "You have revealed a great many personal numbers in the last hour. Please try again later." }, { status: 429, headers: { "Retry-After": "900", "Cache-Control": "no-store" } });
     }
 
-    // I fetch the target employee's contact, ticket and P.No. A card with no login account behind it has the id "roster:<n>" (the roster row), which has a ticket and a P.No. but no contact.
+    // I fetch the target employee's contact, ticket and P.No. A card with no sign-in account behind it has the id "roster:<n>" (the roster row), which has a ticket and a P.No. but no contact.
     const rosterId = /^roster:(\d{1,9})$/.exec(viewedUserId)?.[1];
     const rows = rosterId
       ? await ds.query(`SELECT NULL::text AS id, ticket_no AS "ticketNo", NULL::text AS "contactNo", NULL::text AS email, sail_pno AS "sailPNo" FROM public.employee_roster WHERE id = $1 LIMIT 1`, [Number(rosterId)])

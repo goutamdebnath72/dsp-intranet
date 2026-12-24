@@ -40,9 +40,9 @@ interface HomepageProps {
   quickLinksData: Link[];
   departmentData: Link[];
   sailSitesData: Link[];
-  /** I send the circulars uploaded in the last 24 hours from the server (the same list for everyone), so a logged-out visitor sees the red badge at once */
+  /** I send the circulars uploaded in the last 24 hours from the server (the same list for everyone), so a signed-out visitor sees the red badge at once */
   recentCircularIds?: number[] | null;
-  /** true when the visitor has no login cookie at all (certainly logged out); I then make the badge part of the first HTML */
+  /** true when the visitor has no sign-in cookie at all (certainly signed out); I then make the badge part of the first HTML */
   visitorHasNoLoginCookie?: boolean;
 }
 
@@ -78,7 +78,7 @@ export function HomepageNew({
   visitorHasNoLoginCookie,
 }: HomepageProps) {
   // I take the name from the SAME verified session the header uses and never from the server. The server can only
-  // see the persistent login cookie, so it used to print a previous user's name next to a "Login" button.
+  // see the persistent sign-in cookie, so it used to print a previous user's name next to a "Sign-in" button.
   const { data: session, status } = useVerifiedSession();
   const firstName =
     status === "authenticated" ? getFriendlyFirstName(session?.user?.name) : "Guest";
@@ -111,7 +111,7 @@ export function HomepageNew({
     void circularStatus.refresh();
   };
 
-  // Opening a circular: for a logged-in person it stops being new at once (and I save the read); for a logged-out person nothing changes.
+  // Opening a circular: for a signed-in person it stops being new at once (and I save the read); for a signed-out person nothing changes.
   const handleCircularSelect = (id: number) => {
     setSelectedCircularId(id);
     return circularStatus.markOpened(id);

@@ -172,7 +172,7 @@ export default function AppGateModal() {
               <div className="mt-auto flex flex-col items-center">
                 <button onClick={() => void submit()} disabled={busy} className="flex flex-col items-center text-neutral-600 hover:text-primary-600 transition-colors disabled:opacity-50">
                   <span className="font-semibold text-lg">Open {target.label}</span>
-                  {/* The arrow under the label is the same as the "Next" button of the login window; while the password is being checked it turns into a spinner of the same size, so nothing jumps. */}
+                  {/* The arrow under the label is the same as the "Next" button of the sign-in window; while the password is being checked it turns into a spinner of the same size, so nothing jumps. */}
                   {busy ? <Loader2 size={20} className="animate-spin" /> : <ArrowRight size={20} />}
                 </button>
               </div>

@@ -11,7 +11,7 @@
 //    there is told how to ask for a summary.
 //    I suggest nothing for names, counts, holiday dates, quoted exact phrases, or when the
 //    synthesis was already used. I deliberately do NOT handle masked mobile numbers / email IDs
-//    here: clicking a masked value already opens the login page. This is a rule of thumb.
+//    here: clicking a masked value already opens the sign-in page. This is a rule of thumb.
 //
 // 2. excludeShownPeople(): the page prints people from two independent searches (the answer card
 //    and the directory name search). I make sure a person already shown in the first list is not

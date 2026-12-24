@@ -3,7 +3,7 @@
 // THE PAX ADMIN OPERATIONS (step 64a; my request, 31 Oct 2026): add, modify, delete a line; authorise and revoke an executive; read the history. Every operation
 //   - runs in ONE transaction, under one lock, so two people cannot add the same number at the same moment,
 //   - checks the person's authority INSIDE the transaction (the HOD of C&IT by SUPERADMIN_TICKETS, or an executive the HOD has authorised and not revoked),
-//   - writes its audit line in the same transaction, so a change cannot be saved without the record of who made it (ticket and name from the login) and the line before and after.
+//   - writes its audit line in the same transaction, so a change cannot be saved without the record of who made it (ticket and name from the sign-in) and the line before and after.
 // I reach the database through a tiny interface (PaxDb), so the same code runs against the application's connection and against a scratch database in the tests.
 // SECURITY: like pax_directory, the tables here are closed to the public API roles. Only the application's own connection touches them, never the language model's read-only client.
 

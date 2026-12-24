@@ -21,12 +21,12 @@
 //                           Use 0 to let the app wait by itself.
 //     The server console prints the real token count of every call ("Every call prints one line with the tokens").
 //   * Executive Deep Synthesis questions send up to ten circulars to the model (the most expensive), so I run them only
-//     with --eds AND --cookie. Since step 25a the server takes WHO is calling from the login session, never from the
-//     browser's ticket parameter, so the harness needs a real executive session: log in to the app in your browser, open
+//     with --eds AND --cookie. Since step 25a the server takes WHO is calling from the sign-in session, never from the
+//     browser's ticket parameter, so the harness needs a real executive session: sign in to the app in your browser, open
 //     the developer tools > Application > Cookies, and pass the value like this:
 //         --cookie "next-auth.session-token=PASTE-THE-VALUE"
 //     (it is sent only with the synthesis questions, never written to the results). The two SEC- security probes need no
-//     cookie: they check that synthesis is REFUSED without a login.
+//     cookie: they check that synthesis is REFUSED without a sign-in.
 //
 // USAGE (from the project root, with `npm run dev` running in another terminal):
 //   node scripts/omnibar-acceptance.mjs --list                       what is in the set
@@ -58,7 +58,7 @@ const val = (n, d) => {
 };
 const list = (n) => (val(n, "") || "").split(",").map((s) => s.trim()).filter(Boolean);
 
-// This is the command line as it may be WRITTEN or ECHOED. The session cookie's value is a login secret, so I never let it leave this process.
+// This is the command line as it may be WRITTEN or ECHOED. The session cookie's value is a sign-in secret, so I never let it leave this process.
 const safeArgv = argv.map((a, i) => (argv[i - 1] === "--cookie" ? "[hidden]" : a));
 const BASE = val("base", "http://localhost:3000").replace(/\/+$/, "");
 const TAG = val("tag", "run").replace(/[^A-Za-z0-9_.-]/g, "-");
@@ -120,7 +120,7 @@ for (const r of records) {
   const missing = (r.requires || []).filter((f) => !withFlags.has(f));
   if (missing.length) { skipped.push({ id: r.id, why: `needs --with ${missing.join(",")}` }); continue; }
   if (isEds(r) && !WANT_EDS && !only.has(r.id)) { skipped.push({ id: r.id, why: "Executive Deep Synthesis is expensive: add --eds" }); continue; }
-  if (needsCookie(r) && !COOKIE) { skipped.push({ id: r.id, why: "needs --cookie (an executive's login session: the server no longer trusts the ticket parameter)" }); continue; }
+  if (needsCookie(r) && !COOKIE) { skipped.push({ id: r.id, why: "needs --cookie (an executive's sign-in session: the server no longer trusts the ticket parameter)" }); continue; }
   if (NO_MODEL && !modelFree(r)) { skipped.push({ id: r.id, why: "--no-model" }); continue; }
   selected.push(r);
 }
@@ -178,7 +178,7 @@ async function ask(rec) {
   const t0 = performance.now();
   try {
     const headers = { "x-acceptance-run": TAG };
-    if (needsCookie(rec) && COOKIE) headers.cookie = COOKIE; // I send the login session only with the synthesis questions
+    if (needsCookie(rec) && COOKIE) headers.cookie = COOKIE; // I send the sign-in session only with the synthesis questions
     const r = await fetch(url, { signal: ctl.signal, headers });
     const text = await r.text();
     const ms = Math.round(performance.now() - t0);

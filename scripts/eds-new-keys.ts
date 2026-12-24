@@ -53,10 +53,10 @@ export const GOLD: GoldQuestion[] = [
   },
   {
     id: "N03", topic: "the online Leave Management System procedure (circular 4)",
-    q: "What is the procedure of the online Leave Management System for DSP employees: from when it is compulsory, how to log in, who sanctions, how leave is cancelled, and how it feeds salary processing?",
+    q: "What is the procedure of the online Leave Management System for DSP employees: from when it is compulsory, how to sign in, who sanctions, how leave is cancelled, and how it feeds salary processing?",
     must: [
       f("applications through LMS only on and after 1 January 2023", /01\.01\.2023|1 january 2023|\b1\.1\.2023/),
-      f("log in with the ESS user id and password", /ess/),
+      f("sign in with the ESS user id and password", /ess/),
       f("each employee is mapped to a recommending and a sanctioning authority, kept by the department", /recommending/, /sanctioning/),
       f("the application goes to the recommending and sanctioning authorities", /sanctioning authorit/),
       f("a leave can be cancelled by the employee only before it is granted", /prior to grant|before (it is )?(granted|sanction)|before grant/),

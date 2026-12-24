@@ -2,7 +2,7 @@
 //
 // Four things on one resource. I follow this codebase's existing convention
 // of one route file handling multiple HTTP methods (see circulars/[id]/route.ts):
-//   GET    -- called on every fresh login. Returns whether the user has ever
+//   GET    -- called on every fresh sign-in. Returns whether the user has ever
 //             registered, their current preference, whether the notification
 //             should actually be shown THIS time (the suppress logic lives
 //             here, server-side, not trusted to the client), and the
@@ -112,7 +112,7 @@ export async function POST(request: Request) {
   const userId = await requireUserId();
   if (userId instanceof NextResponse) return userId;
 
-  let suppressAfterFirstView = false; // my explicit default: show on every fresh login
+  let suppressAfterFirstView = false; // my explicit default: show on every fresh sign-in
   try {
     const body = await request.json().catch(() => ({}));
     if (typeof body?.suppressAfterFirstView === "boolean") {

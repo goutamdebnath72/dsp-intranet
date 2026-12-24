@@ -3,7 +3,7 @@
 // src/components/ManagementHubPanel.tsx
 //
 // THE MANAGEMENT PAGE, drawn in the answer area of the search bar: I show the titles of the management tools this person may open, each a button that opens the tool (like the list of calculators). The list comes from the server
-// (src/lib/facility/hub.ts) and holds only what the login may use. Pressing a title types the tool's own words into the search bar, and the tool checks the person again before it opens.
+// (src/lib/facility/hub.ts) and holds only what the sign-in may use. Pressing a title types the tool's own words into the search bar, and the tool checks the person again before it opens.
 import React from "react";
 import { ArrowRight, CalendarDays, Eye, FileText, KeyRound, LockKeyhole, Megaphone, Phone, ShieldAlert, ShieldCheck, Users } from "lucide-react";
 import { GATE_TEXT, type ManagementGate, type ManagementHubOpen, type HubTool } from "@/lib/facility/hub";
@@ -80,7 +80,7 @@ export function ManagementBack({ onBack }: { onBack: () => void }) {
 }
 
 /**
- * WHAT A PERSON WHO MAY NOT HAVE THE PAGE SEES, in the calculators' frame: not signed in, a card asks him to sign in, with a Sign in button that opens the login window (and, once he has signed in, the same question is asked
+ * WHAT A PERSON WHO MAY NOT HAVE THE PAGE SEES, in the calculators' frame: not signed in, a card asks him to sign in, with a Sign in button that opens the sign-in window (and, once he has signed in, the same question is asked
  * again by itself: he gets the page if he is authorised and the refusal if he is not); signed in and not authorised, the refusal. I use the same words for the refusal whichever way he came to it.
  */
 export function ManagementGatePanel({ gate, onSignIn, onClose }: { gate: ManagementGate; onSignIn?: () => void; onClose: () => void }) {

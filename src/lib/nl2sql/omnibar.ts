@@ -104,13 +104,13 @@ export interface OmnibarDeps {
   hospital?: (q: string) => Promise<AnalyticsPayload | null>;
   /** Handles a question about the PAX directory (step 63a): the land-line numbers of the departments and places. I read them from public.pax_directory with the application's OWN connection, never the model's read-only client and never the nlq schema; null when the question is not a PAX question. Optional, so older callers need nothing. */
   pax?: (q: string) => Promise<AnalyticsPayload | null>;
-  /** Handles a request to CHANGE employee data (step 66a). The HOD of C&IT, and an executive he has authorised, get the employee manager; everybody else, logged in or not, gets one plain sentence. Returns null when the sentence is not such a request. */
+  /** Handles a request to CHANGE employee data (step 66a). The HOD of C&IT, and an executive he has authorised, get the employee manager; everybody else, signed in or not, gets one plain sentence. Returns null when the sentence is not such a request. */
   employeeAdmin?: (q: string, ticket: string | null) => Promise<AnalyticsPayload | null>;
-  /** Gives the date of birth or date of joining of an employee (step 65b): ONLY the HOD of C&IT may know them. He gets an answer; everybody else, logged in or not, gets one plain sentence; null when the sentence is not about an employee. The person is the LOGIN's ticket (`userKey`), never anything typed. Optional, so older callers need nothing. */
+  /** Gives the date of birth or date of joining of an employee (step 65b): ONLY the HOD of C&IT may know them. He gets an answer; everybody else, signed in or not, gets one plain sentence; null when the sentence is not about an employee. The person is the SIGN-IN's ticket (`userKey`), never anything typed. Optional, so older callers need nothing. */
   dates?: (q: string, ticket: string | null) => Promise<AnalyticsPayload | null>;
   /** Handles a question about the FIRST DIGITS of executives' CUG numbers ("executives whose CUG number does not start with 943479"). I read it by rules and answer it with the application's own code for a signed-in executive, never with the model (src/lib/contact/cugPattern.ts); null when the sentence is not such a question. */
   cugPattern?: (q: string, ticket: string | null) => Promise<AnalyticsPayload | null>;
-  /** Handles a request to CHANGE the PAX directory (step 64a): "add new pax number", "delete pax 42046", "delegate pax to ...". The editor opens for the HOD C&IT and for an executive he authorised; for anybody else a plain message says why not. The person is the login's ticket (`userKey`), never anything typed. Optional, so older callers need nothing. */
+  /** Handles a request to CHANGE the PAX directory (step 64a): "add new pax number", "delete pax 42046", "delegate pax to ...". The editor opens for the HOD C&IT and for an executive he authorised; for anybody else a plain message says why not. The person is the sign-in's ticket (`userKey`), never anything typed. Optional, so older callers need nothing. */
   paxAdmin?: (q: string, ticket: string | null) => Promise<AnalyticsPayload | null>;
   /** Handles a request to manage HOLIDAYS: "manage holidays", "holiday admin", "seed holiday", "clear holiday". */
   holidayAdmin?: (q: string, ticket: string | null) => Promise<AnalyticsPayload | null>;
@@ -680,7 +680,7 @@ export async function answerOmnibar(q: string, userKey: string | null, retry: Re
     withClient: withDefaultClient,
     ...adminResponders(),
     dates: async (qq, ticket) => {
-      // The date of birth / date of joining of an employee: ONLY the HOD of C&IT (step 65b, src/lib/peopleEvents/datesLookup.ts). `ticket` is the LOGIN's (the route ignores the one in the URL); the sentence is read first,
+      // The date of birth / date of joining of an employee: ONLY the HOD of C&IT (step 65b, src/lib/peopleEvents/datesLookup.ts). `ticket` is the SIGN-IN's (the route ignores the one in the URL); the sentence is read first,
       // and I ask the people directory and the dates only for a sentence that IS such a question, with the application's own connection (never the model's).
       const { answerDates, readDates } = await import("@/lib/peopleEvents/datesLookup");
       const { rowsOf } = await import("dsp-shared/queryRows");

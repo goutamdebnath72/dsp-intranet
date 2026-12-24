@@ -212,7 +212,7 @@ async function handleSearch(request: Request) {
     // Everything downstream (quote classification, the vector embedding and the literal term) uses this single cleaned value, so they can never disagree.
     const q = cleanQueryString(searchParams.get("q") || "");
     let mode = searchParams.get("mode") || "semantic";
-    // Who is calling comes from the login SESSION only (security audit #3 and #6). I IGNORE the browser's `ticket` parameter:
+    // Who is calling comes from the sign-in SESSION only (security audit #3 and #6). I IGNORE the browser's `ticket` parameter:
     // anybody can type any ticket number into a URL, and executive numbers (4xxxxx) are easy to guess.
     const endSession = traceStep("session");
     const userTicket = (await getSessionTicket()) ?? undefined;
@@ -233,7 +233,7 @@ async function handleSearch(request: Request) {
 
     // I answer THE MANAGEMENT PAGE AND THE MANAGEMENT TOOLS' OWN REQUESTS ("management", "admin", "holiday management", "add new employee"...) FIRST, before the name checks, the language-model router and the directory
     // loads below: those cost database round trips and a call to the model, and a page that is only a list of titles (or a tool that opens at once) has no use for any of them. I read each request as a sentence first (pure); the
-    // database is asked only who is calling (one query for the management page), and the login is the session's, as everywhere here. A sentence that is none of them goes on as before.
+    // database is asked only who is calling (one query for the management page), and the sign-in is the session's, as everywhere here. A sentence that is none of them goes on as before.
     if (mode === "semantic") {
       const endAdmin = traceStep("management");
       const admin = await answerAdminFast(q, userTicket ?? null).catch(() => null);
@@ -376,7 +376,7 @@ async function handleSearch(request: Request) {
 
     // SYNTHESIS INTENT (step 26a, src/lib/search/synthesisIntent.ts): does the question need several circulars built into one
     // answer (compare / trace / contrast / correlate / what is hidden / what changed between ...)? I only RECORD it here, for the trace
-    // and the harness. The SCREEN decides (step 27a, OmnibarModal.tsx): for a logged-in executive an EDS-type question is sent as
+    // and the harness. The SCREEN decides (step 27a, OmnibarModal.tsx): for a signed-in executive an EDS-type question is sent as
     // mode=intellectual, exactly like the old button. This route then verifies the executive below, and I never let it upgrade by itself.
     const synthIntent = mode === "semantic" ? detectSynthesisIntent(q) : null;
     if (synthIntent) setTraceSynth(synthIntent.level, synthIntent.score);
@@ -399,7 +399,7 @@ async function handleSearch(request: Request) {
         }
       }
 
-      // Not a verified executive (no login, a non-executive, or someone no longer in the directory): I give the plain search.
+      // Not a verified executive (no sign-in, a non-executive, or someone no longer in the directory): I give the plain search.
       // (Until step 25a this downgrade only happened when a `ticket` parameter was present, so a request without one
       // went straight to synthesis, and any executive's ticket typed into the URL passed.)
       if (!isAuthorizedExecutive) {

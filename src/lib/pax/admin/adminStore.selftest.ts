@@ -248,7 +248,7 @@ async function main() {
   const weigh = (await store.listEntries(db, "weigh bridge")).map((l) => `${l.department}|${l.location}|${l.number}`);
   ok("...Telecom's own lines are split as the table shows them (Weigh Bridge | 60T)", weigh.includes("Weigh Bridge|60T|40173") && weigh.includes("Weigh Bridge|Tumla Gate|42043"), JSON.stringify(weigh));
 
-  // ---- the requests (api.ts): who is asking comes from the login, never from the request ----
+  // ---- the requests (api.ts): who is asking comes from the sign-in, never from the request ----
   const { handlePaxAdmin, isSameOrigin, findPeopleToAuthorise, errorReply } = await import("./api");
   const { rowsOf } = await import("dsp-shared/queryRows");
   const DIRECTORY = [
@@ -258,7 +258,7 @@ async function main() {
     { id: "u5", ticketNo: "412346", name: "RAKESH OJHAA", designation: "Manager", department: "Mines" },
   ] as unknown as import("@/lib/search/employeeSearch").EmployeeResult[];
   const ctx = (actor: { ticket: string; name: string } | null) => ({ actor, db, findByName: async () => DIRECTORY, findByTicket: async (t: string) => DIRECTORY.filter((p) => p.ticketNo === t) });
-  ok("an unknown request is 400, nobody logged in is 401", (await handlePaxAdmin({ op: "explode" }, ctx(HOD))).status === 400 && (await handlePaxAdmin({}, ctx(HOD))).status === 400 && (await handlePaxAdmin(null, ctx(HOD))).status === 400 && (await handlePaxAdmin({ op: "list" }, ctx(null))).status === 401);
+  ok("an unknown request is 400, nobody signed in is 401", (await handlePaxAdmin({ op: "explode" }, ctx(HOD))).status === 400 && (await handlePaxAdmin({}, ctx(HOD))).status === 400 && (await handlePaxAdmin(null, ctx(HOD))).status === 400 && (await handlePaxAdmin({ op: "list" }, ctx(null))).status === 401);
   let h = await handlePaxAdmin({ op: "me" }, ctx(STRANGER));
   ok("'me' tells a stranger that he has no authority (and nothing more)", h.status === 200 && h.body.role === null);
   const nAdd = (await rowsNow()).length;
@@ -304,7 +304,7 @@ async function main() {
     return hodRows.length > 0 && hodRows.every((h) => h.actorDesignation === "General Manager (C&IT)") && delRows.length > 0 && delRows.every((h) => h.actorDesignation === "Chief Manager") && failing.status === 200 && bad.length > 0 && bad.every((h) => h.actorDesignation === "");
   })());
   ok("the history through the request lists the newest first", ((await handlePaxAdmin({ op: "audit" }, ctx(HOD))).body.history as Array<{ action: string }>)[0].action === "revoke");
-  ok("a page of ANOTHER site cannot use the login: origin must be this site (no Origin header = not a page of another site)", isSameOrigin("https://intranet.example", "intranet.example") && !isSameOrigin("https://evil.example", "intranet.example") && isSameOrigin(null, "intranet.example") && !isSameOrigin("not a url", "intranet.example") && !isSameOrigin("https://intranet.example", null));
+  ok("a page of ANOTHER site cannot use the sign-in: origin must be this site (no Origin header = not a page of another site)", isSameOrigin("https://intranet.example", "intranet.example") && !isSameOrigin("https://evil.example", "intranet.example") && isSameOrigin(null, "intranet.example") && !isSameOrigin("not a url", "intranet.example") && !isSameOrigin("https://intranet.example", null));
   ok("a missing shared table (sql/17 not run) gets a reply that NAMES the fix, in the form TypeORM raises it; any other failure stays generic (no detail leaked)", (() => {
     const missing = errorReply(Object.assign(new Error('relation "public.facility_delegate" does not exist'), { code: "42P01" }));
     const viaDriver = errorReply(Object.assign(new Error('relation "public.facility_audit" does not exist'), { driverError: { code: "42P01" } }));

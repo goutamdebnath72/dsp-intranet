@@ -25,7 +25,7 @@ import type { DpeOrder } from "./dpeOrders";
 
 export const ZONE = "Asia/Kolkata";
 export const CPI_PAGE = "https://labourbureau.gov.in/consumer-price-index-numbers-for-industrial-workers";
-/** The data service the Labour Bureau's own CPI-IW dashboard reads (public, no login): the all-India General Index of every month. */
+/** The data service the Labour Bureau's own CPI-IW dashboard reads (public, no sign-in): the all-India General Index of every month. */
 export const CPI_DATA = "https://labourbureau.gov.in/lb-web-api/api/v1/public/stats/datasets/iw-all-india-index?names=1";
 export const DPE_SITE = "https://dpe.gov.in/";
 

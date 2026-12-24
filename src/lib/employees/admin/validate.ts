@@ -5,7 +5,7 @@
 //   Name            letters, spaces and . ' - only; kept in capitals, one space between words (as the roster has it).
 //   Designation     must exist, and must fit the ticket: a non-executive grade (S-1 ... S-11) for a non-executive, a managerial or medical grade for an executive.
 //   Department      must exist, and must fit the cohort (a department reserved to executives is not for a non-executive, and the other way round).
-//   SAIL P.No.      required for a new employee (it is the first password of his login account); letters and digits.
+//   SAIL P.No.      required for a new employee (it is the first password of his sign-in account); letters and digits.
 //   Contact         (contact.ts) an executive: NIC mail @sail.in, web-mail @saildsp.co.in, a CUG mobile (94347 + 9, 2 or 3), OPTIONAL; a non-executive: one e-mail (any domain) and an optional mobile.
 //   Dates           (only the HOD of C&IT sees and sets them) a real calendar day; born not before 1930 and not in the future; joined not in the future; joined at 18 or later, at 23 or later for a direct recruit;
 //                   not past the retirement day (the last day of the month in which 60 is reached). Joining after 32 is allowed but WARNED (an age relaxation may be real).

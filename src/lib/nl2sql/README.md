@@ -69,7 +69,7 @@ Improving behaviour = editing that text or adding worked examples. No parser rul
 3. **SQL guard** (`guard.ts`). A real PostgreSQL parser + full syntax-tree walk: one statement, SELECT only (also inside `WITH`), approved relations, approved functions (no `pg_sleep`, `set_config`, `pg_read_file`, `nextval`, `dblink` …), no comments/semicolons/locking clauses. Anything it cannot positively approve is refused.
 4. **Executor text check** – refuses `;` and comments independently of the guard, since the SQL is embedded in a wrapper query.
 
-*Residual risk, stated plainly:* without `sql/03_*.sql` the app runs the queries by switching its own connection to `nlq_reader`; the guard blocks the one known way back out (`set_config('role', …)`). With `sql/03_*.sql` and `NL2SQL_DATABASE_URL` (recommended) a dedicated login role makes that impossible.
+*Residual risk, stated plainly:* without `sql/03_*.sql` the app runs the queries by switching its own connection to `nlq_reader`; the guard blocks the one known way back out (`set_config('role', …)`). With `sql/03_*.sql` and `NL2SQL_DATABASE_URL` (recommended) a dedicated sign-in role makes that impossible.
 
 ## Setup
 
@@ -79,7 +79,7 @@ npm install                     # adds pgsql-ast-parser (MIT)
 1. In the Supabase SQL editor run, one file at a time, whole file: `sql/01_nlq_schema_views_role.sql`, then `sql/02_nl2sql_log_tables.sql`. Optional but recommended: `sql/03_optional_dedicated_login_role.sql` (edit the password first), then set `NL2SQL_DATABASE_URL`.
    **Never run `sql/99_local_test_standins.sql` – it is for a scratch database only.**
 2. Environment: `NL2SQL_LAB_ENABLED=true` (the route and page stay off without it). `GROQ_API_KEY` is already set; `GROQ_MODEL` optional.
-3. Clear `.next`, restart, open `/nl2sql-lab` while logged in.
+3. Clear `.next`, restart, open `/nl2sql-lab` while signed in.
 
 ## Testing
 
@@ -108,7 +108,7 @@ The phonetic code of every name is stored in `nlq.employee_name_codes` so matchi
 
 **Spelling families.** Spelling variants of the -padhyay surnames (Mukhopadhya, Gangopadhya, Bandyopadhya, Chattopadhya ...) are treated as the same name as their family (Mukherjee, Ganguly, Banerjee, Chatterjee), for typed words and for stored names, by `nlq.spelling_fix` (file `06`, included in `01` for fresh installs). It lives in the `nlq` schema only; the phonetic functions in `public` are not changed. To add another family, extend that function and run `SELECT nlq.refresh_name_codes();`.
 
-Setup files, in the order they were needed: `01` (views, helpers, role, stored codes), `02` (log table), `03` (optional login role), `04`, `05`, `06` and `07` (fixes and additions for a database that already ran the first version of `01`; a fresh install needs only `01`, `02`, `03`; if you run `05`, do not run `04` afterwards).
+Setup files, in the order they were needed: `01` (views, helpers, role, stored codes), `02` (log table), `03` (optional sign-in role), `04`, `05`, `06` and `07` (fixes and additions for a database that already ran the first version of `01`; a fresh install needs only `01`, `02`, `03`; if you run `05`, do not run `04` afterwards).
 
 ## The learning loop
 Every question is stored in `public.nl2sql_log`. A ✓ marks the question/SQL pair as a worked example that is retrieved (by similarity) into future prompts. A ✗ stops that exact SQL being shown to that person again for that question. This improves answers **without code changes**.

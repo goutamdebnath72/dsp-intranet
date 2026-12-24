@@ -11,9 +11,9 @@ export interface CircularAdminOpen {
   op: CircularAdminOp;
   /** Role: hod is the HOD of C&IT (HOD_CIT_TICKET in constants.ts); delegate is an authorised employee. */
   role: "hod" | "delegate";
-  /** The logged-in person's ticket, taken from the session. */
+  /** The signed-in person's ticket, taken from the session. */
   ticket: string;
-  /** The logged-in person's name, taken from the session. */
+  /** The signed-in person's name, taken from the session. */
   name?: string;
   prefill?: {
     headline?: string;

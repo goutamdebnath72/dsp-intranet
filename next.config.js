@@ -54,7 +54,7 @@ function traceIncludesForPackage(pkgName, seen = new Set()) {
 //  - X-Frame-Options SAMEORIGIN: another site cannot put this one in a frame (clickjacking); the app's own pages may (the PDF viewers frame /api/... files of the same address);
 //  - Referrer-Policy: another site is told only the address's origin, never the path or the search words;
 //  - Permissions-Policy: the page cannot ask for the camera, microphone, location, payment or USB (nothing here uses them).
-// I have NOT added a Content-Security-Policy yet; it is the next step. It needs a pass in a real browser over every page first (the PDF viewers, the history card's pdf.js worker, the lightbox, the login window),
+// I have NOT added a Content-Security-Policy yet; it is the next step. It needs a pass in a real browser over every page first (the PDF viewers, the history card's pdf.js worker, the lightbox, the sign-in window),
 // because a policy that is too tight breaks a page without a word.
 const SECURITY_HEADERS = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },

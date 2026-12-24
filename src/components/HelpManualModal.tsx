@@ -576,7 +576,7 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
                 <p data-management-access className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-amber-950">
                   <strong>
                     Currently only the HOD of C&amp;IT can open the management
-                    pages, after signing in with his own login credentials.
+                    pages, after signing in with his own sign-in credentials.
                   </strong>{" "}
                   He can <strong>delegate</strong> any of these facilities to
                   other executives and non-executives. Nobody else can open

@@ -52,7 +52,7 @@ const STRANGER: Actor = { ticket: "490001", name: "A Stranger" };
 async function main() {
   // ---- the typed line ----
   const yes = ["ims access management", "ims access", "IMS admin", "ims admins", "ims super admin", "authorise ims admin", "authorize admin for ims", "withdraw ims super admin", "unauthorise ims admin", "un-authorize ims admin", "ims access history", "delegate ims access", "manage ims admins", "revoke ims admin access"];
-  const no = ["", "ims", "how do i login to ims", "what is ims", "ims login", "who is the ims admin", "can i get ims access", "my ims password", "management", "admin", "access log", "pax directory management", "ims incident status", "where is the ims office"];
+  const no = ["", "ims", "how do i sign in to ims", "what is ims", "ims sign-in", "who is the ims admin", "can i get ims access", "my ims password", "management", "admin", "access log", "pax directory management", "ims incident status", "where is the ims office"];
   ok("lines that ask for the IMS access manager are read", yes.every((q) => detectImsAccessAdminIntent(q) !== null), JSON.stringify(yes.filter((q) => !detectImsAccessAdminIntent(q))));
   ok("questions and everything else are left to the ordinary search", no.every((q) => detectImsAccessAdminIntent(q) === null), JSON.stringify(no.filter((q) => detectImsAccessAdminIntent(q))));
   const op = (q: string) => detectImsAccessAdminIntent(q)?.op;
@@ -88,7 +88,7 @@ async function main() {
   r = await authoriseImsAccess(dbOf(w), STRANGER, { ticket: "412345", imsRole: "admin" });
   ok("a person with no authority over the tool cannot authorise (nothing written)", r.status === "forbidden" && !w.roster.has("412345") && w.audit.length === 0);
   r = await authoriseImsAccess(dbOf(w), HOD, { ticket: "999999", imsRole: "admin" });
-  ok("a ticket with no intranet login is refused in words (IMS could not sign him in)", r.status === "invalid" && /no intranet login/.test(r.reason) && !w.roster.has("999999") && w.audit.length === 0);
+  ok("a ticket with no intranet sign-in is refused in words (IMS could not sign him in)", r.status === "invalid" && /no intranet sign-in/.test(r.reason) && !w.roster.has("999999") && w.audit.length === 0);
   ok("a bad ticket and a bad role are refused", (await authoriseImsAccess(dbOf(w), HOD, { ticket: "12345", imsRole: "admin" })).status === "invalid" && (await authoriseImsAccess(dbOf(w), HOD, { ticket: "412345", imsRole: "telecom_user" })).status === "invalid" && (await authoriseImsAccess(dbOf(w), HOD, { ticket: "412345", imsRole: "" })).status === "invalid" && w.audit.length === 0);
 
   // ---- withdraw ----
@@ -123,7 +123,7 @@ async function main() {
   // ---- the requests ----
   w = world();
   const ctx = (actor: Actor | null): ApiContext => ({ ...open, actor, db: dbOf(w), findByName: async () => [], findByTicket: async (t) => (w.users.has(t) ? [{ ticketNo: t, name: w.users.get(t)! } as never] : []) });
-  ok("no login: 401", (await handleImsAccessAdmin({ op: "list" }, ctx(null))).status === 401);
+  ok("no sign-in: 401", (await handleImsAccessAdmin({ op: "list" }, ctx(null))).status === 401);
   ok("withdrawing through the request takes the reason from the request, and refuses without it", ((await handleImsAccessAdmin({ op: "withdraw", ticket: "340090", password: "x" }, ctx(HOD))).body.result as { status: string }).status === "invalid" && ((await handleImsAccessAdmin({ op: "withdraw", ticket: "340090", reason: "retired", password: "x" }, ctx(HOD))).body.result as { status: string }).status === "ok");
   w = world();
   ok("a stranger: 403 on every operation but 'me'", (await handleImsAccessAdmin({ op: "list" }, ctx(STRANGER))).status === 403 && (await handleImsAccessAdmin({ op: "authorise", ticket: "412345", imsRole: "admin", password: "x" }, ctx(STRANGER))).status === 403 && (await handleImsAccessAdmin({ op: "me" }, ctx(STRANGER))).body.role === null);

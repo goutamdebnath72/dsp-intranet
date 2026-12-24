@@ -1,8 +1,8 @@
 // src/lib/launch.ts
 //
 // A PAGE OPENED BY A LINK THAT CARRIES A QUESTION (IMS's "Open the PAX editor": /?ask=add pax 42046 for Stores at Main Gate&who=498301, written by dsp-shared/paxFix). The intranet is meant to be open once, and where the person is looking, so the NEW tab
-// is the working copy: it asks the older tabs of the intranet (src/lib/tabLive.ts), takes over the login of one that is signed in, and tells them to retire. settleArrival does that, once, and gives the question back to the top bar, which opens the search window.
-// A question is asked ONCE PER TAB: the tab remembers the one it has taken (sessionStorage, which a tab opened by IMS's link, rel=noopener, does not inherit), and the question is removed from the address. Without that, the login window's
+// is the working copy: it asks the older tabs of the intranet (src/lib/tabLive.ts), takes over the sign-in of one that is signed in, and tells them to retire. settleArrival does that, once, and gives the question back to the top bar, which opens the search window.
+// A question is asked ONCE PER TAB: the tab remembers the one it has taken (sessionStorage, which a tab opened by IMS's link, rel=noopener, does not inherit), and the question is removed from the address. Without that, the sign-in window's
 // router.refresh() puts the question back into the address, and signing out (next-auth comes back to the address the page has) would load the page again as if the link had just been clicked.
 // Client only: on the server there is no address to read, so nothing is asked.
 import { INTRANET_WINDOW_NAME, PAX_LINK_NONCE_PARAM, PAX_LINK_PARAM, PAX_LINK_TICKET_PARAM, readAskedClick, readAskedQuestion, readAskedTicket } from "dsp-shared/paxFix";
@@ -58,7 +58,7 @@ export function loginTicketForThisTab(): string | null {
   } catch { /* nothing kept */ }
   return null;
 }
-/** A sign-in has succeeded: the tab has its login, so the ticket is not offered any more. */
+/** A sign-in has succeeded: the tab has its sign-in, so the ticket is not offered any more. */
 export function forgetLoginTicket(): void {
   loginTicket = null;
   try { sessionStorage.removeItem(TICKET_KEY); } catch { /* nothing kept */ }
@@ -68,7 +68,7 @@ export function forgetLoginTicket(): void {
 export const hasArrival = (): boolean => arrived !== null;
 
 let settled: Promise<void> | null = null;
-/** Settles this tab's arrival once (the same answer however often it is asked): asks the older tabs, takes over the login of one that is signed in, keeps the question for the top bar (readPending) and takes it out of the address. Resolves when it is done. */
+/** Settles this tab's arrival once (the same answer however often it is asked): asks the older tabs, takes over the sign-in of one that is signed in, keeps the question for the top bar (readPending) and takes it out of the address. Resolves when it is done. */
 export function settleArrival(): Promise<void> {
   if (!arrived) return Promise.resolve();
   clearRetired(); // a tab that was retired and is reused by a new click is the working copy again

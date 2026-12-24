@@ -10,4 +10,4 @@ export const headsGate = (authStatus: string): HeadsGate => (authStatus === "aut
 
 export const HEADS_SIGN_IN_TITLE = "Sign in to see the heads of DSP";
 export const HEADS_SIGN_IN_TEXT = "The portraits of the plant's heads are a record of DSP and are shown to signed-in employees only.";
-export const HEADS_SIGN_IN_NOTE = "Please login to see this tab.";
+export const HEADS_SIGN_IN_NOTE = "Please sign in to see this tab.";

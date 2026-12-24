@@ -4,7 +4,7 @@
 // question. I keep it completely separate from /api/ai-search and the omnibar.
 //
 // Off by default: it returns 404 unless NL2SQL_LAB_ENABLED=true. It requires a
-// logged-in session, and queries run as the read-only nlq_reader role.
+// signed-in session, and queries run as the read-only nlq_reader role.
 //
 // POST { question: string }                       -> pipeline result
 // POST { feedback: { logId, verdict: "confirm"|"reject" } } -> { ok }

@@ -29,7 +29,7 @@ async function main() {
   r = (await answerEmployeeAdmin("add new employee", "342462", { authority: auth(MAP) })) as P;
   ok("somebody with no authority: 'Not allowed', no panel", !r.employeeAdmin && r.hospital?.headline?.text === "Not allowed");
   r = (await answerEmployeeAdmin("add new employee", null, { authority: auth(MAP) })) as P;
-  ok("nobody logged in: 'Please log in', no panel", !r.employeeAdmin && r.hospital?.headline?.text === "Please log in");
+  ok("nobody signed in: 'Please sign in', no panel", !r.employeeAdmin && r.hospital?.headline?.text === "Please sign in");
   r = (await answerEmployeeAdmin("add new employee", "400001", { authority: async () => { throw new Error("db"); } })) as P;
   ok("a failing authority check means 'Not allowed' (never open the manager on doubt)", !r.employeeAdmin && r.hospital?.headline?.text === "Not allowed");
   calls.length = 0;

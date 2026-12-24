@@ -1,7 +1,7 @@
 // src/app/api/employees/photo/route.ts
 //
 // POST /api/employees/photo  (multipart: op = "upload" | "remove", id, file)   and   GET /api/employees/photo?id=..&size=thumb|master  (or &meta=1).
-// The rules are in src/lib/employees/photo/api.ts. I keep the pictures in Vercel Blob and serve them only through this route, to a logged-in person (step 70).
+// The rules are in src/lib/employees/photo/api.ts. I keep the pictures in Vercel Blob and serve them only through this route, to a signed-in person (step 70).
 
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";

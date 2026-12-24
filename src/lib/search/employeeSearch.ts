@@ -129,8 +129,8 @@ export async function searchEmployeesById(
     where = `u."contactNo" = $1`;
     params.push(`${CUG_PREFIX}${shape.value}`);
   } else {
-    // SAIL PNO doubles as the login password (case-sensitive there), but for
-    // FINDING a person I match case-insensitively; login is unaffected.
+    // SAIL PNO doubles as the sign-in password (case-sensitive there), but for
+    // FINDING a person I match case-insensitively; sign-in is unaffected.
     where = `lower(u."sailPNo") = lower($1)`;
     params.push(shape.value);
   }

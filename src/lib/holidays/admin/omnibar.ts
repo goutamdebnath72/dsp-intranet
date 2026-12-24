@@ -33,9 +33,9 @@ export async function answerHolidayAdmin(
 
   if (!ticket) {
     return needsSignIn(message(
-      "Please log in",
+      "Please sign in",
       "unknown",
-      "Managing holidays is only for the HOD of C&IT, or an authorised delegate. Please log in with your ticket number first.",
+      "Managing holidays is only for the HOD of C&IT, or an authorised delegate. Please sign in with your ticket number first.",
     ));
   }
 

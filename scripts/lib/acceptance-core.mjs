@@ -53,7 +53,7 @@ export function sanitize(node) {
   return node;
 }
 
-/** True when the answer carries a person's SAIL P.No., which is also the login password (security audit #1). */
+/** True when the answer carries a person's SAIL P.No., which is also the sign-in password (security audit #1). */
 export function containsSailPNo(node) {
   if (Array.isArray(node)) return node.some(containsSailPNo);
   if (node && typeof node === "object") {
@@ -322,7 +322,7 @@ export function judge(rec, resp) {
     if (!routeOk) notes.push(`route: expected ${[].concat(rec.expectedRoute).join(" or ")}, got ${inf.route}${inf.via ? ` (via ${inf.via})` : ""}`);
   }
   if (inf.via === "legacy") notes.push("answered by the old rule-based engine (the model path failed or declined)");
-  // A route that must NEVER answer this request (the security probes: synthesis without a login).
+  // A route that must NEVER answer this request (the security probes: synthesis without a sign-in).
   const forbidden = [].concat(rec.forbiddenRoutes ?? []);
   if (forbidden.length) {
     if (!checked.includes("route")) checked.push("route");
@@ -332,7 +332,7 @@ export function judge(rec, resp) {
     }
   }
   if (run.mode === "intellectual" && (run.auth ?? "exec") !== "none" && inf.route !== "EDS") {
-    notes.push("asked for synthesis as a logged-in executive but did not get it: is the --cookie a valid, current session of an executive (ticket 4xxxxx, still in the directory)?");
+    notes.push("asked for synthesis as a signed-in executive but did not get it: is the --cookie a valid, current session of an executive (ticket 4xxxxx, still in the directory)?");
   }
 
   // 2. content
@@ -414,7 +414,7 @@ export function judge(rec, resp) {
     notes,
     answerText,
     top,
-    // Since step 25a a ticket in the URL proves nothing: only a login session counts as "signed in".
+    // Since step 25a a ticket in the URL proves nothing: only a sign-in session counts as "signed in".
     leaksSailPNo: containsSailPNo(payload) && (run.auth ?? (run.mode === "intellectual" ? "exec" : "none")) === "none",
   };
 }
@@ -608,7 +608,7 @@ export function renderReport(run) {
   }
   if (s.leaksSailPNo) {
     L.push(`## Security observation`);
-    L.push(`${s.leaksSailPNo} answer(s) to requests sent WITHOUT a ticket contained a person's SAIL P.No. (\`sailPNo\`), which is also the login password (security audit #1). The harness removes it from every file it writes.`);
+    L.push(`${s.leaksSailPNo} answer(s) to requests sent WITHOUT a ticket contained a person's SAIL P.No. (\`sailPNo\`), which is also the sign-in password (security audit #1). The harness removes it from every file it writes.`);
     L.push("");
   }
   const bad = run.results.filter((r) => r.outcome === "FAIL" || r.outcome === "ERROR");

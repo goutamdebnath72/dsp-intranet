@@ -8,7 +8,7 @@ const same = (a: string[], b: string[]) => JSON.stringify([...a].sort()) === JSO
 
 ok("a word of the family brings the other three", same(termFamilyAdditions("biometric attendance circular"), ["face recognition", "RFID", "BAMS"]));
 ok("face recognition (also facial recognition, face-recognition) brings the others", same(termFamilyAdditions("face recognition attendance system"), ["biometric", "RFID", "BAMS"]) && same(termFamilyAdditions("Facial Recognition"), ["biometric", "RFID", "BAMS"]) && same(termFamilyAdditions("face-recognition"), ["biometric", "RFID", "BAMS"]));
-ok("RFID and BAMS each bring the others, in any case", same(termFamilyAdditions("RFID card printing"), ["biometric", "face recognition", "BAMS"]) && same(termFamilyAdditions("how do I log in to bams"), ["biometric", "face recognition", "RFID"]));
+ok("RFID and BAMS each bring the others, in any case", same(termFamilyAdditions("RFID card printing"), ["biometric", "face recognition", "BAMS"]) && same(termFamilyAdditions("how do I sign in to bams"), ["biometric", "face recognition", "RFID"]));
 ok("biometrics (plural) is the same word", same(termFamilyAdditions("biometrics"), ["face recognition", "RFID", "BAMS"]));
 ok("a question that already uses several only gets the missing ones", same(termFamilyAdditions("biometric or RFID attendance"), ["face recognition", "BAMS"]) && termFamilyAdditions("biometric, face recognition, RFID and BAMS").length === 0);
 ok("a question with no family word is not touched", termFamilyAdditions("gift card amount for employees").length === 0 && withTermFamilies("gift card amount") === "gift card amount" && termFamilyTsTerms("gift card amount").length === 0);

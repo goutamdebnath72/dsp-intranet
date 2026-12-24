@@ -33,9 +33,9 @@ export async function answerCircularAdmin(
 
   if (!ticket) {
     return needsSignIn(message(
-      "Please log in",
+      "Please sign in",
       "unknown",
-      "Managing circulars is only for the HOD of C&IT, or an authorised delegate. Please log in with your ticket number first.",
+      "Managing circulars is only for the HOD of C&IT, or an authorised delegate. Please sign in with your ticket number first.",
     ));
   }
 

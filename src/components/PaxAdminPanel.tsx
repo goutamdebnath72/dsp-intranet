@@ -111,8 +111,8 @@ export function PaxAdminPanel({ open, initialDepartments }: { open: PaxAdminOpen
   const deleteKey = deleting ? `${deleting.id}:${deleting.version ?? ""}` : "";
   const confirmNumber = typed.forKey === deleteKey ? typed.value : "";
 
-  // Who is logged in (the server's answer; the name comes from the people directory)
-  // The name is already known (step 67b): it travelled with the answer that opened the editor (the people directory's name, the one the history records), or else it is in the login cookie's session. The header has it on
+  // Who is signed in (the server's answer; the name comes from the people directory)
+  // The name is already known (step 67b): it travelled with the answer that opened the editor (the people directory's name, the one the history records), or else it is in the sign-in cookie's session. The header has it on
   // the first paint and I make NO request for it. Only when neither has it do I ask for it (below). It is only shown: nothing is decided on it.
   const sessionName = useSessionName();
   const initialName = (typeof open.name === "string" && open.name.trim()) || sessionName || null;
@@ -165,7 +165,7 @@ export function PaxAdminPanel({ open, initialDepartments }: { open: PaxAdminOpen
     }
   }, []);
   const fail = (r: { status: number; body: Json }) =>
-    setNotice({ tone: "error", text: r.status === 401 ? "Please log in again." : r.status === 403 ? String(r.body.error ?? "You are not allowed to do this.") : String(r.body.error ?? "Something went wrong. Please try again.") });
+    setNotice({ tone: "error", text: r.status === 401 ? "Please sign in again." : r.status === 403 ? String(r.body.error ?? "You are not allowed to do this.") : String(r.body.error ?? "Something went wrong. Please try again.") });
 
   // ---- the list (modify and delete) ----
   const loadEntries = useCallback(async (q: string, keepNotice = false) => {

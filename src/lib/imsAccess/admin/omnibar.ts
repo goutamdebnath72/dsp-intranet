@@ -1,7 +1,7 @@
 // src/lib/imsAccess/admin/omnibar.ts
 //
 // Omnibar responder for the IMS access manager. The sentence is read first (pure); only a sentence that IS such a request asks who the person is.
-//   not signed in -> "Please log in";  signed in without authority -> "Not allowed";  HOD or delegate -> the panel.
+//   not signed in -> "Please sign in";  signed in without authority -> "Not allowed";  HOD or delegate -> the panel.
 
 import { needsSignIn } from "@/lib/search/signInNeeded";
 import type { AnalyticsPayload } from "@/lib/employees/analytics";
@@ -28,7 +28,7 @@ export async function answerImsAccessAdmin(typed: string, ticket: string | null,
   if (!intent) return null;
 
   if (!ticket) {
-    return needsSignIn(message("Please log in", "unknown", "Authorising people for IMS is restricted to the HOD of C&IT, and to the people he has authorised. Please log in with your ticket number first."));
+    return needsSignIn(message("Please sign in", "unknown", "Authorising people for IMS is restricted to the HOD of C&IT, and to the people he has authorised. Please sign in with your ticket number first."));
   }
 
   const [role, name] = await Promise.all([

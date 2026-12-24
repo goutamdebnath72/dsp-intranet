@@ -73,7 +73,7 @@ async function runTests() {
   });
 
   const loggedOut = await answerAnnouncementAdmin("announcement management", null, mockDeps(null));
-  ok("Logged out user gets 'Please log in' prompt", loggedOut?.hospital?.headline?.text === "Please log in");
+  ok("Signed out user gets 'Please sign in' prompt", loggedOut?.hospital?.headline?.text === "Please sign in");
 
   const unauthorised = await answerAnnouncementAdmin("announcement management", "123456", mockDeps(null));
   ok("Unauthorised user gets 'Not allowed' response", unauthorised?.hospital?.headline?.text === "Not allowed");

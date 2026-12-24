@@ -16,7 +16,7 @@ const h = (el: React.ReactElement) => renderToStaticMarkup(el).replace(/<!-- -->
 const tabsOf = (html: string) => [...html.matchAll(/role="tab"[^>]*>(?:<svg[\s\S]*?<\/svg>)?([^<]+)</g)].map((m) => m[1]);
 
 const hod = h(<ImsAccessAdminPanel open={{ op: "authorise", role: "hod", ticket: "498301", name: "Mohd Anwar Ullah" }} />);
-ok("the header: title, the logged-in name, and the HOD label, in the same order as the PAX editor", /IMS access manager<\/p>[\s\S]*Mohd Anwar Ullah[\s\S]*HOD of C&amp;IT/.test(hod));
+ok("the header: title, the signed-in name, and the HOD label, in the same order as the PAX editor", /IMS access manager<\/p>[\s\S]*Mohd Anwar Ullah[\s\S]*HOD of C&amp;IT/.test(hod));
 ok("the HOD sees four tabs, named like the other management pages: Authorise, Withdraw, Authorised people, Recent changes", tabsOf(hod).join("|") === "Authorise|Withdraw|Authorised people|Recent changes", tabsOf(hod).join("|"));
 const del = h(<ImsAccessAdminPanel open={{ op: "authorise", role: "delegate", ticket: "499119" }} />);
 ok("a delegate does not see 'Authorised people' (that is the HOD's), and is labelled as an authorised person", tabsOf(del).join("|") === "Authorise|Withdraw|Recent changes" && /Authorised person/.test(del));

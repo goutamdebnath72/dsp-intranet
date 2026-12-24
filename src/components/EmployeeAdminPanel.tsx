@@ -60,7 +60,7 @@ export function EmployeeAdminPanel({ open, photoDeps = browserPhotoDeps }: { ope
   const [tab, setTab] = useState<Tab>(initialTab);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ tone: "ok" | "warn" | "error"; text: string } | null>(null);
-  // The name is already known (step 67b): it travelled with the answer that opened the panel (the people directory's name, the one the history records), or else it is in the login cookie's session. The header has it on the
+  // The name is already known (step 67b): it travelled with the answer that opened the panel (the people directory's name, the one the history records), or else it is in the sign-in cookie's session. The header has it on the
   // first paint and NO request is made for it. I ask for it only when neither has it (below). It is only shown: nothing is decided on it.
   const sessionName = useSessionName();
   const initialName = (typeof open.name === "string" && open.name.trim()) || sessionName || null;
@@ -266,7 +266,7 @@ export function EmployeeAdminPanel({ open, photoDeps = browserPhotoDeps }: { ope
     setBusy(false);
     if (!r.ok) return fail(r);
     const res = r.body.result as { status: string; name?: string; ticketNo?: string; loginRemoved?: boolean; reason?: string; current?: EmployeeRecord; last?: LastChange | null };
-    if (res.status === "ok") { setMessage({ tone: "ok", text: `Deleted: ${res.name} (${res.ticketNo})${res.loginRemoved ? " and his login account" : ""}. The history keeps the record.` }); setTarget(null); setConfirmTicket(""); setResults(null); setQuery(""); }
+    if (res.status === "ok") { setMessage({ tone: "ok", text: `Deleted: ${res.name} (${res.ticketNo})${res.loginRemoved ? " and his sign-in account" : ""}. The history keeps the record.` }); setTarget(null); setConfirmTicket(""); setResults(null); setQuery(""); }
     else if (res.status === "stale" && res.current) { setTarget(res.current); setConfirmTicket(""); setMessage({ tone: "warn", text: `${res.current.name} was changed${res.last ? ` by ${res.last.actorName} (${res.last.actorTicket})` : ""} after you opened him. He is shown below as he is now: look again, then type his ticket number to confirm.` }); }
     else if (res.status === "protected") setMessage({ tone: "error", text: "The HOD of C&IT, and your own record, cannot be deleted." });
     else if (res.status === "invalid") setMessage({ tone: "error", text: res.reason ?? "The ticket number typed does not match." });
@@ -337,7 +337,7 @@ export function EmployeeAdminPanel({ open, photoDeps = browserPhotoDeps }: { ope
           <p className="text-sm text-rose-900">{target.gradeTitle}, {citName(target.departmentName)}. He leaves the roll at once. The history keeps the whole record and who deleted it.</p>
           {target.hasLogin && (
             <label className="flex items-center gap-2 text-sm text-red-950">
-              <input type="checkbox" data-emp-remove-login="true" checked={removeLogin} onChange={(e) => setRemoveLogin(e.target.checked)} /> Also delete his login account (and what hangs on it: sessions, read marks)
+              <input type="checkbox" data-emp-remove-login="true" checked={removeLogin} onChange={(e) => setRemoveLogin(e.target.checked)} /> Also delete his sign-in account (and what hangs on it: sessions, read marks)
             </label>
           )}
           <TypedConfirm id="emp-confirm" label="Type his ticket number to confirm" value={confirmTicket} onChange={setConfirmTicket} className={`${FIELD} pl-3`} inputMode="numeric" maxLength={6} mark={{ name: "data-emp-field", value: "confirm" }} />

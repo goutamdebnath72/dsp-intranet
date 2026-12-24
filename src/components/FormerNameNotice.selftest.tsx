@@ -25,7 +25,7 @@ ok("the Training Department form", />“Training Department” is now called Cen
 const modal = readFileSync("src/components/OmnibarModal.tsx", "utf8");
 ok("the modal computes the notice from the SEARCHED question (submittedQuery), not from the text being typed", /const nameNotice = useMemo\(\(\) => formerNameNotice\(submittedQuery \|\| ""\), \[submittedQuery\]\);/.test(modal));
 const at = (needle: string) => modal.indexOf(needle);
-ok("it is drawn ABOVE the results area (and above the login hint), so it stands before any answer", at("{nameNotice && <FormerNameNotice notice={nameNotice} />}") > 0 && at("{nameNotice && <FormerNameNotice") < at("{loginHint && <OmniLoginHint") && at("{loginHint && <OmniLoginHint") < at('scrollbar-thin overflow-y-auto overscroll-contain p-2 flex-1'), JSON.stringify([at("{nameNotice && <FormerNameNotice"), at("{loginHint && <OmniLoginHint"), at('scrollbar-thin overflow-y-auto overscroll-contain p-2 flex-1')]));
+ok("it is drawn ABOVE the results area (and above the sign-in hint), so it stands before any answer", at("{nameNotice && <FormerNameNotice notice={nameNotice} />}") > 0 && at("{nameNotice && <FormerNameNotice") < at("{loginHint && <OmniLoginHint") && at("{loginHint && <OmniLoginHint") < at('scrollbar-thin overflow-y-auto overscroll-contain p-2 flex-1'), JSON.stringify([at("{nameNotice && <FormerNameNotice"), at("{loginHint && <OmniLoginHint"), at('scrollbar-thin overflow-y-auto overscroll-contain p-2 flex-1')]));
 ok("it is not inside one kind of answer: the line occurs once in the modal", (modal.match(/<FormerNameNotice notice=/g) ?? []).length === 1);
 console.log(`FormerNameNotice selftest: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

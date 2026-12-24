@@ -39,7 +39,7 @@ export const ARTICLE_HOSTS = [
   "news18.com",
 ];
 
-/** Is this an https address on one of the papers' image servers (no port, no login in it, no IP number)? */
+/** Is this an https address on one of the papers' image servers (no port, no sign-in in it, no IP number)? */
 export function isAllowedImage(raw: string): boolean {
   try {
     const u = new URL(raw);

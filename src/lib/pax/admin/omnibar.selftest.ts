@@ -1,6 +1,6 @@
 // Run (from the project root): npx tsx --tsconfig tsconfig.json src/lib/pax/admin/omnibar.selftest.ts
 // Step 64a: tests for the search bar and the PAX editor. A sentence that means "change the PAX directory" opens the editor for the HOD C&IT and for an executive he authorised; for anyone else a plain message says why not.
-// The person is the LOGIN's ticket, never anything typed. A question about the directory is NOT such a sentence and goes on exactly as before.
+// The person is the SIGN-IN's ticket, never anything typed. A question about the directory is NOT such a sentence and goes on exactly as before.
 
 import { readFileSync } from "node:fs";
 import { runOmnibar } from "../../nl2sql/omnibar";
@@ -33,12 +33,12 @@ async function main() {
   ok("an authorised executive asking to authorise or revoke is told that only the HOD does that (no editor)", !p?.paxAdmin && headline(p) === "Not allowed" && /Only the HOD of C&IT can authorise/.test(p?.answer ?? ""), JSON.stringify(p));
   // ---- who does not ----
   p = await answerPaxAdmin("add new pax number", null, authorityIs("hod"));
-  ok("nobody logged in: asked to log in, no editor", !p?.paxAdmin && headline(p) === "Please log in" && /Log in with your ticket number/.test(p?.answer ?? ""));
+  ok("nobody signed in: asked to sign in, no editor", !p?.paxAdmin && headline(p) === "Please sign in" && /Sign in with your ticket number/.test(p?.answer ?? ""));
   p = await answerPaxAdmin("add new pax number", "123456", authorityIs(null));
-  ok("logged in without authority: 'Not allowed', and it says who can", !p?.paxAdmin && headline(p) === "Not allowed" && p?.hospital?.headline?.tone === "no" && /Only the HOD of C&IT, an IMS administrator or an executive the HOD has authorised/.test(p?.answer ?? ""));
+  ok("signed in without authority: 'Not allowed', and it says who can", !p?.paxAdmin && headline(p) === "Not allowed" && p?.hospital?.headline?.tone === "no" && /Only the HOD of C&IT, an IMS administrator or an executive the HOD has authorised/.test(p?.answer ?? ""));
   p = await answerPaxAdmin("add new pax number", "400001", { authority: async () => { throw new Error("db down"); } });
   ok("when the authority cannot be read, the editor is NEVER opened on doubt", !p?.paxAdmin && headline(p) === "Not allowed");
-  ok("the person is the login's ticket: the ticket is what is asked, whatever the sentence says ('add pax as 400001')", await (async () => { asked.length = 0; await answerPaxAdmin("add pax as ticket 400001", "123456", authorityIs(null)); return asked.join() === "123456"; })());
+  ok("the person is the sign-in's ticket: the ticket is what is asked, whatever the sentence says ('add pax as 400001')", await (async () => { asked.length = 0; await answerPaxAdmin("add pax as ticket 400001", "123456", authorityIs(null)); return asked.join() === "123456"; })());
   // ---- what is not a request ----
   asked.length = 0;
   for (const q of ["pax number of fire service", "who has 42043", "pax", "how many pax numbers", "phone number of Rakesh Ojha", "contact number of departments", "show new pax numbers", "add a holiday", "update the leave policy", "delete my account"]) {
@@ -61,7 +61,7 @@ async function main() {
   type P = { kind: string; paxAdmin?: { op: string; role: string }; hospital?: { headline?: { text: string } }; source?: string; attempt?: number };
   let o = (await runOmnibar("add new pax number", "400001", deps())) as P;
   ok("runOmnibar: the HOD's sentence returns the editor, tagged with the feedback source of the other PAX answers, attempt 1", o?.paxAdmin?.op === "add" && o.paxAdmin.role === "hod" && o.source === "holiday" && o.attempt === 1, JSON.stringify(o));
-  ok("...it never reached the PAX search, the hospital route, the model or the model's client; the ticket given is the login's", c.pax.length === 0 && c.hospital === 0 && c.model === 0 && c.client === 0 && c.paxAdmin[0][1] === "400001");
+  ok("...it never reached the PAX search, the hospital route, the model or the model's client; the ticket given is the sign-in's", c.pax.length === 0 && c.hospital === 0 && c.model === 0 && c.client === 0 && c.paxAdmin[0][1] === "400001");
   c.pax = []; c.paxAdmin = [];
   o = (await runOmnibar("pax number of fire service", "400001", deps())) as P;
   ok("a QUESTION about the directory still goes to the PAX search (the editor route read it and let it pass)", c.pax.length === 1 && !o?.paxAdmin);
@@ -85,7 +85,7 @@ async function main() {
   const modal = readFileSync("src/components/OmnibarModal.tsx", "utf8");
   ok("the modal draws the editor when the answer carries it, before the other cards", /import \{[^}]*\bPaxAdminPanel\b[^}]*\} from "@\/components\/managementPanels"/.test(modal) && modal.indexOf("analytics.paxAdmin ?") > 0 && modal.indexOf("analytics.paxAdmin ?") < modal.indexOf("analytics.hospital ?"));
   const route = readFileSync("src/app/api/pax/admin/route.ts", "utf8");
-  ok("the request route takes the person from the login (sessionActor), checks the origin, and never reads a ticket from the body", route.includes("sessionActor") && route.includes("isSameOrigin") && !/body\.ticket|b\.actor/.test(route));
+  ok("the request route takes the person from the sign-in (sessionActor), checks the origin, and never reads a ticket from the body", route.includes("sessionActor") && route.includes("isSameOrigin") && !/body\.ticket|b\.actor/.test(route));
   ok("...its code never touches the model's client either", !/withClient|withDefaultClient|nlq_reader/.test(code(route)) && !/withClient|withDefaultClient|nlq_reader/.test(code(readFileSync("src/lib/pax/admin/access.ts", "utf8"))));
   ok("the tables of the editor are not in the model's schema: no nlq view or prompt mentions them", !/pax_delegate|pax_directory_audit|facility_delegate|facility_audit/.test(readFileSync("src/lib/nl2sql/context.ts", "utf8")));
 

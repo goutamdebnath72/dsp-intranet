@@ -4,7 +4,7 @@
 //   password_meta     one row per ticket: when the password was last changed, and the hashes of the 5 passwords before it (the same bcrypt hashes as the account's: as private as the password itself)
 //   password_otp      one row per ticket: the live one-time code (a keyed hash, never the code), its expiry and tries
 //   password_otp_log  when a code was sent, to count "3 an hour"
-// All three are closed to the browser (row level security on, nothing granted to anon or authenticated); only the server's own login reads them. This file creates them on first use when the database login
+// All three are closed to the browser (row level security on, nothing granted to anon or authenticated); only the server's own sign-in reads them. This file creates them on first use when the database sign-in
 // may (like the other stores), or src/lib/nl2sql/sql/30_password_policy.sql run by hand does. If they cannot be created, the 180-day rule and the history are simply not applied (a password change still works) and
 // the problem is logged: the one thing I never let fail open is the one-time code, when it is switched on.
 

@@ -1,7 +1,7 @@
 // src/lib/peopleEvents/datesIntent.ts
 //
 // "WHAT IS THE DATE OF BIRTH / DATE OF JOINING OF SOMEBODY?" (step 65b; my rule, 1 Nov 2026: no user can search the date of birth or the date of joining of an employee by the search bar except the HOD of C&IT). PURE.
-// Here I only READ the sentence: which facts are asked, and about whom. Whether the person may know it is decided elsewhere (datesLookup.ts), by the login.
+// Here I only READ the sentence: which facts are asked, and about whom. Whether the person may know it is decided elsewhere (datesLookup.ts), by the sign-in.
 //
 // The protected facts are those two dates and what they give away: the age ("how old is ..."), the day of retirement ("when does ... retire") and the length of service ("how long has ... served").
 //   dob     "dob of Rakesh Ojha", "date of birth of 498880", "Rakesh Ojha's birthday", "when was Rakesh Ojha born"

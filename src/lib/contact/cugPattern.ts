@@ -3,12 +3,12 @@
 // QUESTIONS ABOUT THE FIRST DIGITS OF EXECUTIVES' CUG MOBILE NUMBERS ("find the executives whose CUG mobile number does not start with 943479"). My rule (23 Nov 2026): any signed-in executive may ask.
 //
 // Why this is not the AI's job: I never give the language model that writes the database questions any phone numbers, only a yes/no flag (src/lib/nl2sql/sql/01_nlq_schema_views_role.sql), so it must refuse such a question, and it does. The digits are tested HERE,
-// by the application's own connection, in plain code: the sentence is read by rules (no model, no wait), the database is asked one question, and the answer is a list of people whose numbers stay MASKED on their cards (the Reveal button keeps its login check, its audit row and its hourly cap).
+// by the application's own connection, in plain code: the sentence is read by rules (no model, no wait), the database is asked one question, and the answer is a list of people whose numbers stay MASKED on their cards (the Reveal button keeps its sign-in check, its audit row and its hourly cap).
 //
 // What it takes, and what it refuses (so that it cannot become a way round the Reveal cap):
 //   - "starts with" / "begins with" / "series" / "prefix", and the same with a "not": the first 1 to 6 digits. The first six digits of a CUG number are the series every executive shares (the six that follow the plant's own); I never allow the last four, which tell people apart, to be asked.
 //   - "ends with", "contains", "last 4 digits", and a pattern of more than 6 digits are answered with a sentence that says they cannot be asked, and why: a prefix and a suffix together would rebuild a whole number.
-//   - Only a signed-in executive (ticket 4xxxxx, the LOGIN's ticket) is answered; everybody else gets one sentence and the database is not asked.
+//   - Only a signed-in executive (ticket 4xxxxx, the SIGN-IN's ticket) is answered; everybody else gets one sentence and the database is not asked.
 //   - At most PER_HOUR questions an hour for one ticket (coarse: kept in this server copy's memory).
 // Pure apart from the `search` it is given. Tested by cugPattern.selftest.ts.
 
@@ -110,7 +110,7 @@ export async function answerCugPattern(typed: string, ticket: string | null, dep
   const read = readCugPattern(typed);
   if (!read) return null;
   // Not signed in, or not an executive: I give one sentence and read nothing (the sentence itself is the only thing looked at)
-  if (!ticket) return loginRefusal(REFUSALS.signIn); // not signed in: the sentence, the Sign in button, and the answer by itself after the login (signInNeeded.ts)
+  if (!ticket) return loginRefusal(REFUSALS.signIn); // not signed in: the sentence, the Sign in button, and the answer by itself after the sign-in (signInNeeded.ts)
   if (!isExecutiveTicket(ticket)) return refusal(REFUSALS.notExecutive);
   if (read.kind === "refused") return refusal(REFUSALS[read.why]);
   if (!allowed(String(ticket).trim(), (deps.now ?? Date.now)())) return refusal(REFUSALS.tooMany);

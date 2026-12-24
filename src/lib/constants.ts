@@ -39,7 +39,7 @@ export const HOD_CIT_DEPARTMENT_CODE = HOD_CIT.departmentCode;
 // How long, in days, I show the announcement "New" chip.
 export const ANNOUNCEMENT_NEW_THRESHOLD_DAYS = 7;
 
-// How long, in hours, the red "new" dot on a circular stays for logged-out users.
+// How long, in hours, the red "new" dot on a circular stays for signed-out users.
 export const CIRCULAR_NEW_THRESHOLD_HOURS = 24;
 
 // Temporary: I widened this from 24 to 60 days (1440 hours) only so that I can delete and cleanly re-upload the 2023/2024 holiday-list circulars

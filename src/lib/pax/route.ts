@@ -9,7 +9,7 @@
 // A non-executive person is not answered here (I gave no rule for them): the question goes on unchanged.
 //
 // SECURITY: this file reads with the application's OWN connection (getDb()), never with the language model's read-only client (withDefaultClient is the nlq_reader role when NL2SQL_DATABASE_URL is set, and the PAX table
-// is closed to that role on purpose). The people lookups are the existing ones (employeeSearch.ts); the CUG number stays masked, the Reveal button keeps its login check and audit row.
+// is closed to that role on purpose). The people lookups are the existing ones (employeeSearch.ts); the CUG number stays masked, the Reveal button keeps its sign-in check and audit row.
 
 import type { AnalyticsPayload } from "@/lib/employees/analytics";
 import type { EmployeeResult } from "@/lib/search/employeeSearch";

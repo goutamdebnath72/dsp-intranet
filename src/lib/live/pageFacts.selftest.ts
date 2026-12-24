@@ -33,7 +33,7 @@ const streamOf = (chunks: string[]): Response => new Response(new ReadableStream
   ok("a free story gives its picture and is not paid", f200.read && !f200.paid && f200.image === "https://cdn.bartamanpatrika.com/images/a_og.png");
   const f401 = await factsOfStory("https://www.wsj.com/finance/a", answer(401));
   const f402 = await factsOfStory("https://www.wsj.com/finance/a", answer(402));
-  ok("a page that answers 401 or 402 (The Wall Street Journal's does) wants a login: paid", f401.paid && f401.read && f402.paid);
+  ok("a page that answers 401 or 402 (The Wall Street Journal's does) wants a sign-in: paid", f401.paid && f401.read && f402.paid);
   const f403 = await factsOfStory("https://www.jagran.com/news/a.html", answer(403));
   const fErr = await factsOfStory("https://www.jagran.com/news/a.html", async () => { throw new Error("down"); });
   ok("a page that refuses (403) or fails is UNKNOWN, neither paid nor free: not read", !f403.paid && !f403.read && f403.image === null && !fErr.paid && !fErr.read);

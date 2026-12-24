@@ -1,6 +1,6 @@
 // src/lib/employees/photo/api.ts
 //
-// The photo requests (step 70): POST = upload or remove (HOD or an authorised delegate, as for the employee records); GET = the picture itself or its version (anybody who is LOGGED IN: my decision, 2 Nov 2026).
+// The photo requests (step 70): POST = upload or remove (HOD or an authorised delegate, as for the employee records); GET = the picture itself or its version (anybody who is SIGNED IN: my decision, 2 Nov 2026).
 // The route (src/app/api/employees/photo/route.ts) only reads the request and hands it here, so I can test the rules without a server.
 
 import { authorityOf } from "@/lib/facility/authority";
@@ -18,7 +18,7 @@ const idOf = (v: unknown): number | null => { const n = Number(v); return Number
 const settle = (p: Promise<void>) => p.catch(() => undefined);
 
 export async function handlePhotoPost(form: FormData | null, ctx: PhotoCtx): Promise<PhotoReply> {
-  if (!ctx.actor) return reply(401, { error: "Please log in." });
+  if (!ctx.actor) return reply(401, { error: "Please sign in." });
   const actor = ctx.actor;
   if (!form) return reply(400, { error: "Bad request." });
   const op = String(form.get("op") ?? "");
@@ -56,7 +56,7 @@ export interface PhotoGetReply { status: number; headers: Record<string, string>
 
 export async function handlePhotoGet(query: URLSearchParams, ctx: PhotoCtx, ifNoneMatch?: string | null): Promise<PhotoGetReply> {
   const none = { "Cache-Control": "no-store" };
-  if (!ctx.actor) return { status: 401, headers: none, json: { error: "Please log in." } };
+  if (!ctx.actor) return { status: 401, headers: none, json: { error: "Please sign in." } };
   const id = idOf(query.get("id"));
   if (id === null) return { status: 400, headers: none, json: { error: "Bad request." } };
   const row = await photoUrls(ctx.db, id);
