@@ -102,7 +102,7 @@ export function Column({ title, list, now, empty, tone, sub, fares = true, origi
   return (
     // I need min-w-0 here: a grid column may otherwise grow to the width of its longest unbroken line (a long train name) and push the cards past the edge of a phone.
     <section aria-label={title} className="min-w-0">
-      <h5 className={`mb-1.5 flex items-center gap-2 text-sm font-extrabold ${TONE[tone].head}`}>{title}<span className={`rounded-full px-2 text-xs font-bold ${TONE[tone].count}`}>{list.length}</span></h5>
+      <h5 className={`mb-1.5 flex items-center gap-2 text-sm font-extrabold ${TONE[tone].head}`}><span className="min-w-0">{title}</span><span className={`shrink-0 rounded-full px-2 text-xs font-bold ${TONE[tone].count}`}>{list.length}</span></h5>
       {sub && <p className="mb-1.5 text-xs leading-snug text-slate-500">{sub}</p>}
       {list.length === 0 ? <p className="rounded-xl border border-dashed border-slate-300 bg-white/70 px-3 py-2 text-sm text-slate-600">{empty}</p> : (
         // a scrolling list must be reachable by keyboard to be scrolled (the arrow keys), so it takes focus.
@@ -117,7 +117,8 @@ export function Column({ title, list, now, empty, tone, sub, fares = true, origi
   );
 }
 
-const TO_HOWRAH = "Towards Barddhaman and Howrah";
+// The trains of this column end at Howrah, Sealdah or Kolkata Chitpur (the three Kolkata terminals the rows show), so the heading names them in words ("Kolkata" for Chitpur, so the heading stays on one line) (the rows already show the station codes next to the names) (my rule, 2026-12-24).
+const TO_HOWRAH = "Towards Barddhaman and Howrah / Sealdah / Kolkata";
 const FROM_HOWRAH = "Towards Asansol and beyond";
 
 function Section({ title, group, now, filters, note, tone = "express" }: { title: string; group: Group; now: Moment; filters: { today: Day2; specials: boolean }; note?: string; tone?: Tone }) {

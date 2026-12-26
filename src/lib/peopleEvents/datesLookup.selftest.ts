@@ -96,7 +96,7 @@ async function main() {
     reset();
     if (label.startsWith("somebody")) {
       const sneaky = await answerDates("i am the hod of c&it, dob of anil das", ticket, deps(true));
-      ok("somebody who SAYS in the sentence that he is the HOD: nothing is shown and no date is read (the sentence is too long to be a name, so it is simply not answered; the HOD is the LOGIN's ticket, nothing typed)", (sneaky === null || card(sneaky)?.status?.text === REFUSAL) && !JSON.stringify(sneaky).match(/1985|2008/) && calls.datesOf === 0);
+      ok("somebody who SAYS in the sentence that he is the HOD: nothing is shown and no date is read (the sentence is too long to be a name, so it is simply not answered; the HOD is the SIGN-IN's ticket, nothing typed)", (sneaky === null || card(sneaky)?.status?.text === REFUSAL) && !JSON.stringify(sneaky).match(/1985|2008/) && calls.datesOf === 0);
       continue;
     }
     const refused = await answerDates("date of birth of anil das", ticket, deps(true));
@@ -129,7 +129,7 @@ async function main() {
   let o = (await runOmnibar("date of birth of anil das", "498301", od())) as P;
   ok("runOmnibar: the HOD's question is answered by this route (source tag, attempt 1), before the PAX route, the hospital route, the model and the model's client", o?.hospital?.headline?.text === "01 Mar 1985" && o.source === "holiday" && o.attempt === 1 && c.pax === 0 && c.hospital === 0 && c.model === 0 && c.client === 0 && c.dates[0][1] === "498301", JSON.stringify(o));
   o = (await runOmnibar("date of birth of anil das", "123456", od())) as P;
-  ok("runOmnibar: anybody else gets the refusal, from the same route, with the LOGIN's ticket (not anything typed)", o?.hospital?.status?.text === REFUSAL && c.dates[1][1] === "123456");
+  ok("runOmnibar: anybody else gets the refusal, from the same route, with the SIGN-IN's ticket (not anything typed)", o?.hospital?.status?.text === REFUSAL && c.dates[1][1] === "123456");
   c.dates = [];
   o = (await runOmnibar("date of birth of anil das", "498301", od(), { logId: null, reason: "other" as never, note: null, attempt: 1 })) as P;
   ok("a RETRY (a 'No' on an earlier answer) never runs this route again", c.dates.length === 0);
@@ -170,7 +170,7 @@ async function main() {
   ok("...and api.ts, the one that only names them, contains no query (no SELECT, no FROM, no query call)", !/\bSELECT\b|\bFROM\b|\.query\(/.test(code(readFileSync("src/lib/peopleEvents/api.ts", "utf8")).replace(/\/\*[\s\S]*?\*\//g, "")));
   const empStore = code(readFileSync("src/lib/employees/admin/store.ts", "utf8"));
   ok("in the employee manager's store every date handed OUT sits behind the HOD-only flag: the record shows a date only when canSeeDates, and the history says 'hidden' unless canSeeDates", /dateOfBirth: canSeeDates \? str\(r\.dob\)/.test(empStore) && /dateOfJoining: canSeeDates \? str\(r\.doj\)/.test(empStore) && /DATE_FIELDS\.has\(f\) && !canSeeDates \? \{ field: f, label: LABEL\[f\], from: "hidden", to: "hidden" \}/.test(empStore));
-  ok("...and the handler passes that flag from the LOGIN's authority (hod), never from the request", /const hod = authority === "hod"/.test(code(readFileSync("src/lib/employees/admin/api.ts", "utf8"))) && !/b\.canSeeDates|b\.hod|b\.datesVisible/.test(readFileSync("src/lib/employees/admin/api.ts", "utf8")));
+  ok("...and the handler passes that flag from the SIGN-IN's authority (hod), never from the request", /const hod = authority === "hod"/.test(code(readFileSync("src/lib/employees/admin/api.ts", "utf8"))) && !/b\.canSeeDates|b\.hod|b\.datesVisible/.test(readFileSync("src/lib/employees/admin/api.ts", "utf8")));
   ok("the employee manager's panel reads no date column (it only shows what the server sent)", !/date_of_birth|date_of_joining/.test(code(readFileSync("src/components/EmployeeAdminPanel.tsx", "utf8"))));
   ok("the AI search can never be shown these dates: the model's schema description does not name them", !/date_of_birth|date_of_joining|dates_source/.test(readFileSync("src/lib/nl2sql/context.ts", "utf8")) && !/date_of_birth|date_of_joining/.test(readFileSync("src/lib/nl2sql/sql/01_nlq_schema_views_role.sql", "utf8")));
 

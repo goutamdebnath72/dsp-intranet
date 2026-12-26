@@ -37,7 +37,7 @@ async function main() {
     ok(`"${q}" is not a change request: null, and the authority was NOT asked`, (await answerEmployeeAdmin(q, "400001", { authority: auth(MAP) })) === null);
   }
   ok("...the database was never asked for any of them", calls.length === 0);
-  ok("the person is the LOGIN's ticket: a ticket in the sentence is only a prefill, never who is asking", await (async () => { const x = (await answerEmployeeAdmin("edit employee 400001", "342462", { authority: auth(MAP) })) as P; return !x.employeeAdmin && x.hospital?.headline?.text === "Not allowed"; })());
+  ok("the person is the SIGN-IN's ticket: a ticket in the sentence is only a prefill, never who is asking", await (async () => { const x = (await answerEmployeeAdmin("edit employee 400001", "342462", { authority: auth(MAP) })) as P; return !x.employeeAdmin && x.hospital?.headline?.text === "Not allowed"; })());
 
   // ---- inside runOmnibar ----
   const c = { ea: [] as Array<[string, string | null]>, dates: 0, pax: 0, hospital: 0, model: 0, client: 0 };

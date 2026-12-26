@@ -85,7 +85,7 @@ How to test it:
 Since step 25a the server decides WHO is calling from the login session only; the `ticket` parameter in the URL is
 ignored. So the four synthesis records (`run.auth: "exec"`) need a real executive session:
 
-1. Log in to the app in your browser as an executive.
+1. Sign in to the app in your browser as an executive.
 2. Open the developer tools > Application > Cookies, and copy the value of `next-auth.session-token`.
 3. `node scripts/omnibar-acceptance.mjs --only A-C1,A-C2,A-C3,A-C5 --eds --cookie "next-auth.session-token=PASTE" --tag eds`
 

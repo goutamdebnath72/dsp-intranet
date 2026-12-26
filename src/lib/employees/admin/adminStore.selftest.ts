@@ -240,7 +240,7 @@ async function main() {
   // ---- THE SIGN-IN ACCOUNT AND THE CONTACT (step 66b) ----
   const userOf = async (t: string) => (await rows(`SELECT * FROM public."user" WHERE "ticketNo" = $1`, [t]))[0];
   const ravi = await userOf("498999");
-  ok("adding an executive made his LOGIN ACCOUNT: his ticket, his name, his CUG mobile and his NIC mail in it, linked to the roster row", !!ravi && ravi.name === "RAVI KUMAR" && ravi.contactNo === "9434791234" && ravi.email === "ravi@sail.in" && (await rows(`SELECT user_id FROM public.employee_roster WHERE ticket_no='498999'`))[0].user_id === ravi.id, JSON.stringify(ravi));
+  ok("adding an executive made his SIGN-IN ACCOUNT: his ticket, his name, his CUG mobile and his NIC mail in it, linked to the roster row", !!ravi && ravi.name === "RAVI KUMAR" && ravi.contactNo === "9434791234" && ravi.email === "ravi@sail.in" && (await rows(`SELECT user_id FROM public.employee_roster WHERE ticket_no='498999'`))[0].user_id === ravi.id, JSON.stringify(ravi));
   ok("...his first password is his SAIL P.No., hashed like the others (bcrypt): the P.No. opens it, anything else does not, and it is NOT stored as typed", await bcrypt.compare("B002233", ravi.password) && !(await bcrypt.compare("b002233", ravi.password)) && ravi.password !== "B002233" && /^\$2[aby]\$/.test(ravi.password));
   ok("...the stand-in sign-in table has no sailPNo, designation or role column: only the columns that exist were written (the discovery works for the sign-in table too)", !("sailPNo" in ravi) && !("designation" in ravi));
   const raviRec = (await store.searchEmployees(db, "498999", true))[0];
@@ -343,7 +343,7 @@ async function main() {
   // what the token covers
   const P6 = await person("412607", "Conc Person Seven", { mobile: "9434791500" });
   await rows(`UPDATE public."user" SET "contactNo" = '9434791501' WHERE "ticketNo" = '412607'`);
-  ok("a change of the LOGIN account's mobile (shown only masked) by another route makes the version stale: the token covers the real number", (await store.modifyEmployee(db, HOD, P6.id, F(P6, { address: "x" }), [], P6.version)).status === "stale");
+  ok("a change of the SIGN-IN account's mobile (shown only masked) by another route makes the version stale: the token covers the real number", (await store.modifyEmployee(db, HOD, P6.id, F(P6, { address: "x" }), [], P6.version)).status === "stale");
   const P7 = await person("412608", "Conc Person Eight");
   const hodDate = await store.modifyEmployee(db, HOD, P7.id, F(P7, { dateOfBirth: "1980-05-05" }), [], P7.version);
   const delegateSaw = (await store.getEmployee(db, P7.id, false))!;

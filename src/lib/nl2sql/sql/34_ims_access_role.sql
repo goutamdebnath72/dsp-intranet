@@ -1,6 +1,6 @@
 -- 34_ims_access_role.sql
 --
--- THE IMS ACCESS MANAGER GETS ITS OWN, SMALL DATABASE LOGIN (owner asked for the best protection, 2026-12-12).
+-- THE IMS ACCESS MANAGER GETS ITS OWN, SMALL DATABASE SIGN-IN (owner asked for the best protection, 2026-12-12).
 -- Today every tool of the intranet connects as `postgres`, the owner of everything. If a bug or an injection anywhere in the intranet were ever used, it could rewrite the list of who administers IMS. With this file the tool that changes that list
 -- uses a login that can do ONLY what it needs:
 --   ims.cit_roster            read, add a line, change a line; it can NEVER delete one (and nobody can, by accident: a rule of the table itself, below, refuses every DELETE, TRUNCATE and change of a ticket number)
