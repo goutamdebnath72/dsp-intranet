@@ -1,13 +1,14 @@
 // src/components/ViewerShell.tsx
 //
-// This is the full-screen viewer layer, written once: the dark blurred layer over the page, with a header that holds the cross (to close) and the title, and room below for whatever is being viewed. I use it as the layer of the circular viewer
+// This is the full-screen viewer layer, written once: the dark blurred layer over the page, with a header that holds the title (the cross to close stands in its top-right corner), and room below for whatever is being viewed. I use it as the layer of the circular viewer
 // (src/components/CircularViewerLightbox.tsx, whose pages are pictures) and of the announcement PDF viewer (src/components/AnnouncementPdfViewer.tsx, whose body is the PDF), so that both look and close the same way.
 // Nothing here knows what is shown: the caller puts its own canvas in `children`.
+// It closes with the shared cross of dsp-shared (ModalCross, my request, 2026-12-27). The viewer fills the whole screen, so there is no room beside it: the cross stands INSIDE the top-right corner of the header, white on the dark bar, at a size of its own (--modal-x) that fits the bar.
 "use client";
 
 import React from "react";
 import { motion } from "framer-motion";
-import { X } from "lucide-react";
+import { ModalCross } from "dsp-shared/ModalCloseX";
 
 export function ViewerShell({
   title,
@@ -42,20 +43,12 @@ export function ViewerShell({
     >
       {/* Top Bar Header */}
       <header className="shrink-0 bg-black/50 text-white flex items-center p-4 space-x-4 border-b border-white/10">
-        <button
-          type="button"
-          onClick={onClose}
-          className="p-1.5 rounded-full text-white/70 bg-transparent transition-all duration-200 ease-in-out transform hover:scale-110 hover:bg-red-100 hover:text-red-600"
-          aria-label={closeLabel}
-          data-viewer-close
-        >
-          <X size={28} />
-        </button>
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0 pr-12">
           <h1 className="text-lg font-semibold truncate">{title}</h1>
         </div>
       </header>
       {children}
+      <ModalCross label={closeLabel} place="inside" onClick={onClose} className="text-white" data-viewer-close="" style={{ "--modal-x": "1.5rem" } as React.CSSProperties} />
     </motion.div>
   );
 }

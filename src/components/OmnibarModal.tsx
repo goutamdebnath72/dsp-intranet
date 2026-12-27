@@ -1,4 +1,5 @@
 // src/components/OmnibarModal.tsx
+// The search window closes with the shared cross of dsp-shared (ModalCross, my request, 2026-12-27); the ESC key hint beside the box stays.
 "use client";
 
 import { isAnnouncementSourceId, realSourceId } from "@/lib/search/sourceKey";
@@ -7,6 +8,7 @@ import { formatCircularTitle } from "@/lib/circularTitle";
 import React, { useRef, useEffect, useLayoutEffect, useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { lockPageScroll } from "@/lib/ui/scrollLock";
+import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
 import {
   Search,
   Loader2,
@@ -1169,16 +1171,20 @@ export function OmnibarModal({
                 layout: { type: "spring", stiffness: 380, damping: 26 },
                 duration: 0.25,
               }}
-              ref={modalRef}
-              style={{ "--omni-k": Number((omniK * MODAL_TEXT_FACTOR).toFixed(4)) } as React.CSSProperties}
-              className="omni-scale relative w-full bg-white rounded-xl shadow-2xl overflow-hidden border border-neutral-200 flex flex-col max-h-[calc(100vh-5.5rem)]"
+              style={{ ...MODAL_X_FRAME_STYLE, "--omni-k": Number((omniK * MODAL_TEXT_FACTOR).toFixed(4)) } as React.CSSProperties}
+              className="omni-scale relative w-full"
             >
+              {/* My request, 2026-12-27: the frame above has the width, the animation and the text scale and does not clip; this card inside it is the visual window (and the box the room is measured on); the shared cross stands beside the frame's top-right corner, after the card. */}
+              <div
+                ref={modalRef}
+                className="flex w-full flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-2xl max-h-[calc(100vh-5.5rem)]"
+              >
               {pageAlone && <span data-escape-back="true" hidden />}
               {/* I leave out the box, the choices and what hangs under them while the Utility Services page stands alone (utilityFocus) */}
               {!pageAlone && (
               <>
               {/* Multiline Search Input Header */}
-              <div className="flex items-start px-4 py-3.5 border-b border-neutral-200 gap-3">
+              <div className="flex items-start pl-4 pr-12 lg:pr-4 py-3.5 border-b border-neutral-200 gap-3">
                 <Search className="h-5 w-5 text-neutral-400 mt-2 shrink-0" />
                 <textarea
                   ref={textareaRef}
@@ -1337,13 +1343,6 @@ export function OmnibarModal({
                     <kbd className="px-2 py-1 text-xs font-semibold text-neutral-500 bg-neutral-100 rounded-sm border border-neutral-300 group-hover:bg-neutral-200 group-hover:text-neutral-700 transition-colors cursor-pointer">
                       ESC
                     </kbd>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleCloseAll}
-                    className="p-1 hover:bg-neutral-100 rounded-md transition-colors"
-                  >
-                    <X className="h-5 w-5 text-neutral-500" />
                   </button>
                 </div>
               </div>
@@ -2410,6 +2409,9 @@ export function OmnibarModal({
                   AI can make mistakes, hence always double-check responses.
                 </p>
               </div>
+              </div>
+              {/* ink colour in every place: this window stands on the page itself, not on a dark layer, so a white cross would not be seen */}
+              <ModalCross label="Close the search" place="outside-inside" onClick={handleCloseAll} className="text-ink lg:text-ink" />
             </motion.div>
           </motion.div>
         )}

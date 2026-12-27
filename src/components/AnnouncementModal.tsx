@@ -1,8 +1,10 @@
 "use client";
 
+// src/components/AnnouncementModal.tsx: it closes with the shared cross of dsp-shared (ModalCross, my request, 2026-12-27).
+
 import { lockPageScroll } from "@/lib/ui/scrollLock";
 import React, { useRef, useEffect, useMemo, useState } from "react";
-import { X } from "lucide-react";
+import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
 import { DateTime } from "luxon";
 import { sanitizeAnnouncementHtml } from "@/lib/announcements/contentProcessing";
 import { highlightAnnouncementHtml } from "@/lib/announcements/highlightHtml";
@@ -98,17 +100,16 @@ export default function AnnouncementModal({
 
   return (
     <div
-      className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 animate-fade-in"
+      className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 animate-fade-in"
       onClick={onClose}
     >
+      {/* My request, 2026-12-27: the frame has the width, the animation and does not clip; the card inside it is the visual window; the shared cross stands beside the card. */}
       <div
-        className={`bg-white rounded-lg shadow-2xl w-full relative animate-fade-in-up max-h-[90vh] flex flex-col ${file && !safeHtml ? "max-w-4xl" : "max-w-2xl"}`}
+        className={`relative w-full animate-fade-in-up ${file && !safeHtml ? "max-w-4xl lg:max-w-[min(56rem,calc(100vw-14.5rem))]" : "max-w-2xl lg:max-w-[min(42rem,calc(100vw-14.5rem))]"}`}
+        style={MODAL_X_FRAME_STYLE}
         onClick={(e) => e.stopPropagation()}
       >
-        <button onClick={onClose} className="modal-close-button">
-          <X size={24} />
-        </button>
-
+      <div className="bg-white rounded-lg shadow-2xl w-full max-h-[90vh] flex flex-col">
         <div className="p-6 pr-14 border-b shrink-0">
           {/* I always show this as plain text: the PDF opens full screen by the card's own button (or by words of the body linked to it), never by the title. */}
           <h2 className="text-xl font-semibold text-gray-800">{announcement.title}</h2>
@@ -139,6 +140,8 @@ export default function AnnouncementModal({
             </div>
           )}
         </div>
+      </div>
+      <ModalCross label="Close" place="outside-inside" onClick={onClose} />
       </div>
       {file && <AnnouncementPdfViewer open={pdfOpen} id={announcement.id} title={announcement.title} fileName={file.name} onClose={() => setPdfOpen(false)} page={pdfPage} />}
     </div>

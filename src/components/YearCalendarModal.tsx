@@ -1,10 +1,11 @@
 // src/components/YearCalendarModal.tsx
+// It closes with the shared cross of dsp-shared (ModalCross, my request, 2026-12-27). The card scrolls with the layer and does not clip, so the card itself is the frame the cross stands on.
 "use client";
 
 import React, { useMemo } from "react";
 import { DayPicker, Day, DayProps } from "react-day-picker";
 import { DateTime } from "luxon";
-import { X } from "lucide-react";
+import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
 import { AnimatePresence, motion } from "framer-motion";
 import { Tooltip } from "./Tooltip";
 
@@ -213,15 +214,11 @@ export function YearCalendarModal({
               }
             }}
           >
-            <div className="bg-gradient-to-br from-white via-neutral-50 to-white rounded-lg p-6 max-w-5xl w-full mx-auto my-8 relative shadow-xl border">
+            <div
+              className="bg-gradient-to-br from-white via-neutral-50 to-white rounded-lg p-6 max-w-5xl lg:max-w-[min(64rem,calc(100vw-14.5rem))] w-full mx-auto my-8 relative shadow-xl border"
+              style={MODAL_X_FRAME_STYLE}
+            >
               <style>{modalHolidayDotStyle}</style>
-              <button
-                onClick={onClose}
-                className="modal-close-button top-4 right-4 z-[95]"
-                aria-label="Close"
-              >
-                <X size={24} />
-              </button>
               <h2 className="text-2xl font-bold font-heading text-center text-neutral-800 mb-6">
                 {year} Calendar Overview
               </h2>
@@ -289,6 +286,7 @@ export function YearCalendarModal({
                   </p>
                 )}
               </div>
+              <ModalCross label="Close" place="outside-inside" onClick={onClose} />
             </div>
           </motion.div>
         </>

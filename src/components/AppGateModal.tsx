@@ -11,12 +11,14 @@
 // The password is checked FIRST and the new tab opens only after the application has said yes, so a wrong password never flashes a blank tab. A browser lets a page open a tab for a few seconds after a click, which is enough for the check;
 // if the check was slower than that (the first try after an application starts can be) and the browser refuses the tab, the window says the password is right and the next press of the button opens the tab. Each try uses a tab name of its own.
 // The addresses come from NEXT_PUBLIC_ESS_URL (http://localhost:3001 in development when it is not set; in production it must be set) and NEXT_PUBLIC_IMS_URL (http://localhost:3002 in development; in production the live IMS address when it is not set).
+// It closes with the shared cross of dsp-shared (ModalCross, my request, 2026-12-27).
 // This intranet window never sees an application's session: the code is posted straight from the browser to the application in a form, so it is in no address and no history.
 
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Loader2, X } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
+import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
 import { AnimatedInput } from "./AnimatedInput";
 
 const OPEN_EVENT = "app-gate:open";
@@ -136,7 +138,7 @@ export default function AppGateModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs"
           onClick={() => setApp(null)}
         >
           <motion.div
@@ -144,12 +146,11 @@ export default function AppGateModal() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 50, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="relative w-full max-w-sm rounded-lg bg-white shadow-2xl overflow-hidden min-h-[23.125rem] flex flex-col"
+            className="relative w-full max-w-sm lg:max-w-[min(24rem,calc(100vw-14.5rem))]"
+            style={MODAL_X_FRAME_STYLE}
             onClick={(e) => e.stopPropagation()}
           >
-            <button onClick={() => setApp(null)} className="absolute top-4 right-4 text-neutral-500 hover:text-neutral-800 transition-colors z-20" aria-label="Close">
-              <X size={24} />
-            </button>
+           <div className="flex min-h-[23.125rem] w-full flex-col overflow-hidden rounded-lg bg-white shadow-2xl">
             <div className="flex flex-col grow p-8">
               <div>
                 <h2 className="mb-2 text-2xl font-bold font-heading text-neutral-800">Open {target.label}</h2>
@@ -177,6 +178,8 @@ export default function AppGateModal() {
                 </button>
               </div>
             </div>
+           </div>
+            <ModalCross label="Close" place="outside-inside" onClick={() => setApp(null)} />
           </motion.div>
         </motion.div>
       )}

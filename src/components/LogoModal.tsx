@@ -1,10 +1,11 @@
 // src/components/LogoModal.tsx
+// It closes with the shared cross of dsp-shared, standing outside the picture (ModalCross place="outside", my request, 2026-12-27).
 "use client";
 
 import React from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
 
 interface LogoModalProps {
   isOpen: boolean;
@@ -26,22 +27,15 @@ export function LogoModal({ isOpen, onClose }: LogoModalProps) {
           aria-modal="true"
           aria-labelledby="logo-modal-title"
         >
-          {/* Close Button */}
-          <button
-            onClick={onClose}
-            className="modal-close-button z-[70]" // I keep the button above the image
-            aria-label="Close logo view"
-          >
-            <X size={24} />
-          </button>
-
           {/* Modal Content (Image) */}
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.8, opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="relative"
+            // the frame has the picture's own width (24.375rem: 390 wide), so the cross follows it; it does not clip, the picture does
+            className="relative w-[24.375rem] max-w-full lg:max-w-[min(24.375rem,calc(100vw-14.5rem))]"
+            style={MODAL_X_FRAME_STYLE}
             onClick={(e) => e.stopPropagation()} // I do not close the modal when the image is clicked
           >
             <h2 id="logo-modal-title" className="sr-only">SAIL Logo Enlarged</h2>
@@ -53,6 +47,7 @@ export function LogoModal({ isOpen, onClose }: LogoModalProps) {
               className="max-w-full max-h-[80vh] object-contain rounded-md" // Constrain size
               priority
             />
+            <ModalCross label="Close logo view" place="outside" onClick={onClose} />
           </motion.div>
         </motion.div>
       )}

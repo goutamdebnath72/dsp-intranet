@@ -1,12 +1,13 @@
 // src/components/HelpManualModal.tsx
+// It closes with the shared cross of dsp-shared (ModalCross, my request, 2026-12-27).
 "use client";
 
 import { lockPageScroll } from "@/lib/ui/scrollLock";
 import STAMPS from "../../LAST_MODIFIED.json"; // the stamps of scripts/stamp.mjs: the guide says when it was last changed
 import React, { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
 import {
-  X,
   Search,
   Sparkles,
   Languages,
@@ -382,22 +383,24 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[120] flex items-start justify-center overflow-y-auto bg-black/60 p-4 py-10 backdrop-blur-xs"
+          className="fixed inset-0 z-[120] flex items-start justify-center overflow-y-auto bg-black/70 p-4 py-10 backdrop-blur-xs"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
         >
           <motion.div
-            className="relative w-full max-w-3xl rounded-2xl bg-white shadow-2xl"
+            className="relative w-full max-w-3xl lg:max-w-[min(48rem,calc(100vw-14.5rem))]"
+            style={MODAL_X_FRAME_STYLE}
             initial={{ opacity: 0, y: 20, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
             onClick={(e) => e.stopPropagation()}
           >
+           <div className="w-full rounded-2xl bg-white shadow-2xl">
             {/* Header */}
-            <div className="rounded-t-2xl border-b border-slate-100 bg-gradient-to-r from-sky-600 to-cyan-600 px-6 pb-0 pt-5">
+            <div className="rounded-t-2xl border-b border-slate-100 bg-gradient-to-r from-sky-600 to-cyan-600 pl-6 pr-14 pb-0 pt-5 lg:pr-6">
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-xl font-bold text-white">
@@ -407,13 +410,6 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
                     What the search bar can do, button by button, with questions to try; how the answers behave; the Utility Services; the Executive Deep Search; the short and long commands that open each feature; and what the markers mean
                   </p>
                 </div>
-                <button
-                  onClick={onClose}
-                  aria-label="Close"
-                  className="rounded-full p-1.5 text-white/80 transition-colors hover:bg-white/20 hover:!text-white"
-                >
-                  <X size={22} />
-                </button>
               </div>
               {/* hover:!text-… : globals.css sets button:hover to the primary blue with !important, which is invisible on this blue header; I use the ! to keep the tab text white (the chosen tab stays dark blue on its white) */}
               <div role="tablist" className="mt-4 flex gap-1">
@@ -925,6 +921,9 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
               </>
               )}
             </div>
+           </div>
+            {/* the cross stands in the blue header when the window is narrow, so it is white there too */}
+            <ModalCross label="Close" place="outside-inside" onClick={onClose} className="text-white" />
           </motion.div>
         </motion.div>
       )}

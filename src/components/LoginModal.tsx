@@ -1,11 +1,12 @@
 // src/components/LoginModal.tsx
+// The sign-in window closes with the shared cross of dsp-shared (ModalCross, my request, 2026-12-27).
 "use client";
 
 import React, { useState, useEffect } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
 import { useModal } from "@/context/ModalContext";
 import { markTabSessionActive } from "./SessionGuard";
 import { forgetLoginTicket, loginTicketForThisTab } from "@/lib/launch";
@@ -95,7 +96,7 @@ export default function LoginModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs"
           onClick={handleClose}
         >
           <motion.div
@@ -103,15 +104,11 @@ export default function LoginModal() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 50, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="relative w-full max-w-sm rounded-lg bg-white shadow-2xl overflow-hidden min-h-[23.125rem] flex flex-col"
+            className="relative w-full max-w-sm lg:max-w-[min(24rem,calc(100vw-14.5rem))]"
+            style={MODAL_X_FRAME_STYLE}
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              onClick={handleClose}
-              className="absolute top-4 right-4 text-neutral-500 hover:text-neutral-800 transition-colors z-20"
-            >
-              <X size={24} />
-            </button>
+           <div className="relative flex min-h-[23.125rem] w-full flex-col overflow-hidden rounded-lg bg-white shadow-2xl">
             <AnimatePresence mode="wait">
               {step === 1 ? (
                 <StepOne
@@ -132,6 +129,8 @@ export default function LoginModal() {
                 />
               )}
             </AnimatePresence>
+           </div>
+            <ModalCross label="Close" place="outside-inside" onClick={handleClose} />
           </motion.div>
         </motion.div>
       )}

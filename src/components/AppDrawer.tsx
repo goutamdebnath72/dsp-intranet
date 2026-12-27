@@ -1,9 +1,10 @@
 // src/components/AppDrawer.tsx
+// It closes with the shared cross of dsp-shared, inside its top-right corner (ModalCross place="inside", my request, 2026-12-27).
 "use client";
 
 import React from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { ModalCross } from "dsp-shared/ModalCloseX";
 import { links } from "@/lib/links";
 
 // --- Import all possible icons needed for the DRAWER ---
@@ -88,13 +89,6 @@ export function AppDrawer({ isOpen, onClose }: AppDrawerProps) {
               >
                 All Quick Links
               </h2>
-              <button
-                onClick={onClose}
-                className="p-1.5 rounded-full text-neutral-500 bg-transparent transition-all hover:bg-neutral-100 hover:text-neutral-800"
-                aria-label="Close"
-              >
-                <X size={24} />
-              </button>
             </div>
 
             {/* 2b. Drawer Content (Scrollable List) */}
@@ -124,6 +118,7 @@ export function AppDrawer({ isOpen, onClose }: AppDrawerProps) {
                 );
               })}
             </nav>
+            <ModalCross label="Close" place="inside" onClick={onClose} style={{ "--modal-x": "1.5rem" } as React.CSSProperties} />
           </motion.div>
         </>
       )}

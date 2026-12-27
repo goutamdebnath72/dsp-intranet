@@ -4,13 +4,15 @@
 // left by signing out, and it says in words that the password has expired and for how many days a new one is valid. I make it ask the server first (may this person change it here; has it run out; is a one-time code needed),
 // then it takes the current password and the new one twice. Important: none of the three password boxes accepts copy, cut, paste or drop, because a password is typed, twice, by the person. The rules, the last-5 check and the one-time
 // code belong to the server (src/app/api/account/password/route.ts, src/lib/security/changePassword.ts); the window only shows what the server answers. Nothing typed here is stored in the browser.
+// It closes with the shared cross of dsp-shared (my request, 2026-12-27); a forced change (the password has run out) has no cross, as before.
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { signOut } from "next-auth/react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Clock, KeyRound, Loader2, ShieldAlert, X } from "lucide-react";
+import { CheckCircle2, Clock, KeyRound, Loader2, ShieldAlert } from "lucide-react";
+import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
 import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
 interface Status {
@@ -124,11 +126,11 @@ export function ChangePasswordModal({ isOpen, onClose, required = false, onChang
   return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <motion.div data-change-password data-password-required={required ? "true" : undefined} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs" onClick={required ? undefined : onClose}>
-          <motion.div role="dialog" aria-modal="true" aria-label="Change password" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-xl bg-white p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+        <motion.div data-change-password data-password-required={required ? "true" : undefined} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs" onClick={required ? undefined : onClose}>
+          <motion.div role="dialog" aria-modal="true" aria-label="Change password" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-md lg:max-w-[min(28rem,calc(100vw-14.5rem))]" style={MODAL_X_FRAME_STYLE} onClick={(e) => e.stopPropagation()}>
+            <div className="max-h-[92vh] w-full overflow-y-auto rounded-xl bg-white p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-lg font-bold text-neutral-800"><KeyRound size={20} className="text-primary-600" />{required ? "Set a new password" : "Change password"}</h3>
-              {!required && <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-1 text-neutral-500 hover:bg-neutral-100"><X size={18} /></button>}
             </div>
 
             {gate.state === "loading" && <LoadingMessage compact label="One moment" className="py-6" />}
@@ -187,6 +189,8 @@ export function ChangePasswordModal({ isOpen, onClose, required = false, onChang
               </form>
             )}
             {required && gate.state === "locked" && <div className="mt-3 flex justify-end"><button type="button" onClick={() => void signOut()} className="rounded-md bg-neutral-100 px-4 py-2 text-sm font-semibold hover:bg-neutral-200">Sign out</button></div>}
+            </div>
+            {!required && <ModalCross label="Close" place="outside-inside" onClick={onClose} />}
           </motion.div>
         </motion.div>
       )}

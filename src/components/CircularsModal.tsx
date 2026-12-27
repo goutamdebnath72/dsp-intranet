@@ -1,4 +1,5 @@
 // src/components/CircularsModal.tsx
+// It closes with the shared cross of dsp-shared (ModalCross, my request, 2026-12-27).
 "use client";
 
 import { lockPageScroll } from "@/lib/ui/scrollLock";
@@ -7,7 +8,6 @@ import { useState, useMemo, useRef, useEffect } from "react";
 import useSWR, { preload } from "swr";
 import { AnimatePresence, motion } from "framer-motion";
 import {
-  X,
   ExternalLink,
   ChevronDown,
   Loader2,
@@ -15,6 +15,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { DateTime } from "luxon";
+import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
 import { useVerifiedSession } from "@/components/SessionGuard";
 import { EDIT_DELETE_WINDOW_HOURS } from "@/lib/constants";
 import { ConfirmModal } from "./ConfirmModal";
@@ -207,7 +208,7 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
 
   return (
     <div
-      className="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4"
       onClick={onClose}
     >
       <motion.div
@@ -215,15 +216,11 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.9, y: 20 }}
         transition={{ duration: 0.3, ease: "easeOut" }}
-        className="bg-white/80 backdrop-blur-xl border border-white/30 rounded-xl shadow-2xl w-full max-w-4xl h-[90vh] flex flex-col"
+        className="relative w-full max-w-4xl lg:max-w-[min(56rem,calc(100vw-14.5rem))]"
+        style={MODAL_X_FRAME_STYLE}
         onClick={(e) => e.stopPropagation()}
       >
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 p-2 z-20 text-neutral-500 hover:text-neutral-800"
-        >
-          <X size={28} />
-        </button>
+       <div className="bg-white/80 backdrop-blur-xl border border-white/30 rounded-xl shadow-2xl w-full h-[90vh] flex flex-col">
         <header className="p-6 border-b shrink-0">
           <h2 className="text-2xl font-bold text-neutral-800">
             Circulars Archive
@@ -402,6 +399,8 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
             </motion.ul>
           </AnimatePresence>
         </main>
+       </div>
+        <ModalCross label="Close" place="outside-inside" onClick={onClose} />
       </motion.div>
       <ConfirmModal
         isOpen={isConfirmOpen}
