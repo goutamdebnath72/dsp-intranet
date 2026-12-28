@@ -97,7 +97,7 @@ async function runTests() {
   const panelSrc = (await import("node:fs")).readFileSync("src/components/AccessLogAdminPanel.tsx", "utf8");
   const uiSrc = (await import("node:fs")).readFileSync("src/components/AccessLogAdminUi.tsx", "utf8");
   const storeSrc = (await import("node:fs")).readFileSync("src/lib/accessLog/admin/store.ts", "utf8");
-  ok("the panel has filter buttons for P.No and Ticket and counters for them", /setFieldFilter\("sailpno"\)/.test(panelSrc) && /setFieldFilter\("ticket"\)/.test(panelSrc) && /stats\.pnoCount/.test(panelSrc) && /stats\.ticketCount/.test(panelSrc));
+  ok("the panel has filter buttons for P.No and Ticket and counters for them", /<FilterSegment[\s\S]{0,200}setFieldFilter/.test(panelSrc) && /value: "sailpno", label: "P\.No"/.test(panelSrc) && /value: "ticket", label: "Ticket"/.test(panelSrc) && /stats\.pnoCount/.test(panelSrc) && /stats\.ticketCount/.test(panelSrc));
   ok("the log row draws a badge for each field (mobile, email, sailpno, ticket, record) and not everything-else-as-mobile", /sailpno: \{ label: "P\.No"/.test(uiSrc) && /ticket: \{ label: "Ticket"/.test(uiSrc) && /record: \{ label: "Record"/.test(uiSrc) && !/isEmail \? "Email" : "Mobile"/.test(uiSrc));
   ok("the counters come from the logged field values sailpno and ticket", /pnoCount: fieldCounts\["sailpno"\]/.test(storeSrc) && /ticketCount: fieldCounts\["ticket"\]/.test(storeSrc));
 

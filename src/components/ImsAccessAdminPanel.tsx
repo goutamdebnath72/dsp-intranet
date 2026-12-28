@@ -9,6 +9,7 @@
 // Nothing is protected by what this panel hides: the SERVER decides who may do what (src/lib/imsAccess/admin/api.ts). IMS reads the list on every request, so a change works at once (within a few seconds, even for a person who is signed in). A withdrawal deletes nothing: the person's line stays, marked with the reason.
 // I use plain text only (React escapes it) and no <form> tag: the search modal already holds a text area, and forms must not nest. Enter in a field does the same as its button.
 
+import SlideTrack from "dsp-shared/SlideTrack";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { DateTime } from "luxon";
 import { IST } from "dsp-shared/dates";
@@ -212,14 +213,14 @@ export function ImsAccessAdminPanel({ open }: { open: ImsAccessAdminOpen }) {
           <p className="text-sm font-bold text-slate-800">Authorise a person to use IMS</p>
           <fieldset className="space-y-1.5">
             <legend className="text-xs font-semibold text-slate-700">As</legend>
-            <div className="flex flex-wrap gap-2">
+            <SlideTrack className="flex flex-wrap gap-2" pillClassName="rounded-2xl border border-teal-400 bg-teal-50 shadow-xs">
               {((isHod ? ["admin", "sys_admin"] : ["admin"]) as readonly ImsRole[]).map((r) => (
-                <label key={r} className={`inline-flex cursor-pointer items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-semibold shadow-xs transition ${imsRole === r ? "border-teal-400 bg-teal-50 text-teal-800" : "border-slate-200 bg-white text-slate-700 hover:border-teal-300"}`}>
+                <label key={r} data-slide-item {...(imsRole === r ? { "data-active": "" } : {})} className={`inline-flex cursor-pointer items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-semibold ${imsRole === r ? "border-transparent text-teal-800" : "border-slate-200 bg-white text-slate-700 hover:border-teal-300"}`}>
                   <input type="radio" name="ims-access-role" value={r} checked={imsRole === r} onChange={() => setImsRole(r)} className="accent-teal-600" />
                   {IMS_ROLE_LABEL[r]}
                 </label>
               ))}
-            </div>
+            </SlideTrack>
           </fieldset>
           <div className="flex flex-wrap items-end gap-2">
             <div className="min-w-[12rem] flex-1">
@@ -269,14 +270,14 @@ export function ImsAccessAdminPanel({ open }: { open: ImsAccessAdminOpen }) {
               <p>He or she can no longer use IMS as {withdrawing.imsRole === "sys_admin" ? "a super admin" : "an admin"}, at once, even if signed in. Nothing is deleted: the earlier work of this person in IMS stays as it is, and the history keeps a record.</p>
               <fieldset className="space-y-1.5">
                 <legend className="text-xs font-semibold text-slate-700">Why is the authority withdrawn?</legend>
-                <div className="flex flex-wrap gap-2">
+                <SlideTrack className="flex flex-wrap gap-2" pillClassName="rounded-2xl border border-rose-400 bg-rose-50 shadow-xs">
                   {WITHDRAW_REASONS.map((r) => (
-                    <label key={r} className={`inline-flex cursor-pointer items-center gap-2 rounded-2xl border px-3 py-2 text-sm font-semibold shadow-xs transition ${reason === r ? "border-rose-400 bg-rose-50 text-rose-800" : "border-slate-200 bg-white text-slate-700 hover:border-rose-300"}`}>
+                    <label key={r} data-slide-item {...(reason === r ? { "data-active": "" } : {})} className={`inline-flex cursor-pointer items-center gap-2 rounded-2xl border px-3 py-2 text-sm font-semibold ${reason === r ? "border-transparent text-rose-800" : "border-slate-200 bg-white text-slate-700 hover:border-rose-300"}`}>
                       <input type="radio" name="ims-access-reason" value={r} checked={reason === r} onChange={() => setReason(r)} className="accent-rose-600" />
                       {WITHDRAW_REASON_LABEL[r]}
                     </label>
                   ))}
-                </div>
+                </SlideTrack>
               </fieldset>
               <div className="flex gap-2">
                 <button type="button" className={DANGER} disabled={busy || !reason || !password} onClick={() => void confirmWithdraw()}>Yes, withdraw it</button>

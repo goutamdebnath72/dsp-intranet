@@ -46,6 +46,7 @@ import {
   AccessLogAdminHeader,
   AccessLogShell,
   AccessLogTabs,
+  FilterSegment,
   ConfirmCard,
   DANGER,
   FIELD,
@@ -430,108 +431,30 @@ export function AccessLogAdminPanel({ open }: { open: AccessLogAdminOpen }) {
               </div>
 
               {/* Action Filter */}
-              <div className="sm:col-span-3 flex rounded-xl border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActionFilter("all");
-                    setPage(1);
-                  }}
-                  className={`flex-1 py-1.5 rounded-lg text-center transition cursor-pointer ${
-                    actionFilter === "all" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  All Actions
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActionFilter("reveal");
-                    setPage(1);
-                  }}
-                  className={`flex-1 py-1.5 rounded-lg text-center transition cursor-pointer ${
-                    actionFilter === "reveal" ? "bg-white text-sky-700 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  Reveals
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActionFilter("copy");
-                    setPage(1);
-                  }}
-                  className={`flex-1 py-1.5 rounded-lg text-center transition cursor-pointer ${
-                    actionFilter === "copy" ? "bg-white text-purple-700 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  Copies
-                </button>
-              </div>
+              <FilterSegment
+                label="Action"
+                value={actionFilter}
+                onPick={(v) => { setActionFilter(v); setPage(1); }}
+                options={[
+                  { value: "all", label: "All Actions", on: "text-slate-900" },
+                  { value: "reveal", label: "Reveals", on: "text-sky-700" },
+                  { value: "copy", label: "Copies", on: "text-purple-700" },
+                ]}
+              />
 
               {/* Field Filter */}
-              <div className="sm:col-span-3 flex rounded-xl border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFieldFilter("all");
-                    setPage(1);
-                  }}
-                  className={`flex-1 py-1.5 rounded-lg text-center transition cursor-pointer ${
-                    fieldFilter === "all" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  All Fields
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFieldFilter("mobile");
-                    setPage(1);
-                  }}
-                  className={`flex-1 py-1.5 rounded-lg text-center transition cursor-pointer ${
-                    fieldFilter === "mobile" ? "bg-white text-emerald-700 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  Mobile
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFieldFilter("email");
-                    setPage(1);
-                  }}
-                  className={`flex-1 py-1.5 rounded-lg text-center transition cursor-pointer ${
-                    fieldFilter === "email" ? "bg-white text-amber-700 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  Email
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFieldFilter("sailpno");
-                    setPage(1);
-                  }}
-                  className={`flex-1 py-1.5 rounded-lg text-center transition cursor-pointer ${
-                    fieldFilter === "sailpno" ? "bg-white text-rose-700 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  P.No
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFieldFilter("ticket");
-                    setPage(1);
-                  }}
-                  className={`flex-1 py-1.5 rounded-lg text-center transition cursor-pointer ${
-                    fieldFilter === "ticket" ? "bg-white text-indigo-700 shadow-xs" : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  Ticket
-                </button>
-              </div>
+              <FilterSegment
+                label="Field"
+                value={fieldFilter}
+                onPick={(v) => { setFieldFilter(v); setPage(1); }}
+                options={[
+                  { value: "all", label: "All Fields", on: "text-slate-900" },
+                  { value: "mobile", label: "Mobile", on: "text-emerald-700" },
+                  { value: "email", label: "Email", on: "text-amber-700" },
+                  { value: "sailpno", label: "P.No", on: "text-rose-700" },
+                  { value: "ticket", label: "Ticket", on: "text-indigo-700" },
+                ]}
+              />
 
               {/* Refresh / Apply Button */}
               <div className="sm:col-span-1 flex justify-end">

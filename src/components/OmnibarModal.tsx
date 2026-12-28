@@ -2410,8 +2410,8 @@ export function OmnibarModal({
                 </p>
               </div>
               </div>
-              {/* ink colour in every place: this window stands on the page itself, not on a dark layer, so a white cross would not be seen */}
-              <ModalCross label="Close the search" place="outside-inside" onClick={handleCloseAll} className="text-ink lg:text-ink" />
+              {/* this window stands on the page itself, not on a dark layer, and the page behind it is light and dark in parts (the black header bar): the cross is white in difference mode, so it is white on the dark part and black on the light part (my request, 2026-12-28) */}
+              <ModalCross label="Close the search" place="outside-inside" onClick={handleCloseAll} adaptive />
             </motion.div>
           </motion.div>
         )}

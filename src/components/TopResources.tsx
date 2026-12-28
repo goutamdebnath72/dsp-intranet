@@ -1,6 +1,7 @@
 // src/components/TopResources.tsx
 "use client";
 
+import SlideTrack from "dsp-shared/SlideTrack";
 import { useOnScreen } from "@/hooks/useOnScreen"; // I keep the list still while it is off the screen
 import React, { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
@@ -286,21 +287,23 @@ export function TopResources() {
     // I replaced h-full with flex-1 min-h-0
     <div className="flex flex-col flex-1 min-h-0 bg-gray-100 rounded-lg border">
       {/* Step 1: tab navigation, sticky inside the grey container */}
-      <div className="flex border-b border-neutral-300 shrink-0 sticky top-0 bg-gray-100 z-10">
+      <SlideTrack className="flex border-b border-neutral-300 shrink-0 sticky top-0 bg-gray-100 z-10" pillClassName="border-b-2 border-primary-600 bg-transparent">
         {tabs.map((tab) => (
           <button
             key={tab.name}
+            data-slide-item
+            aria-pressed={activeTab === tab.name}
             onClick={() => setActiveTab(tab.name)}
-            className={`py-2 px-4 text-sm font-semibold transition-colors ${
+            className={`py-2 px-4 text-sm font-semibold border-b-2 border-transparent ${
               activeTab === tab.name
-                ? "text-primary-600 border-b-2 border-primary-600"
+                ? "text-primary-600"
                 : "text-neutral-500 hover:text-neutral-800"
             }`}
           >
             {tab.name}
           </button>
         ))}
-      </div>
+      </SlideTrack>
 
       {/* Step 2: scrollable content area, which takes the remaining space */}
       <div

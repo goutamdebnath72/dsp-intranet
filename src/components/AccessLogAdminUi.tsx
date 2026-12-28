@@ -39,6 +39,8 @@ import type {
   AccessLogStatsView,
 } from "@/lib/accessLog/admin/types";
 import { NONEXEC_ROW, NonExecutiveChip } from "./facility/NonExecutive";
+import { ManagerTabs } from "@/components/ManagerTabs";
+import SlideTrack from "dsp-shared/SlideTrack";
 
 const GRAD = "bg-gradient-to-br from-blue-700 via-indigo-600 to-sky-600";
 export const FIELD =
@@ -100,38 +102,21 @@ export function AccessLogAdminHeader({
   );
 }
 
-export function AccessLogTabs<T extends string>({
-  tabs,
-  tab,
-  onTab,
-}: {
-  tabs: { id: T; label: string; icon: React.ReactNode; show?: boolean }[];
-  tab: T;
-  onTab: (tab: T) => void;
-}) {
+export function AccessLogTabs<T extends string>({ tabs, tab, onTab }: { tabs: { id: T; label: string; icon: React.ReactNode; show?: boolean }[]; tab: T; onTab: (tab: T) => void }) {
+  return <ManagerTabs label="Access Log Tabs" tabs={tabs} tab={tab} onTab={onTab} />;
+}
+
+/** One row of filter choices (All Actions / Reveals / Copies, All Fields / Mobile ...): a white pill slides to the chosen one (dsp-shared/SlideTrack); each choice has its own colour for its words while it is chosen. */
+export function FilterSegment<T extends string>({ label, value, onPick, options }: { label: string; value: T; onPick: (v: T) => void; options: Array<{ value: T; label: string; on: string }> }) {
   return (
-    <nav className="flex flex-wrap gap-1 border-b border-slate-200/80 pb-2" aria-label="Access Log Tabs">
-      {tabs
-        .filter((t) => t.show !== false)
-        .map((t) => {
-          const active = t.id === tab;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => onTab(t.id)}
-              className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition cursor-pointer ${
-                active
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-500/20"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-              }`}
-            >
-              {t.icon}
-              {t.label}
-            </button>
-          );
-        })}
-    </nav>
+    <SlideTrack role="radiogroup" aria-label={label} className="sm:col-span-3 flex rounded-xl border border-slate-200 bg-slate-50 p-0.5 text-xs font-semibold" pillClassName="rounded-lg bg-white shadow-xs">
+      {options.map((o) => (
+        <button key={o.value} type="button" role="radio" aria-checked={value === o.value} data-slide-item onClick={() => onPick(o.value)}
+          className={`flex-1 cursor-pointer rounded-lg py-1.5 text-center ${value === o.value ? o.on : "text-slate-600 hover:text-slate-900"}`}>
+          {o.label}
+        </button>
+      ))}
+    </SlideTrack>
   );
 }
 

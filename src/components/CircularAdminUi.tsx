@@ -33,6 +33,7 @@ import type {
   RecentCircularView,
 } from "@/lib/circulars/admin/types";
 import { NONEXEC_ROW, NonExecutiveChip } from "./facility/NonExecutive";
+import { ManagerTabs } from "@/components/ManagerTabs";
 
 const GRAD = "bg-gradient-to-br from-blue-600 via-indigo-600 to-sky-600";
 export const FIELD =
@@ -96,39 +97,8 @@ export function CircularAdminHeader({
   );
 }
 
-export function CircularTabs<T extends string>({
-  tabs,
-  tab,
-  onTab,
-}: {
-  tabs: { id: T; label: string; icon: React.ReactNode; show?: boolean }[];
-  tab: T;
-  onTab: (tab: T) => void;
-}) {
-  return (
-    <nav className="flex flex-wrap gap-1 border-b border-slate-200/80 pb-2" aria-label="Circular Manager Tabs">
-      {tabs
-        .filter((t) => t.show !== false)
-        .map((t) => {
-          const active = t.id === tab;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => onTab(t.id)}
-              className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition ${
-                active
-                  ? "bg-blue-600 text-white shadow-md shadow-blue-500/20"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-              }`}
-            >
-              {t.icon}
-              {t.label}
-            </button>
-          );
-        })}
-    </nav>
-  );
+export function CircularTabs<T extends string>({ tabs, tab, onTab }: { tabs: { id: T; label: string; icon: React.ReactNode; show?: boolean }[]; tab: T; onTab: (tab: T) => void }) {
+  return <ManagerTabs label="Circular Manager Tabs" tabs={tabs} tab={tab} onTab={onTab} />;
 }
 
 export function Notice({
