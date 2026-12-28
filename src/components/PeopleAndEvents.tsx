@@ -18,6 +18,7 @@ import { DIRECTION } from "@/lib/SCROLL_CONFIG";
 import { ZONE } from "@/lib/peopleEvents/rules";
 import { SAMPLE_BIRTHDAYS, USE_SAMPLE_LISTS, sampleRetirements } from "@/lib/peopleEvents/sampleLists";
 import { LoadingMessage } from "@/components/tools/LoadingMessage";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 
 export type FetchedHoliday = {
   id: number; // The real HolidayYear row id from the API: the only value
@@ -120,33 +121,28 @@ export function PeopleAndEvents() {
       )}
 
       {/* === Tab Navigation === */}
-      <div
+      <SlideTrack
         className="flex border-b border-neutral-300 shrink-0 sticky top-0 bg-gray-100 z-10 px-1 pt-1 h-11 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         role="tablist"
         aria-label="People and events"
+        pillClassName="rounded-none border-b-2 border-primary-600 bg-transparent"
       >
         {TABS.map((tab) => (
           <button
             key={tab}
+            data-slide-item
             role="tab"
             aria-selected={activeTab === tab}
             onClick={(e) => {
               setActiveTab(tab);
               e.currentTarget.scrollIntoView?.({ inline: "nearest", block: "nearest", behavior: "smooth" });
             }}
-            className={`relative px-3 text-sm font-semibold transition-colors rounded-t-md h-10 flex items-center shrink-0 whitespace-nowrap ${
+            className={`px-3 text-sm font-semibold rounded-t-md h-10 flex items-center shrink-0 whitespace-nowrap ${
               activeTab === tab
                 ? "text-primary-600"
                 : "text-neutral-500 hover:text-neutral-800 hover:bg-gray-200/50"
             }`}
           >
-            {activeTab === tab && (
-              <motion.div
-                className="absolute bottom-[-1px] left-0 right-0 h-0.5 bg-primary-600"
-                layoutId="people-events-underline"
-                transition={{ type: "spring", stiffness: 300, damping: 25 }}
-              />
-            )}
             <span>
               {tab}
               {tab === "Birthdays" && (
@@ -162,7 +158,7 @@ export function PeopleAndEvents() {
             </span>
           </button>
         ))}
-      </div>
+      </SlideTrack>
 
       {/* === Content Area === */}
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-thin scrollbar-thumb-neutral-300 hover:scrollbar-thumb-neutral-400">

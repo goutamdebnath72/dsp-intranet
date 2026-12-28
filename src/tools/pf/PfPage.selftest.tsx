@@ -18,8 +18,8 @@ const TODAY = { day: 20, month: 11, year: 2026 };
 
 const maturity = h(<PfPage today={TODAY} />);
 const loan = h(<PfPage start="loan" today={TODAY} />);
-const tabs = (t: string): string[] => (t.match(/role="tab"[^>]*>([^<]*)</g) ?? []).map((x) => />([^<]*)</.exec(x)?.[1] ?? "");
-const selected = (t: string): string => /aria-selected="true"[^>]*>([^<]*)</.exec(t)?.[1] ?? "";
+const tabs = (t: string): string[] => [...t.matchAll(/role="tab"[^>]*>(?:<span[^>]*>)?([^<]*)</g)].map((m) => m[1]);
+const selected = (t: string): string => /aria-selected="true"[^>]*>(?:<span[^>]*>)?([^<]*)</.exec(t)?.[1] ?? "";
 
 ok("the page has two tabs, PF maturity then PF loan EMI", tabs(maturity).join("|") === "PF maturity|PF loan EMI" && /role="tablist"/.test(maturity));
 ok("it opens on PF maturity, or on PF loan EMI when asked to", selected(maturity) === "PF maturity" && selected(loan) === "PF loan EMI");
@@ -34,7 +34,7 @@ const withForm = TOPIC_UIS.filter((u) => u.form);
 ok("the list of calculators has ONE provident fund tile (it had two: PF maturity and Loan EMI) and no Loan EMI tile, and the old loan calculator is not a topic any more", withForm.filter((u) => /provident fund/i.test(u.form!.menu.title)).length === 1 && !withForm.some((u) => /loan emi/i.test(u.form!.menu.title) || (u.id as string) === "emi") && !TOPICS.some((t) => (t.id as string) === "emi") && withForm.length === 10);
 ok("the tile names both: PF on the retirement day, and the EMI of a refundable PF loan", /retire/.test(pfUi.form!.menu.text) && /refundable PF loan/.test(pfUi.form!.menu.text) && pfUi.form!.title === "Provident fund (PF)");
 ok("the page keeps the wide box of the PF form", typeof pfUi.form!.wide === "object" && (pfUi.form!.wide as { maxRem: number }).maxRem === PF_BOX_REM);
-ok("opened from 'pf loan emi' the form starts on the loan tab; from the list (no line about a loan) on maturity", /aria-selected="true"[^>]*>PF loan EMI/.test(h(pfUi.form!.render({ rates: null, ratesState: "idle", openForm: () => undefined, query: "pf loan emi" }) as React.ReactElement)) && /aria-selected="true"[^>]*>PF maturity/.test(h(pfUi.form!.render({ rates: null, ratesState: "idle", openForm: () => undefined, query: "calculators" }) as React.ReactElement)));
+ok("opened from 'pf loan emi' the form starts on the loan tab; from the list (no line about a loan) on maturity", /aria-selected="true"[^>]*>(?:<span[^>]*>)?PF loan EMI/.test(h(pfUi.form!.render({ rates: null, ratesState: "idle", openForm: () => undefined, query: "pf loan emi" }) as React.ReactElement)) && /aria-selected="true"[^>]*>(?:<span[^>]*>)?PF maturity/.test(h(pfUi.form!.render({ rates: null, ratesState: "idle", openForm: () => undefined, query: "calculators" }) as React.ReactElement)));
 
 // the loan tab
 const f = h(<PfLoanForm today={TODAY} />);

@@ -11,6 +11,7 @@ import { PF_LOAN, loanRatePct, pfLoanEmi, tenureLimit, type PfLoanResult, type Y
 import { num, rupees, isProblem } from "@/lib/tools/money";
 import { Field, TextInput, Stat, SplitBar, Problem } from "@/components/tools/toolAtoms";
 import { ToolSelect } from "@/components/tools/toolKit";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 
 const yearsMonths = (months: number) => {
   const y = Math.floor(months / 12), m = months % 12;
@@ -32,11 +33,11 @@ export function LoanTable({ res, initialView = "year" }: { res: PfLoanResult; in
     : res.schedule.map((r) => [String(r.month), rupees(r.principal + r.interest), rupees(r.principal), rupees(r.interest), rupees(r.closing)]);
   return (
     <div data-loan-table={view} className="mt-3">
-      <div role="group" aria-label="View of the repayment table" className="mb-2 inline-flex rounded-full border border-slate-200 bg-white/80 p-0.5 shadow-xs">
+      <SlideTrack role="group" aria-label="View of the repayment table" className="mb-2 inline-flex rounded-full border border-slate-200 bg-white/80 p-0.5 shadow-xs" pillClassName="rounded-full bg-gradient-to-r from-emerald-600 to-teal-600 shadow-sm">
         {VIEWS.map((v) => (
-          <button key={v.id} type="button" aria-pressed={view === v.id} onClick={() => setView(v.id)} className={`rounded-full px-3.5 py-1 text-xs font-bold transition-colors ${view === v.id ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>{v.label}</button>
+          <button key={v.id} type="button" data-slide-item aria-pressed={view === v.id} onClick={() => setView(v.id)} className={`rounded-full px-3.5 py-1 text-xs font-bold ${view === v.id ? "text-white" : "text-slate-600 hover:text-slate-900"}`}>{v.label}</button>
         ))}
-      </div>
+      </SlideTrack>
       <div className={`overflow-auto rounded-2xl border border-slate-200 bg-white shadow-xs ${view === "month" ? "max-h-80" : ""}`}>
         <table className="w-full text-left text-[0.8125rem]">
           <thead className="sticky top-0 bg-slate-100 text-[0.6875rem] uppercase tracking-wide text-slate-600">

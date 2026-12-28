@@ -21,6 +21,7 @@ import { useOriginTint } from "@/lib/ui/originTint";
 import { SignInAnswer } from "@/components/SignInNotice";
 import { SHOW_MORE_NOTE, SHOW_MORE_SIGN_IN } from "@/lib/search/signInNeeded";
 import { citName } from "dsp-shared/citName";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 
 const VIEW_META: Record<ViewKind, { label: string; Icon: typeof Table2 }> = {
   cards: { label: "Cards", Icon: LayoutList },
@@ -299,7 +300,7 @@ export function AnswerResult({
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
           <h4 className="text-sm font-semibold text-slate-700">{display?.title ?? ""}</h4>
           {available.length > 1 && (
-            <div role="tablist" aria-label="How to show the result" className="inline-flex rounded-lg bg-slate-100 p-0.5">
+            <SlideTrack role="tablist" aria-label="How to show the result" className="inline-flex rounded-lg bg-slate-100 p-0.5" pillClassName="rounded-md bg-white shadow-xs">
               {available.map((v) => {
                 const { label, Icon } = VIEW_META[v];
                 const on = v === current;
@@ -307,18 +308,19 @@ export function AnswerResult({
                   <button
                     key={v}
                     type="button"
+                    data-slide-item
                     role="tab"
                     aria-selected={on}
                     onClick={() => setView(v)}
-                    className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-                      on ? "bg-white text-slate-800 shadow-xs" : "text-slate-500 hover:text-slate-700"
+                    className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium ${
+                      on ? "text-slate-800" : "text-slate-500 hover:text-slate-700"
                     }`}
                   >
                     <Icon size={13} aria-hidden="true" /> {label}
                   </button>
                 );
               })}
-            </div>
+            </SlideTrack>
           )}
           {hasTickets && <OriginSwitch />}
         </div>

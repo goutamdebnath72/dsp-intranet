@@ -31,6 +31,7 @@ import type {
   HolidayYearView,
 } from "@/lib/holidays/admin/types";
 import { NONEXEC_ROW, NonExecutiveChip } from "./facility/NonExecutive";
+import { AdminTabs, type AdminTab } from "@/components/AdminTabs"; // the one row of underline tabs (with the slide) of the admin managers
 
 const GRAD = "bg-gradient-to-br from-amber-500 via-orange-500 to-emerald-500";
 export const FIELD =
@@ -137,38 +138,8 @@ export function HolidayAdminHeader({
   );
 }
 
-export function HolidayTabs<T extends string>({
-  tabs,
-  tab,
-  onTab,
-}: {
-  tabs: Array<{ id: T; label: string; icon: React.ReactNode; show: boolean }>;
-  tab: T;
-  onTab: (id: T) => void;
-}) {
-  return (
-    <div role="tablist" aria-label="Holiday Manager tabs" className="flex flex-wrap gap-x-1 border-b border-slate-200/80">
-      {tabs
-        .filter((t) => t.show)
-        .map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === t.id}
-            onClick={() => onTab(t.id)}
-            className={`relative -mb-px inline-flex items-center gap-2 rounded-t-xl border-b-[0.1875rem] px-4 py-3 text-sm font-semibold transition ${
-              tab === t.id
-                ? "border-amber-500 bg-gradient-to-t from-amber-50/90 to-transparent text-amber-800"
-                : "border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800"
-            }`}
-          >
-            {t.icon}
-            {t.label}
-          </button>
-        ))}
-    </div>
-  );
+export function HolidayTabs<T extends string>({ tabs, tab, onTab }: { tabs: Array<AdminTab<T>>; tab: T; onTab: (id: T) => void }) {
+  return <AdminTabs label="Holiday Manager tabs" tone="amber" tabs={tabs} tab={tab} onTab={onTab} />;
 }
 
 export function Notice({

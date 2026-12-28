@@ -338,7 +338,7 @@ export function DspHistoryCard({ initialTab = "story" }: { initialTab?: DspHisto
     <DocViewerContext.Provider value={viewer.show}>
     <div data-dsphistory-card>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <Pills<DspHistoryTab> id="dsphistory-tabs" label="Durgapur Steel Plant" gradient={PILL} value={tab} onChange={setTab} tabs={TABS} />
+        <Pills<DspHistoryTab> label="Durgapur Steel Plant" gradient={PILL} value={tab} onChange={setTab} tabs={TABS} />
         <p className="inline-flex items-center gap-1.5 text-[0.6875rem] font-semibold text-slate-500"><Info size={13} aria-hidden="true" /> Durgapur Steel Plant (DSP) history, with its photographs · saved, not live</p>
       </div>
       <div id="dsphistory-tabs" className="sr-only">Durgapur Steel Plant</div>

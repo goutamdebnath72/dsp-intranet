@@ -19,6 +19,7 @@ import { placeName } from "@/lib/pax/display";
 import { NONEXEC_ROW, NonExecutiveChip } from "./facility/NonExecutive";
 import { ToolSelect } from "./tools/toolKit";
 import { PAX_NUMBER_RULE, validateEntry, type FieldErrors } from "@/lib/pax/admin/validate";
+import { AdminTabs, type AdminTab } from "@/components/AdminTabs"; // the one row of underline tabs (with the slide) of the admin managers
 
 export interface FormValues { department: string; location: string; number: string }
 
@@ -77,17 +78,8 @@ export function PaxAdminHeader({ authority, name }: { authority: PaxAdminOpen["r
 }
 
 /** I draw underline tabs with a glowing teal bar under the chosen one. */
-export function PaxTabs<T extends string>({ tabs, tab, onTab }: { tabs: Array<{ id: T; label: string; icon: React.ReactNode; show: boolean }>; tab: T; onTab: (id: T) => void }) {
-  return (
-    <div role="tablist" aria-label="PAX directory editor" className="flex flex-wrap gap-x-1 border-b border-slate-200/80">
-      {tabs.filter((t) => t.show).map((t) => (
-        <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => onTab(t.id)}
-          className={`relative -mb-px inline-flex items-center gap-2 rounded-t-xl border-b-[0.1875rem] px-4 py-3 text-sm font-semibold transition ${tab === t.id ? "border-teal-500 bg-gradient-to-t from-teal-50/90 to-transparent text-teal-700" : "border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800"}`}>
-          {t.icon}{t.label}
-        </button>
-      ))}
-    </div>
-  );
+export function PaxTabs<T extends string>({ tabs, tab, onTab }: { tabs: Array<AdminTab<T>>; tab: T; onTab: (id: T) => void }) {
+  return <AdminTabs label="PAX directory editor" tone="teal" tabs={tabs} tab={tab} onTab={onTab} />;
 }
 
 /** I show a message after an action in green for what worked, amber for what needs a look, and rose for what did not. */

@@ -9,6 +9,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 import { Delete, History, Trash2 } from "lucide-react";
 import { BASES, displayNumber, enabled, historyResult, inAllBases, initialState, keyFor, pendingText, press, recall, setBase, setMode, startAt, valueIn, valueOf, type Base, type BinOp, type CalcState, type Key, type Mode } from "./calcEngine";
 import { indianWords } from "./expression";
@@ -150,23 +151,21 @@ export function CalculatorCard({ start = "basic", startBase, startValue, autoFoc
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <div role="tablist" aria-label="Calculator type" className="relative flex rounded-full border border-slate-200 bg-white/80 p-1 shadow-xs">
+        <SlideTrack role="tablist" aria-label="Calculator type" className="flex rounded-full border border-slate-200 bg-white/80 p-1 shadow-xs" pillClassName="rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 shadow-md shadow-violet-500/30">
           {MODES.map(([m, label]) => (
-            <button key={m} type="button" role="tab" aria-selected={s.mode === m} onClick={() => setS((p) => setMode(p, m))} className={`relative rounded-full px-4 py-1.5 text-sm font-bold transition-colors ${s.mode === m ? "text-white" : "text-slate-600 hover:text-slate-900"}`}>
-              {s.mode === m && <motion.span layoutId="calc-mode-pill" transition={{ type: "spring", stiffness: 320, damping: 28 }} className="absolute inset-0 -z-0 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 shadow-md shadow-violet-500/30" />}
-              <span className="relative">{label}</span>
+            <button key={m} type="button" data-slide-item role="tab" aria-selected={s.mode === m} onClick={() => setS((p) => setMode(p, m))} className={`rounded-full px-4 py-1.5 text-sm font-bold ${s.mode === m ? "text-white" : "text-slate-600 hover:text-slate-900"}`}>
+              {label}
             </button>
           ))}
-        </div>
+        </SlideTrack>
         {sci && (
-          <div role="tablist" aria-label="Number base" data-calc-base className="relative flex rounded-full border border-slate-200 bg-white/80 p-1 shadow-xs">
+          <SlideTrack role="tablist" aria-label="Number base" data-calc-base className="flex rounded-full border border-slate-200 bg-white/80 p-1 shadow-xs" pillClassName="rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 shadow-md shadow-violet-500/30">
             {BASES.map(([b, label, name]) => (
-              <button key={b} type="button" role="tab" aria-selected={s.base === b} aria-label={`${name[0].toUpperCase()}${name.slice(1)}`} title={`Write the number in ${name}`} onClick={() => { setS((p) => setBase(p, b)); panel.current?.focus({ preventScroll: true }); }} className={`relative rounded-full px-3 py-1.5 text-xs font-bold tracking-wide transition-colors ${s.base === b ? "text-white" : "text-slate-600 hover:text-slate-900"}`}>
-                {s.base === b && <motion.span layoutId="calc-base-pill" transition={{ type: "spring", stiffness: 320, damping: 28 }} className="absolute inset-0 -z-0 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 shadow-md shadow-violet-500/30" />}
-                <span className="relative">{label}</span>
+              <button key={b} type="button" data-slide-item role="tab" aria-selected={s.base === b} aria-label={`${name[0].toUpperCase()}${name.slice(1)}`} title={`Write the number in ${name}`} onClick={() => { setS((p) => setBase(p, b)); panel.current?.focus({ preventScroll: true }); }} className={`rounded-full px-3 py-1.5 text-xs font-bold tracking-wide ${s.base === b ? "text-white" : "text-slate-600 hover:text-slate-900"}`}>
+                {label}
               </button>
             ))}
-          </div>
+          </SlideTrack>
         )}
         <button type="button" onClick={() => setShowHistory((v) => !v)} aria-pressed={showHistory} className={`ml-auto inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold shadow-xs transition ${showHistory ? "border-violet-300 bg-violet-50 text-violet-800" : "border-slate-200 bg-white text-slate-600 hover:border-slate-300"}`}>
           <History size={14} /> History{s.history.length ? ` (${s.history.length})` : ""}

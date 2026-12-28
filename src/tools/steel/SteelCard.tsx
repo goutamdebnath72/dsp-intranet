@@ -437,7 +437,7 @@ function CompaniesTab() {
         <strong>The makers compared by what each reports</strong> in its own quarterly results. A company&apos;s price per tonne is not public, but each tells how much it made and sold and what it earned on each tonne (its EBITDA per tonne).
         The bases differ a little (the notes below say how), so compare volumes with volumes, and read each EBITDA per tonne as that company&apos;s own measure.
       </Band>
-      <Pills<Metric> id="steel-metric" label="Compare on" gradient={PILL} value={metric} onChange={setMetric} tabs={have.map((m) => ({ id: m.id, text: m.text }))} />
+      <Pills<Metric> label="Compare on" gradient={PILL} value={metric} onChange={setMetric} tabs={have.map((m) => ({ id: m.id, text: m.text }))} />
       <section className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-xs" aria-label={`${meta.title}, latest quarter of each company`} data-league>
         <h4 className="text-sm font-extrabold text-slate-900">{meta.title} <span className="font-semibold text-slate-500">({meta.unit}), each company&apos;s latest reported quarter</span></h4>
         <ul className="mt-3 space-y-2.5">
@@ -541,7 +541,7 @@ function SailTab() {
         <strong>SAIL and the other steel public-sector companies, month by month</strong>, from the Ministry of Steel&apos;s monthly report, in Million Tonnes (MT; the Ministry&apos;s table is in lakh tonnes and is divided by 10 here). Each report gives its month, the month before and the same month a year
         earlier, so the record runs from December 2024; a month no report covers (October 2025) is a gap.
       </Band>
-      <Pills<SailItem> id="steel-sail-item" label="SAIL figure" gradient={PILL} value={item} onChange={setItem} tabs={SAIL_ITEMS.map((i) => ({ id: i.id, text: i.text }))} />
+      <Pills<SailItem> label="SAIL figure" gradient={PILL} value={item} onChange={setItem} tabs={SAIL_ITEMS.map((i) => ({ id: i.id, text: i.text }))} />
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-3xl bg-gradient-to-br from-cyan-700 to-sky-700 p-4 text-white shadow-md" data-sail-tile="month">
           <div className="text-xs font-extrabold uppercase tracking-widest opacity-90">SAIL · {monthLabel(last.month)}</div>
@@ -694,7 +694,7 @@ export function SteelCard({ initialTab = "prices" }: { initialTab?: SteelTab }) 
   return (
     <div data-steel-card>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <Pills<SteelTab> id="steel-tabs" label="Steel" gradient={PILL} value={tab} onChange={setTab} tabs={TABS} />
+        <Pills<SteelTab> label="Steel" gradient={PILL} value={tab} onChange={setTab} tabs={TABS} />
         <p className="inline-flex items-center gap-1.5 text-[0.6875rem] font-semibold text-slate-500"><Info size={13} aria-hidden="true" /> {tab === "dsp" ? `Quotes of ${dateLabel(QUOTES.tmt12.asOf)} · trade quotes and the plant manuals, not live` : `Latest: ${monthLabel(latestRetail().month)} · official and company figures, not live`}</p>
       </div>
       <div id="steel-tabs" className="sr-only">Steel</div>

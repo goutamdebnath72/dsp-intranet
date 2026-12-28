@@ -10,6 +10,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CornerDownLeft, Wrench } from "lucide-react";
 import { TONES, ToolShell } from "./toolKit";
 import { GROUP_FORMS, GROUP_INFO, buildServiceCards, type ServiceCard, type ServiceGroup } from "./serviceCards";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 
 type Filter = "all" | ServiceGroup;
 
@@ -33,17 +34,18 @@ export function UtilityServicesPage({ onClose, onOpen }: { onClose: () => void; 
       backLabel="Back to the search"
       notice={false}
     >
-      <div className="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Show" data-service-filters>
+      <SlideTrack className="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Show" data-service-filters pillClassName="rounded-full border border-emerald-600 bg-emerald-600 shadow-xs">
         {chips.map((c) => {
           const on = filter === c.id;
           return (
             <button
               key={c.id}
               type="button"
+              data-slide-item
               onClick={() => setFilter(c.id)}
               aria-pressed={on}
               data-service-filter={c.id}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition ${on ? "border-emerald-600 bg-emerald-600 text-white shadow-xs" : "border-slate-200 bg-white/80 text-slate-600 hover:border-emerald-300 hover:text-emerald-800"}`}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${on ? "border-transparent text-white" : "border-slate-200 bg-white/80 text-slate-600 hover:border-emerald-300 hover:text-emerald-800"}`}
             >
               {c.label}
               <span className={`rounded-full px-1.5 text-[0.6875rem] font-extrabold ${on ? "bg-white/25 text-white" : "bg-slate-100 text-slate-500"}`}>{c.n}</span>
@@ -51,7 +53,7 @@ export function UtilityServicesPage({ onClose, onOpen }: { onClose: () => void; 
           );
         })}
         <span className="ml-auto rounded-full bg-white/70 px-2.5 py-1 text-[0.6875rem] font-extrabold tracking-wide text-slate-400 ring-1 ring-slate-200" aria-hidden="true">A – Z</span>
-      </div>
+      </SlideTrack>
 
       <div className="grid gap-3 sm:grid-cols-2" data-service-grid>
         {shown.map((c, i) => {

@@ -286,7 +286,7 @@ function WardsTab({ query, setQuery, seat, setSeat, open, setOpen, go }: { go: (
     <div role="tabpanel" id="pincode-panel-wards" aria-labelledby="pincode-tabs" className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
         <SearchBox value={query} onChange={setQuery} label="Find a ward or an area" placeholder="Find a ward or an area: ward 22, sagarbhanga, 713204, benachity" />
-        <Pills<"all" | Seat> id="pincode-seat" label="Show the wards of" gradient={PILL} value={seat} onChange={setSeat}
+        <Pills<"all" | Seat> label="Show the wards of" gradient={PILL} value={seat} onChange={setSeat}
           tabs={[{ id: "all", text: "All wards" }, { id: "purba", text: "Purba", swatch: SEATS.purba.color }, { id: "paschim", text: "Paschim", swatch: SEATS.paschim.color }]} />
       </div>
       <p className="text-xs text-slate-500" aria-live="polite">
@@ -571,7 +571,7 @@ export function PincodeCard({ initialTab = "pins", initialQuery = "" }: { initia
   return (
     <div data-pincode-card>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <Pills<PincodeTab> id="pincode-tabs" label="Durgapur areas" gradient={PILL} value={tab} onChange={setTab} tabs={TABS} />
+        <Pills<PincodeTab> label="Durgapur areas" gradient={PILL} value={tab} onChange={setTab} tabs={TABS} />
         <p className="inline-flex items-center gap-1.5 text-[0.6875rem] font-semibold text-slate-500"><Mailbox size={13} aria-hidden="true" /> {ROLL_NOTE}</p>
       </div>
       <div id="pincode-tabs" className="sr-only">Durgapur areas</div>

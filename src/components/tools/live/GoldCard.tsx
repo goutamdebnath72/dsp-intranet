@@ -11,6 +11,7 @@ import { useLive } from "@/hooks/useLive";
 import type { MetalRates } from "@/lib/live/gold";
 import { goldFreshness } from "@/lib/live/freshness";
 import { ChangeChip, LiveGate, SourceLine, StatusPill, TrendChart } from "./LivePieces";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -82,13 +83,14 @@ export function GoldBody({ rates, stale = false }: { rates: MetalRates; stale?: 
 
       <div className="mt-4 rounded-3xl border border-slate-200 bg-white/70 p-4 shadow-xs">
         <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <div role="tablist" aria-label="Metal for the trend" className="inline-flex rounded-full bg-slate-100 p-1 shadow-inner">
+          <SlideTrack role="tablist" aria-label="Metal for the trend" className="inline-flex rounded-full bg-slate-100 p-1 shadow-inner" pillClassName="rounded-full bg-white shadow-sm ring-1 ring-slate-200">
             {METALS.map((m) => {
               const on = metal === m;
               return (
                 <button
                   key={m}
                   type="button"
+                  data-slide-item
                   role="tab"
                   id={`gold-tab-${m}`}
                   aria-selected={on}
@@ -96,15 +98,14 @@ export function GoldBody({ rates, stale = false }: { rates: MetalRates; stale?: 
                   tabIndex={on ? 0 : -1}
                   onClick={() => setMetal(m)}
                   onKeyDown={onTabKey}
-                  className={`relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition ${on ? "text-slate-900" : "text-slate-500 hover:text-slate-800"}`}
+                  className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold ${on ? "text-slate-900" : "text-slate-500 hover:text-slate-800"}`}
                 >
-                  {on && <motion.span layoutId="gold-tab-pill" aria-hidden="true" className="absolute inset-0 rounded-full bg-white shadow-sm ring-1 ring-slate-200" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
-                  <span className="relative h-2.5 w-2.5 rounded-full" style={{ background: META[m].color }} aria-hidden="true" />
-                  <span className="relative">{META[m].name}</span>
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: META[m].color }} aria-hidden="true" />
+                  <span>{META[m].name}</span>
                 </button>
               );
             })}
-          </div>
+          </SlideTrack>
           <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">Closing rate, {rates.rangeText}</span>
           {est && (
             <span className="inline-flex items-center gap-3 text-xs font-semibold text-slate-600">

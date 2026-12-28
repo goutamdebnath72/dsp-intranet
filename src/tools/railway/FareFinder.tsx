@@ -17,6 +17,7 @@ import { FareDisclaimer, FareSource, fromQuery, originName, ReceivedLine, rupees
 import { PREMIUM } from "./premium";
 import { viaOf } from "./routeVia";
 import { stationLabel } from "./stations";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 
 export type SortBy = "time" | "price";
 
@@ -103,9 +104,9 @@ function FinderOpen({ now, onlyToday, specials, from }: { now: Moment; onlyToday
       )}
       {to && (
         <div className="mt-2">
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Order the trains">
-            {(["time", "price"] as const).map((k) => <button key={k} type="button" aria-pressed={sort === k} onClick={() => setSort(k)} className={`rounded-full border px-2.5 py-0.5 text-[0.6875rem] font-bold ${sort === k ? "border-rose-400 bg-rose-600 text-white" : "border-slate-200 bg-white text-slate-600 hover:border-rose-300"}`}>{k === "time" ? `By time at ${originName(from)}` : "Cheapest first"}</button>)}
-          </div>
+          <SlideTrack className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Order the trains" pillClassName="rounded-full border border-rose-400 bg-rose-600">
+            {(["time", "price"] as const).map((k) => <button key={k} type="button" data-slide-item aria-pressed={sort === k} onClick={() => setSort(k)} className={`rounded-full border px-2.5 py-0.5 text-[0.6875rem] font-bold ${sort === k ? "border-transparent text-white" : "border-slate-200 bg-white text-slate-600 hover:border-rose-300"}`}>{k === "time" ? `By time at ${originName(from)}` : "Cheapest first"}</button>)}
+          </SlideTrack>
           {res.state === "loading" && <LoadingMessage compact label="Finding the trains" />}
           {res.state === "error" && <p className="mt-2 rounded-lg border border-dashed border-slate-300 bg-white/70 px-3 py-2 text-xs text-slate-700">{res.error || "No fares could be shown."}</p>}
           {res.state === "ok" && res.env && res.env.data.stop.code === to && <FindResults answer={res.env.data} now={now} onlyToday={onlyToday} specials={specials} sort={sort} from={from} />}

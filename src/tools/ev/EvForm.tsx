@@ -14,6 +14,7 @@ import { Field, TextInput, Problem } from "@/components/tools/toolAtoms";
 import { ToolSelect } from "@/components/tools/toolKit";
 import { Pills } from "@/components/tools/Pills";
 import { EvGuide } from "./EvGuide";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 
 const BATTERY_PRESETS = [
   { kwh: 15, label: "15 kWh — small city car" },
@@ -40,14 +41,14 @@ function Terms({ title, items }: { title: string; items: Array<{ term: string; m
 /** A short choice of one among a few. I made it a radio group, not tabs, because nothing below it is a page of its own. */
 function Segmented<T extends string>({ options, value, onChange, label }: { options: Array<{ id: T; text: string }>; value: T; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="radiogroup" aria-label={label} data-ev-band className="inline-flex max-w-full flex-wrap gap-0.5 rounded-2xl border border-slate-200 bg-white/80 p-1 shadow-xs">
+    <SlideTrack role="radiogroup" aria-label={label} data-ev-band className="inline-flex max-w-full flex-wrap gap-0.5 rounded-2xl border border-slate-200 bg-white/80 p-1 shadow-xs" pillClassName="rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 shadow-md shadow-amber-500/30">
       {options.map((o) => (
-        <button key={o.id} type="button" role="radio" aria-checked={value === o.id} onClick={() => onChange(o.id)}
-          className={`rounded-xl px-3 py-1.5 text-sm font-bold transition-colors ${value === o.id ? "bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/30" : "text-slate-600 hover:text-slate-900"}`}>
+        <button key={o.id} type="button" data-slide-item role="radio" aria-checked={value === o.id} onClick={() => onChange(o.id)}
+          className={`rounded-xl px-3 py-1.5 text-sm font-bold ${value === o.id ? "text-white" : "text-slate-600 hover:text-slate-900"}`}>
           {o.text}
         </button>
       ))}
-    </div>
+    </SlideTrack>
   );
 }
 
@@ -230,7 +231,7 @@ export function EvForm({ initialTab = "time" }: { initialTab?: EvTab }) {
   const [tab, setTab] = useState<EvTab>(initialTab);
   return (
     <div>
-      <Pills tabs={EV_TABS} value={tab} onChange={setTab} label="Electric car" id="ev" gradient="from-emerald-600 to-teal-600 shadow-emerald-600/30" />
+      <Pills tabs={EV_TABS} value={tab} onChange={setTab} label="Electric car" gradient="from-emerald-600 to-teal-600 shadow-emerald-600/30" />
       <div role="tabpanel" aria-label={EV_TABS.find((t) => t.id === tab)!.text} className="mt-3">
         {tab === "time" ? <ChargeTime /> : <EvGuide />}
       </div>

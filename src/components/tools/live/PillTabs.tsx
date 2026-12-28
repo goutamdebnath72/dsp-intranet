@@ -5,13 +5,16 @@
 "use client";
 
 import React from "react";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 
 export type PillTone = "sky" | "emerald";
 
-const ON: Record<PillTone, string> = {
-  sky: "bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-md shadow-sky-500/30",
-  emerald: "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-500/30",
+/** The pill that slides to the open tab (the text of the open tab is white). */
+const PILL: Record<PillTone, string> = {
+  sky: "bg-gradient-to-r from-sky-600 to-indigo-600 shadow-md shadow-sky-500/30",
+  emerald: "bg-gradient-to-r from-emerald-600 to-teal-600 shadow-md shadow-emerald-500/30",
 };
+const ON = "border border-transparent text-white";
 const OFF: Record<PillTone, string> = {
   sky: "border border-slate-200 bg-white text-slate-600 hover:border-sky-300 hover:text-sky-700",
   emerald: "border border-slate-200 bg-white text-slate-600 hover:border-emerald-300 hover:text-emerald-700",
@@ -28,15 +31,15 @@ export function PillTabs<T extends string>({ label, tabs, value, onChange, tone,
   counts?: (tab: T) => number | null;
 }) {
   return (
-    <div role="tablist" aria-label={label} className="mb-3 flex flex-wrap gap-2">
+    <SlideTrack role="tablist" aria-label={label} className="mb-3 flex flex-wrap gap-2" pillClassName={`rounded-full ${PILL[tone]}`}>
       {tabs.map(([tab, text]) => {
         const n = counts?.(tab) ?? null;
         return (
-          <button key={tab} type="button" role="tab" aria-selected={value === tab} onClick={() => onChange(tab)} className={`rounded-full px-4 py-1.5 text-sm font-bold transition ${value === tab ? ON[tone] : OFF[tone]}`}>
+          <button key={tab} type="button" data-slide-item role="tab" aria-selected={value === tab} onClick={() => onChange(tab)} className={`rounded-full px-4 py-1.5 text-sm font-bold ${value === tab ? ON : OFF[tone]}`}>
             {text}{n !== null ? <span className={`ml-1.5 rounded-full px-1.5 text-xs ${value === tab ? "bg-white/25" : "bg-slate-100"}`}>{n}</span> : null}
           </button>
         );
       })}
-    </div>
+    </SlideTrack>
   );
 }

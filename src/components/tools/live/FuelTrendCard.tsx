@@ -6,11 +6,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import { Info } from "lucide-react";
 import { useLive } from "@/hooks/useLive";
 import type { FuelId, FuelSeries, FuelTrend } from "@/lib/live/fuelTrend";
 import { LiveGate, SourceLine, TrendChart, type TrendPoint } from "./LivePieces";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -56,7 +56,7 @@ export function FuelTrendBody({ trend }: { trend: FuelTrend }) {
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <div role="tablist" aria-label="Fuel for the trend" className="inline-flex rounded-full bg-slate-100 p-1 shadow-inner">
+        <SlideTrack role="tablist" aria-label="Fuel for the trend" className="inline-flex rounded-full bg-slate-100 p-1 shadow-inner" pillClassName="rounded-full bg-white shadow-sm ring-1 ring-slate-200">
           {have.map((f) => {
             const sel = on === f;
             const now = (trend[f] as FuelSeries).points.slice(-1)[0].value;
@@ -64,6 +64,7 @@ export function FuelTrendBody({ trend }: { trend: FuelTrend }) {
               <button
                 key={f}
                 type="button"
+                data-slide-item
                 role="tab"
                 id={`fuel-tab-${f}`}
                 aria-selected={sel}
@@ -71,16 +72,15 @@ export function FuelTrendBody({ trend }: { trend: FuelTrend }) {
                 tabIndex={sel ? 0 : -1}
                 onClick={() => setId(f)}
                 onKeyDown={onTabKey}
-                className={`relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition ${sel ? "text-slate-900" : "text-slate-500 hover:text-slate-800"}`}
+                className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold ${sel ? "text-slate-900" : "text-slate-500 hover:text-slate-800"}`}
               >
-                {sel && <motion.span layoutId="fuel-tab-pill" aria-hidden="true" className="absolute inset-0 rounded-full bg-white shadow-sm ring-1 ring-slate-200" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
-                <span className="relative h-2.5 w-2.5 rounded-full" style={{ background: FUEL_META[f].color }} aria-hidden="true" />
-                <span className="relative">{FUEL_META[f].name}</span>
-                <span className="relative font-semibold text-slate-500">{rs(now)}</span>
+                <span className="h-2.5 w-2.5 rounded-full" style={{ background: FUEL_META[f].color }} aria-hidden="true" />
+                <span>{FUEL_META[f].name}</span>
+                <span className="font-semibold text-slate-500">{rs(now)}</span>
               </button>
             );
           })}
-        </div>
+        </SlideTrack>
         <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">Kolkata · {meta.unit} · {series.grain === "day" ? "price of each day" : "price of each month"}, {range}</span>
       </div>
       <div id="fuel-trend-panel" role="tabpanel" aria-labelledby={`fuel-tab-${on}`}>

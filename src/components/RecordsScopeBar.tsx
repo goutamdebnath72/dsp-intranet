@@ -13,6 +13,7 @@ import { AUTO_SELECTION, finderReady } from "@/records/scope";
 import type { DomainId, ScopeId, Selection } from "@/records/types";
 import { ToolSelect, type SelectOption } from "@/components/tools/toolKit";
 import { citName } from "dsp-shared/citName";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 
 const ICONS: Record<ScopeId, LucideIcon> = { auto: Sparkles, people: Users, pax: Phone, hospital: Stethoscope, holidays: CalendarDays, degrees: GraduationCap, documents: FileText, eds: Layers, admin: ShieldCheck };
 
@@ -46,14 +47,24 @@ export interface RecordsScopeBarProps {
   onAdminHint?: () => void;
 }
 
+/** The colours of the choices: the pill that slides to the chosen chip (dsp-shared/SlideTrack) is drawn in the chip's own colour, so every chip carries its pill classes in data-slide-pill. */
+type ChipTone = "sky" | "emerald" | "amber" | "rose";
+const PILL: Record<ChipTone, string> = {
+  sky: "rounded-full border border-sky-600 bg-gradient-to-b from-sky-600 to-sky-700 shadow-xs",
+  emerald: "rounded-full border border-emerald-600 bg-gradient-to-b from-emerald-600 to-emerald-700 shadow-xs",
+  amber: "rounded-full border border-amber-600 bg-gradient-to-b from-amber-500 to-amber-600 shadow-xs",
+  rose: "rounded-full border border-rose-600 bg-gradient-to-b from-rose-600 to-rose-700 shadow-xs",
+};
 const chip = (on: boolean, hinted: boolean) =>
-  `inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold transition focus:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-400 ${
+  `inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-semibold focus:outline-hidden focus-visible:ring-2 focus-visible:ring-sky-400 ${
     on
-      ? "border-sky-600 bg-gradient-to-b from-sky-600 to-sky-700 text-white shadow-xs"
+      ? "border-transparent text-white"
       : hinted
         ? "border-dashed border-sky-400 bg-sky-50 text-sky-800 hover:bg-sky-100"
         : "border-neutral-200 bg-white text-neutral-600 hover:border-neutral-300 hover:bg-neutral-50"
   }`;
+/** What every chip of a row needs for the slide: it is a slide item, with its colour's pill. */
+const slide = (tone: ChipTone = "sky") => ({ "data-slide-item": true, "data-slide-pill": PILL[tone] });
 
 export function RecordsScopeBar({ selection, onChange, suggestion, onExample, onRunFinder, utilitiesOpen, onUtilities, notice, edsReady, adminReady, onAdminHint }: RecordsScopeBarProps) {
   const { scope, facet } = selection;
@@ -77,51 +88,51 @@ export function RecordsScopeBar({ selection, onChange, suggestion, onExample, on
       <div className="grid grid-cols-1 gap-y-1.5 sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-x-3">
       <div className="contents">
         <span className="hidden self-start whitespace-nowrap pt-[0.6em] text-[0.6875rem] font-bold uppercase tracking-wider text-neutral-400 sm:inline">Search in</span>
-        <div role="radiogroup" aria-label="Search in" title="From the search box, the left and right arrow keys change this choice" className="flex min-w-0 flex-wrap gap-1.5 py-0.5">
+        <SlideTrack role="radiogroup" aria-label="Search in" title="From the search box, the left and right arrow keys change this choice" className="flex min-w-0 flex-wrap gap-1.5 py-0.5">
           {[{ id: "auto" as ScopeId, label: "Everything" }, ...DOMAINS.map((d) => ({ id: d.id as ScopeId, label: d.label }))].map((c) => {
             const Icon = ICONS[c.id];
             const on = scope === c.id;
             const hinted = !on && scope === "auto" && suggestion === c.id;
             return (
-              <button key={c.id} type="button" role="radio" aria-checked={on} data-records-chip={c.id} {...(hinted ? { "data-suggested": "" } : {})} onClick={() => choose(c.id)} className={chip(on, hinted)}>
+              <button key={c.id} type="button" role="radio" aria-checked={on} data-records-chip={c.id} {...slide()} {...(hinted ? { "data-suggested": "" } : {})} onClick={() => choose(c.id)} className={chip(on, hinted)}>
                 <Icon size={13} aria-hidden="true" />
                 {c.label}
                 {hinted && (<><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sky-600" /><span className="sr-only">(suggested)</span></>)}
               </button>
             );
           })}
-        </div>
+        </SlideTrack>
       </div>
 
       {/* More tools: I put the choices that are not records on their own row: the Utility Services (opens its page), Executive Deep Search (a different kind of answer, for executives) and Admin (the management pages, for those authorised). */}
       <div data-records-more className="contents">
         <span className="hidden self-start whitespace-nowrap pt-[0.6em] text-[0.6875rem] font-bold uppercase tracking-wider text-neutral-400 sm:inline">More tools</span>
-        <div role="radiogroup" aria-label="More tools" className="flex min-w-0 flex-wrap gap-1.5 py-0.5">
-          <button type="button" role="radio" aria-checked={utilitiesOpen} data-records-utility onClick={onUtilities} className={chip(utilitiesOpen, false).replace("from-sky-600 to-sky-700", "from-emerald-600 to-emerald-700").replace("border-sky-600", "border-emerald-600")}>
+        <SlideTrack role="radiogroup" aria-label="More tools" className="flex min-w-0 flex-wrap gap-1.5 py-0.5">
+          <button type="button" role="radio" aria-checked={utilitiesOpen} data-records-utility {...slide("emerald")} onClick={onUtilities} className={chip(utilitiesOpen, false)}>
             <Wrench size={13} aria-hidden="true" />
             Utility Services
           </button>
-          <button type="button" role="radio" aria-checked={scope === "eds"} data-records-chip="eds" onClick={() => choose("eds")} className={chip(scope === "eds", false).replace("from-sky-600 to-sky-700", "from-amber-500 to-amber-600").replace("border-sky-600", "border-amber-600")}>
+          <button type="button" role="radio" aria-checked={scope === "eds"} data-records-chip="eds" {...slide("amber")} onClick={() => choose("eds")} className={chip(scope === "eds", false)}>
             <Layers size={13} aria-hidden="true" />
             {EDS_CHOICE.label}
           </button>
-          <button type="button" role="radio" aria-checked={scope === "admin"} data-records-chip="admin" onClick={() => choose("admin")} onPointerEnter={onAdminHint} onPointerDown={onAdminHint} onFocus={onAdminHint} className={chip(scope === "admin", false).replace("from-sky-600 to-sky-700", "from-rose-600 to-rose-700").replace("border-sky-600", "border-rose-600")}>
+          <button type="button" role="radio" aria-checked={scope === "admin"} data-records-chip="admin" {...slide("rose")} onClick={() => choose("admin")} onPointerEnter={onAdminHint} onPointerDown={onAdminHint} onFocus={onAdminHint} className={chip(scope === "admin", false)}>
             <ShieldCheck size={13} aria-hidden="true" />
             {ADMIN_CHOICE.label}
           </button>
-        </div>
+        </SlideTrack>
       </div>
       </div>
       {notice && <p role="status" data-records-notice className="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-snug text-amber-900">{notice}</p>}
 
       {scope === "people" && (
-        <div role="radiogroup" aria-label="How to look for a person" className="mt-2 flex flex-wrap gap-1.5">
+        <SlideTrack role="radiogroup" aria-label="How to look for a person" className="mt-2 flex flex-wrap gap-1.5">
           {PEOPLE_FACETS.map((f) => (
-            <button key={f.id} type="button" role="radio" aria-checked={facet === f.id} data-records-facet={f.id} onClick={() => onChange({ ...selection, facet: f.id })} className={chip(facet === f.id, false).replace("from-sky-600 to-sky-700", "from-emerald-600 to-emerald-700").replace("border-sky-600", "border-emerald-600")}>
+            <button key={f.id} type="button" role="radio" aria-checked={facet === f.id} data-records-facet={f.id} {...slide("emerald")} onClick={() => onChange({ ...selection, facet: f.id })} className={chip(facet === f.id, false)}>
               {f.label}
             </button>
           ))}
-        </div>
+        </SlideTrack>
       )}
 
       {hint && <p data-records-hint className="mt-2 text-xs leading-snug text-neutral-500">{hint}</p>}

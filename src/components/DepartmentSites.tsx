@@ -56,6 +56,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { Tooltip } from "./Tooltip";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 
 // --- ADDED NEW LINK TYPE ---
 // This type matches the data I cleaned in page.tsx (undefined -> null)
@@ -300,12 +301,14 @@ const DepartmentSites: React.FC<DepartmentSitesProps> = ({
       transition={{ duration: 0.5, delay: 0.3 }}
     >
       <div className="shrink-0">
-        <div className="flex border-b border-white/30 mb-4">
+        <SlideTrack className="flex border-b border-white/30 mb-4" pillClassName="rounded-none border-b-2 border-primary-600 bg-transparent">
           {["dspSites", "sailSites"].map((tabId) => (
             <button
               key={tabId}
+              data-slide-item
+              aria-pressed={activeTab === tabId}
               onClick={() => setActiveTab(tabId)}
-              className={`relative px-4 py-2 text-sm font-bold transition-colors ${
+              className={`px-4 py-2 text-sm font-bold ${
                 activeTab === tabId
                   ? "text-primary-700"
                   : "text-neutral-600 hover:text-primary-700"
@@ -314,15 +317,9 @@ const DepartmentSites: React.FC<DepartmentSitesProps> = ({
               {tabId === "dspSites"
                 ? "Department & Utility Sites"
                 : "SAIL Intranet Sites"}
-              {activeTab === tabId && (
-                <motion.div
-                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-600"
-                  layoutId="underline"
-                />
-              )}
             </button>
           ))}
-        </div>
+        </SlideTrack>
       </div>
 
       <div className="relative grow flex items-center min-h-0">

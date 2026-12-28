@@ -19,6 +19,7 @@ import type { AuditView, Authority, EmployeeConflict, EmployeeRecord, FieldError
 import { PhotoField, photoUrlOf, type PhotoUiState } from "./facility/PhotoField";
 import { ORIGIN_TEXT, gradeLabel, initialsOf, resolveDepartment, type FormValues, type Unlocked } from "./employeeFormModel";
 import { citName } from "dsp-shared/citName";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 
 export type Tab = "add" | "modify" | "delete" | "people" | "history";
 
@@ -139,14 +140,14 @@ export function TabBar({ tab, authority, onTab }: { tab: Tab; authority: Authori
     ["delete", "Delete", <Trash2 key="d" className="h-4 w-4" />, authority === "hod"], ["people", "Authorised people", <Users key="p" className="h-4 w-4" />, authority === "hod"], ["history", "Recent changes", <History key="h" className="h-4 w-4" />, true],
   ];
   return (
-    <div className="inline-flex flex-wrap gap-1 rounded-2xl bg-slate-100/90 p-1 ring-1 ring-slate-200/70" role="tablist" aria-label="Employee manager">
+    <SlideTrack className="inline-flex flex-wrap gap-1 rounded-2xl bg-slate-100/90 p-1 ring-1 ring-slate-200/70" role="tablist" aria-label="Employee manager" pillClassName="rounded-xl bg-white shadow-md shadow-slate-300/50 ring-1 ring-indigo-100">
       {tabs.filter(([, , , show]) => show).map(([key, label, icon]) => (
-        <button key={key} type="button" role="tab" aria-selected={tab === key} data-emp-tab={key} onClick={() => onTab(key)}
-          className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${tab === key ? "bg-white text-indigo-700 shadow-md shadow-slate-300/50 ring-1 ring-indigo-100" : "text-slate-600 hover:bg-white/70 hover:text-slate-900"}`}>
+        <button key={key} type="button" data-slide-item role="tab" aria-selected={tab === key} data-emp-tab={key} onClick={() => onTab(key)}
+          className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold ${tab === key ? "text-indigo-700" : "text-slate-600 hover:bg-white/70 hover:text-slate-900"}`}>
           {icon}{label}
         </button>
       ))}
-    </div>
+    </SlideTrack>
   );
 }
 

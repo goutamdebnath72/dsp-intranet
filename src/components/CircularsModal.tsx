@@ -21,6 +21,7 @@ import { EDIT_DELETE_WINDOW_HOURS } from "@/lib/constants";
 import { ConfirmModal } from "./ConfirmModal";
 import { Tooltip } from "./Tooltip";
 import toast from "react-hot-toast";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 import { stickySuccess } from "@/lib/ui/stickyToast";
 import { LoadingMessage } from "@/components/tools/LoadingMessage";
 
@@ -228,46 +229,32 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
           <p className="text-neutral-500 mt-1">Browse circulars by year</p>
         </header>
         <nav className="p-4 border-b shrink-0">
-          <div className="flex items-center space-x-2">
+          <SlideTrack className="flex items-center gap-2" pillClassName="bg-primary-600 rounded-md">
             {recentYears.map((year) => (
               <button
                 key={year}
+                data-slide-item
+                aria-pressed={selectedYear === year}
                 onClick={() => handleYearSelect(year)}
-                className={`relative px-4 py-1.5 rounded-md text-sm font-semibold transition-colors duration-200 ${selectedYear === year ? "text-white": "text-neutral-600 "}`}
+                className={`px-4 py-1.5 rounded-md text-sm font-semibold ${selectedYear === year ? "text-white": "text-neutral-600 "}`}
               >
-                {selectedYear === year && (
-                  <motion.div
-                    layoutId="year-pill"
-                    className="absolute inset-0 bg-primary-600 rounded-md"
-                    transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                  />
-                )}
-                <span className="relative">{year}</span>
+                {year}
               </button>
             ))}
             {archiveYears.length > 0 && (
               <div className="relative" ref={archiveButtonRef}>
                 <button
+                  data-slide-item
+                  {...(isArchiveSelected ? { "data-active": "" } : {})}
                   onClick={() => setIsArchiveOpen(!isArchiveOpen)}
-                  className={`relative flex items-center space-x-1 px-4 py-1.5 rounded-md text-sm font-semibold transition-colors duration-200 ${isArchiveSelected ? "text-white": "text-neutral-600 "}`}
+                  className={`flex items-center gap-1 px-4 py-1.5 rounded-md text-sm font-semibold ${isArchiveSelected ? "text-white": "text-neutral-600 "}`}
                 >
-                  {isArchiveSelected && (
-                    <motion.div
-                      layoutId="year-pill"
-                      className="absolute inset-0 bg-primary-600 rounded-md"
-                      transition={{
-                        type: "spring",
-                        stiffness: 300,
-                        damping: 25,
-                      }}
-                    />
-                  )}
-                  <span className="relative">
+                  <span>
                     {isArchiveSelected ? selectedYear : "Older..."}
                   </span>
                   <ChevronDown
                     size={16}
-                    className={`relative transition-transform duration-200 ${isArchiveOpen ? "rotate-180" : ""}`}
+                    className={`transition-transform duration-200 ${isArchiveOpen ? "rotate-180" : ""}`}
                   />
                 </button>
                 <AnimatePresence>
@@ -295,7 +282,7 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
                 </AnimatePresence>
               </div>
             )}
-          </div>
+          </SlideTrack>
         </nav>
         <main className="flex-1 overflow-y-auto overscroll-contain p-6 scrollbar-thin scrollbar-thumb-neutral-400/50 scrollbar-track-transparent">
           <AnimatePresence mode="wait">

@@ -185,7 +185,7 @@ export function AicpiCard({ initialView = "da" }: { initialView?: View }) {
   const { state, env, error, reload } = useLive<Aicpi>("/api/live/aicpi", true, { refreshMs: AICPI_REFRESH_MS });
   return (
     <div>
-      <div className="mb-3"><Pills id="aicpi-view" label="What to show" tabs={VIEWS} value={view} onChange={setView} /></div>
+      <div className="mb-3"><Pills label="What to show" tabs={VIEWS} value={view} onChange={setView} /></div>
       {view === "cpi" ? <CpiPanel /> : (
         <LiveGate state={state} error={error} reload={reload} what="the consumer price index">
           {env && (

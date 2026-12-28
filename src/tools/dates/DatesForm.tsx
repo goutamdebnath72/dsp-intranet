@@ -10,6 +10,7 @@ import { num } from "@/lib/tools/money";
 import { Field, TextInput, Stat, inputCls } from "@/components/tools/toolAtoms";
 import DateField from "dsp-shared/DateField";
 import { ToolSelect } from "@/components/tools/toolKit";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 
 type DateMode = "between" | "add" | "age" | "retire";
 const isoToday = () => DateTime.now().setZone(ZONE).toISODate()!;
@@ -42,9 +43,9 @@ export function DatesForm() {
   const tabs: Array<[DateMode, string]> = [["between", "Between two dates"], ["add", "Add or subtract"], ["age", "Age"], ["retire", "Retirement date"]];
   return (
     <div>
-      <div role="tablist" className="mb-4 flex flex-wrap gap-2">
-        {tabs.map(([id, label]) => <button key={id} role="tab" aria-selected={mode === id} type="button" onClick={() => setMode(id)} className={`rounded-full px-4 py-1.5 text-[0.8125rem] font-bold transition ${mode === id ? "bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md shadow-violet-500/30" : "border border-slate-200 bg-white text-slate-600 hover:border-violet-300 hover:text-violet-700"}`}>{label}</button>)}
-      </div>
+      <SlideTrack role="tablist" className="mb-4 flex flex-wrap gap-2" pillClassName="rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 shadow-md shadow-violet-500/30">
+        {tabs.map(([id, label]) => <button key={id} data-slide-item role="tab" aria-selected={mode === id} type="button" onClick={() => setMode(id)} className={`rounded-full px-4 py-1.5 text-[0.8125rem] font-bold ${mode === id ? "border border-transparent text-white" : "border border-slate-200 bg-white text-slate-600 hover:border-violet-300 hover:text-violet-700"}`}>{label}</button>)}
+      </SlideTrack>
       <div className="grid gap-3 sm:grid-cols-3">
         <Field id="dt-1" label={mode === "age" || mode === "retire" ? "Date of birth" : mode === "between" ? "From" : "Starting date"}><DateField id="dt-1" label="First date calendar" value={d1} onChange={setD1} className={inputCls} /></Field>
         {mode === "between" && <Field id="dt-2" label="To"><DateField id="dt-2" label="Second date calendar" value={d2} onChange={setD2} className={inputCls} /></Field>}

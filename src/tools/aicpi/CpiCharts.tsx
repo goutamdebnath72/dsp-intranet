@@ -83,7 +83,7 @@ export function IndexView({ data, initialState = "West Bengal", initialSector = 
   return (
     <div data-index-view>
       <div className="flex flex-wrap items-center gap-3">
-        <Pills id="cpi-sector" label="Sector" tabs={SECTOR_TABS.map((t) => ({ ...t, text: `CPI ${t.text}`, swatch: SECTOR_COLOR[t.id] }))} value={sector} onChange={setSector} />
+        <Pills label="Sector" tabs={SECTOR_TABS.map((t) => ({ ...t, text: `CPI ${t.text}`, swatch: SECTOR_COLOR[t.id] }))} value={sector} onChange={setSector} />
         <div className="min-w-[12rem] max-w-xs flex-1">
           <ToolSelect value={state} options={options} onChange={setState} ariaLabel="State or all India" tone="amber" />
         </div>
@@ -125,7 +125,7 @@ export function InflationView({ data, initial = "1" }: { data: Cpi; initial?: "1
   return (
     <div data-inflation-view>
       <div className="flex flex-wrap items-center gap-3">
-        <Pills id="cpi-years" label="Years shown" tabs={YEARS} value={years} onChange={setYears} />
+        <Pills label="Years shown" tabs={YEARS} value={years} onChange={setYears} />
         <span className="text-xs font-semibold text-slate-500">{monthText(pts[0].month)} to {monthText(now.month)}</span>
       </div>
       <h4 className="mb-1 mt-3 text-sm font-extrabold text-slate-800">India: inflation rate (CPI, year on year, %), last {years === "1" ? "year" : `${years} years`}</h4>

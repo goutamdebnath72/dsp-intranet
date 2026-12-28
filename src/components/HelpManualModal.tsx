@@ -49,6 +49,7 @@ import { QuickReferenceTab } from "@/components/help/QuickReferenceTab";
 import { UtilityServicesTab } from "@/components/help/UtilityServicesTab";
 import { EdsTab } from "@/components/help/EdsTab";
 import { SearchBarIntro } from "@/components/help/SearchBarIntro";
+import SlideTrack from "dsp-shared/SlideTrack"; // the one slow-motion sliding pill of all the apps
 import {
   ANNOUNCEMENT_NEW_THRESHOLD_DAYS,
   CIRCULAR_NEW_THRESHOLD_HOURS,
@@ -412,7 +413,7 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
                 </div>
               </div>
               {/* hover:!text-… : globals.css sets button:hover to the primary blue with !important, which is invisible on this blue header; I use the ! to keep the tab text white (the chosen tab stays dark blue on its white) */}
-              <div role="tablist" className="mt-4 flex gap-1">
+              <SlideTrack role="tablist" className="mt-4 flex gap-1" pillClassName="rounded-t-lg bg-white">
                 {([
                   ["samples", "Sample questions"],
                   ["how", "How it works"],
@@ -421,17 +422,18 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
                 ] as const).map(([id, label]) => (
                   <button
                     key={id}
+                    data-slide-item
                     role="tab"
                     aria-selected={tab === id}
                     onClick={() => setTab(id)}
-                    className={`rounded-t-lg px-4 py-2 text-sm font-semibold transition-colors ${
-                      tab === id ? "bg-white text-sky-800 hover:!text-sky-800" : "text-sky-100 hover:bg-white/15 hover:!text-white"
+                    className={`rounded-t-lg px-4 py-2 text-sm font-semibold ${
+                      tab === id ? "text-sky-800 hover:!text-sky-800" : "text-sky-100 hover:bg-white/15 hover:!text-white"
                     }`}
                   >
                     {label}
                   </button>
                 ))}
-              </div>
+              </SlideTrack>
             </div>
 
             {/* Body */}
