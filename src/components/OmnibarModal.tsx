@@ -1131,25 +1131,16 @@ export function OmnibarModal({
         {isOpen && !selectedCircularId && !selectedAnnouncement && (
           <motion.div exit={{ pointerEvents: "none", transition: { duration: 0 } }} className="fixed inset-0 z-[100] flex items-start justify-center pt-12 sm:pt-14 px-4" style={{ paddingRight: "calc(1rem + var(--scrollbar-comp, 0rem))" }}>
             {/*
-             * The dimming covers the whole screen, but I let the BLUR cover only the page behind the box (same width and centre as the page: --omni-page-width, and the room the
-             * scrollbar's lock padding leaves). The box is exactly as wide as the page, so a blur over the whole screen smeared the page's dark edge (the banner) a few pixels
-             * outward, just outside the box's edge: two thin dark lines down both sides (read from a real screenshot: 139 fading to 190 over 4 px). With the blur kept inside the
-             * page's own footprint nothing is smeared outside it.
+             * My request, 2026-12-28: behind the box the whole screen (the top bar too) is dark and blurred, and the page cannot scroll while the box is open (the shared scroll lock above). One layer does both.
+             * (Before, only the page's own footprint was blurred and nothing was dark, because a blur alone smeared the page's dark edge outside the box; under a dark layer over the whole screen that smear cannot be seen.)
+             * The cross beside the box now always stands on this dark layer, so it is a plain white cross.
              */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={handleCloseAll}
-              className="fixed inset-0"
-            />
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={handleCloseAll}
-              className="fixed inset-y-0 left-0 mx-auto backdrop-blur-xs"
-              style={{ right: "var(--scrollbar-comp, 0rem)", width: PAGE_WIDTH_VAR, maxWidth: "100%" }}
+              className="fixed inset-0 bg-black/70 backdrop-blur-sm"
             />
 
             {/*
@@ -2411,7 +2402,7 @@ export function OmnibarModal({
               </div>
               </div>
               {/* this window stands on the page itself, not on a dark layer, and the page behind it is light and dark in parts (the black header bar): the cross is white in difference mode, so it is white on the dark part and black on the light part (my request, 2026-12-28) */}
-              <ModalCross label="Close the search" place="outside-inside" onClick={handleCloseAll} adaptive />
+              <ModalCross label="Close the search" place="outside-inside" onClick={handleCloseAll} />
             </motion.div>
           </motion.div>
         )}
