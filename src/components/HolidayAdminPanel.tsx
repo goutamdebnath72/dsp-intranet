@@ -10,7 +10,7 @@
 //   - Authorise / Revoke delegates with NonExecutive confirmation (HOD-only)
 //   - Complete History audit trail from public.facility_audit
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   AlertTriangle,
   Calendar,
@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { HOLIDAY_REVIEW_YEAR_MIN, HOLIDAY_REVIEW_YEAR_MAX } from "@/lib/constants";
 import { DateTime } from "luxon";
+import UploadPill from "dsp-shared/UploadPill";
 import type {
   HolidayAdminOpen,
   HolidayAuditView,
@@ -112,7 +113,6 @@ export function HolidayAdminPanel({ open }: { open: HolidayAdminOpen }) {
   // Seed / Upload tab
   const [rawText, setRawText] = useState("");
   const [fileName, setFileName] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Clear Year tab
   const [typedConfirmClear, setTypedConfirmClear] = useState("");
@@ -195,27 +195,21 @@ export function HolidayAdminPanel({ open }: { open: HolidayAdminOpen }) {
   // Seed Operation
   // ---------------------------------------------------------------------------
 
-  const handleFileDrop = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
-    if (busy) return;
-    const file = e.dataTransfer.files?.[0];
-    if (file) readFile(file);
-  };
-
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) readFile(file);
-  };
-
-  const readFile = (file: File) => {
+  // the shared upload pill (dsp-shared UploadPill, drawn from the upload animation video, my request 2026-12-28) hands the dropped or chosen file here and waits for this promise: the file is really read, so the tile finishes when the text is in
+  const readFile = (files: File[]): Promise<void> => {
+    const file = files[0];
+    if (!file || busy) return Promise.resolve();
     setFileName(file.name);
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const content = String(event.target?.result ?? "");
-      setRawText(content);
-      setNotice(null);
-    };
-    reader.readAsText(file);
+    return new Promise<void>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setRawText(String(event.target?.result ?? ""));
+        setNotice(null);
+        resolve();
+      };
+      reader.onerror = () => reject(new Error("Could not read the file"));
+      reader.readAsText(file);
+    });
   };
 
   const submitSeed = async () => {
@@ -420,22 +414,18 @@ export function HolidayAdminPanel({ open }: { open: HolidayAdminOpen }) {
             </div>
           </div>
 
-          {/* Drag & Drop Upload Zone */}
-          <div
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={handleFileDrop}
-            onClick={() => fileInputRef.current?.click()}
-            className="flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed border-amber-300 bg-amber-50/60 p-6 text-center transition hover:border-amber-400 hover:bg-amber-100/50"
-          >
-            <input
-              ref={fileInputRef}
-              type="file"
+          {/* Upload Zone: the shared upload pill takes the file, the text under it says what is accepted */}
+          <div className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-amber-300 bg-amber-50/60 p-6 text-center">
+            <UploadPill
+              onFiles={readFile}
               accept=".json,.txt"
-              onChange={handleFileSelect}
-              className="hidden"
+              disabled={busy}
+              idleLabel="Drop holiday file here"
+              overLabel="Release to read"
+              doneLabel="Read"
+              aria-label="Choose the holiday file: drop a .txt or .json file here or press to choose"
             />
-            <UploadCloud className="mb-2 h-8 w-8 text-amber-600" aria-hidden="true" />
-            <p className="text-sm font-bold text-amber-950">
+            <p className="mt-3 text-sm font-bold text-amber-950">
               {fileName ? fileName : "Drag & drop official holiday file (.txt or .json)"}
             </p>
             <p className="mt-1 text-xs text-amber-800">

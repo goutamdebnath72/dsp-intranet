@@ -56,6 +56,7 @@ import {
 } from "./CircularAdminUi";
 import { LoadingMessage } from "@/components/tools/LoadingMessage";
 import DateField from "dsp-shared/DateField";
+import UploadPill from "dsp-shared/UploadPill";
 
 type Tab = "upload" | "recent" | "people" | "history";
 
@@ -109,7 +110,6 @@ export function CircularAdminPanel({ open }: { open: CircularAdminOpen }) {
   const [uploadedCircularUrl, setUploadedCircularUrl] = useState<string | null>(null);
   const [uploadedCircularId, setUploadedCircularId] = useState<number | null>(null);
   const [viewingCircularId, setViewingCircularId] = useState<number | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const serverPhaseIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const serverPhaseStartRef = useRef<number | null>(null);
@@ -198,16 +198,11 @@ export function CircularAdminPanel({ open }: { open: CircularAdminOpen }) {
   // File Handling
   // ---------------------------------------------------------------------------
 
-  const handleFileDrop = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault();
+  // the shared upload pill (dsp-shared UploadPill, drawn from the upload animation video, my request 2026-12-28) hands the dropped or chosen file here; a wrong file throws a short reason so the pill says it in red, the full sentence stays in the notice
+  const takeFile = (files: File[]) => {
     if (busy || uploadStatus === "uploading") return;
-    const dropped = e.dataTransfer.files?.[0];
-    if (dropped) validateAndSetFile(dropped);
-  };
-
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const chosen = e.target.files?.[0];
-    if (chosen) validateAndSetFile(chosen);
+    const f = files[0];
+    if (f) validateAndSetFile(f);
   };
 
   const validateAndSetFile = (f: File) => {
@@ -215,11 +210,11 @@ export function CircularAdminPanel({ open }: { open: CircularAdminOpen }) {
     const ext = f.name.slice(f.name.lastIndexOf(".")).toLowerCase();
     if (!allowed.includes(ext)) {
       setNotice({ tone: "error", text: "Only PDF, PNG, or JPG files are supported." });
-      return;
+      throw new Error("PDF, PNG or JPG only");
     }
     if (f.size > 15 * 1024 * 1024) {
       setNotice({ tone: "error", text: "File size exceeds the 15 MB limit." });
-      return;
+      throw new Error("Over the 15 MB limit");
     }
     setFile(f);
     setNotice(null);
@@ -284,7 +279,6 @@ export function CircularAdminPanel({ open }: { open: CircularAdminOpen }) {
       // Reset form fields
       setHeadline("");
       setFile(null);
-      if (fileInputRef.current) fileInputRef.current.value = "";
       loadRecent();
       loadHistory();
     } catch (err: any) {
@@ -417,22 +411,18 @@ export function CircularAdminPanel({ open }: { open: CircularAdminOpen }) {
             </div>
           </div>
 
-          {/* Drag & Drop Upload Zone */}
-          <div
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={handleFileDrop}
-            onClick={() => fileInputRef.current?.click()}
-            className="flex cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed border-blue-300 bg-blue-50/50 p-6 text-center transition hover:border-blue-400 hover:bg-blue-100/40"
-          >
-            <input
-              ref={fileInputRef}
-              type="file"
+          {/* Upload Zone: the shared upload pill takes the file, the text under it says what is accepted */}
+          <div className="flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-blue-300 bg-blue-50/50 p-6 text-center">
+            <UploadPill
+              onFiles={takeFile}
               accept=".pdf,.png,.jpg,.jpeg"
-              onChange={handleFileSelect}
-              className="hidden"
+              disabled={busy || uploadStatus === "uploading"}
+              idleLabel="Drop circular here"
+              overLabel="Release to select"
+              doneLabel="Selected"
+              aria-label="Choose the circular: drop a PDF or image here or press to choose"
             />
-            <UploadCloud className="mb-2 h-8 w-8 text-blue-600" aria-hidden="true" />
-            <p className="text-sm font-bold text-blue-950">
+            <p className="mt-3 text-sm font-bold text-blue-950">
               {file ? file.name : "Drag & drop circular PDF or image (up to 15 MB)"}
             </p>
             <p className="mt-1 text-xs text-blue-800">
