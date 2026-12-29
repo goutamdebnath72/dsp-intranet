@@ -28,7 +28,7 @@ import { LogoModal } from "./LogoModal";
 import { lazyComponent } from "@/lib/ui/lazyLoad";
 import { PERF } from "@/lib/perf/switches"; // I choose there when the search window and the guide are fetched
 import type { GuideTab } from "./HelpManualModal";
-import { OMNIBAR_PREFILL_EVENT, OPEN_GUIDE_EVENT } from "@/lib/help/sampleQuestions";
+import { OMNIBAR_ASK_EVENT, OMNIBAR_PREFILL_EVENT, OPEN_GUIDE_EVENT } from "@/lib/help/sampleQuestions";
 import { offerLoginTicket, settleArrival } from "@/lib/launch";
 import { clearPending, readPending } from "@/lib/tabLive";
 import { HolidayNotificationToast } from "./HolidayNotificationToast";
@@ -233,6 +233,18 @@ export function TopBar() {
     const handleOpenOmnibar = () => setIsOmnibarOpen(true);
     window.addEventListener("open-omnibar", handleOpenOmnibar);
     return () => window.removeEventListener("open-omnibar", handleOpenOmnibar);
+  }, []);
+
+  // Any component may open the search window and have a question asked in it at once (src/lib/help/openSearch.ts): it goes the road of a question that came with the address
+  useEffect(() => {
+    const onAsk = (e: Event) => {
+      const q = (e as CustomEvent<{ question?: string }>).detail?.question;
+      if (typeof q !== "string" || !q.trim()) return;
+      setLaunchQuestion(q);
+      setIsOmnibarOpen(true);
+    };
+    window.addEventListener(OMNIBAR_ASK_EVENT, onAsk);
+    return () => window.removeEventListener(OMNIBAR_ASK_EVENT, onAsk);
   }, []);
 
   // I let the guide be opened from anywhere on the page (a hint in the search bar, a link), on the tab asked for

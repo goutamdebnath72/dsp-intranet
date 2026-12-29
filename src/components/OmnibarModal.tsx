@@ -202,7 +202,7 @@ function PersonRow({
               type="button"
               onClick={() => onReveal(emp.id, "mobile")}
               disabled={!!rev.mobile}
-              className="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-2 py-1 text-xs text-neutral-700 hover:border-emerald-300 hover:text-emerald-700 disabled:cursor-default disabled:border-emerald-200 disabled:text-emerald-700"
+              className="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-2 py-1 text-xs text-neutral-700 hover:border-emerald-300 hover:text-emerald-700 disabled:border-emerald-200 disabled:text-emerald-700"
             >
               <Phone size={12} />
               {rev.mobile ? rev.mobile : emp.mobileMasked}
@@ -216,7 +216,7 @@ function PersonRow({
               type="button"
               onClick={() => onReveal(emp.id, "email")}
               disabled={!!rev.email}
-              className="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-2 py-1 text-xs text-neutral-700 hover:border-emerald-300 hover:text-emerald-700 disabled:cursor-default disabled:border-emerald-200 disabled:text-emerald-700"
+              className="inline-flex items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-2 py-1 text-xs text-neutral-700 hover:border-emerald-300 hover:text-emerald-700 disabled:border-emerald-200 disabled:text-emerald-700"
             >
               <Mail size={12} />
               {rev.email ? rev.email : emp.emailMasked}

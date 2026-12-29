@@ -11,9 +11,9 @@ import { PeopleScrollList } from "./PeopleScrollList";
 import { usePeopleEvents } from "./usePeopleEvents";
 import { lazyComponent } from "@/lib/ui/lazyLoad";
 import { PERF } from "@/lib/perf/switches";
-// The calendar (a date-picker library) and the confetti are not on the screen at first, so I fetch them once the page is interactive, not with it (src/lib/perf/switches.js: homeWidgetsLoad)
+// The calendar and the confetti are not on the screen at first, so I fetch them once the page is interactive, not with it (src/lib/perf/switches.js: homeWidgetsLoad)
 const ReactConfetti = lazyComponent(() => import("react-confetti"), "default", PERF.homeWidgetsLoad, { loading: "none" });
-const EventCalendar = lazyComponent(() => import("./EventCalendar"), "EventCalendar", PERF.homeWidgetsLoad, { label: "Loading the calendar" });
+const PeopleCalendar = lazyComponent(() => import("./PeopleCalendar"), "PeopleCalendar", PERF.homeWidgetsLoad, { label: "Loading the calendar" });
 import { DIRECTION } from "@/lib/SCROLL_CONFIG";
 import { ZONE } from "@/lib/peopleEvents/rules";
 import { SAMPLE_BIRTHDAYS, USE_SAMPLE_LISTS, sampleRetirements } from "@/lib/peopleEvents/sampleLists";
@@ -190,7 +190,7 @@ export function PeopleAndEvents() {
                   </div>
                 )}
                 {!isLoading && !error && (
-                  <EventCalendar holidays={holidays} isLoading={isLoading} />
+                  <PeopleCalendar holidays={holidays} isLoading={isLoading} />
                 )}
               </div>
             )}

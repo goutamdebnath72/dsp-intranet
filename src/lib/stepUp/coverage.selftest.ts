@@ -40,6 +40,7 @@ for (const p of admin) {
 // 2. every route that touches a tool's authority or writes
 const READ_ONLY: Record<string, string> = {
   "employees/[id]/copy/route.ts": "reads an employee's own record for any signed-in person (no tool authority)",
+  "holidays/can-manage/route.ts": "only ANSWERS whether the signed-in person may manage holidays (so the calendar's + can be switched on); it opens, reads and changes nothing of the tool, which asks for the code on every call of /api/holidays/admin",
   "employees/[id]/reveal/route.ts": "reveals a masked field to a signed-in person under its own rules (no tool authority)",
 };
 const touches = /@\/lib\/(employees|pax|holidays|circulars|announcements|accessLog|imsAccess)\/admin\/(access|api)"|@\/lib\/facility\/(authority|audit)"|\bbegin\(q,/;

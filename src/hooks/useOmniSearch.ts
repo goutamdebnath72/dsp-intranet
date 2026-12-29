@@ -145,6 +145,14 @@ export function searchKey(text: string, mode: SearchMode, ticketNo?: string, ret
   }`;
 }
 
+/** Ask for an answer before it is wanted, from outside the search window (the People & Events calendar does it for a person who may manage holidays, so the Holiday Manager is there the moment the "+" is pressed). It is the same address the window makes
+ *  when it is asked this question under Everything (the selection every opening starts on), so the window finds the answer at once; a request already on its way is shared. Nothing is shown. */
+export function prefetchAnswer(text: string, ticketNo?: string): void {
+  const t = text.trim();
+  if (t.length < 3) return;
+  preload(searchKey(t, "semantic", ticketNo || undefined, null, AUTO_SELECTION), fetcher).catch(() => undefined);
+}
+
 export function useOmniSearch(isOpen: boolean, ticketNo?: string) {
   const [query, setQuery] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");

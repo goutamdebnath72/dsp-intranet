@@ -33,7 +33,7 @@ export const ALLOWED_APP = {
   "src/components/RecordsScopeBar.tsx": { why: "inline: the two lists of the scope bar say 'Loading the departments and designations' in their own line, inside a bar that is already drawn" },
   "src/components/AnnouncementModal.tsx": { why: "inline: the attachment's name and size arrive after the announcement is shown; the announcement itself is not waiting" },
   "src/components/EdsPdfButton.tsx": { why: "a click, not a screen: the PDF code is fetched after the button is pressed and the button shows its own busy wheel" },
-  "src/components/EventCalendar.tsx": { why: "inline: the month grid is drawn at once and the holiday marks arrive; its parent draws the message for the whole calendar" },
+  "src/components/PeopleCalendar.tsx": { why: "inline: the month grid is drawn at once and the holiday marks arrive; its parent draws the message for the whole calendar" },
   "src/components/CircularsModal.tsx": { via: "src/components/CircularsModal.tsx", why: "the circulars list draws the message while its data loads, and also while the list of years is still coming (no year is selected yet); the list of years is not a screen of its own" },
   "src/components/HolidayNotificationToast.tsx": { why: "background: a notice that appears (or not) as a toast over the page when its answer arrives; no screen waits for it" },
   "src/components/TopBar.tsx": { why: "background: it asks whether the password must be changed and opens that window if so; the lazy search window and guide are drawn with the message (src/lib/ui/lazyLoad.tsx)" },

@@ -53,6 +53,8 @@ export interface SampleSection {
 export const OMNIBAR_PREFILL_EVENT = "omnibar-prefill";
 /** The window event that opens the user guide (detail: { tab: "samples" | "utility" | "how" | "eds" }). */
 export const OPEN_GUIDE_EVENT = "open-user-guide";
+/** The window event that opens the search window AND asks a question in it at once (detail: { question }), the way a question that came with the address is asked: no typing, no Enter. */
+export const OMNIBAR_ASK_EVENT = "omnibar-ask";
 
 /** A pair that shows what makes a question good: the same need, asked thinly and asked well. */
 export const WEAK_VS_GOOD: Array<{ weak: string; good: string; why: string }> = [

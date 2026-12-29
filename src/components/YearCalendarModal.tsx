@@ -35,12 +35,12 @@ export function YearCalendarModal({
   isOpen,
   onClose,
   year,
-  holidays, // EventCalendar already formats this data for me
+  holidays, // PeopleCalendar already formats this data for me
 }: YearCalendarModalProps) {
   // I keep startOfYear as a Luxon object for the logic.
   const startOfYear = DateTime.local(year, 1, 1);
 
-  // The holidays prop comes from EventCalendar's allHolidays cache, which accumulates EVERY year visited in the browsing session (2026 on first load, plus whatever years someone navigates to afterward); it is NOT
+  // The holidays prop comes from PeopleCalendar's cache, which accumulates EVERY year visited in the browsing session (2026 on first load, plus whatever years someone navigates to afterward); it is NOT
   // pre-filtered to just this modal's year. I filter here, once, before anything below uses it, so the grid's dots and the "Holiday List" section both only ever see this one year's data.
   // Without this there was a real observed bug: the bottom list showed a chronologically-jumbled mix of 2024, 2025, and 2026 entries all at once under a "2024 Holiday List" header, because grouping and sorting had no year boundary at all.
   const yearHolidays = useMemo(
