@@ -21,6 +21,7 @@ import { askInSearchWindow } from "@/lib/help/openSearch";
 import { prefetchAnswer } from "@/hooks/useOmniSearch";
 import { warmStepUpGate } from "./StepUpGate";
 import { preloadManagementPanels } from "./managementPanels";
+import { useVerifiedSession } from "./SessionGuard";
 
 interface PeopleCalendarProps {
   holidays: FetchedHoliday[];
@@ -37,15 +38,19 @@ export function PeopleCalendar({ holidays: first }: PeopleCalendarProps) {
   // who may manage holidays: null = not (or not known yet); else the ticket the search window's address carries
   const [manager, setManager] = useState<string | null>(null);
 
-  // who may use the Holiday Manager (asked once; the answer only switches the "+" on)
+  // Who may use the Holiday Manager is asked when a person is signed in, and asked again when the sign-in changes (my request, 2026-12-29: the card is already on screen when a person signs in, so asking only once when it appeared left the "+" off until a reload, and left it on after a sign-out).
+  // A guest costs no request at all.
+  const { data: session, status } = useVerifiedSession();
+  const signedInAs = status === "authenticated" ? String((session?.user as { ticketNo?: string } | undefined)?.ticketNo ?? "") || "in" : null;
   useEffect(() => {
+    if (signedInAs === null) { setManager(null); return; }
     let live = true;
     fetch("/api/holidays/can-manage", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { can?: boolean; ticket?: string } | null) => { if (live) setManager(d?.can ? String(d.ticket ?? "") : null); })
       .catch(() => undefined);
     return () => { live = false; };
-  }, []);
+  }, [signedInAs]);
 
   const year = Number(shown.slice(0, 4));
 
