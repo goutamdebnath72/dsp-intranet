@@ -2,7 +2,7 @@
 
 // src/components/AnnouncementModal.tsx: it closes with the shared cross of dsp-shared (ModalCross, my request, 2026-12-27).
 
-import { lockPageScroll } from "@/lib/ui/scrollLock";
+import { lockPageScroll } from "dsp-shared/scrollLock";
 import React, { useRef, useEffect, useMemo, useState } from "react";
 import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
 import { DateTime } from "luxon";
@@ -94,13 +94,13 @@ export default function AnnouncementModal({
   // to the page behind. The page scroller in this app is <html>
   // (globals.css sets `html { overflow-y: auto }`), so I lock the documentElement.
   useEffect(() => {
-    const lock = lockPageScroll(); // I use one shared lock (src/lib/ui/scrollLock.ts)
+    const lock = lockPageScroll(); // I use one shared lock (dsp-shared/src/scrollLock.ts)
     return () => lock.release();
   }, []);
 
   return (
     <div
-      className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 animate-fade-in"
+      className="dsp-scrim fixed inset-0 z-50 flex items-center justify-center p-4 animate-fade-in"
       onClick={onClose}
     >
       {/* My request, 2026-12-27: the frame has the width, the animation and does not clip; the card inside it is the visual window; the shared cross stands beside the card. */}

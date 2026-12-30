@@ -2,7 +2,7 @@
 // It closes with the shared cross of dsp-shared (ModalCross, my request, 2026-12-27).
 "use client";
 
-import { lockPageScroll } from "@/lib/ui/scrollLock";
+import { lockPageScroll } from "dsp-shared/scrollLock";
 import STAMPS from "../../LAST_MODIFIED.json"; // the stamps of scripts/stamp.mjs: the guide says when it was last changed
 import React, { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -366,7 +366,7 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
   // I lock the background scroll (the page scroller is <html>, per globals.css).
   useEffect(() => {
     if (!isOpen) return;
-    const lock = lockPageScroll(); // one shared lock (src/lib/ui/scrollLock.ts)
+    const lock = lockPageScroll(); // one shared lock (dsp-shared/src/scrollLock.ts)
     return () => lock.release();
   }, [isOpen]);
 
@@ -384,7 +384,7 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[120] flex items-start justify-center overflow-y-auto bg-black/70 p-4 py-10 backdrop-blur-xs"
+          className="dsp-scrim fixed inset-0 z-[120] flex items-start justify-center overflow-y-auto p-4 py-10 backdrop-blur-xs"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

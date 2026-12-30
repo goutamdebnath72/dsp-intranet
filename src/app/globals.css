@@ -7,6 +7,9 @@
 @import "../../node_modules/dsp-shared/src/otpCard.css";
 /* The thin scrollbar that shows only while the mouse is over a scrolling box, for every box of all three apps (dsp-shared/src/thinScroll.css). */
 @import "../../node_modules/dsp-shared/src/thinScroll.css";
+@import "../../node_modules/dsp-shared/src/scrim.css";
+@import "../../node_modules/dsp-shared/src/waitingMotion.css";
+@import "../../node_modules/dsp-shared/src/tapArea.css";
 @import "../../node_modules/dsp-shared/src/disabledCursor.css";
 
 /* v4 changed three defaults of v3; these keep the intranet looking exactly as it did: the border colour of a plain `border` / `divide`, the pointer on a button, the colour of a placeholder. */

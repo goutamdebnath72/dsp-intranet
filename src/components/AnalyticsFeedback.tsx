@@ -75,7 +75,7 @@ export function PatternFeedbackBar({ patternId }: { patternId: number }) {
         type="button"
         onClick={() => decide("confirm")}
         aria-label="Yes, this is what I meant"
-        className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-emerald-200 bg-white text-emerald-600 transition-colors hover:bg-emerald-50"
+        className="dsp-tap inline-flex h-7 w-7 items-center justify-center rounded-md border border-emerald-200 bg-white text-emerald-600 transition-colors hover:bg-emerald-50"
       >
         <Check size={14} />
       </button>
@@ -83,7 +83,7 @@ export function PatternFeedbackBar({ patternId }: { patternId: number }) {
         type="button"
         onClick={() => decide("reject")}
         aria-label="No, this is not what I meant"
-        className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-red-200 bg-white text-red-500 transition-colors hover:bg-red-50"
+        className="dsp-tap inline-flex h-7 w-7 items-center justify-center rounded-md border border-red-200 bg-white text-red-500 transition-colors hover:bg-red-50"
       >
         <X size={14} />
       </button>

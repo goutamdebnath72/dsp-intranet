@@ -20,7 +20,6 @@ import {
   ExternalLink,
   FileText,
   History,
-  Loader2,
   RefreshCw,
   ShieldCheck,
   UploadCloud,
@@ -57,6 +56,7 @@ import {
 import { LoadingMessage } from "@/components/tools/LoadingMessage";
 import DateField from "dsp-shared/DateField";
 import UploadPill from "dsp-shared/UploadPill";
+import { Spinner } from "dsp-shared/Spinner";
 
 type Tab = "upload" | "recent" | "people" | "history";
 
@@ -440,7 +440,7 @@ export function CircularAdminPanel({ open }: { open: CircularAdminOpen }) {
             <div className="rounded-2xl border border-blue-200 bg-white p-4 shadow-xs space-y-2">
               <div className="flex items-center justify-between text-xs font-bold text-blue-950">
                 <span className="flex items-center gap-1.5">
-                  <Loader2 className="h-4 w-4 animate-spin text-blue-600" />
+                  <Spinner className="h-4 w-4 text-blue-600" />
                   {uploadProgress < 15 ? "Uploading file to server…" : "Dual-pass OCR, text extraction, embedding & vectoring in progress…"}
                 </span>
                 <span>{uploadProgress}%</span>

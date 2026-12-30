@@ -5,7 +5,7 @@
 //   * I draw it in a portal on <body>: the announcement's window has its own stacking and is itself closed by a click on its backdrop, and a click here must not reach it.
 //   * Escape closes THIS viewer only: I take the key in the capture phase (src/lib/ui/onEscape.ts) and the layer carries data-escape-own, so neither TopBar's handler nor the search window's (when the
 //     announcement was opened from a search result) closes what is behind it.
-//   * The page's scrolling is locked while it is open (the shared lock, src/lib/ui/scrollLock.ts).
+//   * The page's scrolling is locked while it is open (the shared lock, dsp-shared/src/scrollLock.ts).
 //   * The PDF is the one our own route serves (src/app/api/announcements/[id]/file/route.ts).
 "use client";
 
@@ -15,7 +15,7 @@ import { AnimatePresence } from "framer-motion";
 import { PdfBarMask } from "@/components/PdfBarMask";
 import { ViewerShell } from "@/components/ViewerShell";
 import { onEscape } from "@/lib/ui/onEscape";
-import { lockPageScroll } from "@/lib/ui/scrollLock";
+import { lockPageScroll } from "dsp-shared/scrollLock";
 import { fileRoute } from "@/lib/announcements/attachment";
 import { LoadingFrame } from "@/components/tools/LoadingMessage";
 

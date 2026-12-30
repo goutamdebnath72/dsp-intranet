@@ -8,6 +8,7 @@ import { DateTime } from "luxon";
 import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
 import { AnimatePresence, motion } from "framer-motion";
 import { Tooltip } from "./Tooltip";
+import { usePageScrollLock } from "dsp-shared/usePageScrollLock";
 
 // This is the formatted type I expect this component to receive.
 type Holiday = {
@@ -37,6 +38,7 @@ export function YearCalendarModal({
   year,
   holidays, // PeopleCalendar already formats this data for me
 }: YearCalendarModalProps) {
+  usePageScrollLock(isOpen); // the page behind does not scroll while this window is open (the one shared lock, dsp-shared/scrollLock.ts)
   // I keep startOfYear as a Luxon object for the logic.
   const startOfYear = DateTime.local(year, 1, 1);
 
@@ -198,7 +200,7 @@ export function YearCalendarModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: "easeInOut" }}
-            className="fixed inset-0 bg-black/70 backdrop-blur-xs z-[80]"
+            className="dsp-scrim fixed inset-0 backdrop-blur-xs z-[80]"
             onClick={onClose}
             aria-hidden="true"
           />

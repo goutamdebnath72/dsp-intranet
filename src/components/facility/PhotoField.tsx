@@ -11,7 +11,8 @@
 //   error    the photo cannot be used, with the reason in words
 
 import React, { useRef } from "react";
-import { Camera, CheckCircle2, Loader2, RefreshCw, Trash2, TriangleAlert } from "lucide-react";
+import { Camera, CheckCircle2, RefreshCw, Trash2, TriangleAlert } from "lucide-react";
+import { Spinner } from "dsp-shared/Spinner";
 
 export type PhotoUiState =
   | { kind: "empty" }
@@ -47,7 +48,7 @@ export function PhotoField({ id, state, onPick, onRemove, disabled = false }: Ph
           // eslint-disable-next-line @next/next/no-img-element
           <div className={`${tile} ring-2 ring-emerald-300`}><img src={state.kind === "ready" ? state.previewUrl : state.url} alt="The employee" className="h-full w-full object-cover" /></div>
         ) : state.kind === "checking" ? (
-          <div className={`${tile} bg-white ring-1 ring-indigo-200`}><Loader2 className="h-8 w-8 animate-spin text-indigo-500" aria-hidden="true" /></div>
+          <div className={`${tile} bg-white ring-1 ring-indigo-200`}><Spinner className="h-8 w-8 text-indigo-500" /></div>
         ) : state.kind === "error" ? (
           <div className={`${tile} bg-white ring-1 ring-rose-200`}><TriangleAlert className="h-8 w-8 text-rose-500" aria-hidden="true" /></div>
         ) : (

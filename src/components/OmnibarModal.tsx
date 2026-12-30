@@ -7,11 +7,10 @@ import { isIdQuery } from "@/lib/search/idQuery";
 import { formatCircularTitle } from "@/lib/circularTitle";
 import React, { useRef, useEffect, useLayoutEffect, useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { lockPageScroll } from "@/lib/ui/scrollLock";
+import { lockPageScroll } from "dsp-shared/scrollLock";
 import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
 import {
   Search,
-  Loader2,
   FileText,
   Megaphone,
   CalendarDays,
@@ -86,6 +85,7 @@ import { searchSites } from "@/lib/search/siteSearch";
 import { findDepartmentInText } from "@/lib/employees/departments";
 import { ExternalLink, Globe, UserRound, Phone, Mail, ShieldCheck, Copy, Check, AlertTriangle, ArrowLeft } from "lucide-react";
 import { LoadingMessage } from "@/components/tools/LoadingMessage";
+import { Spinner } from "dsp-shared/Spinner";
 import { EdsExamples } from "@/components/EdsExamples"; // my shelf of proven questions under Executive Deep Search
 import { ElapsedTimer } from "@/components/ElapsedTimer"; // the digital timer that goes with an Executive Deep Search answer
 
@@ -1014,7 +1014,7 @@ export function OmnibarModal({
   useEffect(() => {
     if (!isOpen) return;
     const html = document.documentElement;
-    // I use one shared lock (src/lib/ui/scrollLock.ts): the last window to let go restores the page, in whatever order the windows close
+    // I use one shared lock (dsp-shared/src/scrollLock.ts): the last window to let go restores the page, in whatever order the windows close
     const lock = lockPageScroll();
     const scrollBarWidth = lock.scrollBarWidth;
     // The page stays centred in (screen - scrollbar) because of that padding, but the box's own row (fixed, inset 0) spans the whole screen once the scrollbar is gone: the box
@@ -1140,7 +1140,7 @@ export function OmnibarModal({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={handleCloseAll}
-              className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+              className="dsp-scrim fixed inset-0 backdrop-blur-sm"
             />
 
             {/*
@@ -1323,7 +1323,7 @@ export function OmnibarModal({
                   className="flex-1 bg-transparent text-sm sm:text-base text-neutral-900 placeholder-neutral-400 focus:outline-hidden resize-none leading-relaxed overflow-y-auto py-1"
                 />
                 {isLoading && mode !== "intellectual" && (
-                  <Loader2 className="h-5 w-5 animate-spin text-primary-600 mt-2 shrink-0" />
+                  <Spinner className="h-5 w-5 text-primary-600 mt-2 shrink-0" />
                 )}
                 <div className="flex items-center gap-2 border-l border-neutral-200 pl-3 ml-1 mt-1 shrink-0">
                   <button
@@ -1399,7 +1399,7 @@ export function OmnibarModal({
                 )}
                 {isLoading && mode === "intellectual" ? (
                   <div className="py-12 flex flex-col items-center justify-center text-center">
-                    <Loader2 className="h-8 w-8 animate-spin text-amber-600 mb-4" />
+                    <Spinner className="h-8 w-8 text-amber-600 mb-4" />
                     <div className="flex flex-col gap-2.5 max-w-md w-full">
                       {loadingMessages.map((msg, idx) => (
                         <motion.div
@@ -1440,7 +1440,7 @@ export function OmnibarModal({
                     {/* Calculators, converters and date answers appear as you type, or as a form after Enter. This runs in the browser: nothing typed here is stored or sent. */}
                     {understanding && (
                       <div role="status" className="mb-3 flex items-center gap-2 rounded-2xl border border-dashed border-violet-300 bg-violet-50 px-4 py-2.5 text-sm text-violet-900">
-                        <Loader2 className="h-4 w-4 animate-spin shrink-0" aria-hidden="true" /> Understanding your request&hellip;
+                        <Spinner className="h-4 w-4 shrink-0" /> Understanding your request&hellip;
                       </div>
                     )}
                     {clearHit && !understanding && (

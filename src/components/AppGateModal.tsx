@@ -17,9 +17,11 @@
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
 import { AnimatedInput } from "./AnimatedInput";
+import { usePageScrollLock } from "dsp-shared/usePageScrollLock";
+import { Spinner } from "dsp-shared/Spinner";
 
 const OPEN_EVENT = "app-gate:open";
 const dev = process.env.NODE_ENV !== "production";
@@ -70,6 +72,7 @@ export default function AppGateModal() {
 
   const [app, setApp] = useState<AppKey | null>(null); // which application's window is open (null: none)
   const open = app !== null;
+  usePageScrollLock(open); // the page behind does not scroll while this window is open (the one shared lock, dsp-shared/scrollLock.ts)
   const target = APPS[app ?? "ess"];
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -138,7 +141,7 @@ export default function AppGateModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs"
+          className="dsp-scrim fixed inset-0 z-50 flex items-center justify-center backdrop-blur-xs"
           onClick={() => setApp(null)}
         >
           <motion.div
@@ -174,7 +177,7 @@ export default function AppGateModal() {
                 <button onClick={() => void submit()} disabled={busy} className="flex flex-col items-center text-neutral-600 hover:text-primary-600 transition-colors disabled:opacity-50">
                   <span className="font-semibold text-lg">Open {target.label}</span>
                   {/* The arrow under the label is the same as the "Next" button of the sign-in window; while the password is being checked it turns into a spinner of the same size, so nothing jumps. */}
-                  {busy ? <Loader2 size={20} className="animate-spin" /> : <ArrowRight size={20} />}
+                  {busy ? <Spinner className="size-5" /> : <ArrowRight size={20} />}
                 </button>
               </div>
             </div>

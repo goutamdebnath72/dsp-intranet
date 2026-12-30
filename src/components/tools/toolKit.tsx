@@ -131,7 +131,7 @@ export interface ToolShellProps {
 /** The back button of every page that was opened from a list (the calculators' pages, the management pages): the arrow and "Back", one look everywhere. `label` says where it goes (for the screen reader and the tooltip). */
 export function BackButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} title={label} className="group flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white/80 pl-2.5 pr-3.5 text-xs font-bold text-slate-600 shadow-xs transition hover:border-slate-300 hover:bg-white hover:text-slate-900">
+    <button type="button" onClick={onClick} aria-label={label} title={label} className="dsp-tap group flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white/80 pl-2.5 pr-3.5 text-xs font-bold text-slate-600 shadow-xs transition hover:border-slate-300 hover:bg-white hover:text-slate-900">
       <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-0.5" />
       Back
     </button>
@@ -141,7 +141,7 @@ export function BackButton({ label, onClick }: { label: string; onClick: () => v
 /** The cross of every page that can be closed (the calculators' pages, the management page): one look everywhere. `label` says what it closes (for the screen reader). */
 export function CloseButton({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} aria-label={label} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-500 shadow-xs transition hover:rotate-90 hover:border-slate-300 hover:text-slate-800">
+    <button type="button" onClick={onClick} aria-label={label} className="dsp-tap flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white/80 text-slate-500 shadow-xs transition hover:rotate-90 hover:border-slate-300 hover:text-slate-800">
       <X size={16} />
     </button>
   );

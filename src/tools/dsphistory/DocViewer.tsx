@@ -18,7 +18,7 @@ import { ViewerShell } from "@/components/ViewerShell";
 import { onEscape } from "@/lib/ui/onEscape";
 import { useVerifiedSession } from "@/components/SessionGuard";
 import { useSignInWindow } from "@/hooks/useSignInWindow";
-import { lockPageScroll } from "@/lib/ui/scrollLock";
+import { lockPageScroll } from "dsp-shared/scrollLock";
 import { DOCS, docRoute, wholeDocHref } from "./docs";
 import { PdfPageView } from "./PdfPageView";
 

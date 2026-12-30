@@ -17,6 +17,7 @@ import {
   MonitorSmartphone, AppWindow, Users2, // I keep Users2 imported just in case
   // Handshake can likely go: it is removed if SRM is the only item using it and SRM is not in the drawer
 } from "lucide-react";
+import { usePageScrollLock } from "dsp-shared/usePageScrollLock";
 
 // --- Here I map the string names from links.js to the icon components the DRAWER needs ---
 const iconMap: { [key: string]: React.ElementType } = {
@@ -55,6 +56,7 @@ interface AppDrawerProps {
 }
 
 export function AppDrawer({ isOpen, onClose }: AppDrawerProps) {
+  usePageScrollLock(isOpen); // the page behind does not scroll while this window is open (the one shared lock, dsp-shared/scrollLock.ts)
   return (
     <AnimatePresence>
       {isOpen && (
@@ -65,7 +67,7 @@ export function AppDrawer({ isOpen, onClose }: AppDrawerProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs z-[60]"
+            className="dsp-scrim fixed inset-0 backdrop-blur-xs z-[60]"
             onClick={onClose}
             aria-hidden="true"
           />

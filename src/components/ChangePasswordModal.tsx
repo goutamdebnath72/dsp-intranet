@@ -11,9 +11,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { signOut } from "next-auth/react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Clock, KeyRound, Loader2, ShieldAlert } from "lucide-react";
+import { CheckCircle2, Clock, KeyRound, ShieldAlert } from "lucide-react";
 import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
 import { LoadingMessage } from "@/components/tools/LoadingMessage";
+import { usePageScrollLock } from "dsp-shared/usePageScrollLock";
+import { Spinner } from "dsp-shared/Spinner";
 
 interface Status {
   canChange: boolean;
@@ -55,6 +57,7 @@ export function ChangePasswordModal({ isOpen, onClose, required = false, onChang
   const first = useRef<HTMLInputElement>(null);
 
   useEffect(() => setMounted(true), []);
+  usePageScrollLock(isOpen); // the page behind does not scroll while this window is open (the one shared lock, dsp-shared/scrollLock.ts)
 
   // I start each opening clean and ask the server.
   useEffect(() => {
@@ -126,7 +129,7 @@ export function ChangePasswordModal({ isOpen, onClose, required = false, onChang
   return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <motion.div data-change-password data-password-required={required ? "true" : undefined} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs" onClick={required ? undefined : onClose}>
+        <motion.div data-change-password data-password-required={required ? "true" : undefined} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="dsp-scrim fixed inset-0 z-[100] flex items-center justify-center p-4 backdrop-blur-xs" onClick={required ? undefined : onClose}>
           <motion.div role="dialog" aria-modal="true" aria-label="Change password" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className="relative w-full max-w-md lg:max-w-[min(28rem,calc(100vw-14.5rem))]" style={MODAL_X_FRAME_STYLE} onClick={(e) => e.stopPropagation()}>
             <div className="max-h-[92vh] w-full overflow-y-auto rounded-xl bg-white p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
@@ -184,7 +187,7 @@ export function ChangePasswordModal({ isOpen, onClose, required = false, onChang
                   {required
                     ? <button type="button" onClick={() => void signOut()} className="rounded-md bg-neutral-100 px-4 py-2 text-sm font-semibold hover:bg-neutral-200">Sign out</button>
                     : <button type="button" onClick={onClose} className="rounded-md bg-neutral-100 px-4 py-2 text-sm font-semibold hover:bg-neutral-200">Cancel</button>}
-                  <button type="submit" disabled={busy || !!s.otp?.blocked} className="flex items-center gap-2 rounded-md bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60">{busy && <Loader2 size={14} className="animate-spin" />}Change password</button>
+                  <button type="submit" disabled={busy || !!s.otp?.blocked} className="flex items-center gap-2 rounded-md bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-700 disabled:opacity-60">{busy && <Spinner className="size-3.5" />}Change password</button>
                 </div>
               </form>
             )}

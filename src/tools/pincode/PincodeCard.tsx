@@ -64,7 +64,7 @@ function SearchBox({ value, onChange, label, placeholder }: { value: string; onC
       <Search size={15} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
       <input ref={input} type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} autoComplete="off" spellCheck={false}
         className="h-10 w-full rounded-2xl border border-slate-200 bg-white/90 pl-9 pr-10 text-sm [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none text-slate-900 shadow-inner outline-hidden transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-200" />
-      {value && <button type="button" onClick={() => { onChange(""); input.current?.focus(); }} aria-label="Clear the search" title="Clear" className="absolute right-2 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-slate-400 transition hover:bg-rose-100 hover:text-rose-600 focus-visible:bg-rose-100 focus-visible:text-rose-600 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-300"><X size={14} strokeWidth={2.5} /></button>}
+      {value && <button type="button" onClick={() => { onChange(""); input.current?.focus(); }} aria-label="Clear the search" title="Clear" className="dsp-tap absolute right-2 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-slate-400 transition hover:bg-rose-100 hover:text-rose-600 focus-visible:bg-rose-100 focus-visible:text-rose-600 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-rose-300"><X size={14} strokeWidth={2.5} /></button>}
     </label>
   );
 }
@@ -356,7 +356,7 @@ function SeatPanel({ seat, go }: { seat: Seat; go: (tab: PincodeTab, query?: str
           <div className="flex flex-wrap gap-1.5">
             {wards.map((w) => (
               <button key={w.ward} type="button" onClick={() => go("wards", `ward ${w.ward}`)} data-ward-chip={w.ward} title={`Ward ${w.ward}: ${w.areas.length} areas`}
-                className="h-8 min-w-[2.25rem] rounded-lg border px-2 text-sm font-extrabold tabular-nums transition hover:brightness-95 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-violet-400" style={{ background: s.soft, borderColor: `${s.color}55`, color: s.ink }}>{w.ward}</button>
+                className="dsp-tap h-8 min-w-[2.25rem] rounded-lg border px-2 text-sm font-extrabold tabular-nums transition hover:brightness-95 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-violet-400" style={{ background: s.soft, borderColor: `${s.color}55`, color: s.ink }}>{w.ward}</button>
             ))}
           </div>
         </div>

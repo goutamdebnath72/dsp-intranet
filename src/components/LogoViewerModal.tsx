@@ -6,6 +6,7 @@ import React from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
+import { usePageScrollLock } from "dsp-shared/usePageScrollLock";
 
 interface LogoViewerModalProps {
   isOpen: boolean;
@@ -13,6 +14,7 @@ interface LogoViewerModalProps {
 }
 
 export function LogoViewerModal({ isOpen, onClose }: LogoViewerModalProps) {
+  usePageScrollLock(isOpen); // the page behind does not scroll while this window is open (the one shared lock, dsp-shared/scrollLock.ts)
   return (
     <AnimatePresence>
       {isOpen && (
@@ -21,7 +23,7 @@ export function LogoViewerModal({ isOpen, onClose }: LogoViewerModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4"
+          className="dsp-scrim fixed inset-0 z-50 flex items-center justify-center p-4"
         >
           <motion.div
             initial={{ scale: 0.9, y: 20 }}

@@ -3,10 +3,11 @@
 
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Loader2, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from "lucide-react";
 import { AnimatedInput } from './AnimatedInput';
 
 import { PASSWORD_MODULE_ENABLED } from "@/lib/security/passwordModule";
+import { Spinner } from "dsp-shared/Spinner";
 
 export const StepTwo = ({ ticketNo, password, setPassword, onSubmit, error, isLoading, onBack }: any) => {
   // After a failed attempt the password is cleared (see LoginModal); I put the cursor back in the empty field
@@ -59,7 +60,7 @@ export const StepTwo = ({ ticketNo, password, setPassword, onSubmit, error, isLo
           className="flex flex-col items-center text-neutral-600 hover:text-primary-600 transition-colors disabled:opacity-50"
         >
           <span className="font-semibold text-lg">
-            {isLoading ? <Loader2 className="animate-spin" /> : 'Sign In'}
+            {isLoading ? <Spinner /> : 'Sign In'}
           </span>
         </button>
       </div>

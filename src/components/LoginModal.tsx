@@ -12,9 +12,11 @@ import { markTabSessionActive } from "./SessionGuard";
 import { forgetLoginTicket, loginTicketForThisTab } from "@/lib/launch";
 import { StepOne } from "./StepOne";
 import { StepTwo } from "./StepTwo";
+import { usePageScrollLock } from "dsp-shared/usePageScrollLock";
 
 export default function LoginModal() {
   const { isModalOpen, closeModal } = useModal();
+  usePageScrollLock(isModalOpen); // the page behind does not scroll while this window is open (the one shared lock, dsp-shared/scrollLock.ts)
   const [step, setStep] = useState(1);
   const [ticketNo, setTicketNo] = useState("");
   const [password, setPassword] = useState("");
@@ -96,7 +98,7 @@ export default function LoginModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs"
+          className="dsp-scrim fixed inset-0 z-50 flex items-center justify-center backdrop-blur-xs"
           onClick={handleClose}
         >
           <motion.div

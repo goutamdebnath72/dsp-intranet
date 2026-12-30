@@ -9,6 +9,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ModalCross } from "dsp-shared/ModalCloseX";
+import { usePageScrollLock } from "dsp-shared/usePageScrollLock";
 
 export function ViewerShell({
   title,
@@ -27,12 +28,13 @@ export function ViewerShell({
   escapeOwn?: boolean;
   children: React.ReactNode;
 }) {
+  usePageScrollLock(); // the layer exists only while the viewer is open: the page behind does not scroll (the one shared lock)
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className={`fixed inset-0 bg-black/85 backdrop-blur-md ${zClass} flex flex-col`}
+      className={`dsp-scrim fixed inset-0 backdrop-blur-md ${zClass} flex flex-col`}
       role="dialog"
       aria-modal="true"
       tabIndex={0}

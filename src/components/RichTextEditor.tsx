@@ -55,7 +55,7 @@ function ToolbarButton({
         e.preventDefault();
         onClick();
       }}
-      className={`flex h-8 w-8 items-center justify-center rounded-sm transition-colors ${
+      className={`dsp-tap flex h-8 w-8 items-center justify-center rounded-sm transition-colors ${
         active
           ? "bg-primary-600 text-white"
           : "text-slate-600 hover:bg-slate-200"
@@ -115,7 +115,7 @@ function Toolbar({ editor, pdfLinkAvailable }: { editor: Editor; pdfLinkAvailabl
           e.preventDefault();
           if (pdfLinkAvailable) togglePdfLink();
         }}
-        className={`flex h-8 items-center gap-1 rounded-sm px-2 text-xs font-semibold transition-colors ${
+        className={`dsp-tap flex h-8 items-center gap-1 rounded-sm px-2 text-xs font-semibold transition-colors ${
           !pdfLinkAvailable
             ? "cursor-not-allowed text-slate-300"
             : inPdfLink
@@ -149,7 +149,7 @@ function Toolbar({ editor, pdfLinkAvailable }: { editor: Editor; pdfLinkAvailabl
                   editor.chain().focus().setColor(c.value).run();
                 }
               }}
-              className={`h-6 w-6 rounded-full border transition-transform hover:scale-110 ${
+              className={`dsp-tap h-6 w-6 rounded-full border transition-transform hover:scale-110 ${
                 isActive
                   ? "border-slate-800 ring-2 ring-offset-1 ring-slate-400"
                   : "border-slate-300"

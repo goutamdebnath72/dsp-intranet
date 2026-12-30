@@ -340,7 +340,7 @@ export function TopBar() {
                 onClick={choose}
                 title={picture ? "Change your picture" : "Choose your picture"}
                 aria-label={picture ? "Change your picture" : "Choose your picture"}
-                className="relative w-10 h-10 rounded-full focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-blue-500"
+                className="dsp-tap relative w-10 h-10 rounded-full focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-blue-500"
               >
                 {picture ? (
                   // eslint-disable-next-line @next/next/no-img-element -- a local blob of the person's own picture; the image optimiser cannot carry the session
@@ -364,7 +364,7 @@ export function TopBar() {
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                 aria-label="Account menu"
                 aria-expanded={isDropdownOpen}
-                className="grid h-8 w-6 place-items-center rounded-full hover:bg-gray-700 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
+                className="dsp-tap grid h-8 w-6 place-items-center rounded-full hover:bg-gray-700 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               >
                 <ChevronDown size={16} />
               </button>

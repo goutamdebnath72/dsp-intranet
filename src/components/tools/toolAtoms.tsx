@@ -109,7 +109,7 @@ export function CopyButton({ text, dark }: { text: string; dark?: boolean }) {
       onClick={async () => {
         try { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1400); } catch { /* clipboard unavailable */ }
       }}
-      className={`flex h-8 w-8 items-center justify-center rounded-full border shadow-xs transition active:scale-90 ${dark ? "border-white/20 bg-white/10 text-white/80 hover:bg-white/20 hover:text-white" : "border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:text-slate-800"}`}
+      className={`dsp-tap flex h-8 w-8 items-center justify-center rounded-full border shadow-xs transition active:scale-90 ${dark ? "border-white/20 bg-white/10 text-white/80 hover:bg-white/20 hover:text-white" : "border-slate-200 bg-white text-slate-500 hover:border-slate-300 hover:text-slate-800"}`}
     >
       {done ? <Check size={15} className={dark ? "text-emerald-300" : "text-emerald-600"} /> : <Copy size={15} />}
     </button>

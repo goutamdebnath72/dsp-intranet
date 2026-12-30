@@ -2,7 +2,7 @@
 // It closes with the shared cross of dsp-shared (ModalCross, my request, 2026-12-27).
 "use client";
 
-import { lockPageScroll } from "@/lib/ui/scrollLock";
+import { lockPageScroll } from "dsp-shared/scrollLock";
 import { formatCircularTitle } from "@/lib/circularTitle";
 import { useState, useMemo, useRef, useEffect } from "react";
 import useSWR, { preload } from "swr";
@@ -10,7 +10,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ExternalLink,
   ChevronDown,
-  Loader2,
   Pencil,
   Trash2,
 } from "lucide-react";
@@ -121,7 +120,7 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
   // documentElement, not <body>.
   useEffect(() => {
     if (!isOpen) return;
-    const lock = lockPageScroll(); // one shared lock (src/lib/ui/scrollLock.ts)
+    const lock = lockPageScroll(); // one shared lock (dsp-shared/src/scrollLock.ts)
     return () => lock.release();
   }, [isOpen]);
 
@@ -209,7 +208,7 @@ export function CircularsModal({ isOpen, onClose, onCircularClick, unreadIds }: 
 
   return (
     <div
-      className="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 flex items-center justify-center p-4"
+      className="dsp-scrim fixed inset-0 backdrop-blur-xs z-50 flex items-center justify-center p-4"
       onClick={onClose}
     >
       <motion.div

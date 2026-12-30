@@ -4,7 +4,6 @@
 import React, { useState, useEffect, useMemo, useRef } from "react"; // I added useRef
 import { motion, AnimatePresence, useInView } from "framer-motion"; // I added useInView
 import { DateTime } from "luxon";
-import { Loader2 } from "lucide-react";
 
 // I import the child components here
 import { PeopleScrollList } from "./PeopleScrollList";
@@ -137,7 +136,7 @@ export function PeopleAndEvents() {
               setActiveTab(tab);
               e.currentTarget.scrollIntoView?.({ inline: "nearest", block: "nearest", behavior: "smooth" });
             }}
-            className={`px-3 text-sm font-semibold rounded-t-md h-10 flex items-center shrink-0 whitespace-nowrap ${
+            className={`dsp-tap px-3 text-sm font-semibold rounded-t-md h-10 flex items-center shrink-0 whitespace-nowrap ${
               activeTab === tab
                 ? "text-primary-600"
                 : "text-neutral-500 hover:text-neutral-800 hover:bg-gray-200/50"

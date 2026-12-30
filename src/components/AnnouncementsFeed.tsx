@@ -8,7 +8,6 @@ import AnnouncementModal from "./AnnouncementModal";
 import {
   FileText,
   MessageSquareText,
-  Loader2,
   AlertCircle,
   Megaphone,
   Pencil,

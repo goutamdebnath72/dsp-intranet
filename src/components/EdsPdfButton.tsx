@@ -6,8 +6,9 @@
 // I make the PDF on the person's own computer from the reply that is on the screen; nothing is sent anywhere. Success shows no message of mine (the browser's save window is the confirmation); only a failure does.
 import React from "react";
 import toast from "react-hot-toast";
-import { FileDown, Loader2 } from "lucide-react";
+import { FileDown } from "lucide-react";
 import type { SynthesisResult } from "@/lib/search/executiveSynthesis";
+import { Spinner } from "dsp-shared/Spinner";
 
 export function EdsPdfButton({ data, question, abbreviations }: { data: SynthesisResult; question?: string | null; abbreviations: Array<[string, string]> }) {
   const [busy, setBusy] = React.useState(false);
@@ -36,7 +37,7 @@ export function EdsPdfButton({ data, question, abbreviations }: { data: Synthesi
       title="Download this reply as a PDF"
       className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-[0.6875rem] font-bold uppercase tracking-wide text-amber-800 shadow-xs transition-colors hover:border-amber-400 hover:bg-amber-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400 disabled:cursor-wait disabled:opacity-70"
     >
-      {busy ? <Loader2 size={13} className="animate-spin" aria-hidden /> : <FileDown size={13} aria-hidden />}
+      {busy ? <Spinner className="size-[0.8125rem]" /> : <FileDown size={13} aria-hidden />}
       {busy ? "Preparing PDF…" : "Download PDF"}
     </button>
   );

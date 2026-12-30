@@ -6,6 +6,7 @@ import React from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ModalCross, MODAL_X_FRAME_STYLE } from "dsp-shared/ModalCloseX";
+import { usePageScrollLock } from "dsp-shared/usePageScrollLock";
 
 interface LogoModalProps {
   isOpen: boolean;
@@ -13,6 +14,7 @@ interface LogoModalProps {
 }
 
 export function LogoModal({ isOpen, onClose }: LogoModalProps) {
+  usePageScrollLock(isOpen); // the page behind does not scroll while this window is open (the one shared lock, dsp-shared/scrollLock.ts)
   return (
     <AnimatePresence>
       {isOpen && (
@@ -21,7 +23,7 @@ export function LogoModal({ isOpen, onClose }: LogoModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3, ease: "easeInOut" }}
-          className="fixed inset-0 bg-black/80 backdrop-blur-xs z-[60] flex items-center justify-center p-4"
+          className="dsp-scrim fixed inset-0 backdrop-blur-xs z-[60] flex items-center justify-center p-4"
           onClick={onClose} // I close the modal when the background is clicked
           role="dialog"
           aria-modal="true"

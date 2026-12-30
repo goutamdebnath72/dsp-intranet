@@ -19,7 +19,6 @@ import {
   CheckCircle2,
   Clock,
   History,
-  Loader2,
   Megaphone,
   Pencil,
   RefreshCw,
@@ -60,6 +59,7 @@ import {
   SECONDARY,
 } from "./AnnouncementAdminUi";
 import { LoadingMessage } from "@/components/tools/LoadingMessage";
+import { Spinner } from "dsp-shared/Spinner";
 
 type Tab = "publish" | "recent" | "people" | "history";
 
@@ -586,7 +586,7 @@ export function AnnouncementAdminPanel({ open }: { open: AnnouncementAdminOpen }
             >
               {busy ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <Spinner className="h-4 w-4" />
                   <span>{editingId ? "Updating…" : "Publishing…"}</span>
                 </>
               ) : (

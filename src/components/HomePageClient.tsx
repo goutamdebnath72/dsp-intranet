@@ -2,7 +2,7 @@
 
 "use client";
 
-import { lockPageScroll } from "@/lib/ui/scrollLock";
+import { lockPageScroll } from "dsp-shared/scrollLock";
 import { useState, useEffect } from "react";
 import OldHeader from "@/components/OldHeader";
 import HeroBanner from "@/components/HeroBanner";
@@ -51,7 +51,7 @@ export default function HomePageClient({
   );
 
   useEffect(() => {
-    // I use one shared lock (src/lib/ui/scrollLock.ts); the old code blanked <html>'s overflow on every change, which also unlocked any window opened over the page.
+    // I use one shared lock (dsp-shared/src/scrollLock.ts); the old code blanked <html>'s overflow on every change, which also unlocked any window opened over the page.
     if (viewingCircularId === null) return;
     const lock = lockPageScroll();
     return () => lock.release();

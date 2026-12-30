@@ -19,7 +19,6 @@ import {
   Eye,
   Filter,
   History,
-  Loader2,
   Hash,
   KeyRound,
   Mail,
@@ -465,7 +464,7 @@ export function AccessLogAdminPanel({ open }: { open: AccessLogAdminOpen }) {
                     fetchLogs(1);
                   }}
                   disabled={loadingLogs}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-700 transition cursor-pointer disabled:opacity-50"
+                  className="dsp-tap flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-700 transition cursor-pointer disabled:opacity-50"
                   title="Refresh access logs"
                 >
                   <RefreshCw className={`h-4 w-4 ${loadingLogs ? "animate-spin text-blue-600" : ""}`} />
