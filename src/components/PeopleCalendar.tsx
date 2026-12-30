@@ -98,6 +98,7 @@ export function PeopleCalendar({ holidays: first }: PeopleCalendarProps) {
           onPick={() => undefined}
           events={events}
           onNavigate={onNavigate}
+          followChip
           onYear={(y) => setYearOpen(y)}
           onAdd={manager !== null ? (day) => { warmStepUpGate("admin"); askInSearchWindow(holidayManagerQuestion(day.slice(0, 4))); } : undefined}
         />
