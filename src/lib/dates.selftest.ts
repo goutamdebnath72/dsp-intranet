@@ -103,15 +103,11 @@ const walk = (dir: string) => {
 };
 walk(join(process.cwd(), "src"));
 ok("GUARD: no file of the program handles dates with the built-in Date (no new Date(, Date.parse, toLocaleDateString, getFullYear, Date.UTC); Luxon does", offenders.nativeDate.length === 0, JSON.stringify(offenders.nativeDate));
-ok("GUARD: no other date library is imported by the program (react-day-picker, a calendar WIDGET, is the only date package used, and only in the full-year calendar, always with Luxon on the program's side of it)", offenders.otherLibrary.length === 0, JSON.stringify(offenders.otherLibrary));
+ok("GUARD: no other date library is imported by the program (the full-year calendar is the shared dsp-shared YearCalendar, which has no date library at all)", offenders.otherLibrary.length === 0, JSON.stringify(offenders.otherLibrary));
 const pickerUsers: string[] = [];
 const walk2 = (dir: string) => { for (const name of readdirSync(dir)) { const full = join(dir, name); if (statSync(full).isDirectory()) { if (!SKIP_DIRS.has(name)) walk2(full); continue; } if (/\.(ts|tsx)$/.test(name) && !/\.selftest\./.test(name) && /from ["']react-day-picker["']/.test(readFileSync(full, "utf8"))) pickerUsers.push(full.replace(process.cwd() + "/", "")); } };
 walk2(join(process.cwd(), "src"));
-ok("the calendar widget (react-day-picker) is used in exactly the one component that was reviewed (it converts Luxon to a Date only at the widget's edge)", JSON.stringify(pickerUsers.sort()) === JSON.stringify(["src/components/YearCalendarModal.tsx"]), JSON.stringify(pickerUsers));
-for (const f of ["src/components/YearCalendarModal.tsx"]) {
-  const t = readFileSync(f, "utf8");
-  ok(`${f}: Luxon is imported, and the widget's Date is made by .toJSDate() and read back by DateTime.fromJSDate (the boundary)`, /from "luxon"/.test(t) && /toJSDate\(\)/.test(t));
-}
+ok("no file of the program imports the calendar widget react-day-picker any more (the full-year calendar is dsp-shared YearCalendar)", pickerUsers.length === 0, JSON.stringify(pickerUsers));
 
 console.log(`dates selftest: ${pass} passed, ${fail} failed   (zone ${ZONE})`);
 process.exit(fail ? 1 : 0);

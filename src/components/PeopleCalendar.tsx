@@ -4,7 +4,7 @@
 // The Calendar tab of People & Events (my request, 2026-12-29): the shared calendar card of dsp-shared (the one of all three apps) shows the holidays, instead of the old calendar made with a library (EventCalendar.tsx, removed).
 //  - Each holiday is an event: a dot under its day in its colour (closed red, festival blue, restricted purple), and the line under the card tells what is on the picked day (the word of its type, then the name).
 //  - Under the card the list "Events in <month>" stays (it shows ALL of a day's holidays, the line shows the first), and follows the month the card shows.
-//  - The small year button on the card (top right, over the month and year) opens the full-year calendar (YearCalendarModal, as before) for the year shown.
+//  - The small year button on the card (top right, over the month and year) opens the full-year calendar (YearCalendarWindow, built on dsp-shared YearCalendar, in the design of this card) for the year shown.
 //  - The "+" belongs to the people who may manage holidays (the HOD of C&IT and the delegates he authorised; /api/holidays/can-manage says it). It opens the search window and asks "manage holidays <year>" at once, so the person lands on the Holiday Manager's
 //    "Confirm it is you" page (choose the e-mail, receive and type the one-time code) and then in the Manager with its jobs as menu options (put a year in, clear it, delegates, history). Nothing is typed and no Enter is needed. The Manager checks the authority and
 //    the code again; the calendar only shows the way. For everybody else the "+" stays dimmed.
@@ -14,7 +14,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { DateTime } from "luxon";
 import DateCalendar from "dsp-shared/DateCalendar";
-import { YearCalendarModal } from "./YearCalendarModal";
+import { YearCalendarWindow } from "./YearCalendarWindow";
 import type { FetchedHoliday } from "./PeopleAndEvents";
 import { addRows, HOLIDAY_TEXT, holidayEvents, holidayManagerQuestion, monthHolidays, readHolidays, ymdOf, type HolidayRow } from "@/lib/holidays/calendarEvents";
 import { askInSearchWindow } from "@/lib/help/openSearch";
@@ -120,7 +120,7 @@ export function PeopleCalendar({ holidays: first }: PeopleCalendarProps) {
         </div>
       </div>
 
-      <YearCalendarModal isOpen={yearOpen !== null} onClose={() => setYearOpen(null)} year={yearOpen ?? year} holidays={list} />
+      <YearCalendarWindow isOpen={yearOpen !== null} onClose={() => setYearOpen(null)} year={yearOpen ?? year} events={events} />
     </>
   );
 }

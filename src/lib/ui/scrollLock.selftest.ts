@@ -12,7 +12,7 @@ const offenders = walk("src").filter((f) => /(?:style\.overflow|style\.paddingRi
 ok("only the shared lock writes the page's overflow and padding (every window uses it)", offenders.length === 0, offenders.join(", "));
 const users = ["OmnibarModal", "AnnouncementModal", "HelpManualModal", "CircularsModal", "HomePageClient"].every((n) => /lockPageScroll\(\)/.test(readFileSync(`src/components/${n}.tsx`, "utf8")));
 ok("the search window, the guide, the circulars list, the announcement and the home page all use the shared lock", users);
-const small = ["LoginModal", "LogoModal", "LogoViewerModal", "AppDrawer", "AppGateModal", "ConfirmModal", "ChangePasswordModal", "YearCalendarModal", "ViewerShell"].every((n) => /usePageScrollLock\(/.test(readFileSync(`src/components/${n}.tsx`, "utf8")));
+const small = ["LoginModal", "LogoModal", "LogoViewerModal", "AppDrawer", "AppGateModal", "ConfirmModal", "ChangePasswordModal", "YearCalendarWindow", "ViewerShell"].every((n) => /usePageScrollLock\(/.test(readFileSync(`src/components/${n}.tsx`, "utf8")));
 ok("every other window of the app locks the page too (usePageScrollLock)", small);
 
 // I check that the search window leaves nothing of its own behind when it closes.
