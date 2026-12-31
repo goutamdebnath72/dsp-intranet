@@ -573,17 +573,28 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
               <Section icon={<ShieldCheck size={17} />} title="Management pages: who may open them, and delegation">
                 <p data-management-access className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-amber-950">
                   <strong>
-                    Currently only the HOD of C&amp;IT can open the management
-                    pages, after signing in with his own sign-in credentials.
+                    The HOD of C&amp;IT can open every management page, after
+                    signing in with his own sign-in credentials.
                   </strong>{" "}
                   He can <strong>delegate</strong> any of these facilities to
-                  other executives and non-executives. Nobody else can open
-                  them: anyone else who asks for one is told{" "}
-                  <em>&ldquo;Not allowed&rdquo;</em>, and nothing is changed.
+                  other executives and non-executives (the Contact access log to
+                  executives only). The admins and sup-admins of IMS hold the PAX
+                  directory editor by default; the HOD can withdraw it from any
+                  of them. Nobody else can open a page: anyone else who asks for
+                  one is told <em>&ldquo;Not allowed&rdquo;</em>, and nothing is
+                  changed.
+                </p>
+                <p data-one-time-code>
+                  <strong>Every management page opens after a one-time code.</strong>{" "}
+                  The page <em>Confirm it is you</em> asks where to send it: your
+                  own SAIL e-mail or the administrator&rsquo;s e-mail (both shown
+                  partly hidden). Type the code you receive. It is good for 15
+                  minutes and opens all the pages you may use in that time, so you
+                  type it once, not once for each page.
                 </p>
                 <p>
                   The management pages change the plant&rsquo;s data, so they
-                  are not in the list of what everyone can ask. There are six.
+                  are not in the list of what everyone can ask. There are seven.
                   Type the words on the right of a page, in the search bar, and
                   press <Pill>Enter</Pill>; the page opens below the box.
                 </p>
@@ -645,8 +656,8 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
                     <strong>IMS access manager</strong> &mdash; authorise or
                     withdraw the <em>admins</em> and <em>super admins</em> of the
                     Incident Management System, see who has the right now, and
-                    see the history. It first asks for a one-time code sent to
-                    your own phone, and for your password at every change; only
+                    see the history. Like every management page it first asks for the
+                    one-time code sent to an e-mail, and it asks for your password at every change; only
                     the HOD can give the Super admin right. A change works at once, even for a person
                     who is signed in. A withdrawal needs a reason (retired,
                     deceased, transferred, suspended) and deletes nothing: the
@@ -759,6 +770,37 @@ export default function HelpManualModal({ isOpen, onClose, initialTab = "samples
                 </ul>
               </Section>
 
+              {/* People & Events: the panel of the home page (it is not in the samples, which are about the search bar) */}
+              <Section icon={<CalendarDays size={17} />} title="People & Events on the home page">
+                <p data-people-events>
+                  The panel has four tabs: <strong>Birthdays</strong> (today),{" "}
+                  <strong>Calendar</strong>, <strong>Retirements</strong> (this
+                  month) and <strong>Silver Jubilee</strong> (25 years of service
+                  completed this month).
+                </p>
+                <ul className="list-disc space-y-1 pl-5">
+                  <li>
+                    <strong>Birthdays</strong> opens with a shower of confetti, once
+                    each time you visit the page. It stops at once if you choose
+                    another tab.
+                  </li>
+                  <li>
+                    <strong>Calendar</strong> shows the holidays, with the week from
+                    Sunday to Saturday. A dot under a day shows its holiday:{" "}
+                    <strong>red</strong> closed, <strong>blue</strong> festival,{" "}
+                    <strong>purple</strong> restricted. The line under the calendar
+                    names what is on the day you pick, and the list below it shows
+                    every holiday of the month. The small year button on the card
+                    opens the whole year at once.
+                  </li>
+                  <li>
+                    The <strong>+</strong> on the Calendar tab is for the people who
+                    may manage holidays (the HOD of C&amp;IT and those he has
+                    authorised). It takes them to the Holiday manager; for everyone
+                    else it stays dimmed.
+                  </li>
+                </ul>
+              </Section>
               {/* Contact details: here I say what the people section of the samples does not. */}
               <Section
                 icon={<UserRound size={17} />}
