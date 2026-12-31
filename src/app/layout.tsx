@@ -29,12 +29,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      {/* suppressHydrationWarning on <html> and <body>: a browser extension (my Night Eye, dark-mode extensions, translators) writes its own attribute on these two tags before React loads (nighteye="disabled"), and React then reports a mismatch that is not a fault of the page. It silences only the attributes of these two tags, nothing inside the page (my request, 2026-12-31). */}
       {/* In DEVELOPMENT the browser console is written to .browser-console.log (dsp-shared/src/consoleBridge.ts); in PRODUCTION uncaught errors are sent to the error log (src/lib/errorLog/clientReport.ts). Both listen before React hydrates. */}
       <head>
         <script dangerouslySetInnerHTML={{ __html: process.env.NODE_ENV === "development" ? CONSOLE_BRIDGE_SCRIPT : CLIENT_ERROR_SCRIPT }} />
       </head>
-      <body className="bg-neutral-100">
+      <body className="bg-neutral-100" suppressHydrationWarning>
         <AppToaster />
         <ImageGuard />
         <TruncationScroller />

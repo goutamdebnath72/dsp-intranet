@@ -43,7 +43,8 @@ type Props = {
   unreadIds: ReadonlySet<number>;
 };
 
-const NUM_RECENT_YEARS = 2;
+/** How many of the newest years get a tab of their own; the 5th newest year and every older one stand in the "Older..." list. It is a count, not a list of years, so a new year only pushes the oldest tab into the list (my request, 2026-12-31). */
+const NUM_RECENT_YEARS = 4;
 
 const fetcher = (url: string) =>
   fetch(url).then((res) => {
