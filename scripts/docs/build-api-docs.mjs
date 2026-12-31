@@ -13,7 +13,12 @@ import { execSync } from "node:child_process";
 const ROOT = process.cwd();
 const OUT = join(ROOT, "developer-docs");
 const SKIP = new Set(["node_modules", ".next", ".git", "public", "developer-docs", ".comment-work", "reread-gemini-cache", "reread-backups", "coverage", ".vercel"]);
-const slug = (s) => createHash("sha1").update(s).digest("hex").slice(0, 10);
+/** The reference is committed to a public repository and read by every signed-in employee, so it holds no person's number: a ticket number (six digits beginning with 3 or 4) shows only its last three digits ("•••529"), and a mobile number (ten digits beginning with 6 to 9) only its last four, wherever it was written in a comment, an example or a test (my request, 2026-12-31). */
+const scrub = (json) => json
+  .replace(/(?<![\w.-])[34]\d{5}(?![\w.-])/g, (m) => "\u2022\u2022\u2022" + m.slice(3))
+  .replace(/(?<![\w.-])[6-9]\d{9}(?![\w.-])/g, (m) => "\u2022\u2022\u2022\u2022\u2022\u2022" + m.slice(6));
+/** the short name of a file's detail page: ten characters of its hash, never all digits (ten digits would look like a mobile number to the scrub above) */
+const slug = (s) => { const h = createHash("sha1").update(s).digest("hex").slice(0, 10); return /^\d+$/.test(h) ? "f" + h.slice(1) : h; };
 
 /** The stamps of the code and of the user manual (LAST_MODIFIED.json, written by scripts/stamp.mjs just before this build), kept in the index so that the reference can say how fresh the code and the guide were when it was built. */
 function readStamps() {
@@ -450,7 +455,7 @@ for (const f of files.values()) {
   totalSyms += syms.length; totalLines += f.lines; totalComments += f.commentLines; totalBehaviours += behaviours.length;
   const kind = /\/route\.ts$/.test(f.id) ? "route" : /\/page\.tsx$/.test(f.id) ? "page" : f.id.startsWith("scripts/") ? "script" : f.id.endsWith(".tsx") ? "ui" : "module";
   const detail = { id: f.id, pkg, kind, lines: f.lines, commentLines: f.commentLines, header: f.header, symbols: syms, imports: im, importedBy: ib, external: [...(external.get(f.id) ?? [])].sort(), reexports: f.reexports, tests: tests.map((t) => ({ file: t.file, lines: t.lines, count: t.behaviours.length })), behaviours };
-  writeFileSync(join(OUT, "data", "f", slug(f.id) + ".json"), JSON.stringify(detail));
+  writeFileSync(join(OUT, "data", "f", slug(f.id) + ".json"), scrub(JSON.stringify(detail)));
   const summary = firstSentence(f.header);
   fileList.push({ id: f.id, h: slug(f.id), pkg, kind, lines: f.lines, summary, symbols: syms.length, exported: syms.filter((s) => s.exported).length, kinds: Object.fromEntries(Object.entries(syms.reduce((a, s) => ((a[s.kind] = (a[s.kind] ?? 0) + 1), a), {}))), importedBy: ib.length, imports: im.length, tests: behaviours.length });
   searchIndex.push([basename(f.id), "file", f.id, 1, summary.slice(0, 140), 1]);
@@ -518,7 +523,7 @@ const index = {
   meta: { generated: new Date().toISOString(), stamps: readStamps(), ...gitInfo, files: fileList.length, symbols: totalSyms, lines: totalLines, commentLines: totalComments, routes: routes.length, pages: pages.length, entities: entities.length, switches: switches.length, behaviours: totalBehaviours, tests: [...testsOf.values()].reduce((a, t) => a + t.length, 0), kinds: kindCount, sql: sqls.length },
   packages, files: fileList, routes, pages, entities, switches, sqls, graph: { groups: Object.values(groups), edges }, search: searchIndex,
 };
-writeFileSync(join(OUT, "data", "index.json"), JSON.stringify(index));
+writeFileSync(join(OUT, "data", "index.json"), scrub(JSON.stringify(index)));
 
 // the site
 const SITE = join(ROOT, "scripts", "docs", "site");

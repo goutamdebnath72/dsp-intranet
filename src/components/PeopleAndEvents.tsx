@@ -51,6 +51,9 @@ export function PeopleAndEvents() {
   const cardRef = useRef(null);
   const isInView = useInView(cardRef, { once: true, amount: 0.3 });
   const [hasPlayedConfetti, setHasPlayedConfetti] = useState(false);
+  // The confetti is on the screen only while the Birthdays tab is the one on top: it is drawn from the moment it starts, ends by itself when its pieces have fallen, and is taken away AT ONCE when another tab is chosen (my request, 2026-12-31).
+  // It plays once per visit: coming back to Birthdays does not start it again.
+  const [confettiOn, setConfettiOn] = useState(false);
 
   useEffect(() => {
     // I check that there are any birthdays in the list before playing the confetti
@@ -61,8 +64,12 @@ export function PeopleAndEvents() {
       birthdays.length > 0 // I play it only when somebody has a birthday today
     ) {
       setHasPlayedConfetti(true);
+      setConfettiOn(true);
     }
   }, [isInView, activeTab, hasPlayedConfetti, birthdays]);
+  useEffect(() => {
+    if (activeTab !== "Birthdays") setConfettiOn(false);
+  }, [activeTab]);
   // --- End Confetti Logic ---
 
   // --- My existing, correct logic for fetching holidays ---
@@ -110,9 +117,10 @@ export function PeopleAndEvents() {
       className="relative flex flex-col flex-1 min-h-0 bg-gray-100 rounded-lg border border-neutral-300 overflow-hidden"
     >
       {/* --- I added the confetti render --- */}
-      {hasPlayedConfetti && (
+      {confettiOn && activeTab === "Birthdays" && (
         <ReactConfetti
           recycle={false}
+          onConfettiComplete={() => setConfettiOn(false)}
           numberOfPieces={300}
           className="absolute inset-0 w-full h-full"
           style={{ zIndex: 20, pointerEvents: "none" }}
