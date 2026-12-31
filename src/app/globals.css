@@ -11,6 +11,7 @@
 @import "../../node_modules/dsp-shared/src/waitingMotion.css";
 @import "../../node_modules/dsp-shared/src/tapArea.css";
 @import "../../node_modules/dsp-shared/src/disabledCursor.css";
+@import "../../node_modules/dsp-shared/src/activeCursor.css";
 
 /* v4 changed three defaults of v3; these keep the intranet looking exactly as it did: the border colour of a plain `border` / `divide`, the pointer on a button, the colour of a placeholder. */
 @layer base {
